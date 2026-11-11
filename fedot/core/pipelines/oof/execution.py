@@ -3,7 +3,8 @@ from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence, Tuple, TYPE_CHECKING
 
 import numpy as np
-import torch
+
+from fedot.core.backend.array_conversions import as_torch
 
 from fedot.core.data.input_data.data import InputData, OutputData
 from fedot.core.data.merge.data_merger import DataMerger
@@ -28,12 +29,12 @@ class CrossFitResult:
         """Temporary adaptation at the legacy executor boundary, shared by all metrics."""
         def tensor_data(data, prediction=None):
             return TensorData(
-                idx=np.asarray(data.idx), features=torch.as_tensor(np.asarray(data.features)),
-                target=None if data.target is None else torch.as_tensor(np.asarray(data.target)),
+                idx=np.asarray(data.idx), features=as_torch(data.features),
+                target=None if data.target is None else as_torch(data.target),
                 predict=prediction, task=data.task, data_type=data.data_type)
 
         return cls(tensor_data(reference), {
-            mode: tensor_data(output, torch.as_tensor(np.asarray(output.predict)))
+            mode: tensor_data(output, as_torch(output.predict))
             for mode, output in predictions.items()
         })
 
