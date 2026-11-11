@@ -32,6 +32,9 @@ class BoostingStrategy(EvaluationStrategy):
         self.operation_impl = self._convert_to_operation(operation_type)
         super().__init__(operation_type, params)
 
+    def prepare_execution_params(self, params, device):
+        return self.operation_impl.prepare_execution_params(params, device)
+
     def fit(self, train_data: TensorData):
         if train_data.task.task_type == TaskTypesEnum.ts_forecasting:
             raise ValueError(
