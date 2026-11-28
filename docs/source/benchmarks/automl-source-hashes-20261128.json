@@ -6,7 +6,8 @@
                                     "tabular/src/autogluon/tabular/models/lgb/lgb_model.py":  "d2352f22608b8af50e021d6bbf95ab5e0730b4831289f3e19160a0ec8346a8dc",
                                     "core/src/autogluon/core/models/abstract/abstract_model.py":  "29dba18b07825aae279f6668de00d9232558bf9193f35583880fcbdb68f3af53",
                                     "tabular/src/autogluon/tabular/models/catboost/catboost_model.py":  "08132d736ca6c687e981bd2be78f0fcc04eb5c0ba745f63dd1d33f6f5a9a9010",
-                                    "core/src/autogluon/core/models/greedy_ensemble/ensemble_selection.py":  "23507634ca90a2f06440d698f0922df4284051913dc9677d13dcef8adf7d328c"
+                                    "core/src/autogluon/core/models/greedy_ensemble/ensemble_selection.py":  "23507634ca90a2f06440d698f0922df4284051913dc9677d13dcef8adf7d328c",
+                                    "core/src/autogluon/core/models/ensemble/bagged_ensemble_model.py":  "9cffed1dc893f721aceba5526bc8f007854ca26b913b3b86f9b31067d16a1493"
                                 },
                       "commit":  "64bd5b4b6631da65cadd77860a5b0dbee899f7f3"
                   },

@@ -1,0 +1,528 @@
+{
+  "contract_passed": true,
+  "verified_files": 1590,
+  "quality_gate_passed": true,
+  "initial": 0.4786680228945414,
+  "confirmation": 0.4709436642332247,
+  "returned": 0.4709436642332247,
+  "valid_proposals": 4,
+  "first_fold_uniform_by_proposal": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "cell": {
+    "history": [
+      {
+        "label": "tuning_start",
+        "individuals": [
+          {
+            "graph": [
+              {
+                "operation": "lgbm",
+                "params": {
+                  "boosting_type": "gbdt",
+                  "max_depth": -1,
+                  "bagging_fraction": 0.85,
+                  "extra_trees": false,
+                  "enable_categorical": true,
+                  "use_eval_set": true,
+                  "early_stopping_rounds": 30,
+                  "n_jobs": 8,
+                  "verbose": -1
+                },
+                "parents": [
+                  1
+                ]
+              },
+              {
+                "operation": "scaling",
+                "params": {},
+                "parents": []
+              }
+            ],
+            "fitness": 0.4786680228945414,
+            "parents": []
+          }
+        ]
+      },
+      {
+        "label": "tuning_iteration_0",
+        "individuals": [
+          {
+            "graph": [
+              {
+                "operation": "lgbm",
+                "params": {
+                  "boosting_type": "gbdt",
+                  "max_depth": -1,
+                  "bagging_fraction": 0.85,
+                  "extra_trees": false,
+                  "enable_categorical": true,
+                  "use_eval_set": true,
+                  "early_stopping_rounds": 30,
+                  "n_jobs": 8,
+                  "verbose": -1,
+                  "colsample_bytree": 0.631675564645952,
+                  "num_leaves": 54
+                },
+                "parents": [
+                  1
+                ]
+              },
+              {
+                "operation": "scaling",
+                "params": {},
+                "parents": []
+              }
+            ],
+            "fitness": 0.47543529043254584,
+            "parents": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "tuning_iteration_1",
+        "individuals": [
+          {
+            "graph": [
+              {
+                "operation": "lgbm",
+                "params": {
+                  "boosting_type": "gbdt",
+                  "max_depth": -1,
+                  "bagging_fraction": 0.85,
+                  "extra_trees": false,
+                  "enable_categorical": true,
+                  "use_eval_set": true,
+                  "early_stopping_rounds": 30,
+                  "n_jobs": 8,
+                  "verbose": -1,
+                  "colsample_bytree": 0.6632981591263192,
+                  "num_leaves": 251
+                },
+                "parents": [
+                  1
+                ]
+              },
+              {
+                "operation": "scaling",
+                "params": {},
+                "parents": []
+              }
+            ],
+            "fitness": 0.47543529043254584,
+            "parents": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "tuning_iteration_2",
+        "individuals": [
+          {
+            "graph": [
+              {
+                "operation": "lgbm",
+                "params": {
+                  "boosting_type": "gbdt",
+                  "max_depth": -1,
+                  "bagging_fraction": 0.85,
+                  "extra_trees": false,
+                  "enable_categorical": true,
+                  "use_eval_set": true,
+                  "early_stopping_rounds": 30,
+                  "n_jobs": 8,
+                  "verbose": -1,
+                  "colsample_bytree": 0.7774056314321561,
+                  "num_leaves": 94
+                },
+                "parents": [
+                  1
+                ]
+              },
+              {
+                "operation": "scaling",
+                "params": {},
+                "parents": []
+              }
+            ],
+            "fitness": 0.4709436642332247,
+            "parents": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "tuning_iteration_3",
+        "individuals": [
+          {
+            "graph": [
+              {
+                "operation": "lgbm",
+                "params": {
+                  "boosting_type": "gbdt",
+                  "max_depth": -1,
+                  "bagging_fraction": 0.85,
+                  "extra_trees": false,
+                  "enable_categorical": true,
+                  "use_eval_set": true,
+                  "early_stopping_rounds": 30,
+                  "n_jobs": 8,
+                  "verbose": -1,
+                  "colsample_bytree": 0.7374766474745222,
+                  "num_leaves": 181
+                },
+                "parents": [
+                  1
+                ]
+              },
+              {
+                "operation": "scaling",
+                "params": {},
+                "parents": []
+              }
+            ],
+            "fitness": 0.47543529043254584,
+            "parents": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "tuning_results",
+        "individuals": [
+          {
+            "graph": [
+              {
+                "operation": "lgbm",
+                "params": {
+                  "boosting_type": "gbdt",
+                  "max_depth": -1,
+                  "bagging_fraction": 0.85,
+                  "extra_trees": false,
+                  "enable_categorical": true,
+                  "use_eval_set": true,
+                  "early_stopping_rounds": 30,
+                  "n_jobs": 8,
+                  "verbose": -1,
+                  "colsample_bytree": 0.7774056314321561,
+                  "num_leaves": 94
+                },
+                "parents": [
+                  1
+                ]
+              },
+              {
+                "operation": "scaling",
+                "params": {},
+                "parents": []
+              }
+            ],
+            "fitness": 0.4709436642332247,
+            "parents": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "fmin": [
+      {
+        "location": "golem.core.tuning.hyperopt_tuner",
+        "max_evals": 1,
+        "before": "b6b7c823bfaa6a40dfe475ddc61bf9386986db2e595481d8f345bebb357f5602",
+        "after": "492065a085861c7c091e7730b70e637015c9ac24aa9191a5bf9d17d99412e5d8"
+      },
+      {
+        "location": "golem.core.tuning.simultaneous",
+        "max_evals": 4,
+        "before": "492065a085861c7c091e7730b70e637015c9ac24aa9191a5bf9d17d99412e5d8",
+        "after": "638a2d3dbcd467f2d635ed6dfff61c92e5918ed869dccc628b801edcdf266633"
+      }
+    ],
+    "initial_graph": [
+      {
+        "operation": "lgbm",
+        "params": {
+          "boosting_type": "gbdt",
+          "max_depth": -1,
+          "bagging_fraction": 0.85,
+          "extra_trees": false,
+          "enable_categorical": true,
+          "use_eval_set": true,
+          "early_stopping_rounds": 30,
+          "n_jobs": 8,
+          "verbose": -1
+        },
+        "parents": [
+          1
+        ]
+      },
+      {
+        "operation": "scaling",
+        "params": {},
+        "parents": []
+      }
+    ],
+    "final_graph": [
+      {
+        "operation": "lgbm",
+        "params": {
+          "boosting_type": "gbdt",
+          "max_depth": -1,
+          "bagging_fraction": 0.85,
+          "extra_trees": false,
+          "enable_categorical": true,
+          "use_eval_set": true,
+          "early_stopping_rounds": 30,
+          "n_jobs": 8,
+          "verbose": -1,
+          "colsample_bytree": 0.7774056314321561,
+          "num_leaves": 94
+        },
+        "parents": [
+          1
+        ]
+      },
+      {
+        "operation": "scaling",
+        "params": {},
+        "parents": []
+      }
+    ],
+    "calls": [
+      {
+        "graph": [
+          {
+            "operation": "lgbm",
+            "params": {
+              "boosting_type": "gbdt",
+              "max_depth": -1,
+              "bagging_fraction": 0.85,
+              "extra_trees": false,
+              "enable_categorical": true,
+              "use_eval_set": true,
+              "early_stopping_rounds": 30,
+              "n_jobs": 8,
+              "verbose": -1
+            },
+            "parents": [
+              1
+            ]
+          },
+          {
+            "operation": "scaling",
+            "params": {},
+            "parents": []
+          }
+        ],
+        "fitness": 0.4786680228945414
+      },
+      {
+        "graph": [
+          {
+            "operation": "lgbm",
+            "params": {
+              "boosting_type": "gbdt",
+              "max_depth": -1,
+              "bagging_fraction": 0.85,
+              "extra_trees": false,
+              "enable_categorical": true,
+              "use_eval_set": true,
+              "early_stopping_rounds": 30,
+              "n_jobs": 8,
+              "verbose": -1,
+              "colsample_bytree": 0.631675564645952,
+              "num_leaves": 54
+            },
+            "parents": [
+              1
+            ]
+          },
+          {
+            "operation": "scaling",
+            "params": {},
+            "parents": []
+          }
+        ],
+        "fitness": 0.47543529043254584
+      },
+      {
+        "graph": [
+          {
+            "operation": "lgbm",
+            "params": {
+              "boosting_type": "gbdt",
+              "max_depth": -1,
+              "bagging_fraction": 0.85,
+              "extra_trees": false,
+              "enable_categorical": true,
+              "use_eval_set": true,
+              "early_stopping_rounds": 30,
+              "n_jobs": 8,
+              "verbose": -1,
+              "colsample_bytree": 0.6632981591263192,
+              "num_leaves": 251
+            },
+            "parents": [
+              1
+            ]
+          },
+          {
+            "operation": "scaling",
+            "params": {},
+            "parents": []
+          }
+        ],
+        "fitness": 0.47543529043254584
+      },
+      {
+        "graph": [
+          {
+            "operation": "lgbm",
+            "params": {
+              "boosting_type": "gbdt",
+              "max_depth": -1,
+              "bagging_fraction": 0.85,
+              "extra_trees": false,
+              "enable_categorical": true,
+              "use_eval_set": true,
+              "early_stopping_rounds": 30,
+              "n_jobs": 8,
+              "verbose": -1,
+              "colsample_bytree": 0.7774056314321561,
+              "num_leaves": 94
+            },
+            "parents": [
+              1
+            ]
+          },
+          {
+            "operation": "scaling",
+            "params": {},
+            "parents": []
+          }
+        ],
+        "fitness": 0.4709436642332247
+      },
+      {
+        "graph": [
+          {
+            "operation": "lgbm",
+            "params": {
+              "boosting_type": "gbdt",
+              "max_depth": -1,
+              "bagging_fraction": 0.85,
+              "extra_trees": false,
+              "enable_categorical": true,
+              "use_eval_set": true,
+              "early_stopping_rounds": 30,
+              "n_jobs": 8,
+              "verbose": -1,
+              "colsample_bytree": 0.7374766474745222,
+              "num_leaves": 181
+            },
+            "parents": [
+              1
+            ]
+          },
+          {
+            "operation": "scaling",
+            "params": {},
+            "parents": []
+          }
+        ],
+        "fitness": 0.47543529043254584
+      },
+      {
+        "graph": [
+          {
+            "operation": "lgbm",
+            "params": {
+              "boosting_type": "gbdt",
+              "max_depth": -1,
+              "bagging_fraction": 0.85,
+              "extra_trees": false,
+              "enable_categorical": true,
+              "use_eval_set": true,
+              "early_stopping_rounds": 30,
+              "n_jobs": 8,
+              "verbose": -1,
+              "colsample_bytree": 0.7774056314321561,
+              "num_leaves": 94
+            },
+            "parents": [
+              1
+            ]
+          },
+          {
+            "operation": "scaling",
+            "params": {},
+            "parents": []
+          }
+        ],
+        "fitness": 0.4709436642332247
+      }
+    ],
+    "selected_tuned": true,
+    "valid_cv": 6,
+    "fits": 19,
+    "fold_losses": [
+      {
+        "0": 0.5477661711669032,
+        "1": 0.435590615978777,
+        "2": 0.4526472815379439
+      },
+      {
+        "0": 0.5239246206255069,
+        "1": 0.4422879502407827,
+        "2": 0.4600933004313479
+      },
+      {
+        "0": 0.5239246206255069,
+        "1": 0.4422879502407827,
+        "2": 0.4600933004313479
+      },
+      {
+        "0": 0.5425327789740445,
+        "1": 0.4160364225672836,
+        "2": 0.454261791158346
+      },
+      {
+        "0": 0.5239246206255069,
+        "1": 0.4422879502407827,
+        "2": 0.4600933004313479
+      },
+      {
+        "0": 0.5425327789740445,
+        "1": 0.4160364225672836,
+        "2": 0.454261791158346
+      }
+    ]
+  },
+  "process_seconds": 26.719562529586256,
+  "scope": "Four fixed-count proposals in two-dimensional search on explored synthetic TRAIN; supplied incumbent graph; no live evolution, outer quality, independent holdout, fullpair or default admission",
+  "stage_seconds": 40.65488284174353
+}
