@@ -107,6 +107,7 @@ class Pipeline(GraphDelegate, Serializable):
         parent, child = multiprocessing.Pipe(duplex=False)
         with parent, child:
             executor = ProcessPoolExecutor(max_workers=1)
+            fit = None
             try:
                 fit = executor.submit(_fit_in_process, child, self, input_data, predictions_cache,
                                       fold_id, (random.getstate(), np.random.get_state()))
@@ -119,7 +120,7 @@ class Pipeline(GraphDelegate, Serializable):
             except FutureTimeout as error:
                 raise TimeoutError('Pipeline fit time budget is exhausted') from error
             finally:
-                executor.shutdown(kill_workers=True)
+                executor.shutdown(kill_workers=fit is not None and not fit.done())
 
         for node, (operation, parameters, fit_seconds) in zip(self.nodes, nodes):
             node.fitted_operation = operation
