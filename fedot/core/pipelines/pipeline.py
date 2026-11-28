@@ -11,6 +11,7 @@ from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import psutil
+from joblib.externals import cloudpickle
 from joblib.externals.loky.backend.context import get_context
 from golem.core.dag.graph import Graph
 from golem.core.dag.graph_delegate import GraphDelegate
@@ -76,23 +77,26 @@ def _stop_fit_process(process):
         raise RuntimeError('Limited worker did not stop')
 
 
-def _limited_worker(connection, function, args, random_states):
+def _fit_worker(connection, pipeline, input_data, predictions_cache, fold_id, random_states):
     with connection:
         connection.send_bytes(b'ready')
         random.setstate(random_states[0])
         np.random.set_state(random_states[1])
         try:
-            payload = ('ok', function(*args))
-        except BaseException as exc:
-            payload = ('error', exc)
-        connection.send(payload)
+            predicted = pipeline._fit(input_data=input_data, predictions_cache=predictions_cache, fold_id=fold_id)
+            nodes = [(node.fitted_operation, node.parameters, getattr(node, 'fit_time_in_seconds', None))
+                     for node in pipeline.nodes]
+            payload = cloudpickle.dumps(('ok', (predicted, pipeline.computation_time, nodes)))
+        except BaseException as error:
+            payload = cloudpickle.dumps(('error', error))
+        connection.send_bytes(payload)
         # Keep child processes attached until the caller cleans up the fit.
         threading.Event().wait()
 
 
 def _receive_result(connection, results):
     try:
-        results.put(connection.recv())
+        results.put(cloudpickle.loads(connection.recv_bytes()))
     except (EOFError, OSError):
         results.put(('error', RuntimeError('Limited worker process exited without a result')))
     except BaseException as exc:
@@ -102,20 +106,16 @@ def _receive_result(connection, results):
         _RESULT_READER.release()
 
 
-def _run_in_process(function, args, timeout_seconds):
-    """Wait for worker readiness, then bound fit and result reception.
-
-    loky can start this worker from another loky worker and on Windows; fork
-    is never required. A late result is private to the receiver thread and
-    cannot mutate the caller's pipeline. One incomplete decoder per process
-    is allowed; subsequent results fail closed if it does not finish in time.
-    """
+def _run_limited_fit(pipeline, input_data, predictions_cache, fold_id, timeout_seconds):
+    """Fit in a killable worker and receive its result within the fit budget."""
     if timeout_seconds <= 0:
         raise TimeoutError('Limited worker time budget is exhausted')
     deadline = time.monotonic() + _FIT_STARTUP_SECONDS
-    parent, child = multiprocessing.Pipe()
+    parent, child = multiprocessing.Pipe(duplex=False)
     random_states = random.getstate(), np.random.get_state()
-    process = get_context('loky').Process(target=_limited_worker, args=(child, function, args, random_states))
+    process = get_context('loky').Process(
+        target=_fit_worker, args=(child, pipeline, input_data, predictions_cache, fold_id, random_states),
+    )
     reader_started = False
     try:
         process.start()
@@ -126,6 +126,8 @@ def _run_in_process(function, args, timeout_seconds):
             raise RuntimeError('Limited worker sent an invalid readiness message')
 
         deadline = time.monotonic() + timeout_seconds
+        if not parent.poll(timeout_seconds):
+            raise TimeoutError('Pipeline fit time budget is exhausted')
         if not _RESULT_READER.acquire(timeout=max(0, deadline - time.monotonic())):
             raise TimeoutError('Previous limited worker result is still decoding')
         results = queue.Queue(maxsize=1)
@@ -152,13 +154,6 @@ def _run_in_process(function, args, timeout_seconds):
         finally:
             if not reader_started:
                 parent.close()
-
-
-def _fit_in_process(pipeline, input_data, predictions_cache, fold_id):
-    predicted = pipeline._fit(input_data=input_data, predictions_cache=predictions_cache, fold_id=fold_id)
-    nodes = [(node.fitted_operation, node.parameters, getattr(node, 'fit_time_in_seconds', None))
-             for node in pipeline.nodes]
-    return predicted, pipeline.computation_time, nodes
 
 
 class Pipeline(GraphDelegate, Serializable):
@@ -206,8 +201,8 @@ class Pipeline(GraphDelegate, Serializable):
             OutputData: values predicted on the provided ``input_data``
         """
 
-        predicted, computation_time, nodes = _run_in_process(
-            _fit_in_process, (self, input_data, predictions_cache, fold_id), time.total_seconds())
+        predicted, computation_time, nodes = _run_limited_fit(
+            self, input_data, predictions_cache, fold_id, time.total_seconds())
         for node, (fitted, parameters, fit_seconds) in zip(self.nodes, nodes):
             node.fitted_operation = fitted
             node.parameters = parameters
