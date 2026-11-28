@@ -1,0 +1,23 @@
+{
+    "autogluon":  {
+                      "license":  "Apache-2.0",
+                      "files":  {
+                                    "tabular/src/autogluon/tabular/models/lgb/hyperparameters/searchspaces.py":  "d96b5c09b1e2994c58f0d314a2e1e94e4870572e55ea0e1c00d998985c627c65",
+                                    "tabular/src/autogluon/tabular/models/lgb/lgb_model.py":  "d2352f22608b8af50e021d6bbf95ab5e0730b4831289f3e19160a0ec8346a8dc",
+                                    "core/src/autogluon/core/models/abstract/abstract_model.py":  "29dba18b07825aae279f6668de00d9232558bf9193f35583880fcbdb68f3af53",
+                                    "tabular/src/autogluon/tabular/models/catboost/catboost_model.py":  "08132d736ca6c687e981bd2be78f0fcc04eb5c0ba745f63dd1d33f6f5a9a9010",
+                                    "core/src/autogluon/core/models/greedy_ensemble/ensemble_selection.py":  "23507634ca90a2f06440d698f0922df4284051913dc9677d13dcef8adf7d328c"
+                                },
+                      "commit":  "64bd5b4b6631da65cadd77860a5b0dbee899f7f3"
+                  },
+    "lightautoml":  {
+                        "license":  "Apache-2.0",
+                        "files":  {
+                                      "lightautoml/utils/timer.py":  "2e78ccfb79d62071bc1a6622a6285cef025d411cc260949d71c13f06d97bc8e7",
+                                      "lightautoml/ml_algo/tuning/optuna.py":  "1b7fc4b13927cf4d0e2740f64b489b98965ac2817ed8bb35d2bdc6f481fdd05f",
+                                      "lightautoml/automl/blend.py":  "58e9884c136e2820532534852115ac2516863ee80b124e031f533c846fa576ba",
+                                      "lightautoml/ml_algo/boost_lgbm.py":  "1eb31b165a347401e0fa9b0a4f0c82c00c9ab1eef3eb458d877f2a7d4d8750f0"
+                                  },
+                        "commit":  "2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a"
+                    }
+}

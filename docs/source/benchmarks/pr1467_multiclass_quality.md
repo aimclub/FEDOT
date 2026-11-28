@@ -1,6 +1,6 @@
 # PR #1467 multiclass-quality experiments
 
-Current status (2026-11-28): H33 post-fit structural diagnostic COMPLETE/audited PASS, zero new training/prediction calls. H7-H32 retained/audited, including H21 FAILED. Diagnostic contract closed; no supported new training mechanism, quality/default promotion, active worker or scheduler. Earlier status entries below are historical.
+Current status (2026-11-28): upstream AutoGluon/LightAutoML source study completed; H34 small-budget two-dimensional tuning prospectively admitted after contracts, main launch pending. H7-H33 retained/audited, including H21 FAILED. No default/fullpair promotion or scheduler. Earlier status entries below are historical.
 
 Branch: `codex/pr1467-multiclass-quality`, parent
 `2667e5df1081efcf342c44567ff9dddeb974cbf5`.
@@ -1285,3 +1285,36 @@ metadata would add training without answering a supported quality mechanism.
 Close this diagnostic contract; no H34/fullpair/defaultpromotion or activeworker.
 User-untrackedpaths and all oldresults/STARTEDsources preserved; VPN remains off,
 scheduler remains deleted, no subagents or otherhosts used. All3reports updated.
+
+## H34 prospective: borrow budget-dependent search dimensionality
+
+User explicitly requested source study of AutoGluon and LightAutoML. Read pinned
+AutoGluon64bd5b4b6631da65cadd77860a5b0dbee899f7f3 and
+LightAutoML2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a (Apache-2.0).
+Source-linked findings and protocol: automl_source_study_20261128.md;
+file hashes: automl-source-hashes-20261128.json. No upstream installation/execution.
+Other identified ideas (refit learned rounds, validation blending/pruning, explicit
+initial defaults, weighted resource allocation) remain distinct from first transfer;
+closedH4/H5/H8 policies are not automatically reopened.
+
+H34 adapts LightAutoML's small-budget two-dimensional LightGBM search to FEDOT.
+Only colsample_bytree and num_leaves vary for explicitestimated_trials<=30.
+Keep existingFEDOT domains .4..1/integer2..256; freeze every explicitincumbent
+parameter; keep implicitmodel defaults. No minleaf grid/newtreeceilings/listgrowth.
+Above30 helper returnsNone(originalpolicy). Per-builder opt-in diagnostic hook only,
+no core/shared/default/model edits. Actual native evaluated and protected by original
+.05percent finalselection. FourfixedHyperoptproposals seed104760/model104735.
+Stage budgeted-lgbm-space-20261128: actualadapterfactory/Fedot.fit/composer/original
+fallback/TunerBuilder/six3foldCV/fullTRAINrefit; suppliedH29nativegraph, no liveevolution/
+parenttransport claim. SameexploredH29synthetic90TRAINx6/2categoricals; no test/outer.
+Fresh initial probabilities must EXACTmatch retainedH29native3foldNPZs.
+Separate qualitygate confirmationmean<=.99native and everyfold<=1.02native.
+This is a selected/exploredTRAIN gate, NOT independent confirmation/generalization.
+Fourtrial/historylineage/only2varyingparams/allconstructors/19fits/finalreturn audited.
+API216/perfit21.6 unchanged; stricterwholeworker90+5/stage120/external150+5.
+One8threadworker sequential; no retries/capextensions/fullpair/defaultpromotion.
+All1504inherited source/vendor/harness hashes unchanged; H29manifest1505verified.
+Local6pass1hostskip; host7pass32.50s with DIFFERENT30row8tree realtuner/fullrefit
+and saved-NPZ corruption rejection. Retainpreflight/contracts-v1.log/pytest-v1.
+Main90rowcase not runbeforeprospectivepush. Freeze code/data/source-evidence hashes;
+afterCOMPLETE verifyfirst then independentreadonlyframeworkaudit/processabsence.
