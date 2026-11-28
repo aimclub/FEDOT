@@ -1,6 +1,6 @@
 # PR1467 follow-up: measured CV budget and prediction headroom
 
-Current status (2026-11-28): H34 LightAutoML-inspired search audited, contract and explored-TRAIN quality gates PASS. H35 AutoGluon-inspired learned-round refit prospectively admitted after contracts, main launch pending. H7-H33 retained, including H21 FAILED. No default/fullpair promotion or scheduler. Earlier status entries below are historical.
+Current status (2026-11-28): AutoGluon/LightAutoML code study and two experimental transfers complete. H34 search contract/explored-TRAIN quality PASS; H35 learned-round refit correctness/resource PASS, quality not tested. H7-H33 retained, including H21 FAILED. No independent-quality/default/fullpair admission, active worker or scheduler. Earlier status entries below are historical.
 
 Experimental branch: `codex/pr1467-multiclass-quality`. Original PR and all
 previous deployed code/results remain unchanged. No quality gain is claimed.
@@ -2523,3 +2523,35 @@ Local6pass1hostskip; host7pass15.16s on DIFFERENT30row4round smoke, actualfit/
 serialization and corruptedhorizonrejectedwithoutrefit; preflightallretained.
 No main90rowrefit beforeprospectivepush. Freezecode/data/parentresult/audit/sourcehashes;
 afterCOMPLETE verifyfirst then independentframeworkreadonlyaudit/processabsence.
+
+## H35 COMPLETE/audited; upstream transfer study outcome
+
+H35 STARTED19:34:06/COMPLETE19:34:27UTC20261128, wrapper1420806/suite1420807.
+FIRST all1526manifesthashes verified then separateframeworkreadonlyaudit EXACT
+excludingstage_seconds; actualprocessesabsent. AuditSHA
+c7a0d2761ab7581ddd4863aef7a7822762f25e27e56c15c8929847d29be6c7c3.
+Manifestb21841e78810064c90b5cad87b0b448211e66a4cb72cef2dfd0c8bad756748da;
+protocol15005c87d145a745fbc33ec55ab96be89ec9444b203e45df3bdd348a337091da;
+driver263078e4a866328e646e767a5ee34059c44b640d9aa3eec476c98af576fa5793.
+One actualmodel fit90rows/44iterations/132multiclass trees; noevalset/earlystop,
+one timecallback. SelectedH34otherparameters retained. SerializedBooster reload
+confirmsmetadata; finite90x3TRAINprobs/targets/rowIDs checked. Fit .172997s,
+process15.444214s/stage20.429564s allbudgetsPASS. ContractPASS; quality_testedFalse.
+Fullrefithorizon uses retainedCVrounds49/34/50=>round(mean)=44, not a newceiling.
+Exactauditcopy h35-learned-refit-audit.json.
+
+Requestedsource-studyandfirsttransfers completed: LightAutoMLbudget-dependent
+dimensionality(H34) and AutoGluonlearned-roundfullrefit(H35) implemented/tested in
+isolateddiagnostics. Pinnedsourcecitations, codehashes, limits and otherreviewedideas
+are in automl_source_study_20261128.md/automl-source-hashes-20261128.json.
+H34 newqualitychart h34-budgeted-search.html previewed dark/light at736/360px,
+thenhtml_render; no clipping or consoleerrors; exploredsyntheticTRAIN explicitly.
+H35 is correctness/resource, no qualitychart/selflosscomparison/speedclaim.
+
+Next-step assessment: independent predictive validation remains a separate open
+requirement, not evidence already supplied by H35. No automaticH36/extraCVseed/
+dataset/fullpair/defaultpromotion is admitted by this boundedsource-transfer study.
+H34/H35 are experimentalhelpers, not a live-composition/generalAPIintegration claim.
+ExistingpositiveTRAINevidence does not waive priorfullfold7/H11/H12 prohibitions.
+No activeworkers/scheduler; oldSTARTEDsources/results/useruntrackedpaths preserved,
+shared/deployed/default/localmodel/PR1467 unchanged. VPNoff, no subagents/otherhosts.

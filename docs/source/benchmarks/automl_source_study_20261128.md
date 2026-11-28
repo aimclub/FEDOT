@@ -141,3 +141,20 @@ TRAIN predictions and saved Booster round-trip metadata. Predictions are diagnos
 only; do not compare self-loss with CV or claim out-of-sample quality.
 One8threadworker, perfit21.6s/worker60+5/stage90/external120+5, no retries.
 Independent read-only audit reloads the Booster without refitting/predicting it.
+
+## H35 audited result and scope of the transfer
+
+COMPLETE2026-11-28T19:34:27Z. All1526manifest hashes verified before a separate
+framework read-only audit; exact saved JSON and process absence confirmed.
+Audit c7a0d2761ab7581ddd4863aef7a7822762f25e27e56c15c8929847d29be6c7c3.
+One model fit consumed all90rows with44rounds/132trees and only the time-limit
+callback. Fit .172997s/process15.444214s/stage20.429564s, all within limits.
+Serialized Booster counts and finite TRAIN probability arrays validated.
+Correctness/resource contract PASS; predictive quality was deliberately not tested.
+
+Both borrowed mechanisms now have experimental implementations and audited checks.
+H34 supplies a small positive explored-TRAIN signal; H35 supplies refit correctness.
+Neither is enabled in general FEDOT defaults, and their combination has not been
+validated on independent data or a full AMLB run. Further confirmation requires a
+separate prospective protocol; this source study does not authorize repeating closed
+screens, another fabert outer fold, or promoting the experimental policy.

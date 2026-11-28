@@ -1,0 +1,30 @@
+{
+  "contract_passed": true,
+  "verified_files": 1526,
+  "new_model_fits": 1,
+  "detail": {
+    "policy": {
+      "tree_counts": [
+        147,
+        102,
+        150
+      ],
+      "retained_rounds": [
+        49,
+        34,
+        50
+      ],
+      "refit_rounds": 44,
+      "aggregation": "round(arithmetic_mean)",
+      "original_ceiling": 100
+    },
+    "rows": 90,
+    "iterations": 44,
+    "trees": 132,
+    "fit_seconds": 0.17299675662070513
+  },
+  "process_seconds": 15.444213589653373,
+  "quality_tested": false,
+  "scope": "AutoGluon-style round(mean) of three retained CV horizons; full TRAIN refit consumes every row; no test/outer scoring, generalization, speed or default promotion claim",
+  "stage_seconds": 20.429564390331507
+}

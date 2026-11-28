@@ -1,0 +1,38 @@
+<section id="h34-search" aria-label="H34, результат на исследованном синтетическом TRAIN">
+  <h3>H34 · два параметра при четырёх пробах</h3>
+  <div>Синтетический TRAIN · средний log loss 3 CV-фолдов</div>
+  <div class="text-small">Меньше — лучше. Снижение на 1,61%; не независимый test.</div>
+  <div class="h34-bars"></div>
+  <svg class="h34-axis" height="36" aria-hidden="true"></svg>
+</section>
+<style>
+#h34-search .h34-row {margin-top:18px}
+#h34-search .h34-label {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#h34-search svg {width:100%;display:block}
+#h34-search svg text {fill:var(--foreground);font-size:12px}
+#h34-search .h34-value {font-variant-numeric:tabular-nums}
+</style>
+<script>
+(() => {
+ const root=document.getElementById('h34-search');
+ const host=root.querySelector('.h34-bars');
+ const data=[{name:'Исходная модель',loss:.4786680228945414,color:'--chart-1'},
+             {name:'H34 · выбранная модель',loss:.4709436642332247,color:'--chart-2'}];
+ data.forEach(d=>{
+  const row=document.createElement('div');row.className='h34-row';
+  const label=document.createElement('div');label.className='h34-label';
+  const name=document.createElement('span');name.textContent=d.name;
+  const value=document.createElement('span');value.className='h34-value';value.textContent=d.loss.toFixed(5).replace('.',',');
+  label.append(name,value);row.append(label);
+  d.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');d.svg.setAttribute('height','28');d.svg.setAttribute('role','img');d.svg.setAttribute('aria-label',d.name+': '+d.loss.toFixed(5));row.append(d.svg);host.append(row);
+ });
+ const maximum=Math.max(...data.map(d=>d.loss))*1.05;
+ function draw(){
+  const w=host.getBoundingClientRect().width;if(w<=0)return;
+  data.forEach(d=>{d.svg.setAttribute('viewBox',`0 0 ${w} 28`);d.svg.innerHTML=`<rect x="0" y="6" width="${w*d.loss/maximum}" height="18" fill="var(${d.color})"/>`;});
+  const axis=root.querySelector('.h34-axis');axis.setAttribute('viewBox',`0 0 ${w} 36`);axis.innerHTML=`<line x1="0" y1="4" x2="${w}" y2="4" stroke="var(--border)"/>`;
+  [0,maximum/2,maximum].forEach((v,i)=>axis.innerHTML+=`<text x="${w*v/maximum}" y="22" text-anchor="${i===0?'start':i===2?'end':'middle'}">${v.toFixed(2).replace('.',',')}</text>`);
+ }
+ new ResizeObserver(draw).observe(host);draw();
+})();
+</script>
