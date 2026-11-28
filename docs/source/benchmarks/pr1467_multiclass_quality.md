@@ -1,6 +1,6 @@
 # PR #1467 multiclass-quality experiments
 
-Current status (2026-11-24): H30/H31 causal interventions and H32 stopping-only negative control COMPLETE/audited; all prospective mechanism gates passed. Native H29 remains better; no quality promotion. Bounded sequence closed after resolving the specific ambiguity, no justified next distinct mechanism admitted. H7-H29 retained, including H21 FAILED; no active workers or scheduler. Earlier status entries below are historical.
+Current status (2026-11-28): user renewed continuation. H33 post-fit structural diagnostic prospectively admitted after contracts, main launch pending. H7-H32 retained/audited, including H21 FAILED; no quality/default promotion or scheduler. Earlier status entries below are historical.
 
 Branch: `codex/pr1467-multiclass-quality`, parent
 `2667e5df1081efcf342c44567ff9dddeb974cbf5`.
@@ -1213,3 +1213,39 @@ merely by a possible improvement on this synthetic sample. This causal sequence
 therefore closes afterH32. All H11/H12/fullfold7 prohibitions remain; no H33/fullpair/
 defaultpromotion. No activeworkers remain. The former scheduler was already deleted;
 none recreated, no otherhosts/subagents/VPNchanges. Oldsources/artifacts/userpaths retained.
+
+## H33 prospective post-fit structural diagnostic (2026-11-28)
+
+User renewed continuation after H32. New DISTINCT implementation contract:
+a completed no-split LightGBM model is a valid evaluated model, not a failed fit.
+H32 provides direct tree dumps; uniform predictions alone and a pre-fit2*minleaf
+formula are insufficient evidence. Implement a post-fit artifact diagnostic that
+walks every tree, validates branch/leaf lineage and metadata, and reports either
+completed_no_splits or completed_with_splits. Equal-valued leaves still count as
+real splits. Missing/incomplete/corrupt fits are rejected as evidence, never
+converted to no-split success. Diagnostic only: preserve existing fitness/selection,
+no sampler, defaults, modelruntime, quality threshold or rejection policy changes.
+
+Stage split-structure-contract-20261128 on Ruthenium; stdlib-only driver
+split_structure_contract.py plus tests. New immutable18JSON evidence copies:
+result/process/audit/threefit dumps for each H30/H31/H32. All3original1532-file
+manifests verified before copying; provenance binds sourcepaths and copied hashes.
+No dataset/prediction arrays/outerlabels copied, no old models rerun. No model
+package imports allowed in CLI (fedot/golem/lightgbm/catboost/sklearn/numpy blocked).
+No need to copy or modify runtime/vendor/harness; minimal stage-local source only.
+Main gate: classify exactly9retained models, H32all3no-split and H30/H31all6split;
+independent recursive traversal must agree with diagnostic counts and all saved
+metadata. Zero new fit/predict calls. This tests a diagnostic implementation on
+known retained evidence, NOT a new causal/quality/generalization hypothesis.
+
+Preflight local10pass; hostv1 collectionerror due installed examples package
+shadowing namespace in minimalstage (no tests/model fits executed). Retained
+preflight/test-import-v1.py and contracts-v1.log. Test-only directmodule import
+corrected; hostv2all10pass0.08s/local10pass0.02s. Fixtures cover nonzero constant
+root, equal-valued split leaves, later-tree split, corrupt headers/branch/ambiguous
+node/nonfinitevalue/lineage/emptydump and incompletefit. Main retained9models not
+classified before prospectivecommit/push. Freeze manifest before one main launch.
+Budget30s stage/external45s+5killgrace; oneprocess/8threadlimits, no modelworker,
+no retries/extensions. AfterCOMPLETE verifyallhashesFIRST then separate framework
+readonly audit, compare savedJSON excludingstage_seconds, check processabsence.
+No fullpair/defaultpromotion/reopenedqualityscreen/scheduler/subagent/VPNchanges.
