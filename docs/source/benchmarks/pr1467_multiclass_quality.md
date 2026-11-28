@@ -1,6 +1,6 @@
 # PR #1467 multiclass-quality experiments
 
-Current status (2026-11-28): user renewed continuation. H33 post-fit structural diagnostic prospectively admitted after contracts, main launch pending. H7-H32 retained/audited, including H21 FAILED; no quality/default promotion or scheduler. Earlier status entries below are historical.
+Current status (2026-11-28): H33 post-fit structural diagnostic COMPLETE/audited PASS, zero new training/prediction calls. H7-H32 retained/audited, including H21 FAILED. Diagnostic contract closed; no supported new training mechanism, quality/default promotion, active worker or scheduler. Earlier status entries below are historical.
 
 Branch: `codex/pr1467-multiclass-quality`, parent
 `2667e5df1081efcf342c44567ff9dddeb974cbf5`.
@@ -1249,3 +1249,39 @@ Budget30s stage/external45s+5killgrace; oneprocess/8threadlimits, no modelworker
 no retries/extensions. AfterCOMPLETE verifyallhashesFIRST then separate framework
 readonly audit, compare savedJSON excludingstage_seconds, check processabsence.
 No fullpair/defaultpromotion/reopenedqualityscreen/scheduler/subagent/VPNchanges.
+
+## H33 COMPLETE/audited (2026-11-28)
+
+STARTED/COMPLETE2026-11-28T18:52:51Z, process1418391. Main stage .208763s;
+wholeprocess .470895s, exit0. FIRST all27frozenfiles verified, then separate
+frameworkPython read-only audit EXACT savedJSON excludingstage_seconds, independent
+recursive counts agree. Processabsence checked. ZERO new fits/predict calls.
+ManifestSHAf739de03aa4bb43baa2fb07f6d35acdabbdb84bd888985259d57ca970d0983e5;
+protocolSHAd59c06243b5e2b5cc1b0c189efcde1ae6fc8e852d21203b4267209435b8f937d;
+driverSHAdcde32020214e7b4ec3bb20bc1aa0629a7ce0539637fdb9a264f86ed07f998c2;
+auditSHA95b653ff34e28e1a820ed9618945a22ca5d6c3ab559f574a7068a23ebcda6eb7.
+Exact saved audit copy: h33-structure-audit.json.
+
+MechanismcontractPASS: all9retained models classified correctly. H30 fold split
+counts276/156/288; H31 298/300/298; H32 0/0/0. Whole-ensemble traversal matters:
+a few single-leaf trees do not make an otherwise split ensemble structurally
+constant. The diagnostic does not infer completed_no_splits from uniform outputs,
+and does not conflate structural no-split with failedtraining. Synthetic fixture
+with equal-valued split leaves verifies that distinction; incomplete/corrupt
+artifacts fail validation. Existing fitness and selection remain unchanged.
+
+This is a NEW post-fit diagnostic implementation contract against known retained
+evidence, not repeated model fitting, a fresh quality result, or a live-observer
+integration claim. Implementation is limited to validated LightGBM tree-dump schema.
+It cannot tell whether a split ensemble is globally constant due to cancellation,
+and it does not provide a safe pre-fit rejection rule or a universal capacity bound.
+No new performance/outer/generalization chart is appropriate.
+
+Next-mechanism assessment: no new training hypothesis follows from correct artifact
+classification alone. Automatic rejection, repair, or resampling of no-split models
+would require a separate justified policy/protocol and evidence of benefit under
+budget; H33 supplies neither. Repeating live lifecycle screens merely to emit this
+metadata would add training without answering a supported quality mechanism.
+Close this diagnostic contract; no H34/fullpair/defaultpromotion or activeworker.
+User-untrackedpaths and all oldresults/STARTEDsources preserved; VPN remains off,
+scheduler remains deleted, no subagents or otherhosts used. All3reports updated.

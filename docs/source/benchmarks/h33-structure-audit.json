@@ -1,0 +1,64 @@
+{
+  "mechanism_passed": true,
+  "verified_files": 27,
+  "models": [
+    {
+      "case": "h30",
+      "fold": 0,
+      "status": "completed_with_splits",
+      "split_count": 276
+    },
+    {
+      "case": "h30",
+      "fold": 1,
+      "status": "completed_with_splits",
+      "split_count": 156
+    },
+    {
+      "case": "h30",
+      "fold": 2,
+      "status": "completed_with_splits",
+      "split_count": 288
+    },
+    {
+      "case": "h31",
+      "fold": 0,
+      "status": "completed_with_splits",
+      "split_count": 298
+    },
+    {
+      "case": "h31",
+      "fold": 1,
+      "status": "completed_with_splits",
+      "split_count": 300
+    },
+    {
+      "case": "h31",
+      "fold": 2,
+      "status": "completed_with_splits",
+      "split_count": 298
+    },
+    {
+      "case": "h32",
+      "fold": 0,
+      "status": "completed_no_splits",
+      "split_count": 0
+    },
+    {
+      "case": "h32",
+      "fold": 1,
+      "status": "completed_no_splits",
+      "split_count": 0
+    },
+    {
+      "case": "h32",
+      "fold": 2,
+      "status": "completed_no_splits",
+      "split_count": 0
+    }
+  ],
+  "new_model_fits": 0,
+  "new_predict_calls": 0,
+  "policy_changed": false,
+  "stage_seconds": 0.2087633116170764
+}
