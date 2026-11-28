@@ -1,17 +1,13 @@
 import multiprocessing
 import random
-from contextlib import suppress
+from concurrent.futures import TimeoutError as FutureTimeout
 from copy import deepcopy
 from datetime import timedelta
 from os import PathLike
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
-import psutil
-from joblib.externals import cloudpickle
-from joblib.externals.loky.backend.context import get_context
+from joblib.externals.loky import ProcessPoolExecutor
 from golem.core.dag.graph import Graph
 from golem.core.dag.graph_delegate import GraphDelegate
 from golem.core.dag.graph_node import GraphNode
@@ -48,39 +44,15 @@ _NATIVE_TIME_LIMITED_OPERATIONS = frozenset({
 _NATIVE_FIT_TIME_FRACTION = 0.9
 
 
-def _fit_worker(pipe, output, pipeline, data, cache, fold, random_states):
-    with pipe:
-        random.setstate(random_states[0])
-        np.random.set_state(random_states[1])
-        pipe.send_bytes(b'ready')
-        try:
-            prediction = pipeline._fit(input_data=data, predictions_cache=cache, fold_id=fold)
-            nodes = [(node.fitted_operation, node.parameters, getattr(node, 'fit_time_in_seconds', None))
-                     for node in pipeline.nodes]
-            result = (None, prediction, pipeline.computation_time, nodes)
-        except BaseException as error:
-            result = (error, None, None, None)
-        with output.open('wb') as stream:
-            cloudpickle.dump(result, stream)
-        pipe.send_bytes(b'done')
-        # Keep descendants attached until the parent cleans up.
-        with suppress(EOFError):
-            pipe.recv_bytes()
-
-
-def _stop_fit_worker(process):
-    if process.is_alive():
-        with suppress(psutil.NoSuchProcess):
-            worker = psutil.Process(process.pid)
-            try:
-                for child in reversed(worker.children(recursive=True)):
-                    with suppress(psutil.NoSuchProcess):
-                        child.kill()
-            finally:
-                worker.kill()
-    process.join(5)
-    if process.is_alive():
-        raise RuntimeError('Pipeline fit worker did not stop')
+def _fit_in_process(ready, pipeline, input_data, predictions_cache, fold_id, random_states):
+    random.setstate(random_states[0])
+    np.random.set_state(random_states[1])
+    with ready:
+        ready.send_bytes(b'')
+    prediction = pipeline._fit(input_data=input_data, predictions_cache=predictions_cache, fold_id=fold_id)
+    nodes = [(node.fitted_operation, node.parameters, getattr(node, 'fit_time_in_seconds', None))
+             for node in pipeline.nodes]
+    return prediction, pipeline.computation_time, nodes
 
 
 class Pipeline(GraphDelegate, Serializable):
@@ -132,37 +104,23 @@ class Pipeline(GraphDelegate, Serializable):
         if seconds <= 0:
             raise TimeoutError('Pipeline fit time budget is exhausted')
 
-        # The pipe carries only status; the result is already on disk when
-        # the parent sees "done", so it never has to read a partial payload.
-        with TemporaryDirectory(prefix='fedot-fit-') as directory:
-            output = Path(directory) / 'result'
-            parent, child = multiprocessing.Pipe()
-            with parent, child:
-                process = get_context('loky').Process(
-                    target=_fit_worker,
-                    args=(child, output, self, input_data, predictions_cache, fold_id,
-                          (random.getstate(), np.random.get_state())),
-                )
-                try:
-                    process.start()
-                    child.close()
-                    if not parent.poll(60):
-                        raise TimeoutError('Pipeline fit worker did not start')
-                    parent.recv_bytes()
-                    if not parent.poll(seconds):
-                        raise TimeoutError('Pipeline fit time budget is exhausted')
-                    parent.recv_bytes()
-                except EOFError as error:
-                    raise RuntimeError('Pipeline fit worker exited without a result') from error
-                finally:
-                    if process.pid is not None:
-                        _stop_fit_worker(process)
+        parent, child = multiprocessing.Pipe(duplex=False)
+        with parent, child:
+            executor = ProcessPoolExecutor(max_workers=1)
+            try:
+                fit = executor.submit(_fit_in_process, child, self, input_data, predictions_cache,
+                                      fold_id, (random.getstate(), np.random.get_state()))
+                if not parent.poll(60):
+                    if fit.done():
+                        fit.result()
+                    raise TimeoutError('Pipeline fit worker did not start')
+                parent.recv_bytes()
+                prediction, computation_time, nodes = fit.result(timeout=seconds)
+            except FutureTimeout as error:
+                raise TimeoutError('Pipeline fit time budget is exhausted') from error
+            finally:
+                executor.shutdown(kill_workers=True)
 
-            with output.open('rb') as stream:
-                error, prediction, computation_time, nodes = cloudpickle.load(stream)
-
-        if error is not None:
-            raise error
         for node, (operation, parameters, fit_seconds) in zip(self.nodes, nodes):
             node.fitted_operation = operation
             node.parameters = parameters
