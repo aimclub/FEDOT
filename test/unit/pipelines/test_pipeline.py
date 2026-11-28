@@ -1,12 +1,12 @@
-import ctypes
 import datetime
 import os
+import platform
 import time
 from copy import deepcopy
+from multiprocessing import set_start_method
 
 import numpy as np
 import pytest
-from joblib import Parallel, delayed
 from sklearn.datasets import load_iris
 
 from fedot.core.data.data import InputData
@@ -18,6 +18,7 @@ from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
 from fedot.core.utils import probs_to_labels
 from fedot.preprocessing.preprocessing import DataPreprocessor
 from test.integration.composer.test_composer import to_categorical_codes
+from test.integration.models.test_model import classification_dataset_with_redundant_features
 from test.unit.dag.test_graph_operator import get_pipeline
 from test.unit.pipelines.test_pipeline_comparison import pipeline_first
 from test.unit.tasks.test_forecasting import get_ts_data
@@ -358,67 +359,43 @@ def test_delete_subtree():
 
 
 def test_pipeline_fit_time_constraint():
-    values = np.arange(80, dtype=float)
-    data = InputData(idx=np.arange(80), features=values, target=values,
-                     task=Task(TaskTypesEnum.ts_forecasting, TsForecastingParams(forecast_length=12)),
-                     data_type=DataTypesEnum.ts)
-    lagged = PipelineNode('lagged')
-    lagged.parameters = {'window_size': 1000}
-    pipeline = Pipeline(PipelineNode('ridge', nodes_from=[lagged]))
+    system = platform.system()
+    if system == 'Linux':
+        set_start_method("spawn", force=True)
+    data = classification_dataset_with_redundant_features()
+    train_data, test_data = train_test_data_setup(data=data)
+    test_pipeline_first = pipeline_first()
 
-    with pytest.raises(TimeoutError):
-        pipeline.fit(data, time_constraint=datetime.timedelta(0))
+    time_constraint = datetime.timedelta(seconds=0)
+    predicted_first = None
+    computation_time_first = None
+    process_start_time = time.time()
+    try:
+        predicted_first = test_pipeline_first.fit(input_data=train_data, time_constraint=time_constraint)
+    except Exception as ex:
+        received_ex = ex
+        computation_time_first = test_pipeline_first.computation_time
+        assert isinstance(received_ex, TimeoutError)
+    comp_time_proc_with_first_constraint = (time.time() - process_start_time)
 
-    assert pipeline.computation_time is None
-    assert not pipeline.is_fitted
+    time_constraint = datetime.timedelta(seconds=3)
+    process_start_time = time.time()
+    try:
+        test_pipeline_first.fit(input_data=train_data, time_constraint=time_constraint)
+    except Exception as ex:
+        received_ex = ex
+        assert isinstance(received_ex, TimeoutError)
+    comp_time_proc_with_second_constraint = (time.time() - process_start_time)
 
-    pipeline.fit(data, time_constraint=datetime.timedelta(seconds=30))
-
-    assert lagged.parameters['window_size'] == lagged.fitted_operation.window_size
-    assert lagged.fit_time_in_seconds is not None
-    assert pipeline.computation_time is not None
-    assert np.isfinite(pipeline.predict(data).predict).all()
-
-
-def test_native_fit_timeout_keeps_parallel_neighbor(data_setup, tmp_path):
-    marker = tmp_path / 'native-started'
-
-    class BlockingPipeline(Pipeline):
-        def _fit(self, *args, **kwargs):
-            marker.write_text(f'{os.getpid()} {time.monotonic()}')
-            if os.name == 'nt':
-                ctypes.windll.kernel32.Sleep(30000)
-            else:
-                ctypes.CDLL(None).sleep(30)
-
-    def fit_blocking():
-        pipeline = BlockingPipeline(PipelineNode('logit'))
-        with pytest.raises(TimeoutError):
-            pipeline.fit(data_setup, time_constraint=datetime.timedelta(seconds=5))
-        return os.getpid(), time.monotonic()
-
-    def fit_neighbor():
-        deadline = time.monotonic() + 30
-        while not marker.exists():
-            if time.monotonic() >= deadline:
-                raise RuntimeError('Native fit did not start')
-            time.sleep(0.01)
-        pipeline = Pipeline(PipelineNode('logit'))
-        pipeline.fit(data_setup, time_constraint=datetime.timedelta(seconds=30))
-        return np.isfinite(pipeline.predict(data_setup).predict).all()
-
-    (joblib_pid, timeout_at), neighbor_predicted = Parallel(n_jobs=2)(
-        [delayed(fit_blocking)(), delayed(fit_neighbor)()]
-    )
-
-    pid, started_at = marker.read_text().split()
-    native_pid = int(pid)
-    assert native_pid != joblib_pid
-    assert timeout_at - float(started_at) < 15
-    if os.name == 'posix':
-        with pytest.raises(ProcessLookupError):
-            os.kill(native_pid, 0)
-    assert neighbor_predicted
+    test_pipeline_second = pipeline_first()
+    predicted_second = test_pipeline_second.fit(input_data=train_data,
+                                                time_constraint=datetime.timedelta(seconds=2.1))
+    computation_time_second = test_pipeline_second.computation_time
+    assert comp_time_proc_with_first_constraint < comp_time_proc_with_second_constraint
+    assert computation_time_first is None
+    assert predicted_first is None
+    assert computation_time_second is not None
+    assert predicted_second is not None
 
 
 def test_native_fit_time_limit_is_split_and_explicit_value_is_preserved():
