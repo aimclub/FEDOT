@@ -143,45 +143,6 @@ def test_timed_fit_does_not_require_fork(monkeypatch):
     assert pipeline.is_fitted
 
 
-@pytest.mark.parametrize('assign_succeeds', [True, False])
-def test_windows_job_owns_tree_before_start_and_closes_handles(monkeypatch, assign_succeeds):
-    import ctypes
-    from types import SimpleNamespace
-    from fedot.core.pipelines.pipeline import _windows_job
-    closed = []
-
-    class Function:
-        def __init__(self, callback):
-            self.callback = callback
-
-        def __call__(self, *args):
-            return self.callback(*args)
-
-    def set_limits(job, kind, pointer, size):
-        assert job == 123 and kind == 9 and size > 0
-        assert pointer._obj.basic.flags == 0x2000
-        return 1
-
-    kernel = SimpleNamespace(
-        CreateJobObjectW=Function(lambda *_: 123),
-        OpenProcess=Function(lambda access, inherit, pid: 456 if (access, inherit, pid) == (0x0101, False, 42) else 0),
-        SetInformationJobObject=Function(set_limits),
-        AssignProcessToJobObject=Function(lambda *_: assign_succeeds),
-        CloseHandle=Function(lambda handle: closed.append(handle)),
-    )
-    monkeypatch.setattr(ctypes, 'WinDLL', lambda *_args, **_kwargs: kernel, raising=False)
-    monkeypatch.setattr(ctypes, 'get_last_error', lambda: 5, raising=False)
-    monkeypatch.setattr(ctypes, 'WinError', lambda _code: OSError('job assignment failed'), raising=False)
-    if assign_succeeds:
-        close = _windows_job(42)
-        assert closed == [456]
-        close()
-    else:
-        with pytest.raises(OSError, match='job assignment failed'):
-            _windows_job(42)
-    assert sorted(closed) == [123, 456]
-
-
 def _draw_random_state():
     import random
     return random.random(), np.random.random()

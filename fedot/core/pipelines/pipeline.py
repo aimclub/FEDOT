@@ -1,8 +1,6 @@
 import multiprocessing
-import os
 import queue
 import random
-import signal
 import threading
 import time
 
@@ -12,6 +10,7 @@ from os import PathLike
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
+import psutil
 from joblib.externals.loky.backend.context import get_context
 from golem.core.dag.graph import Graph
 from golem.core.dag.graph_delegate import GraphDelegate
@@ -55,88 +54,40 @@ _RESULT_READER = threading.BoundedSemaphore(1)
 _FIT_STARTUP_SECONDS = 60
 
 
-def _windows_job(pid):
-    """Own the child tree before allowing user code to run (Windows only)."""
-    import ctypes
-    from ctypes import wintypes
-
-    class BasicLimits(ctypes.Structure):
-        _fields_ = [('process_time', ctypes.c_longlong), ('job_time', ctypes.c_longlong),
-                    ('flags', wintypes.DWORD), ('min_working_set', ctypes.c_size_t),
-                    ('max_working_set', ctypes.c_size_t), ('active_processes', wintypes.DWORD),
-                    ('affinity', ctypes.c_size_t), ('priority', wintypes.DWORD),
-                    ('scheduling', wintypes.DWORD)]
-
-    class ExtendedLimits(ctypes.Structure):
-        _fields_ = [('basic', BasicLimits), ('io', ctypes.c_ulonglong * 6),
-                    ('process_memory', ctypes.c_size_t), ('job_memory', ctypes.c_size_t),
-                    ('peak_process_memory', ctypes.c_size_t), ('peak_job_memory', ctypes.c_size_t)]
-
-    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
-    kernel.CreateJobObjectW.restype = wintypes.HANDLE
-    kernel.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
-    kernel.OpenProcess.restype = wintypes.HANDLE
-    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
-    kernel.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int,
-                                             ctypes.c_void_p, wintypes.DWORD]
-    kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
-    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
-    job = kernel.CreateJobObjectW(None, None)
-    if not job:
-        raise ctypes.WinError(ctypes.get_last_error())
-    process = None
+def _stop_fit_process(process):
     try:
-        limits = ExtendedLimits()
-        limits.basic.flags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
-        if not kernel.SetInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits)):
-            raise ctypes.WinError(ctypes.get_last_error())
-        process = kernel.OpenProcess(0x0101, False, pid)  # SET_QUOTA | TERMINATE
-        if not process or not kernel.AssignProcessToJobObject(job, process):
-            raise ctypes.WinError(ctypes.get_last_error())
-    except BaseException:
-        kernel.CloseHandle(job)
-        raise
-    finally:
-        if process:
-            kernel.CloseHandle(process)
-    return lambda: kernel.CloseHandle(job)
-
-
-def _watch_process_group(control, pgid):
-    """Watch outside the fit interpreter: native code may hold its GIL."""
-    os.setsid()
-    control.send_bytes(b'ready')
-    try:
-        control.recv_bytes()
-    except (EOFError, OSError):
-        pass
-    try:
-        os.killpg(pgid, signal.SIGKILL)
-    except ProcessLookupError:
+        if process.is_alive():
+            # Inherit the caller's process group so an outer watchdog can
+            # still stop the fit if the caller dies during native training.
+            worker = psutil.Process(process.pid)
+            try:
+                for child in reversed(worker.children(recursive=True)):
+                    try:
+                        child.kill()
+                    except psutil.NoSuchProcess:
+                        pass
+            finally:
+                worker.kill()
+    except psutil.NoSuchProcess:
         pass
     finally:
-        control.close()
+        process.join(5)
+    if process.is_alive():
+        raise RuntimeError('Limited worker did not stop')
 
 
 def _limited_worker(connection, function, args, random_states):
-    if os.name != 'nt':
-        os.setsid()
-    connection.send_bytes(b'ready')
-    if connection.recv_bytes() != b'start':
-        return
-    random.setstate(random_states[0])
-    np.random.set_state(random_states[1])
-    try:
-        payload = ('ok', function(*args))
-    except BaseException as exc:
-        payload = ('error', exc)
-    try:
+    with connection:
+        connection.send_bytes(b'ready')
+        random.setstate(random_states[0])
+        np.random.set_state(random_states[1])
+        try:
+            payload = ('ok', function(*args))
+        except BaseException as exc:
+            payload = ('error', exc)
         connection.send(payload)
-    except BaseException:
-        connection.send(('error', RuntimeError('Could not serialize limited worker result')))
-    connection.close()
-    # The guardian owns this root until the caller receives the complete result.
-    threading.Event().wait()
+        # Keep child processes attached until the caller cleans up the fit.
+        threading.Event().wait()
 
 
 def _receive_result(connection, results):
@@ -152,7 +103,7 @@ def _receive_result(connection, results):
 
 
 def _run_in_process(function, args, timeout_seconds):
-    """Bound worker startup, then computation and result reception.
+    """Wait for worker readiness, then bound fit and result reception.
 
     loky can start this worker from another loky worker and on Windows; fork
     is never required. A late result is private to the receiver thread and
@@ -165,9 +116,6 @@ def _run_in_process(function, args, timeout_seconds):
     parent, child = multiprocessing.Pipe()
     random_states = random.getstate(), np.random.get_state()
     process = get_context('loky').Process(target=_limited_worker, args=(child, function, args, random_states))
-    guardian = None
-    guard_parent = guard_child = None
-    close_job = None
     reader_started = False
     try:
         process.start()
@@ -176,20 +124,8 @@ def _run_in_process(function, args, timeout_seconds):
             raise TimeoutError('Limited worker startup time budget is exhausted')
         if parent.recv_bytes() != b'ready':
             raise RuntimeError('Limited worker sent an invalid readiness message')
-        if os.name == 'nt':
-            close_job = _windows_job(process.pid)
-        else:
-            guard_parent, guard_child = multiprocessing.Pipe()
-            guardian = get_context('loky').Process(target=_watch_process_group, args=(guard_child, process.pid))
-            guardian.start()
-            guard_child.close()
-            if not guard_parent.poll(max(0, deadline - time.monotonic())) or guard_parent.recv_bytes() != b'ready':
-                raise RuntimeError('Limited worker guardian did not start')
-        # Preserve the existing startup allowance; importing FEDOT is not fit time.
+
         deadline = time.monotonic() + timeout_seconds
-        parent.send_bytes(b'start')
-        if not parent.poll(max(0, deadline - time.monotonic())):
-            raise TimeoutError('Limited worker execution time budget is exhausted')
         if not _RESULT_READER.acquire(timeout=max(0, deadline - time.monotonic())):
             raise TimeoutError('Previous limited worker result is still decoding')
         results = queue.Queue(maxsize=1)
@@ -202,7 +138,7 @@ def _run_in_process(function, args, timeout_seconds):
         try:
             kind, result = results.get(timeout=max(0, deadline - time.monotonic()))
         except queue.Empty:
-            raise TimeoutError('Limited worker result time budget is exhausted') from None
+            raise TimeoutError('Pipeline fit time budget is exhausted') from None
         if kind == 'error':
             raise result
         return result
@@ -210,33 +146,12 @@ def _run_in_process(function, args, timeout_seconds):
         raise RuntimeError('Limited worker process exited before readiness') from exc
     finally:
         child.close()
-        if guard_child is not None:
-            guard_child.close()
-        if guard_parent is not None:
-            guard_parent.close()
-        if close_job is not None:
-            close_job()
-        cleanup_error = None
-        if guardian is not None and guardian.pid is not None:
-            guardian.join(5)
-            if guardian.is_alive() or guardian.exitcode != 0:
-                cleanup_error = RuntimeError('Limited worker guardian cleanup failed')
-        if process.pid is not None:
-            if process.is_alive() and (guardian is None or cleanup_error is not None):
-                if os.name == 'nt':
-                    process.terminate()
-                else:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        os.kill(process.pid, signal.SIGKILL)
-            process.join(5)
-            if process.is_alive():
-                cleanup_error = RuntimeError('Limited worker process cleanup failed')
-        if not reader_started:
-            parent.close()
-        if cleanup_error is not None:
-            raise cleanup_error
+        try:
+            if process.pid is not None:
+                _stop_fit_process(process)
+        finally:
+            if not reader_started:
+                parent.close()
 
 
 def _fit_in_process(pipeline, input_data, predictions_cache, fold_id):
