@@ -2555,3 +2555,26 @@ H34/H35 are experimentalhelpers, not a live-composition/generalAPIintegration cl
 ExistingpositiveTRAINevidence does not waive priorfullfold7/H11/H12 prohibitions.
 No activeworkers/scheduler; oldSTARTEDsources/results/useruntrackedpaths preserved,
 shared/deployed/default/localmodel/PR1467 unchanged. VPNoff, no subagents/otherhosts.
+
+## H36 prospective: source-derived TRAIN duplicate-feature applicability
+
+User requests continued AutoGluon/LightAutoML source study, public AMLB analysis,
+and experiments. See automl_source_study_20261129.md for complete prospective
+protocol/source links and public-results methods. Public 2023Q2 cohorts separated
+by budget/version/type; all duplicate keys excluded, finite common folds/task-
+balanced metrics, failures reported separately; independent stdlib audit PASS.
+Historical ranking is descriptive, not causal evidence or a current FEDOT ranking.
+
+H36 new train-redundancy-20261129: AutoGluon-inspired full-row numeric exact /
+categorical partition duplicate filter, strict dtype/missing-mask handling,
+TRAIN-fitted fixed output schema. No targets/models/framework runtime imports.
+Retained H16 real7413x800 TRAIN only,85categories; all1471sourcehashes verified
+before copy. No OpenML/outer read or priorstage repeat. No core/default changes.
+Applicability requires >=1 duplicate; zero closes without extra training or data
+search. Positive needs separate fold-local predictive protocol, no automaticfit.
+Local3pass/host3pass1.27s; hostv1 import-shadowing collection error retained,
+fixed with empty package markers only. MainTRAIN scan NOT run yet.
+Scan60/stage120/external150+5 seconds/8threads/oneworker/no retries. Prospective
+commitpush then freeze hashes then run once; verify manifest before separate
+read-only audit, compare saved result and check processes. Scheduler remains
+absent; no subagents/otherhosts/VPN change; all old stages/user-untracked preserved.

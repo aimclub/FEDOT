@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "implementation": "stdlib csv/Counter/statistics, independently reconstructed pairing",
+  "source_sha256": "b9afe0e677b72f54de92a1ebab5ffca2c9c04e525b8efb073d5405e85ada0eef",
+  "report_sha256": "03c9bf13b92ff83e2209ad2dc5d28544a4a7a8c63564b4743d1eb39621fc1665",
+  "checks": [
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 25,
+        "wins": 22,
+        "ties": 0,
+        "losses": 3,
+        "median": 0.888815136535401
+      }
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 26,
+        "wins": 20,
+        "ties": 0,
+        "losses": 6,
+        "median": 0.9361665200414258
+      }
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 41,
+        "wins": 28,
+        "ties": 0,
+        "losses": 13,
+        "median": 0.0009082000000000257
+      }
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 41,
+        "wins": 26,
+        "ties": 0,
+        "losses": 15,
+        "median": 0.00041629999999992506
+      }
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 3,
+        "wins": 2,
+        "ties": 0,
+        "losses": 1,
+        "median": 0.9919906676319981
+      }
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 33,
+        "wins": 19,
+        "ties": 0,
+        "losses": 14,
+        "median": 0.9967741666475254
+      }
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 25,
+        "wins": 23,
+        "ties": 0,
+        "losses": 2,
+        "median": 0.8828514853727109
+      }
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 26,
+        "wins": 20,
+        "ties": 0,
+        "losses": 6,
+        "median": 0.9491494927446983
+      }
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 37,
+        "wins": 26,
+        "ties": 0,
+        "losses": 11,
+        "median": 0.0010272000000000059
+      }
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 41,
+        "wins": 25,
+        "ties": 0,
+        "losses": 16,
+        "median": 0.0007147000000000681
+      }
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 31,
+        "wins": 21,
+        "ties": 0,
+        "losses": 10,
+        "median": 0.9844455778161542
+      }
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "complete_ten_fold_sensitivity": {
+        "tasks": 32,
+        "wins": 16,
+        "ties": 0,
+        "losses": 16,
+        "median": 1.0000238548016662
+      }
+    }
+  ]
+}

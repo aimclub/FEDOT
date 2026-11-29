@@ -1,0 +1,4640 @@
+{
+  "duplicate_policy": "exclude all rows for duplicated framework/constraint/task/fold keys",
+  "coverage": [
+    {
+      "framework": "AutoGluon_benchmark",
+      "version": "0.8.0",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "raw_rows": 410,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 410,
+      "finite_results": 410,
+      "unavailable_results": 0,
+      "tasks": 41
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "version": "0.8.0",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "raw_rows": 301,
+      "duplicate_rows": 2,
+      "unambiguous_rows": 299,
+      "finite_results": 299,
+      "unavailable_results": 0,
+      "tasks": 30
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "version": "0.8.0",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "raw_rows": 360,
+      "duplicate_rows": 60,
+      "unambiguous_rows": 300,
+      "finite_results": 300,
+      "unavailable_results": 0,
+      "tasks": 33
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "version": "0.8.0",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "raw_rows": 413,
+      "duplicate_rows": 6,
+      "unambiguous_rows": 407,
+      "finite_results": 403,
+      "unavailable_results": 4,
+      "tasks": 41
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "version": "0.8.0",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "raw_rows": 300,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 300,
+      "finite_results": 290,
+      "unavailable_results": 10,
+      "tasks": 30
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "version": "0.8.0",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "raw_rows": 330,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 330,
+      "finite_results": 328,
+      "unavailable_results": 2,
+      "tasks": 33
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "version": "0.8.0",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "raw_rows": 410,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 410,
+      "finite_results": 410,
+      "unavailable_results": 0,
+      "tasks": 41
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "version": "0.8.0",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "raw_rows": 300,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 300,
+      "finite_results": 291,
+      "unavailable_results": 9,
+      "tasks": 30
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "version": "0.8.0",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "raw_rows": 330,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 330,
+      "finite_results": 330,
+      "unavailable_results": 0,
+      "tasks": 33
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "version": "0.8.0",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "raw_rows": 410,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 410,
+      "finite_results": 410,
+      "unavailable_results": 0,
+      "tasks": 41
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "version": "0.8.0",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "raw_rows": 300,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 300,
+      "finite_results": 299,
+      "unavailable_results": 1,
+      "tasks": 30
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "version": "0.8.0",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "raw_rows": 330,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 330,
+      "finite_results": 330,
+      "unavailable_results": 0,
+      "tasks": 33
+    },
+    {
+      "framework": "lightautoml",
+      "version": "0.3.7.3",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "raw_rows": 410,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 410,
+      "finite_results": 410,
+      "unavailable_results": 0,
+      "tasks": 41
+    },
+    {
+      "framework": "lightautoml",
+      "version": "0.3.7.3",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "raw_rows": 300,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 300,
+      "finite_results": 270,
+      "unavailable_results": 30,
+      "tasks": 30
+    },
+    {
+      "framework": "lightautoml",
+      "version": "0.3.7.3",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "raw_rows": 330,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 330,
+      "finite_results": 330,
+      "unavailable_results": 0,
+      "tasks": 33
+    },
+    {
+      "framework": "lightautoml",
+      "version": "0.3.7.3",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "raw_rows": 410,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 410,
+      "finite_results": 410,
+      "unavailable_results": 0,
+      "tasks": 41
+    },
+    {
+      "framework": "lightautoml",
+      "version": "0.3.7.3",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "raw_rows": 300,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 300,
+      "finite_results": 270,
+      "unavailable_results": 30,
+      "tasks": 30
+    },
+    {
+      "framework": "lightautoml",
+      "version": "0.3.7.3",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "raw_rows": 330,
+      "duplicate_rows": 0,
+      "unambiguous_rows": 330,
+      "finite_results": 325,
+      "unavailable_results": 5,
+      "tasks": 33
+    }
+  ],
+  "duplicate_rows": [
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359931",
+      "fold": 0,
+      "utc": "2023-06-22T22:44:33",
+      "result": -0.629903
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/167210",
+      "fold": 0,
+      "utc": "2023-06-22T23:22:33",
+      "result": -20.0475
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233211",
+      "fold": 0,
+      "utc": "2023-06-22T23:45:40",
+      "result": -465.347
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359944",
+      "fold": 0,
+      "utc": "2023-06-22T23:46:43",
+      "result": -2.11253
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359937",
+      "fold": 0,
+      "utc": "2023-06-22T23:46:50",
+      "result": -3415.41
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359935",
+      "fold": 0,
+      "utc": "2023-06-22T23:53:44",
+      "result": -0.566493
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359944",
+      "fold": 0,
+      "utc": "2023-06-22T23:59:49",
+      "result": -2.11253
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/167210",
+      "fold": 0,
+      "utc": "2023-06-23T00:07:38",
+      "result": -20.0475
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359930",
+      "fold": 0,
+      "utc": "2023-06-23T00:08:39",
+      "result": -0.185595
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359938",
+      "fold": 0,
+      "utc": "2023-06-23T00:15:30",
+      "result": -7010.98
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233212",
+      "fold": 0,
+      "utc": "2023-06-23T00:16:26",
+      "result": -1856.12
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359945",
+      "fold": 0,
+      "utc": "2023-06-23T00:18:58",
+      "result": -0.128413
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359932",
+      "fold": 0,
+      "utc": "2023-06-23T00:20:24",
+      "result": -6.34368
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/317614",
+      "fold": 0,
+      "utc": "2023-06-23T00:26:40",
+      "result": -8.4744
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359940",
+      "fold": 0,
+      "utc": "2023-06-23T00:33:26",
+      "result": -0.0254221
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359946",
+      "fold": 0,
+      "utc": "2023-06-23T00:43:14",
+      "result": -2.35276
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359933",
+      "fold": 0,
+      "utc": "2023-06-23T00:46:24",
+      "result": -0.0818528
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359938",
+      "fold": 0,
+      "utc": "2023-06-23T00:47:15",
+      "result": -7010.98
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359937",
+      "fold": 0,
+      "utc": "2023-06-23T00:52:20",
+      "result": -3416.08
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233215",
+      "fold": 0,
+      "utc": "2023-06-23T00:57:45",
+      "result": -8.50325
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/317614",
+      "fold": 0,
+      "utc": "2023-06-23T00:59:18",
+      "result": -8.48857
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359941",
+      "fold": 0,
+      "utc": "2023-06-23T01:12:44",
+      "result": -15409.4
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359952",
+      "fold": 0,
+      "utc": "2023-06-23T01:12:53",
+      "result": -27366.3
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359941",
+      "fold": 0,
+      "utc": "2023-06-23T01:21:32",
+      "result": -15410.0
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359945",
+      "fold": 0,
+      "utc": "2023-06-23T01:26:44",
+      "result": -0.128005
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359934",
+      "fold": 0,
+      "utc": "2023-06-23T01:34:08",
+      "result": -0.759391
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359948",
+      "fold": 0,
+      "utc": "2023-06-23T02:11:45",
+      "result": -870.797
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359940",
+      "fold": 0,
+      "utc": "2023-06-23T02:16:59",
+      "result": -0.0254221
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359943",
+      "fold": 0,
+      "utc": "2023-06-23T02:29:33",
+      "result": -1.4167
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233211",
+      "fold": 0,
+      "utc": "2023-06-23T02:34:06",
+      "result": -466.898
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233212",
+      "fold": 0,
+      "utc": "2023-06-23T02:38:02",
+      "result": -1858.62
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359935",
+      "fold": 0,
+      "utc": "2023-06-23T02:39:19",
+      "result": -0.566493
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359950",
+      "fold": 0,
+      "utc": "2023-06-23T02:39:48",
+      "result": -2.0201
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233213",
+      "fold": 0,
+      "utc": "2023-06-23T02:48:54",
+      "result": -182.585
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359948",
+      "fold": 0,
+      "utc": "2023-06-23T02:53:47",
+      "result": -870.797
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359930",
+      "fold": 0,
+      "utc": "2023-06-23T02:54:53",
+      "result": -0.185597
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359942",
+      "fold": 0,
+      "utc": "2023-06-23T03:06:50",
+      "result": -0.139549
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359951",
+      "fold": 0,
+      "utc": "2023-06-23T03:10:23",
+      "result": -17377.4
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359936",
+      "fold": 0,
+      "utc": "2023-06-23T03:14:36",
+      "result": -0.00175566
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359949",
+      "fold": 0,
+      "utc": "2023-06-23T03:17:27",
+      "result": -96363.3
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359931",
+      "fold": 0,
+      "utc": "2023-06-23T03:18:47",
+      "result": -0.629903
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233214",
+      "fold": 0,
+      "utc": "2023-06-23T03:34:24",
+      "result": -7233710.0
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359934",
+      "fold": 0,
+      "utc": "2023-06-23T03:54:23",
+      "result": -0.758984
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233214",
+      "fold": 0,
+      "utc": "2023-06-23T04:00:47",
+      "result": null
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/360945",
+      "fold": 0,
+      "utc": "2023-06-23T04:09:39",
+      "result": -17957.7
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359949",
+      "fold": 0,
+      "utc": "2023-06-23T04:10:47",
+      "result": -96257.2
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359951",
+      "fold": 0,
+      "utc": "2023-06-23T04:27:05",
+      "result": -17466.7
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359942",
+      "fold": 0,
+      "utc": "2023-06-23T04:31:06",
+      "result": -0.139577
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359952",
+      "fold": 0,
+      "utc": "2023-06-23T04:43:30",
+      "result": -27366.3
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359939",
+      "fold": 0,
+      "utc": "2023-06-23T04:54:15",
+      "result": -0.0257806
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359950",
+      "fold": 0,
+      "utc": "2023-06-23T04:58:25",
+      "result": -2.0201
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233215",
+      "fold": 0,
+      "utc": "2023-06-23T05:01:27",
+      "result": -8.50326
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/360945",
+      "fold": 0,
+      "utc": "2023-06-23T06:01:46",
+      "result": -17849.1
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359933",
+      "fold": 0,
+      "utc": "2023-06-23T06:30:34",
+      "result": -0.0818528
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/233213",
+      "fold": 0,
+      "utc": "2023-06-23T07:16:45",
+      "result": -182.585
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359936",
+      "fold": 0,
+      "utc": "2023-06-23T07:32:25",
+      "result": -0.00175575
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359939",
+      "fold": 0,
+      "utc": "2023-06-23T07:36:48",
+      "result": -0.0257719
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359943",
+      "fold": 0,
+      "utc": "2023-06-23T07:37:50",
+      "result": -1.41752
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359932",
+      "fold": 0,
+      "utc": "2023-06-23T07:49:07",
+      "result": -6.35121
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359946",
+      "fold": 0,
+      "utc": "2023-06-23T08:18:53",
+      "result": -2.35103
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359986",
+      "fold": 2,
+      "utc": "2023-06-28T19:13:56",
+      "result": null
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "id": "openml.org/t/359989",
+      "fold": 3,
+      "utc": "2023-06-29T13:59:10",
+      "result": null
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "id": "openml.org/t/360975",
+      "fold": 5,
+      "utc": "2023-06-29T14:38:20",
+      "result": null
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "id": "openml.org/t/360114",
+      "fold": 0,
+      "utc": "2023-06-29T14:39:03",
+      "result": null
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "id": "openml.org/t/359986",
+      "fold": 2,
+      "utc": "2023-06-29T20:20:46",
+      "result": -1.32435
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "id": "openml.org/t/359989",
+      "fold": 3,
+      "utc": "2023-06-30T14:16:13",
+      "result": 0.999989
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "id": "openml.org/t/360975",
+      "fold": 5,
+      "utc": "2023-06-30T14:17:08",
+      "result": 0.915083
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "id": "openml.org/t/360114",
+      "fold": 0,
+      "utc": "2023-06-30T14:31:33",
+      "result": 0.850692
+    }
+  ],
+  "comparisons": [
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "metric": "logloss",
+      "paired_folds": 269,
+      "tasks": 28,
+      "wins": 24,
+      "ties": 0,
+      "losses": 4,
+      "complete_ten_fold_tasks": 25,
+      "median_task_loss_ratio_ag_over_lama": 0.8890733015385167,
+      "training_duration_median_task_ratio": 1.0692607088631143,
+      "training_duration_paired_folds": 269,
+      "predict_duration_median_task_ratio": 3.406929133858268,
+      "predict_duration_paired_folds": 269
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "metric": "logloss",
+      "paired_folds": 270,
+      "tasks": 28,
+      "wins": 22,
+      "ties": 0,
+      "losses": 6,
+      "complete_ten_fold_tasks": 26,
+      "median_task_loss_ratio_ag_over_lama": 0.9361665200414258,
+      "training_duration_median_task_ratio": 1.0236043698821335,
+      "training_duration_paired_folds": 270,
+      "predict_duration_median_task_ratio": 0.3892671048152706,
+      "predict_duration_paired_folds": 270
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "metric": "auc",
+      "paired_folds": 410,
+      "tasks": 41,
+      "wins": 28,
+      "ties": 0,
+      "losses": 13,
+      "complete_ten_fold_tasks": 41,
+      "median_task_auc_delta": 0.0009082000000001367,
+      "training_duration_median_task_ratio": 0.9206867006278139,
+      "training_duration_paired_folds": 410,
+      "predict_duration_median_task_ratio": 2.5245901639344264,
+      "predict_duration_paired_folds": 410
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "metric": "auc",
+      "paired_folds": 410,
+      "tasks": 41,
+      "wins": 26,
+      "ties": 0,
+      "losses": 15,
+      "complete_ten_fold_tasks": 41,
+      "median_task_auc_delta": 0.0004163000000000361,
+      "training_duration_median_task_ratio": 0.8017607035350898,
+      "training_duration_paired_folds": 410,
+      "predict_duration_median_task_ratio": 0.09090909090909091,
+      "predict_duration_paired_folds": 410
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "metric": "rmse",
+      "paired_folds": 300,
+      "tasks": 33,
+      "wins": 24,
+      "ties": 0,
+      "losses": 9,
+      "complete_ten_fold_tasks": 3,
+      "median_task_loss_ratio_ag_over_lama": 0.9835211565158091,
+      "training_duration_median_task_ratio": 1.0460162236900694,
+      "training_duration_paired_folds": 300,
+      "predict_duration_median_task_ratio": 8.35897435897436,
+      "predict_duration_paired_folds": 300
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "metric": "rmse",
+      "paired_folds": 330,
+      "tasks": 33,
+      "wins": 19,
+      "ties": 0,
+      "losses": 14,
+      "complete_ten_fold_tasks": 33,
+      "median_task_loss_ratio_ag_over_lama": 0.9967741666475254,
+      "training_duration_median_task_ratio": 0.9586539218238284,
+      "training_duration_paired_folds": 330,
+      "predict_duration_median_task_ratio": 0.32352941176470595,
+      "predict_duration_paired_folds": 330
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "metric": "logloss",
+      "paired_folds": 260,
+      "tasks": 27,
+      "wins": 25,
+      "ties": 0,
+      "losses": 2,
+      "complete_ten_fold_tasks": 25,
+      "median_task_loss_ratio_ag_over_lama": 0.882851485372711,
+      "training_duration_median_task_ratio": 0.9080147595813667,
+      "training_duration_paired_folds": 260,
+      "predict_duration_median_task_ratio": 1.8932038834951455,
+      "predict_duration_paired_folds": 260
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "metric": "logloss",
+      "paired_folds": 270,
+      "tasks": 28,
+      "wins": 22,
+      "ties": 0,
+      "losses": 6,
+      "complete_ten_fold_tasks": 26,
+      "median_task_loss_ratio_ag_over_lama": 0.9491494927446983,
+      "training_duration_median_task_ratio": 0.8982931954864317,
+      "training_duration_paired_folds": 270,
+      "predict_duration_median_task_ratio": 0.18805706665994842,
+      "predict_duration_paired_folds": 270
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "metric": "auc",
+      "paired_folds": 403,
+      "tasks": 41,
+      "wins": 29,
+      "ties": 0,
+      "losses": 12,
+      "complete_ten_fold_tasks": 37,
+      "median_task_auc_delta": 0.0010271999999997838,
+      "training_duration_median_task_ratio": 0.47705527796634334,
+      "training_duration_paired_folds": 403,
+      "predict_duration_median_task_ratio": 2.403869407496977,
+      "predict_duration_paired_folds": 403
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "metric": "auc",
+      "paired_folds": 410,
+      "tasks": 41,
+      "wins": 25,
+      "ties": 0,
+      "losses": 16,
+      "complete_ten_fold_tasks": 41,
+      "median_task_auc_delta": 0.000714699999999957,
+      "training_duration_median_task_ratio": 0.47634188848808223,
+      "training_duration_paired_folds": 410,
+      "predict_duration_median_task_ratio": 0.04719101123595506,
+      "predict_duration_paired_folds": 410
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "metric": "rmse",
+      "paired_folds": 323,
+      "tasks": 33,
+      "wins": 22,
+      "ties": 0,
+      "losses": 11,
+      "complete_ten_fold_tasks": 31,
+      "median_task_loss_ratio_ag_over_lama": 0.9850766472761864,
+      "training_duration_median_task_ratio": 0.7650512677654016,
+      "training_duration_paired_folds": 323,
+      "predict_duration_median_task_ratio": 7.965087281795511,
+      "predict_duration_paired_folds": 323
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "metric": "rmse",
+      "paired_folds": 325,
+      "tasks": 33,
+      "wins": 17,
+      "ties": 0,
+      "losses": 16,
+      "complete_ten_fold_tasks": 32,
+      "median_task_loss_ratio_ag_over_lama": 0.9990282631271241,
+      "training_duration_median_task_ratio": 0.7555332936567553,
+      "training_duration_paired_folds": 325,
+      "predict_duration_median_task_ratio": 0.18733850129198965,
+      "predict_duration_paired_folds": 325
+    }
+  ],
+  "task_means": [
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/10090",
+      "ag": 0.6950478,
+      "lama": 0.8426831,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168784",
+      "ag": 0.4641915,
+      "lama": 0.47772899999999996,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168909",
+      "ag": 0.014141246,
+      "lama": 0.0325666,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168910",
+      "ag": 0.6825079,
+      "lama": 0.7678851,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/190146",
+      "ag": 0.3116137,
+      "lama": 0.38894029999999996,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/2073",
+      "ag": 1.0234539999999999,
+      "lama": 1.03998,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211979",
+      "ag": 0.6503159000000001,
+      "lama": 0.6657289,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211986",
+      "ag": 0.8309688,
+      "lama": 0.8099103,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359953",
+      "ag": 0.21085355,
+      "lama": 0.2801476,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359954",
+      "ag": 0.6542793,
+      "lama": 0.6841871,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359957",
+      "ag": 0.12568961,
+      "lama": 0.1516551,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359959",
+      "ag": 0.9273578,
+      "lama": 0.8858677,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359960",
+      "ag": 0.002067991302,
+      "lama": 0.0008801327000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359961",
+      "ag": 0.07070982,
+      "lama": 0.07950896,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359963",
+      "ag": 0.052139740000000004,
+      "lama": 0.06096192,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359964",
+      "ag": 0.10610309,
+      "lama": 0.1091364,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359969",
+      "ag": 1.0390413,
+      "lama": 1.0463784999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359970",
+      "ag": 0.6684014,
+      "lama": 0.7612135,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359974",
+      "ag": 0.6816034,
+      "lama": 0.7863298000000001,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359976",
+      "ag": 0.2206951,
+      "lama": 0.24809209999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359977",
+      "ag": 0.2953119,
+      "lama": 0.3350545,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359981",
+      "ag": 0.011722504,
+      "lama": 0.1450711,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359984",
+      "ag": 2.46692,
+      "lama": 2.554986,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359985",
+      "ag": 0.6718182,
+      "lama": 0.8147366,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359986",
+      "ag": 1.30202,
+      "lama": 1.2811822222222222,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359987",
+      "ag": 0.00028138272,
+      "lama": 0.0005535804,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359993",
+      "ag": 0.5585462,
+      "lama": 0.5604094,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/7593",
+      "ag": 0.057254360000000004,
+      "lama": 0.08186307000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/10090",
+      "ag": 0.7472433,
+      "lama": 0.8426831,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168784",
+      "ag": 0.4649173999999999,
+      "lama": 0.47772899999999996,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168909",
+      "ag": 0.013441405,
+      "lama": 0.0325666,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168910",
+      "ag": 0.68384,
+      "lama": 0.7678851,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/190146",
+      "ag": 0.34070100000000003,
+      "lama": 0.3889403,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/2073",
+      "ag": 1.027493,
+      "lama": 1.03998,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211979",
+      "ag": 0.6511973999999999,
+      "lama": 0.6657289,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211986",
+      "ag": 0.8313634999999999,
+      "lama": 0.8099103,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359953",
+      "ag": 0.24691809999999997,
+      "lama": 0.2801476,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359954",
+      "ag": 0.6745137,
+      "lama": 0.6841871,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359957",
+      "ag": 0.15769386999999999,
+      "lama": 0.1516551,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359959",
+      "ag": 0.9370920999999999,
+      "lama": 0.8858677,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359960",
+      "ag": 0.010004291048400001,
+      "lama": 0.0008801327000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359961",
+      "ag": 0.07303499,
+      "lama": 0.07950896,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359963",
+      "ag": 0.0562565,
+      "lama": 0.06096192,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359964",
+      "ag": 0.11327563,
+      "lama": 0.1091364,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359969",
+      "ag": 1.035871,
+      "lama": 1.0463784999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359970",
+      "ag": 0.6710649,
+      "lama": 0.7612135,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359974",
+      "ag": 0.6867704,
+      "lama": 0.7863298000000001,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359976",
+      "ag": 0.2252669,
+      "lama": 0.24809209999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359977",
+      "ag": 0.3181407,
+      "lama": 0.3350545,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359981",
+      "ag": 0.01703329,
+      "lama": 0.1450711,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359984",
+      "ag": 2.497814,
+      "lama": 2.554986,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359985",
+      "ag": 0.6900639,
+      "lama": 0.8147366,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359986",
+      "ag": 1.351235,
+      "lama": 1.283117,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359987",
+      "ag": 0.00031470513,
+      "lama": 0.0005535804,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359993",
+      "ag": 0.5587907999999999,
+      "lama": 0.5604094,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/7593",
+      "ag": 0.05872791000000001,
+      "lama": 0.08186307000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146818",
+      "ag": 0.9413995999999999,
+      "lama": 0.9460755000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146820",
+      "ag": 0.9948551,
+      "lama": 0.9942415,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/167120",
+      "ag": 0.5307986,
+      "lama": 0.5308932000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168350",
+      "ag": 0.9682898,
+      "lama": 0.9655441,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168757",
+      "ag": 0.7955238,
+      "lama": 0.7962381000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168868",
+      "ag": 0.993381,
+      "lama": 0.9926325,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168911",
+      "ag": 0.8860129999999999,
+      "lama": 0.8802982,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189354",
+      "ag": 0.7324978,
+      "lama": 0.726791,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189356",
+      "ag": 0.7819762,
+      "lama": 0.7796084000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189922",
+      "ag": 0.9913111000000001,
+      "lama": 0.9904029,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190137",
+      "ag": 0.9332488,
+      "lama": 0.9299932999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190392",
+      "ag": 0.9450912,
+      "lama": 0.935208,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190410",
+      "ag": 0.8777678999999999,
+      "lama": 0.8657258999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190411",
+      "ag": 0.9205277000000001,
+      "lama": 0.9207538,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190412",
+      "ag": 0.8731667,
+      "lama": 0.8483333,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359955",
+      "ag": 0.7577057,
+      "lama": 0.7531934,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359956",
+      "ag": 0.9422027999999999,
+      "lama": 0.9344199,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359958",
+      "ag": 0.9522059,
+      "lama": 0.9496068,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359962",
+      "ag": 0.8404731,
+      "lama": 0.8305567999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359965",
+      "ag": 0.9997766,
+      "lama": 0.9996471,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359966",
+      "ag": 0.9853405000000001,
+      "lama": 0.9860777000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359967",
+      "ag": 0.8861294000000001,
+      "lama": 0.8838630999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359968",
+      "ag": 0.9224899000000001,
+      "lama": 0.9258112000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359971",
+      "ag": 0.9978482,
+      "lama": 0.9975448,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359972",
+      "ag": 0.9895069,
+      "lama": 0.9880470000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359973",
+      "ag": 0.8264721999999999,
+      "lama": 0.8312972000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359975",
+      "ag": 0.9961945999999999,
+      "lama": 0.9855122,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359979",
+      "ag": 0.9015625999999999,
+      "lama": 0.8787354,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359980",
+      "ag": 0.996523,
+      "lama": 0.9970743000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359982",
+      "ag": 0.9408457,
+      "lama": 0.9403302,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359983",
+      "ag": 0.9316547,
+      "lama": 0.9319398,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359988",
+      "ag": 0.9143324999999999,
+      "lama": 0.9321824,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359989",
+      "ag": 0.9998528,
+      "lama": 0.9997315,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359990",
+      "ag": 0.9886032,
+      "lama": 0.9875879,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359991",
+      "ag": 0.7914585,
+      "lama": 0.7845012,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359992",
+      "ag": 0.7104481,
+      "lama": 0.7281299999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359994",
+      "ag": 0.6969463,
+      "lama": 0.6845637,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360113",
+      "ag": 0.6429972,
+      "lama": 0.6413766,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360114",
+      "ag": 0.8379809999999999,
+      "lama": 0.837941,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360975",
+      "ag": 0.9075663,
+      "lama": 0.9097606,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/3945",
+      "ag": 0.8493838,
+      "lama": 0.851407,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146818",
+      "ag": 0.9415676,
+      "lama": 0.9460755000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146820",
+      "ag": 0.9943446,
+      "lama": 0.9942415,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/167120",
+      "ag": 0.528401,
+      "lama": 0.5308932000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168350",
+      "ag": 0.9684417,
+      "lama": 0.9655441,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168757",
+      "ag": 0.7879049,
+      "lama": 0.7962381000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168868",
+      "ag": 0.9930488000000001,
+      "lama": 0.9926325,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168911",
+      "ag": 0.8854462,
+      "lama": 0.8802982,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189354",
+      "ag": 0.7323251,
+      "lama": 0.726791,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189356",
+      "ag": 0.7816059,
+      "lama": 0.7796084000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189922",
+      "ag": 0.9917779,
+      "lama": 0.9904029,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190137",
+      "ag": 0.931236,
+      "lama": 0.9299932999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190392",
+      "ag": 0.9438089999999999,
+      "lama": 0.935208,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190410",
+      "ag": 0.8766653,
+      "lama": 0.8657258999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190411",
+      "ag": 0.9201534,
+      "lama": 0.9207538,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190412",
+      "ag": 0.8730001,
+      "lama": 0.8483333,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359955",
+      "ag": 0.7594483999999999,
+      "lama": 0.7531934,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359956",
+      "ag": 0.9414714999999999,
+      "lama": 0.9344199,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359958",
+      "ag": 0.949063,
+      "lama": 0.9496068,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359962",
+      "ag": 0.8395457000000001,
+      "lama": 0.8305567999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359965",
+      "ag": 0.9997366,
+      "lama": 0.9996471,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359966",
+      "ag": 0.9858428,
+      "lama": 0.9860777000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359967",
+      "ag": 0.8843536000000001,
+      "lama": 0.8838630999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359968",
+      "ag": 0.9238744999999999,
+      "lama": 0.9258112000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359971",
+      "ag": 0.9978723,
+      "lama": 0.9975448,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359972",
+      "ag": 0.9894651,
+      "lama": 0.9880470000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359973",
+      "ag": 0.8268977,
+      "lama": 0.8312972000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359975",
+      "ag": 0.9957616,
+      "lama": 0.9855122,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359979",
+      "ag": 0.9008162000000001,
+      "lama": 0.8787354,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359980",
+      "ag": 0.9965588999999999,
+      "lama": 0.9970743000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359982",
+      "ag": 0.9405889999999999,
+      "lama": 0.9403302,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359983",
+      "ag": 0.9315225,
+      "lama": 0.9319398,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359988",
+      "ag": 0.9141518,
+      "lama": 0.9321824,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359989",
+      "ag": 0.9998537000000001,
+      "lama": 0.9997315,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359990",
+      "ag": 0.988412,
+      "lama": 0.9875879,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359991",
+      "ag": 0.7903245,
+      "lama": 0.7845012,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359992",
+      "ag": 0.7096199999999999,
+      "lama": 0.7281299999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359994",
+      "ag": 0.6934024,
+      "lama": 0.6845637,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360113",
+      "ag": 0.6428566,
+      "lama": 0.6413766,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360114",
+      "ag": 0.8372078000000001,
+      "lama": 0.837941,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360975",
+      "ag": 0.9063046,
+      "lama": 0.9097606,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/3945",
+      "ag": 0.8475557,
+      "lama": 0.851407,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/167210",
+      "ag": 21.25911111111111,
+      "lama": 20.963366666666666,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233211",
+      "ag": 508.18122222222223,
+      "lama": 525.9844444444444,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233212",
+      "ag": 1867.2122222222222,
+      "lama": 1874.7033333333336,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233213",
+      "ag": 144.64555555555555,
+      "lama": 152.06477777777778,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233214",
+      "ag": 6745143.333333333,
+      "lama": 6845898.888888889,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233215",
+      "ag": 8.58739111111111,
+      "lama": 8.321505555555555,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/317614",
+      "ag": 8.441885555555555,
+      "lama": 8.58332888888889,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359929",
+      "ag": 28.70224,
+      "lama": 28.577440000000003,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359930",
+      "ag": 0.19490966666666665,
+      "lama": 0.189336,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359931",
+      "ag": 0.6779304444444444,
+      "lama": 0.6888702222222222,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359932",
+      "ag": 12.590224444444445,
+      "lama": 21.18254333333333,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359933",
+      "ag": 0.09593457777777778,
+      "lama": 0.10306574444444444,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359934",
+      "ag": 0.8496847777777777,
+      "lama": 0.816694,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359935",
+      "ag": 0.5709454444444444,
+      "lama": 0.5881992222222222,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359936",
+      "ag": 0.0017833566666666666,
+      "lama": 0.0019897166666666666,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359937",
+      "ag": 3445.8900000000003,
+      "lama": 3438.4711111111114,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359938",
+      "ag": 24443.29688888889,
+      "lama": 2.5108266666666665,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359939",
+      "ag": 0.028407955555555555,
+      "lama": 0.028449544444444443,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359940",
+      "ag": 0.027927588888888893,
+      "lama": 0.028123199999999998,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359941",
+      "ag": 3687242.187777778,
+      "lama": 10645.88,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359942",
+      "ag": 0.1345398888888889,
+      "lama": 0.13816877777777778,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359943",
+      "ag": 1.5395544444444444,
+      "lama": 1.6784633333333334,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359944",
+      "ag": 2.0559255555555556,
+      "lama": 2.0968244444444446,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359945",
+      "ag": 0.131097,
+      "lama": 0.12978833333333334,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359946",
+      "ag": 2.6561033333333333,
+      "lama": 3.923017777777778,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359948",
+      "ag": 888.1501111111112,
+      "lama": 1162.33,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359949",
+      "ag": 107445.73333333334,
+      "lama": 112998.24444444444,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359950",
+      "ag": 2.9610844444444444,
+      "lama": 3.03662,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359951",
+      "ag": 25578.866666666665,
+      "lama": 26428.1,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359952",
+      "ag": 28129.4,
+      "lama": 29468.777777777777,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360932",
+      "ag": 0.7144168000000001,
+      "lama": 0.724547,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360933",
+      "ag": 0.6890513,
+      "lama": 0.6946147,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360945",
+      "ag": 20983.11111111111,
+      "lama": 22300.944444444445,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/167210",
+      "ag": 21.317529999999998,
+      "lama": 20.84664,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233211",
+      "ag": 528.8656,
+      "lama": 522.1407,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233212",
+      "ag": 1868.068,
+      "lama": 1874.0049999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233213",
+      "ag": 149.1447,
+      "lama": 155.487,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233214",
+      "ag": 6830816.0,
+      "lama": 6880623.0,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233215",
+      "ag": 8.846458,
+      "lama": 8.31415,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/317614",
+      "ag": 8.493782,
+      "lama": 8.587951,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359929",
+      "ag": 28.738549999999996,
+      "lama": 28.577440000000003,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359930",
+      "ag": 0.2216034,
+      "lama": 0.1883396,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359931",
+      "ag": 0.6813084,
+      "lama": 0.6835133,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359932",
+      "ag": 12.581725,
+      "lama": 20.081909,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359933",
+      "ag": 0.10176104999999999,
+      "lama": 0.10194526,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359934",
+      "ag": 0.8597353999999999,
+      "lama": 0.7958267,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359935",
+      "ag": 0.5739134,
+      "lama": 0.5877095,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359936",
+      "ag": 0.001860854,
+      "lama": 0.001983399,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359937",
+      "ag": 3450.22,
+      "lama": 3434.65,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359938",
+      "ag": 16890.916999999998,
+      "lama": 3.848744,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359939",
+      "ag": 0.02821631,
+      "lama": 0.028182830000000002,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359940",
+      "ag": 0.027968330000000003,
+      "lama": 0.02784119,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359941",
+      "ag": 13613.554999999998,
+      "lama": 11123.922,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359942",
+      "ag": 0.1350366,
+      "lama": 0.1387314,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359943",
+      "ag": 1.534147,
+      "lama": 1.6694200000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359944",
+      "ag": 2.106228,
+      "lama": 2.103691,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359945",
+      "ag": 0.1346322,
+      "lama": 0.1296192,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359946",
+      "ag": 2.7956060000000003,
+      "lama": 3.8985480000000003,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359948",
+      "ag": 883.5922,
+      "lama": 1156.7469999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359949",
+      "ag": 106825.04,
+      "lama": 111373.05,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359950",
+      "ag": 2.718047,
+      "lama": 2.887622,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359951",
+      "ag": 26326.77,
+      "lama": 25724.510000000002,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359952",
+      "ag": 28363.409999999996,
+      "lama": 29410.090000000004,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360932",
+      "ag": 0.7188537,
+      "lama": 0.724547,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360933",
+      "ag": 0.689932,
+      "lama": 0.6946147,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "1h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360945",
+      "ag": 21054.91,
+      "lama": 22148.57,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/10090",
+      "ag": 0.6725814,
+      "lama": 0.8173527999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168784",
+      "ag": 0.46204789999999996,
+      "lama": 0.47492239999999997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168909",
+      "ag": 0.013406617,
+      "lama": 0.024989866,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168910",
+      "ag": 0.6815819000000001,
+      "lama": 0.7778457999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/190146",
+      "ag": 0.3116137,
+      "lama": 0.40094019999999997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/2073",
+      "ag": 1.0234539999999999,
+      "lama": 1.0414572,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211979",
+      "ag": 0.6475669,
+      "lama": 0.6657702,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211986",
+      "ag": 0.8297239,
+      "lama": 0.8087145,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359953",
+      "ag": 0.20936457000000003,
+      "lama": 0.2680997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359954",
+      "ag": 0.6542793,
+      "lama": 0.6836493,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359957",
+      "ag": 0.13795675000000002,
+      "lama": 0.1488121,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359959",
+      "ag": 0.9269501,
+      "lama": 0.8866699,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359960",
+      "ag": 0.00118232588,
+      "lama": 0.0020711658,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359961",
+      "ag": 0.07013295,
+      "lama": 0.08081173,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359963",
+      "ag": 0.052593104,
+      "lama": 0.060497619999999995,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359964",
+      "ag": 0.10582185,
+      "lama": 0.10867631,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359969",
+      "ag": 1.0429728,
+      "lama": 1.0472263,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359970",
+      "ag": 0.6675873,
+      "lama": 0.7631071,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359974",
+      "ag": 0.6824600000000001,
+      "lama": 0.7845297999999999,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359976",
+      "ag": 0.2183365,
+      "lama": 0.24730829999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359977",
+      "ag": 0.2935392,
+      "lama": 0.3205353,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359981",
+      "ag": 0.010349285,
+      "lama": 0.10403557999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359984",
+      "ag": 2.447426,
+      "lama": 2.510516,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359985",
+      "ag": 0.6718670999999999,
+      "lama": 0.7876024,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359986",
+      "ag": 1.2645209999999998,
+      "lama": 1.27805,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359987",
+      "ag": 0.0003662201,
+      "lama": 0.0006172833,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359993",
+      "ag": 0.5583698,
+      "lama": 0.5605836,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/10090",
+      "ag": 0.7065779,
+      "lama": 0.8173527999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168784",
+      "ag": 0.46255579999999996,
+      "lama": 0.47492239999999997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168909",
+      "ag": 0.012648761,
+      "lama": 0.024989866,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/168910",
+      "ag": 0.6828906,
+      "lama": 0.7778457999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/190146",
+      "ag": 0.3417774,
+      "lama": 0.40094019999999997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/2073",
+      "ag": 1.027493,
+      "lama": 1.0414572,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211979",
+      "ag": 0.6537155,
+      "lama": 0.6657702,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/211986",
+      "ag": 0.8299592,
+      "lama": 0.8087145,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359953",
+      "ag": 0.23953509999999997,
+      "lama": 0.2680997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359954",
+      "ag": 0.6745137,
+      "lama": 0.6836493,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359957",
+      "ag": 0.16282044999999998,
+      "lama": 0.1488121,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359959",
+      "ag": 0.9372396999999999,
+      "lama": 0.8866699,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359960",
+      "ag": 0.000436318834,
+      "lama": 0.0020711658,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359961",
+      "ag": 0.0726402,
+      "lama": 0.08081173,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359963",
+      "ag": 0.056410061,
+      "lama": 0.060497619999999995,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359964",
+      "ag": 0.11576387000000002,
+      "lama": 0.10867631,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359969",
+      "ag": 1.0415938,
+      "lama": 1.0472263,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359970",
+      "ag": 0.6712828,
+      "lama": 0.7631071,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359974",
+      "ag": 0.6880374,
+      "lama": 0.7845297999999999,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359976",
+      "ag": 0.22038470000000002,
+      "lama": 0.24730829999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359977",
+      "ag": 0.3095937,
+      "lama": 0.3205353,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359981",
+      "ag": 0.01674188,
+      "lama": 0.10403557999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359984",
+      "ag": 2.4599699999999998,
+      "lama": 2.510516,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359985",
+      "ag": 0.685222,
+      "lama": 0.7876024,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359986",
+      "ag": 1.281398,
+      "lama": 1.27805,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359987",
+      "ag": 0.0021762208,
+      "lama": 0.0006172833,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/359993",
+      "ag": 0.5591212999999999,
+      "lama": 0.5605836,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "multiclass",
+      "id": "openml.org/t/7593",
+      "ag": 0.05311924,
+      "lama": 0.06889368,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146818",
+      "ag": 0.9413995999999999,
+      "lama": 0.9462448,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146820",
+      "ag": 0.9948551,
+      "lama": 0.9942835000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/167120",
+      "ag": 0.5308096,
+      "lama": 0.530778,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168350",
+      "ag": 0.9682898,
+      "lama": 0.9653506999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168757",
+      "ag": 0.7955238,
+      "lama": 0.7965238,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168868",
+      "ag": 0.9929299,
+      "lama": 0.9929089,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168911",
+      "ag": 0.8860129999999999,
+      "lama": 0.8809864,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189354",
+      "ag": 0.7334589,
+      "lama": 0.7303699,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189356",
+      "ag": 0.7856604,
+      "lama": 0.7800512000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189922",
+      "ag": 0.9912425,
+      "lama": 0.9903377000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190137",
+      "ag": 0.9332488,
+      "lama": 0.930176,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190392",
+      "ag": 0.9451926,
+      "lama": 0.9352159999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190410",
+      "ag": 0.8776147999999999,
+      "lama": 0.8663705,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190411",
+      "ag": 0.9205277000000001,
+      "lama": 0.920778,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190412",
+      "ag": 0.861,
+      "lama": 0.8521667,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359955",
+      "ag": 0.7577057,
+      "lama": 0.7511526,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359956",
+      "ag": 0.9422027999999999,
+      "lama": 0.9336952999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359958",
+      "ag": 0.9522059,
+      "lama": 0.9493615999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359962",
+      "ag": 0.8404731,
+      "lama": 0.8295193,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359965",
+      "ag": 0.9997766,
+      "lama": 0.9996978999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359966",
+      "ag": 0.9853405000000001,
+      "lama": 0.9871561,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359967",
+      "ag": 0.8858316,
+      "lama": 0.8836048999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359968",
+      "ag": 0.9224899000000001,
+      "lama": 0.9256088,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359971",
+      "ag": 0.9978581999999999,
+      "lama": 0.9975559,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359972",
+      "ag": 0.9895069,
+      "lama": 0.9880928000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359973",
+      "ag": 0.8267637999999999,
+      "lama": 0.8307339,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359975",
+      "ag": 0.9961945999999999,
+      "lama": 0.9865318999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359979",
+      "ag": 0.9015738000000001,
+      "lama": 0.8777356,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359980",
+      "ag": 0.9965462,
+      "lama": 0.9970592999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359982",
+      "ag": 0.9408438,
+      "lama": 0.940635,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359983",
+      "ag": 0.9316478,
+      "lama": 0.9319317999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359988",
+      "ag": 0.9193830999999999,
+      "lama": 0.9355659,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359989",
+      "ag": 0.9998337777777778,
+      "lama": 0.9998092222222223,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359990",
+      "ag": 0.9886272999999999,
+      "lama": 0.9876001000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359991",
+      "ag": 0.7916977000000001,
+      "lama": 0.7844398,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359992",
+      "ag": 0.7104533,
+      "lama": 0.7280983,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359994",
+      "ag": 0.7109260000000001,
+      "lama": 0.6968206666666666,
+      "folds": 6
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360113",
+      "ag": 0.6437451000000001,
+      "lama": 0.6415953,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360114",
+      "ag": 0.8510443333333334,
+      "lama": 0.8387861111111111,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360975",
+      "ag": 0.9096341111111111,
+      "lama": 0.9117888888888888,
+      "folds": 9
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/3945",
+      "ag": 0.8498127999999999,
+      "lama": 0.8510118999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146818",
+      "ag": 0.9415676,
+      "lama": 0.9462448,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/146820",
+      "ag": 0.9943446,
+      "lama": 0.9942835000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/167120",
+      "ag": 0.5288343,
+      "lama": 0.530778,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168350",
+      "ag": 0.9684417,
+      "lama": 0.9653506999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168757",
+      "ag": 0.7879049,
+      "lama": 0.7965238,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168868",
+      "ag": 0.9924579,
+      "lama": 0.9929089,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/168911",
+      "ag": 0.8854462,
+      "lama": 0.8809864,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189354",
+      "ag": 0.733177,
+      "lama": 0.7303699,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189356",
+      "ag": 0.7854091000000001,
+      "lama": 0.7800512000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/189922",
+      "ag": 0.9915326,
+      "lama": 0.9903377000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190137",
+      "ag": 0.931236,
+      "lama": 0.930176,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190392",
+      "ag": 0.9436589,
+      "lama": 0.9352159999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190410",
+      "ag": 0.8767711,
+      "lama": 0.8663705,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190411",
+      "ag": 0.9201534,
+      "lama": 0.920778,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/190412",
+      "ag": 0.8685,
+      "lama": 0.8521667,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359955",
+      "ag": 0.7594483999999999,
+      "lama": 0.7511526,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359956",
+      "ag": 0.9414714999999999,
+      "lama": 0.9336952999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359958",
+      "ag": 0.949063,
+      "lama": 0.9493615999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359962",
+      "ag": 0.8395457000000001,
+      "lama": 0.8295193,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359965",
+      "ag": 0.999843,
+      "lama": 0.9996978999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359966",
+      "ag": 0.9858428,
+      "lama": 0.9871561,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359967",
+      "ag": 0.8848233999999999,
+      "lama": 0.8836048999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359968",
+      "ag": 0.9238744999999999,
+      "lama": 0.9256088,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359971",
+      "ag": 0.9978873,
+      "lama": 0.9975559,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359972",
+      "ag": 0.9894651,
+      "lama": 0.9880928000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359973",
+      "ag": 0.8263427,
+      "lama": 0.8307339,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359975",
+      "ag": 0.9957616,
+      "lama": 0.9865318999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359979",
+      "ag": 0.9006057000000001,
+      "lama": 0.8777356,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359980",
+      "ag": 0.9965789,
+      "lama": 0.9970592999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359982",
+      "ag": 0.9405416000000001,
+      "lama": 0.940635,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359983",
+      "ag": 0.9315067000000001,
+      "lama": 0.9319317999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359988",
+      "ag": 0.9190449,
+      "lama": 0.9355659,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359989",
+      "ag": 0.9998457000000001,
+      "lama": 0.9998282,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359990",
+      "ag": 0.9883148,
+      "lama": 0.9876001000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359991",
+      "ag": 0.7902695,
+      "lama": 0.7844398,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359992",
+      "ag": 0.7094780999999999,
+      "lama": 0.7280983,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/359994",
+      "ag": 0.7167465,
+      "lama": 0.6960762,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360113",
+      "ag": 0.6436841,
+      "lama": 0.6415953,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360114",
+      "ag": 0.8502079,
+      "lama": 0.8387100999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/360975",
+      "ag": 0.9087832,
+      "lama": 0.9123783,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "binary",
+      "id": "openml.org/t/3945",
+      "ag": 0.8478226,
+      "lama": 0.8510118999999999,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/167210",
+      "ag": 21.13795,
+      "lama": 20.86284,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233211",
+      "ag": 504.53549999999996,
+      "lama": 521.9889000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233212",
+      "ag": 1857.988,
+      "lama": 1872.935,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233213",
+      "ag": 145.1881,
+      "lama": 155.8973,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233214",
+      "ag": 6996140.0,
+      "lama": 7072170.0,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233215",
+      "ag": 8.574754,
+      "lama": 8.311847,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/317614",
+      "ag": 8.314074,
+      "lama": 8.561875,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359929",
+      "ag": 28.551425,
+      "lama": 28.5285375,
+      "folds": 8
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359930",
+      "ag": 0.19397340000000002,
+      "lama": 0.1882894,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359931",
+      "ag": 0.6731275,
+      "lama": 0.683325,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359932",
+      "ag": 11.881657,
+      "lama": 19.558540999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359933",
+      "ag": 0.09455067,
+      "lama": 0.10202046000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359934",
+      "ag": 0.8390485999999999,
+      "lama": 0.786057,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359935",
+      "ag": 0.5700424,
+      "lama": 0.5849477000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359936",
+      "ag": 0.001781015,
+      "lama": 0.001983406,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359937",
+      "ag": 3455.275,
+      "lama": 3432.7339999999995,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359938",
+      "ag": 86453.11130000002,
+      "lama": 3.850532,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359939",
+      "ag": 0.02812344,
+      "lama": 0.028182649999999997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359940",
+      "ag": 0.027681119999999997,
+      "lama": 0.02784859,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359941",
+      "ag": 4068633.856,
+      "lama": 10970.081,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359942",
+      "ag": 0.13513899999999998,
+      "lama": 0.1383613,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359943",
+      "ag": 1.686137,
+      "lama": 1.654912,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359944",
+      "ag": 2.061586,
+      "lama": 2.104083,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359945",
+      "ag": 0.1306985,
+      "lama": 0.1295367,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359946",
+      "ag": 2.6115839999999997,
+      "lama": 3.88307,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359948",
+      "ag": 879.9334999999999,
+      "lama": 1194.269,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359949",
+      "ag": 106155.05,
+      "lama": 110888.46,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359950",
+      "ag": 2.866986,
+      "lama": 2.862931,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359951",
+      "ag": 24587.32,
+      "lama": 25250.239999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359952",
+      "ag": 28011.97,
+      "lama": 29373.82,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360932",
+      "ag": 0.7130232999999999,
+      "lama": 0.7242892,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360933",
+      "ag": 0.6894392,
+      "lama": 0.6930606,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_benchmark",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360945",
+      "ag": 20768.760000000002,
+      "lama": 22082.41,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/167210",
+      "ag": 21.317529999999998,
+      "lama": 20.86284,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233211",
+      "ag": 526.9927,
+      "lama": 521.9889000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233212",
+      "ag": 1871.1150000000002,
+      "lama": 1872.935,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233213",
+      "ag": 233.29570000000004,
+      "lama": 155.8973,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233214",
+      "ag": 7048552.0,
+      "lama": 7072170.0,
+      "folds": 5
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/233215",
+      "ag": 8.846511,
+      "lama": 8.311847,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/317614",
+      "ag": 8.394399,
+      "lama": 8.561875,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359929",
+      "ag": 28.56644,
+      "lama": 28.53719,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359930",
+      "ag": 0.22153359999999997,
+      "lama": 0.1882894,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359931",
+      "ag": 0.6813084,
+      "lama": 0.683325,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359932",
+      "ag": 12.529748999999999,
+      "lama": 19.558540999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359933",
+      "ag": 0.10074403999999999,
+      "lama": 0.10202046000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359934",
+      "ag": 0.8454862000000001,
+      "lama": 0.786057,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359935",
+      "ag": 0.5740584,
+      "lama": 0.5849477000000001,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359936",
+      "ag": 0.001921908,
+      "lama": 0.001983406,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359937",
+      "ag": 3484.7760000000003,
+      "lama": 3432.7339999999995,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359938",
+      "ag": 74251.905,
+      "lama": 3.850532,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359939",
+      "ag": 0.02836548,
+      "lama": 0.028182649999999997,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359940",
+      "ag": 0.027976869999999997,
+      "lama": 0.02784859,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359941",
+      "ag": 12615.854000000001,
+      "lama": 10970.081,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359942",
+      "ag": 0.1352553,
+      "lama": 0.1383613,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359943",
+      "ag": 3.00978,
+      "lama": 1.654912,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359944",
+      "ag": 2.106228,
+      "lama": 2.104083,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359945",
+      "ag": 0.1341481,
+      "lama": 0.1295367,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359946",
+      "ag": 2.8027360000000003,
+      "lama": 3.88307,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359948",
+      "ag": 883.0694,
+      "lama": 1194.269,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359949",
+      "ag": 107945.47,
+      "lama": 110888.46,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359950",
+      "ag": 2.718047,
+      "lama": 2.862931,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359951",
+      "ag": 25606.760000000002,
+      "lama": 25250.239999999998,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/359952",
+      "ag": 28469.85,
+      "lama": 29373.82,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360932",
+      "ag": 0.7234038,
+      "lama": 0.7242892,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360933",
+      "ag": 0.6916471,
+      "lama": 0.6930606,
+      "folds": 10
+    },
+    {
+      "framework": "AutoGluon_hq",
+      "constraint": "4h8c_gp3",
+      "type": "regression",
+      "id": "openml.org/t/360945",
+      "ag": 21225.36,
+      "lama": 22082.41,
+      "folds": 10
+    }
+  ],
+  "source_sha256": "b9afe0e677b72f54de92a1ebab5ffca2c9c04e525b8efb073d5405e85ada0eef",
+  "source_commit": "43a87ff4c44f847f5c785ca1c8714c8e9ddfb7f0"
+}
