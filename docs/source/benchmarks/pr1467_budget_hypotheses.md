@@ -1,6 +1,6 @@
 # PR1467 follow-up: measured CV budget and prediction headroom
 
-Current status (2026-11-28): AutoGluon/LightAutoML code study and two experimental transfers complete. H34 search contract/explored-TRAIN quality PASS; H35 learned-round refit correctness/resource PASS, quality not tested. H7-H33 retained, including H21 FAILED. No independent-quality/default/fullpair admission, active worker or scheduler. Earlier status entries below are historical.
+Current status (2026-11-30): H7-H37 closed, including H21/H36 failed with audited explanations. H38 skew-normalized linear TRAIN protocol prospective, not yet launched. No default/fullpair admission; scheduler remains deleted. Historical entries below retained.
 
 Experimental branch: `codex/pr1467-multiclass-quality`. Original PR and all
 previous deployed code/results remain unchanged. No quality gain is claimed.
@@ -2628,3 +2628,26 @@ Continuedsource-study/publicAMLB findings andlimitations in
  automl_source_study_20261129.md. Publicmetrics neverused for adaptivetrainchoices.
 Noactiveworkers/scheduler/subagents/otherhosts; oldstages/useruntrackedpreserved;
 VPNoff/shared/default/localmodel/PR1467unchanged.
+## H38 prospective: AutoGluon skew-normalized linear representation
+
+User renewed iterative source-derived efficiency work on problematic AMLB tasks.
+Read AutoGluon LinearModel: fit-only |skew|>.99 -> normal QuantileTransformer;
+ordinary numericfeatures remainStandardScaler. Fixed numeric-role adaptation,
+no importedAutoGluonruntime/no featureexpansion. DistinctfromH37constantcleanup.
+Detailedprospectiveprotocol/sourceSHA/citations:automl_source_study_20261130.md.
+
+Newskew-quantile-20261130/Ruthenium, retainedfabertouterTRAINfold6 only.
+All18H37manifesthashesverifiedbeforecopy. Sixfreshsequentialdirectsklearncells:
+standard0/1/2thenquantile0/1/2; same3foldsplit42/4942fit2471validation.
+Median/statistics/quantilesfitONLYtrainrows, targetsneverusedbytransform.
+SameLogisticRegressionC1/lbfgs/maxiter1000/tol1e-4/n_jobs8/modelseed104735;
+quantile_seed104769/threshold.99fixedfromsource; no thresholdsweep/newceilings.
+Gateallvalid/converged/active,meanloss<=.99control/everyfold<=1.02control;
+efficiencygate additionallysumcandidatecelltime<=1.25control. No nativeCatBoost
+superiority/independentgeneralization/fullAMLbclaim. Noouterlabels/newtaskselection.
+Measuredcell45/wholeprocess60+5/stage390/external420+5seconds,noretries/extensions.
+Local2pass1.66s/host2pass28.35s distinctsynthetic120rowactualfit+readonlyaudit/
+corruptionrejection. MainrealTRAINnotrunyet. ProspectivecommitpushTHENfreezehashes
+THENlaunchonce. AfterterminalmanifestFIRST/separatereadonlyaudit/JSONcomparison/
+processabsence. Negativeclosesfixedproposal;positiveNOTautomaticfullpair/default.
+NoSTARTEDpatches/shared/localmodelchanges/subagents/otherhosts/scheduler/VPNchange.
