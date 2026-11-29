@@ -1437,3 +1437,29 @@ Local2pass/host2pass6.20s distinctsynthetic4roundpair+corruptionrejection; artif
 retained. MainrealTRAINpair not yet run. Detailedprotocol/sourcecitations in
  automl_source_study_20261129.md. Commitpush/hashBEFORElaunch; afterterminalverify
 manifestTHENseparatereadonlyaudit/processabsence. No default/fullpairadmission.
+## H37 COMPLETE/audited; constant-pruning transfer closed
+
+Prospectiveea394907 pushedbeforelaunch; STARTED2026-11-29T11:57:14Z,
+COMPLETE11:57:29Z. ALL18manifesthashesFIRST then independentframeworkreadonly
+auditEXACTexcludingstage_seconds; processabsence/exit0/notimeout verified.
+Manifestdf70e579a1b53f921166c8143919f322a8121885bee2865079a0ad586a22d801;
+audit2f1434dda69405256dab8589143920cfe5efb7fdc43e770b8f3031d657a267af.
+Localexacth37-constant-pruning-audit.json. Fit-onlyconstants V157,V179,V185,V242,
+V324,V398:800->794features(.75%),4942fit/2471validationrows,7classes.
+Two actualDIRECTLGBM100round/700treefits:2.146832/2.060101s; stage14.658496/
+process17.002107s withinbudgets. Bothlogloss.9201189122864996/maxprobdelta0.0.
+Correctness+preservationPASS; NOqualitygain/generalization/speed/APIintegration.
+
+Next mechanism explanation IMPLEMENTED/TESTED read-only: canonicalize savedtree
+splitindices tofeaturenames, compare every700trees andusedfeatures. Unit test
+acceptsrenumbering/rejectsthresholdchange. All700semantic trees EXACT,661used
+features same,noneof6removedfeatures used. New siblingreadonlyauditSHA
+cdcd4a2a7aa37929561256bab60b908b0e1f593884a9172273a1873ae04e0dd2;
+h37-semantic-audit.json localcopy;0newfits/predictions;frozenstageunchanged.
+Learneralreadyignoredconstants, so observedbenefitlimitedto .75%inputreduction.
+Close this boundedtransferbranch: no justified additionaltraining from these
+results; no nearconstantthreshold/fold/ceiling expansion/fullpair/defaultadmission.
+Continuedsource-study/publicAMLB findings andlimitations in
+ automl_source_study_20261129.md. Publicmetrics neverused for adaptivetrainchoices.
+Noactiveworkers/scheduler/subagents/otherhosts; oldstages/useruntrackedpreserved;
+VPNoff/shared/default/localmodel/PR1467unchanged.

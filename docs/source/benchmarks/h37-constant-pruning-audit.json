@@ -1,0 +1,29 @@
+{
+  "correctness_audit_passed": true,
+  "probability_preservation_passed": true,
+  "dropped": [
+    "V157",
+    "V179",
+    "V185",
+    "V242",
+    "V324",
+    "V398"
+  ],
+  "input_columns": 800,
+  "retained_columns": 794,
+  "train_rows": 4942,
+  "validation_rows": 2471,
+  "losses": {
+    "baseline": 0.9201189122864996,
+    "pruned": 0.9201189122864996
+  },
+  "max_probability_delta": 0.0,
+  "fit_seconds": {
+    "baseline": 2.1468323916196823,
+    "pruned": 2.0601008804515004
+  },
+  "model_fits": 2,
+  "scope": "first split42 TRAIN partition, direct fixed LightGBM, no HPO/API/fullpair/outer/generalization/speed claim",
+  "verified_files": 18,
+  "stage_seconds": 14.658495954237878
+}

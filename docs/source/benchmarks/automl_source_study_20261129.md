@@ -177,3 +177,48 @@ inputs/code/protocol first. After terminal verify manifest first, then separate
 read-only framework Python audit/JSON comparison and process absence.
 This narrow source-transfer test cannot justify a new fullpair/default change.
 
+## H37 COMPLETE and audited: smaller input, identical learned model
+
+Prospective `ea394907` pushed before launch. STARTED2026-11-29T11:57:14Z,
+COMPLETE11:57:29Z. Frozen18-file manifest
+`df70e579a1b53f921166c8143919f322a8121885bee2865079a0ad586a22d801`;
+driver `688d8fa35fb16f628cb430748cc32546c1b5a62233ef3016741f4b1e6a168614`;
+protocol `68b95be060c855032e7bea8e06ba7fe0ad85e1ee471aa9ea77559d8198ef5585`.
+All18hashes FIRST verified, then separate framework-Python audit exactly matched
+saved JSON excludingstage_seconds; actualprocesses absent; exit0/no timeout.
+Audit `2f1434dda69405256dab8589143920cfe5efb7fdc43e770b8f3031d657a267af`,
+exact local copy `h37-constant-pruning-audit.json`.
+
+Fit-local constants: V157,V179,V185,V242,V324,V398. Input800->794columns (.75%
+reduction),4942fitrows/2471validationrows,7classes,100rounds/700trees each.
+Both validation logloss0.9201189122864996, maximum probability difference0.0.
+Two actual model fits2.146832/2.060101s; stage14.658496/process17.002107s.
+Correctness and probability-preservation gates PASS. These times are observations,
+not evidence of reliable speedup; no quality gain or independent generalization.
+
+Distinct follow-up explanation tested WITHOUT new training: compare serialized
+trees after mapping split feature indices back to feature names. Added/tested
+`audit_pruned_tree_semantics.py`; its unit test accepts column renumbering but
+rejects threshold changes. New sibling read-only audit verifies all18manifest
+hashes, loads both saved Boosters, compares every tree node/threshold/leaf value/
+weight and records feature usage. All700semantic trees EXACT, same661used features;
+none of the six removed features appears in a split. Semantic tree SHA
+`8702c597eb3011511ec0aba6f378cfa1d3c25937650b785f6c721bbddfc14b16`.
+AuditSHA `cdcd4a2a7aa37929561256bab60b908b0e1f593884a9172273a1873ae04e0dd2`,
+local `h37-semantic-audit.json`; zero newfits/predictions. H37 frozen stage unchanged.
+
+Interpretation: the learner already ignored these constants. Early pruning can
+reduce input width, but this evidence supplies no larger predictive mechanism.
+Do not extend to near-constant columns, new folds, targets or boosting ceilings
+to manufacture a gain. Close this bounded duplicate/constant transfer branch;
+no further training is justified by these results alone. Other source ideas
+require a new prospective justification, not automatic fullpair/default admission.
+Public AMLB chart presents historical aggregate ratios with cohort limits; it
+does not compare our TRAIN experiments against public outer scores.
+All3campaign reports updated; only experimentaldiagnostics/docs committed.
+No active workers/scheduler/subagents/otherhosts; VPNremains disabled.
+
+
+Public AMLB visualization amlb-multiclass-20261129.html verified with html_preview
+at736/360px in light/dark themes: allmarks/labels visible, no consoleerrors;
+thenhtml_render. Historicalmulticlass aggregate only, no reuse of oldcharts.

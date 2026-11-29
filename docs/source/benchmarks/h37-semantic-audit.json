@@ -1,0 +1,21 @@
+{
+  "verified_files": 18,
+  "baseline_model_sha": "2d2c9f7de22d2a047fe21b30650cc94d552f12e4292261f72d01a6d0a42ae8b5",
+  "pruned_model_sha": "b26ff0a78fb4041feb88a40f20587479b40019e4e3751dcf60ac20c809b291fc",
+  "dropped": [
+    "V157",
+    "V179",
+    "V185",
+    "V242",
+    "V324",
+    "V398"
+  ],
+  "trees": 700,
+  "same_semantic_trees": true,
+  "same_used_features": true,
+  "used_feature_count": 661,
+  "removed_features_used": [],
+  "semantic_tree_sha": "8702c597eb3011511ec0aba6f378cfa1d3c25937650b785f6c721bbddfc14b16",
+  "new_model_fits": 0,
+  "new_predictions": 0
+}

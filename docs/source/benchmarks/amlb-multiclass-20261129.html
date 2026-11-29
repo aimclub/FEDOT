@@ -1,0 +1,61 @@
+<div id="amlb-multiclass-20261129">
+  <style>
+    #amlb-multiclass-20261129 { --viz-series-1:var(--chart-1); --viz-series-2:var(--chart-2); }
+    #amlb-multiclass-20261129 .metric { width:100%; }
+    #amlb-multiclass-20261129 svg { display:block; width:100%; height:245px; overflow:visible; }
+    #amlb-multiclass-20261129 svg text { fill:var(--foreground); font-size:12px; }
+    #amlb-multiclass-20261129 .domain, #amlb-multiclass-20261129 .tick line { stroke:var(--border); }
+  </style>
+  <h3>AMLB 2023Q2 · multiclass</h3>
+  <div class="text-muted">AutoGluon 0.8.0 / LightAutoML 0.3.7.3 · медианы по задачам</div>
+  <div class="text-muted">Общие успешные folds; повторные запуски исключены</div>
+  <div class="metric" data-metric="loss"></div>
+  <div class="metric" data-metric="predict"></div>
+  <div class="text-muted">best = best_quality · high = high_quality · n = общие задачи</div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+  (() => {
+    const root=document.getElementById('amlb-multiclass-20261129');
+    const data=[
+      {name:'1h best · n28',loss:0.8890733015385167,predict:3.406929133858268,folds:269},
+      {name:'1h high · n28',loss:0.9361665200414258,predict:0.3892671048152706,folds:270},
+      {name:'4h best · n27',loss:0.882851485372711,predict:1.8932038834951455,folds:260},
+      {name:'4h high · n28',loss:0.9491494927446983,predict:0.18805706665994842,folds:270}
+    ];
+    function draw(){
+      root.querySelectorAll('.metric').forEach(container=>{
+        const metric=container.dataset.metric, width=container.clientWidth, height=245;
+        const left=112,right=14,top=36,bottom=height-52;
+        const svg=d3.select(container).selectAll('svg').data([null]).join('svg')
+          .attr('viewBox',`0 0 ${width} ${height}`).attr('role','img');
+        svg.selectAll('*').remove();
+        const title=metric==='loss'?'Logloss · меньше лучше':'Время predict · меньше лучше';
+        svg.append('title').text(title+'; LightAutoML = 1; только общие успешные folds, дубликаты исключены');
+        svg.append('text').attr('x',0).attr('y',20).text(title);
+        const extent=d3.extent([0,1,...data.map(d=>d[metric])]);
+        const x=d3.scaleLinear().domain([extent[0],extent[1]*1.15]).range([left+8,width-right-8]);
+        const y=d3.scalePoint().domain(data.map(d=>d.name)).range([top+20,bottom-20]);
+        svg.append('rect').attr('data-chart-frame','').attr('x',left).attr('y',top)
+          .attr('width',width-left-right).attr('height',bottom-top).attr('fill','none').attr('stroke','var(--border)');
+        svg.append('line').attr('x1',x(1)).attr('x2',x(1)).attr('y1',top).attr('y2',bottom).attr('stroke','var(--border)');
+        svg.append('g').attr('transform',`translate(0,${bottom})`).call(d3.axisBottom(x).ticks(width<450?3:6).tickSizeOuter(0));
+        svg.append('text').attr('class','axis-title').attr('data-axis','x').attr('text-anchor','middle')
+          .attr('x',(left+width-right)/2).attr('y',height-8).text('Отношение, LightAutoML = 1');
+        svg.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',0).attr('y',top+3).text('Бюджет / preset');
+        data.forEach(d=>{
+          svg.append('text').attr('x',left-7).attr('y',y(d.name)+4).attr('text-anchor','end').text(d.name);
+          svg.append('circle').attr('cx',x(d[metric])).attr('cy',y(d.name)).attr('r',5)
+            .attr('fill',metric==='loss'?'var(--viz-series-1)':'var(--viz-series-2)');
+          const atRight=x(d[metric])>width-right-52;
+          svg.append('text').attr('x',x(d[metric])+(atRight?-9:9)).attr('y',y(d.name)+4)
+            .attr('text-anchor',atRight?'end':'start').text(d[metric].toFixed(3));
+          svg.append('circle').attr('cx',x(d[metric])).attr('cy',y(d.name)).attr('r',17)
+            .attr('fill','transparent').attr('data-chart-hit','')
+            .attr('data-tooltip',`${d.name}: ${d[metric].toFixed(4)}; общих folds ${d.folds}`);
+        });
+      });
+    }
+    new ResizeObserver(draw).observe(root); draw();
+  })();
+  </script>
+</div>
