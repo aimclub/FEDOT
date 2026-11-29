@@ -1,0 +1,59 @@
+{
+  "contract_passed": true,
+  "quality_guard_passed": true,
+  "efficiency_gate_passed": false,
+  "baseline_median_work_seconds": 1.8373944382183254,
+  "candidate_median_work_seconds": 1.689236830919981,
+  "work_ratio": 0.9193653772882816,
+  "charged_selector_seconds": 2.099835998378694,
+  "five_fit_control_seconds": 9.186972191091627,
+  "five_fit_candidate_seconds": 10.546020152978599,
+  "break_even_downstream_fits": 15,
+  "input_columns": 800,
+  "retained_columns": 661,
+  "dropped_columns": 139,
+  "max_probability_delta": 0.0,
+  "cells": {
+    "a0": {
+      "loss": 0.9201189122864996,
+      "work_seconds": 1.935728038661182,
+      "fit_seconds": 1.8486145455390215,
+      "prep_seconds": 0.04664116911590099,
+      "predict_seconds": 0.04047232400625944,
+      "process_seconds": 4.627943798899651,
+      "selection_seconds": 0.16410795971751213
+    },
+    "b0": {
+      "loss": 0.9201189122864996,
+      "work_seconds": 1.712834607809782,
+      "fit_seconds": 1.6405907915905118,
+      "prep_seconds": 0.042916957288980484,
+      "predict_seconds": 0.029326858930289745,
+      "process_seconds": 4.3275084756314754,
+      "selection_seconds": 0.09237976651638746
+    },
+    "b1": {
+      "loss": 0.9201189122864996,
+      "work_seconds": 1.66563905403018,
+      "fit_seconds": 1.5934140421450138,
+      "prep_seconds": 0.043232341296970844,
+      "predict_seconds": 0.028992670588195324,
+      "process_seconds": 4.176720202900469,
+      "selection_seconds": 0.127496637403965
+    },
+    "a1": {
+      "loss": 0.9201189122864996,
+      "work_seconds": 1.7390608377754688,
+      "fit_seconds": 1.652250673621893,
+      "prep_seconds": 0.048552063293755054,
+      "predict_seconds": 0.03825810085982084,
+      "process_seconds": 4.324995895847678,
+      "selection_seconds": 0.12288017850369215
+    }
+  },
+  "verified_files": 24,
+  "model_fits": 4,
+  "new_selector_fits": 0,
+  "scope": "explored fabert TRAIN split42, model-based zero-gain filter; ABBA timings and five-fit projection, not full AMLB or statistical speed proof",
+  "stage_seconds": 32.91533682402223
+}

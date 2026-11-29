@@ -187,3 +187,59 @@ strictpositivegain/schema validation, selector excludesconstants, validation
 label changes cannot change fittedmodel probabilities. Preflight retained.
 MainrealTRAINABBA not run before this prospective admission. Positive gate would
 still require a separate actualFEDOT/AMLBintegration protocol; no automaticfullpair.
+
+## H39 COMPLETE/audited: input shrinks, paid short-workload gate fails
+
+Prospective70a456db pushed before launch. STARTED2026-11-29T22:18:58Z,
+COMPLETE22:19:31Z (Nov30 Moscow); stage32.915337s/process37.413341s, exit0,
+no timeout. All24manifest hashes FIRST verified, then separate framework-Python
+read-only audit EXACT excludingstage_seconds; actualprocesses absent.
+Manifest `92c699661f6450602a338954d11f43803bb1c51de69356e77bf8b5eacac441bb`;
+driver `b8566a61c20b9db8d6eb85935ed531a1ad3202bbc5bb695b9cfea095c120c594`;
+protocol `95345c01e94f77f96bf27cd15d16ca236ef142c50c36e0181adf624c122dfa3f`;
+audit `8a5feafba97ca544c64bb512d3aa4190912e54dfc7261d36b94ca30048721d93`.
+Exact localcopy h39-importance-pruning-audit.json; mainstage/sources unchanged.
+
+Allfour100round/700treefits valid;800->661features,139dropped (17.375%).
+All validation probabilities EXACT across A/B/repeats/retainedH37baseline,
+loss0.9201189122864996 on2471TRAINvalidation rows. Quality guard PASS.
+ABBA measured work seconds1.935728/1.712835/1.665639/1.739061;
+baseline median1.837394, candidate1.689237, ratio0.919365 (8.0635% reduction).
+This misses the predeclared10% work-reduction gate. Charged selector2.099836s;
+five-fit projection baseline9.186972s versus candidate10.546020s (+14.7932%).
+Break-even15 downstream fits is arithmetic only; no such fits were launched.
+Thus efficiency gate FAIL despite smaller feature matrix and preserved quality.
+No statistical speed claim, free selector assumption, new cutoff/longer workload
+or full-AMLB/default admission. These are direct TRAIN model probes, not full
+AMLB end-to-end results or independent-generalization validation.
+
+## Follow-up implemented: explicit paid-selector admission guard
+
+Distinct operational lesson: reduced per-fit cost does not imply reduced total
+budget when a selector needs training. Added pure experimental helper
+paid_selection_admission.py: explicit fixed downstream count, finite positive
+modelcosts/nonnegative selector+remainingcost, require>=10% measured work reduction,
+selector amortization inside that count, and total within remaining budget.
+Reject unknown/NaN/invalid costs. It does not change runtime/defaults, dynamically
+grow the workload, inspect labels or guarantee future runtime.
+Seven local unit contracts PASS .02s, covering fast fits with unamortized selector,
+insufficient remaining budget, exact affordability boundary, malformed costs.
+Applied to hash-bound H39 audit without new fits/predictions: DECLINE.
+h39-paid-selection-decision.json records the posthoc arithmetic and input SHA.
+Its remaining_seconds is an explicitly equal-baseline comparison allowance
+(9.186972s), NOT an observed remaining API clock. This is a decision check, not
+another prospective dataset-quality experiment or an H40 main stage.
+
+Both source ideas were implemented and empirically screened before any expensive
+full benchmark. The measured gates do not justify a new full AMLB pair or more
+training on these proposals; they remain closed. Future distinct mechanisms need
+fresh source/execution evidence and their own prospective protocol, rather than
+modifying thresholds or adding trials until a favourable outcome appears.
+Ten main model fits total (sixH38/fourH39), plus separately recorded tiny preflights.
+All3campaign reports updated. No shared/deployed/default/localmodel/PR1467 changes,
+no subagents/otherhost workloads, no scheduler recreation, VPNstilldisabled.
+
+New h38-h39-efficiency-20261130.html previewed at736/360px in light/dark themes,
+all labels/marks visible and no console errors, then html_render. H38 threefold
+TRAIN quality/time and H39 one-split five-fit cost projection labelled separately;
+no old charts repeated and no TRAIN/public-outer comparison.

@@ -1,0 +1,48 @@
+<div id="h38-h39-efficiency">
+  <style>
+    #h38-h39-efficiency { --viz-series-1:var(--chart-1); --viz-series-2:var(--chart-2); }
+    #h38-h39-efficiency svg { display:block; width:100%; height:165px; }
+    #h38-h39-efficiency svg text { fill:var(--foreground); font-size:12px; }
+    #h38-h39-efficiency .domain, #h38-h39-efficiency .tick line { stroke:var(--border); }
+  </style>
+  <h3>fabert · TRAIN: качество и стоимость</h3>
+  <div class="text-muted">Внутренние проверки, не outer-оценки AMLB. Меньше — лучше.</div>
+  <section><h4>H38 · logloss, среднее трёх фолдов</h4><div data-panel="loss"></div></section>
+  <section><h4>H38 · суммарное время трёх ячеек</h4><div data-panel="time"></div></section>
+  <div class="text-muted">Квантили: лимит 1000 итераций достигнут во всех фолдах.</div>
+  <section><h4>H39 · проекция пяти обучений с ценой отбора</h4><div data-panel="paid"></div></section>
+  <div class="text-muted">H39: 800 → 661 признак. Предсказания совпали; внутренний logloss 0,920119.</div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+  (()=>{
+    const root=document.getElementById('h38-h39-efficiency');
+    const panels={
+      loss:{unit:'Logloss',values:[['Standard',2.749741693440169],['Квантили',2.327658231837671]]},
+      time:{unit:'Время, с',values:[['Standard',17.258687999099493],['Квантили',33.457129245623946]]},
+      paid:{unit:'Стоимость, с',values:[['800 признаков',9.186972191091627],['661 + отбор',10.546020152978599]]}
+    };
+    function draw(){
+      root.querySelectorAll('[data-panel]').forEach(el=>{
+        const p=panels[el.dataset.panel],w=el.clientWidth,h=165,L=104,R=48,T=24,B=117;
+        const svg=d3.select(el).selectAll('svg').data([null]).join('svg').attr('viewBox',`0 0 ${w} ${h}`).attr('role','img');
+        svg.selectAll('*').remove();svg.append('title').text(p.unit+': '+p.values.map(v=>v[0]+' '+v[1].toFixed(3)).join('; '));
+        const domain=d3.extent([0,...p.values.map(v=>v[1])]);
+        const x=d3.scaleLinear().domain([domain[0],domain[1]*1.08]).range([L+5,w-R]);
+        svg.append('rect').attr('data-chart-frame','').attr('x',L).attr('y',T).attr('width',w-L-R+4).attr('height',B-T).attr('fill','none').attr('stroke','var(--border)');
+        svg.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',0).attr('y',15).text('Вариант');
+        svg.append('g').attr('transform',`translate(0,${B})`).call(d3.axisBottom(x).ticks(w<450?3:6).tickSizeOuter(0));
+        svg.append('text').attr('class','axis-title').attr('data-axis','x').attr('x',(L+w-R)/2).attr('y',h-6).attr('text-anchor','middle').text(p.unit);
+        p.values.forEach((v,i)=>{
+          const y=T+25+i*42;
+          svg.append('text').attr('x',L-8).attr('y',y+4).attr('text-anchor','end').text(v[0]);
+          svg.append('rect').attr('x',x(0)).attr('y',y-6).attr('width',x(v[1])-x(0)).attr('height',12).attr('fill',`var(--viz-series-${i+1})`);
+          svg.append('text').attr('x',x(v[1])+6).attr('y',y+4).text(v[1].toFixed(el.dataset.panel==='loss'?3:2));
+          svg.append('rect').attr('x',L).attr('y',y-18).attr('width',w-L).attr('height',36).attr('fill','transparent').attr('data-chart-hit','')
+            .attr('data-tooltip',`${v[0]}: ${v[1].toFixed(6)} · ${p.unit}`);
+        });
+      });
+    }
+    new ResizeObserver(draw).observe(root);draw();
+  })();
+  </script>
+</div>

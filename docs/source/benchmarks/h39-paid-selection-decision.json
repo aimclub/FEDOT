@@ -1,0 +1,16 @@
+{
+  "admitted": false,
+  "reasons": [
+    "less_than_10_percent_measured_work_reduction",
+    "selector_not_amortized_within_fixed_workload",
+    "remaining_budget_insufficient"
+  ],
+  "control_seconds": 9.186972191091627,
+  "proposed_seconds": 10.546020152978599,
+  "downstream_fits": 5,
+  "remaining_seconds": 9.186972191091627,
+  "scope": "cost screen only; needs valid quality/lineage gates and hard process limits",
+  "input_audit_sha256": "8a5feafba97ca544c64bb512d3aa4190912e54dfc7261d36b94ca30048721d93",
+  "new_model_fits": 0,
+  "posthoc_cost_audit": true
+}
