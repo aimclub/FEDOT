@@ -2578,3 +2578,27 @@ Scan60/stage120/external150+5 seconds/8threads/oneworker/no retries. Prospective
 commitpush then freeze hashes then run once; verify manifest before separate
 read-only audit, compare saved result and check processes. Scheduler remains
 absent; no subagents/otherhosts/VPN change; all old stages/user-untracked preserved.
+## H36 audited schema failure; distinct H37 prospective learner contract
+
+H36 prospective64562832; all12manifest hashes verified after FAILED. Original
+schema gate incorrectly equated85post-FEDOT inferred categorical features with
+pandas category dtype: actual rawTRAIN784float64/16uint8,zero categorydtype.
+No STARTEDpatch/rerun. Scancompleted1.167081s/process3.630475s/0model fits.
+New sibling read-only audit independently verified saved numeric mapping, all
+columnsignatures/inputhash/process bounds. Audit9008d4236fb2597201ea6c5f4f66a96f2f0287c8684f69fa9903bbb8a333200e;
+localh36-schema-audit.json. OriginalstageFAILED, numericresultverified only.
+V179/V242/V324/V398 duplicateV157; allfiveconstant. No nonconstant numericdups.
+Categoricalpartitions onfabert NOTtested; old stage/sources unchanged.
+
+H37 follows LightAutoML constantfilter plus this evidence: NEWstrictfit-local
+constantpruning, then actualDIRECTLGBM pairedfirstTRAINsplit42 (4942/2471).
+Two fixed100tree/8thread/modelseed104735 fits; existingmulticlassmin_child_weight1,
+otherwiseLGBMdefaults. Sameparams/rows; candidate drops only constants learned
+fromfitpartition, missing+value retained. No .999 rule/HPO/outer labels/corepatch.
+Separatemaxprobdelta<=1e-12preservationgate; reportrecomputedTRAINlogloss without
+qualityselection/generalization/speed/API/fullpairclaims. Perfit21.6/stage90/
+external120+5seconds,oneworker,sequential,noretries/newthresholds/folds.
+Local2pass/host2pass6.20s distinctsynthetic4roundpair+corruptionrejection; artifacts
+retained. MainrealTRAINpair not yet run. Detailedprotocol/sourcecitations in
+ automl_source_study_20261129.md. Commitpush/hashBEFORElaunch; afterterminalverify
+manifestTHENseparatereadonlyaudit/processabsence. No default/fullpairadmission.

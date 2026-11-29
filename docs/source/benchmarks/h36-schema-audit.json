@@ -1,0 +1,37 @@
+{
+  "original_stage_passed": false,
+  "numeric_result_verified": true,
+  "categorical_main_tested": false,
+  "failure": "Audit assumed 85 pandas categories; 85 refers to post-FEDOT inferred roles, not retained raw frame",
+  "verified_files": 12,
+  "result_sha256": "dddd59f631a8027d8ef8233729abe5802e1d5a40c2254a198f8336ba06ec6965",
+  "input_sha256": "ad782296d101ef98b07affe6c4ddba1b5f370254341456df29bd06b72863e9b0",
+  "dropped": {
+    "V179": "V157",
+    "V242": "V157",
+    "V324": "V157",
+    "V398": "V157"
+  },
+  "groups": [
+    {
+      "columns": [
+        "V157",
+        "V179",
+        "V242",
+        "V324",
+        "V398"
+      ],
+      "unique_with_missing": 1,
+      "dtype": "uint8"
+    }
+  ],
+  "scan_seconds": 1.1670805281028152,
+  "process": {
+    "pid": 1427646,
+    "exit_code": 1,
+    "timed_out": false,
+    "seconds": 3.630474711768329
+  },
+  "model_fits": 0,
+  "quality_tested": false
+}

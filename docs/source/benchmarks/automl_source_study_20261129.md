@@ -113,3 +113,67 @@ test sources unchanged. Tests cover >2**53 integer distinctions, signed zero,
 missing masks, category bijections/unseen labels, last-row discrepancies beyond
 sample sizes, schema mismatch and fixed predict mapping. No main data scanned yet.
 
+## H36 FAILED at schema audit; numeric finding independently verified
+
+Prospective64562832 pushed before main launch. Frozen12-file manifest SHA
+`bbb9f46d1541ae7b83d7a64fb789d027e0fa5af97f9b053aefdd558eb5af2f91`;
+driver `83d58964e6bb47212c81b15ef1c59c8b962b206cd7d4549796bc22c7e6df9417`;
+protocol `7450bb4143b4bf2c51cd5dd4247a98c3059d39ce4220665c197185b896c8ac83`.
+The prospective schema assertion was wrong:85 categorical columns describes
+FEDOT's later inferred representation, while this retained raw pandas frame has
+784float64/16uint8 columns and zero pandas categories. The filter scan completed,
+but the original stage correctly remains FAILED at its85-category assertion.
+No rerun or patch to STARTED source. Scan1.167081s/process3.630475s/zero model fits.
+
+FIRST all12manifest hashes checked, then a new read-only sibling audit checked
+all800 column signatures independently against saved mapping, bound raw schema,
+input/result hashes, process bounds and exact failure line. Processes absent.
+New `h36-schema-audit-20261129/independent-audit.json` SHA
+`9008d4236fb2597201ea6c5f4f66a96f2f0287c8684f69fa9903bbb8a333200e`;
+exact local copy `h36-schema-audit.json`. This verifies the numeric result,
+not the original overall gate nor categorical applicability on fabert.
+Four exact duplicates V179/V242/V324/V398 all point toV157; these five uint8
+columns each have one unique value. No nonconstant numerical duplicates found.
+Thus duplicate reduction is only4/800=.5%, and the identified mechanism is
+constant-feature removal rather than useful categorical partition compression.
+
+## H37 prospective: fit-local constant pruning and real learner preservation
+
+Distinct next hypothesis derived from H36 plus LightAutoML reader filtering:
+strict constants can be removed at the fit boundary without changing this fixed
+learner's validation probabilities. Unlike H36, removes the representative too,
+learns the schema only from the4942-row fit partition and runs real model fits.
+Do not use LightAutoML's .999 near-constant threshold; retain any observed variation,
+including a value mixed with missing. All-missing columns are constant. Reject
+removing every feature. No target argument to the filter. Pure new diagnostic;
+no runtime/core/model changes or category-role conversion.
+
+Stage `constant-pruning-20261129`, two sequential direct LGBMClassifier fits on
+the FIRST StratifiedKFold(3,shuffle=True,random_state42) split of retained7413TRAIN.
+No new outer/fold/task loading, hyperparameter search or historical fitness.
+Baseline800features versus candidate fit-learned retained columns; same rows,
+labels and constructor params,8threads/modelseed104735/n_estimators100 (existing
+LGBM default, not a raised ceiling), min_child_weight1.0 (existing FEDOT multiclass
+safeguard). Other LightGBM defaults unchanged. No eval_set/earlystop; exactly
+100callback iterations, one21.6s time-limit callback. This is a DIRECT learner
+contract, not actual FEDOT API/preprocessing/live evolution/full-AMLB behavior.
+
+Preserve input/target hashes, train/validation row IDs, classes/probabilities,
+constructor params/callback count/model dumps/actual horizons. Independent audit
+rebuilds split and fit-only constant set with scalar comparison, reloads Booster
+metadata without fit/predict, recomputes logloss and checks identical parameters.
+Separate probability-preservation gate maxabs<=1e-12; no quality improvement gate,
+no selection based on resulting TRAIN loss and no timed speed claim from two fits.
+Fit<=21.6s each, stage<=90s/external120+5killgrace; one worker sequential8threads,
+no retries/extensions. Failure or changed predictions are reported as such.
+No other folds/thresholds/parameters will be tried in response to results.
+
+Local2PASS4.79s and host2PASS6.20s: distinct synthetic90-row seed104768/four-round
+pair, full-row constant/missing/near-constant cases, exact probabilities and
+intentional saved-probability corruption rejection without refit. Retained host
+preflight logs/artifacts, including original and corrupted probabilities.
+Main realTRAIN pair not run before this prospective commit/push; hash frozen
+inputs/code/protocol first. After terminal verify manifest first, then separate
+read-only framework Python audit/JSON comparison and process absence.
+This narrow source-transfer test cannot justify a new fullpair/default change.
+
