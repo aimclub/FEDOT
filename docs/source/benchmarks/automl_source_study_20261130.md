@@ -101,3 +101,89 @@ integration/confirmation planning, NOT automatic fullpair/default admission.
 Any full AMLB pair needs its own concrete source change, resource/transport gates
 and prospective protocol, with no reopening H21/fullfold7. Existing scheduler
 remains deleted; no subagents, other-host jobs or VPN change.
+
+## H38 COMPLETE/audited: fixed proposal fails admission
+
+Prospectivefbd94aaa pushed before launch. STARTED2026-11-29T22:10:45Z,
+COMPLETE22:12:06Z (2026-11-30 local Moscow). All17frozen hashes verified FIRST,
+then separate framework read-only audit EXACT exceptstage_seconds; processes
+absent, suiteexit0/no timeout, stage81.458872s/process106.508277s.
+Manifest `5aadfa9ca7529118c5972d5e656210b27790555be3c0a1b9a1d1c459ee932793`;
+driver `6f360c6850dc82379d90fdfad153d321d1108fb841d240ca7d947328b9edc93b`;
+protocol `a0be7f189396f6d8987fd06b82b1214277b762c64fbf24137d627531844a04cc`;
+audit `1f8195202078a485c1d9fba6a758f48d040119521d37ef318acd73e115f226ae`,
+exact localcopy h38-skew-quantile-audit.json.
+
+Six real model fits, valid probabilities and independent reconstruction PASS.
+Standard losses2.5957345371/2.9520435619/2.7014469814, mean2.7497416934;
+quantile2.2860062623/2.4820915088/2.2148769244, mean2.3276582318
+(15.3499% lower). Eachfold loss improves, but candidate selects780/776/778float
+features and reaches1000iterations in allthree; baseline converges87/87/81.
+Measured cell times sum17.258688s versus33.457129s, ratio1.938567>1.25.
+Thus overall quality gate (which includes convergence) and efficiency gate FAIL.
+These direct linear models are not old FEDOT CV models; don't compare their
+scores causally to old CatBoost pipelines. No default/AMLBfullpair admission.
+Close this exactquantileproposal: no moreiterations, threshold tuning, solver
+swap or fold additions. Lower loss alone does not establish an efficient model.
+
+## H39 prospective: model-based zero-gain pruning with charged selector cost
+
+The H38 result changes almost every floatfeature but adds cost and fails to
+converge. Move to a different mechanism and the retained tree model: discard
+features never used by a trained selector. H37 already showed661used features;
+this is supervised model-based pruning of139columns, not the closed sixconstant
+cleanup. No reinterpretation of H37 as an admitted feature-selection experiment.
+
+LightAutoML pinned2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a:
+[ImportanceCutoffSelector](https://github.com/sb-ai-lab/LightAutoML/blob/2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a/lightautoml/pipelines/selection/importance_based.py#L41)
+uses model importance strictly above cutoff (default0); preset get_selector
+selects aGBM/importance method when selectionmode>0 and sets feature_fraction1.
+This is conditional preset behavior, not a claim all runs activate it.
+importance_based.py SHA
+`50309897cba6d64bb6b574e0fd433d20bfe9244ff02d2137e2f60864510c2f8a`;
+selection/base.py SHA
+`4c1027435a1a0b2f4a0ff176562561da2184151db64dc1a37d5e3a8d3c62bea7`.
+New helper keeps original feature order and rejects allzeroimportance rather
+than adopting upstream's one-feature fallback. No copied implementation/deps.
+
+Stage `importance-pruning-20261130`, one worker/Ruthenium. Reuse H37 immutable
+4942fit/2471validation split42 TRAIN-only selector model and recorded row IDs,
+not validation labels/scores for selecting features. All18source hashes checked;
+selector Booster SHA
+`2d2c9f7de22d2a047fe21b30650cc94d552f12e4292261f72d01a6d0a42ae8b5`
+bound to retained semantic audit
+`cdcd4a2a7aa37929561256bab60b908b0e1f593884a9172273a1873ae04e0dd2`.
+No selector refit needed for the screen; its cost is nevertheless charged below.
+Same rawTRAIN/targets/class order, exact original constructor settings fromH37:
+fixed100rounds/LGBM/minchildweight1/n_jobs8/modelseed104735/noeval/one21.6s callback.
+
+Four new actual fits in ABBA order a0/b0/b1/a1, fresh processes. A=800columns,
+B=positivegain661columns; no changes to rows/targets/parameters/ceilings. These
+are mandatory controls/repeats of a NEW model-importance timing contrast, not a
+repeat of the H37 constant-pruning screen. Stop execution failures; never use
+observed score to add features or alter cutoff. Predict same2471TRAINvalidation
+rows; preserve probabilities/modeldumps/iteration/callback/timing/process data.
+
+Gates: allfour valid100round/700treefits, within-variant exact probabilities,
+freshA exactlymatchesretainedH37baseline, independently paired rows/classes,
+candidate loss<=1.01baseline. Efficiency additionally medianBwork<=.9medianAwork
+AND chargedselector+5*medianBwork<=5*medianAwork. Work includes feature slicing,
+fit and predict; processes/imports measured separately. Charge selector as the
+MAX of freshAwork plus MAX model-load/selection time; don't use free historical
+time. Five downstream fits is the prospective native+four-proposal workload,
+not new actual quality-search trials. Report break-even count as arithmetic,
+never use it to extend the workload. Single ABBA is bounded evidence, not a
+statistical speedup or future search runtime guarantee.
+
+Perfit21.6s, wholeworker40s+max5killgrace, stage180/external210+5. Four sequential
+8threadworkers, no retries/extensions/parameter list/folds/fulljob. Code/data/
+model/reference/protocol hashes freeze after prospective commitpush. Independent
+audit sums tree split gains by feature name (separate from feature_importance),
+checks selector lineage, freshmodels/NPZ/constructor/callback/work arithmetic and
+probability loss; verify manifestFIRST and actualprocessabsence afterward.
+
+Local2PASS.60s/host2PASS4.66s: distinct120-row seed104771/fourround models,
+strictpositivegain/schema validation, selector excludesconstants, validation
+label changes cannot change fittedmodel probabilities. Preflight retained.
+MainrealTRAINABBA not run before this prospective admission. Positive gate would
+still require a separate actualFEDOT/AMLBintegration protocol; no automaticfullpair.

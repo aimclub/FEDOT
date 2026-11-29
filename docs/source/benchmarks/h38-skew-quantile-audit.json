@@ -1,0 +1,87 @@
+{
+  "contract_passed": true,
+  "mechanism_active": true,
+  "all_converged": false,
+  "quality_gate_passed": false,
+  "efficiency_gate_passed": false,
+  "runtime_ratio": 1.9385673608196428,
+  "baseline_mean": 2.749741693440169,
+  "candidate_mean": 2.327658231837671,
+  "relative_improvement": 0.15349931326619792,
+  "cells": {
+    "standard": [
+      {
+        "loss": 2.5957345371006926,
+        "selected_features": 0,
+        "n_iter": [
+          87
+        ],
+        "converged": true,
+        "prep_seconds": 0.6389819458127022,
+        "fit_seconds": 6.011669944040477,
+        "cell_seconds": 6.76844784244895
+      },
+      {
+        "loss": 2.9520435618628698,
+        "selected_features": 0,
+        "n_iter": [
+          87
+        ],
+        "converged": true,
+        "prep_seconds": 0.47819325514137745,
+        "fit_seconds": 4.233632812276483,
+        "cell_seconds": 4.8043608367443085
+      },
+      {
+        "loss": 2.701446981356945,
+        "selected_features": 0,
+        "n_iter": [
+          81
+        ],
+        "converged": true,
+        "prep_seconds": 0.47823773697018623,
+        "fit_seconds": 5.095723242498934,
+        "cell_seconds": 5.685879319906235
+      }
+    ],
+    "quantile": [
+      {
+        "loss": 2.2860062622625805,
+        "selected_features": 780,
+        "n_iter": [
+          1000
+        ],
+        "converged": false,
+        "prep_seconds": 2.0444109551608562,
+        "fit_seconds": 10.148148819804192,
+        "cell_seconds": 12.360132507048547
+      },
+      {
+        "loss": 2.4820915088172306,
+        "selected_features": 776,
+        "n_iter": [
+          1000
+        ],
+        "converged": false,
+        "prep_seconds": 1.9445451451465487,
+        "fit_seconds": 8.071551683358848,
+        "cell_seconds": 10.208525673486292
+      },
+      {
+        "loss": 2.2148769244332014,
+        "selected_features": 778,
+        "n_iter": [
+          1000
+        ],
+        "converged": false,
+        "prep_seconds": 1.9534750375896692,
+        "fit_seconds": 8.726580753922462,
+        "cell_seconds": 10.888471065089107
+      }
+    ]
+  },
+  "verified_files": 17,
+  "model_fits": 6,
+  "scope": "explored fabert outer-TRAIN fold6, three inner folds; no outer scores/full AMLB/API/independent-generalization claim",
+  "stage_seconds": 81.45887226611376
+}

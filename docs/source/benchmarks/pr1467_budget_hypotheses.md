@@ -1,6 +1,6 @@
 # PR1467 follow-up: measured CV budget and prediction headroom
 
-Current status (2026-11-30): H7-H37 closed, including H21/H36 failed with audited explanations. H38 skew-normalized linear TRAIN protocol prospective, not yet launched. No default/fullpair admission; scheduler remains deleted. Historical entries below retained.
+Current status (2026-11-30): H38 audited negative (convergence and efficiency gates). H39 model-importance pruning ABBA prospective, not yet launched. H7-H37 retained/closed. No default/fullpair admission; scheduler deleted. Historical entries below retained.
 
 Experimental branch: `codex/pr1467-multiclass-quality`. Original PR and all
 previous deployed code/results remain unchanged. No quality gain is claimed.
@@ -2651,3 +2651,25 @@ corruptionrejection. MainrealTRAINnotrunyet. ProspectivecommitpushTHENfreezehash
 THENlaunchonce. AfterterminalmanifestFIRST/separatereadonlyaudit/JSONcomparison/
 processabsence. Negativeclosesfixedproposal;positiveNOTautomaticfullpair/default.
 NoSTARTEDpatches/shared/localmodelchanges/subagents/otherhosts/scheduler/VPNchange.
+## H38 audited negative; H39 prospective model-importance pruning
+
+H38 COMPLETE2026-11-29T22:12:06Z(localNov30). ALL17manifesthashesFIRST then
+separatereadonlyauditEXACT/processesabsent. Audit1f8195202078a485c1d9fba6a758f48d040119521d37ef318acd73e115f226ae;
+localh38-skew-quantile-audit.json. Sixactualfits/probabilityreconstructionPASS;
+standardCV2.7497416934->quantile2.3276582318(-15.3499%) butallcandidatefolds
+hit1000iterations, runtime1.938567x>1.25. Overallquality/convergence+efficiency
+gatesFAIL. Stage81.458872/process106.508277s,budgetsvalid. FixedproposalCLOSED,
+no maxiter/threshold/solver/foldexpansion orfulljob/defaultadmission.
+
+DistinctH39 borrows LightAutoML ImportanceCutoffSelector(cutoff0) using retained
+TRAIN-onlyH37selector. Same4942fit/2471validationrows,800->661positivegainfeatures,
+all100treeLGBMparamsretained. No validationlabelsusedbyselector/nofullAMLbclaim.
+NEWABBAfouractualfitcontrast, freshcontrols mandatory; sameperfit21.6/8threads,
+worker40+5/stage180/external210+5seconds,noretries/featurelists/ceilings.
+Qualityguardloss<=1.01control,withinvariantexactprobs; efficiencyrequiresBmedian
+work<=.9A andchargedselector+5*B<=5*A. ChargeMAXfreshAwork+MAXselectionloadtime;
+5fits fixedworkloadprojection, notactualsearch orpermissiontoextendbreak-even.
+Local2pass/host2pass4.66s distinctsyntheticmodels; mainnotrunyet. Fullsource
+citations/protocol inautoml_source_study_20261130.md. Commitpush/hashBEFORElaunch;
+afterterminalmanifestFIRST/separatereadonlyaudit/processabsence. Shared/default/
+localmodel/PR1467/oldstagesunchanged; no subagents/otherhosts/scheduler/VPNchange.
