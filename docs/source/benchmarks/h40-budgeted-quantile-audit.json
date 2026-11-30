@@ -1,0 +1,201 @@
+{
+  "verification": {
+    "manifest_files": 26,
+    "manifest_sha": "f4265d9f2c9bd7f09c9004aa8c86373ced38d3b2c7ba8ad5748edde9d21d41e1",
+    "saved_audit_sha": "88744600ec47f25b2e57172ce01f51f82bf19b18057bb0e02e906f1277fcb07d",
+    "readonly_audit_sha": "c9c10aab53f57aa36b00b5c82d7aad58fb8924391fe82aeaee8106af9d19fc0e",
+    "exact_excluding_stage_seconds": true,
+    "stage_seconds": 52.784652058035135,
+    "launch": {
+      "pid": 1440880,
+      "wrapper_pid": 1440879,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 56.3502843612805
+    },
+    "processes_absent": [
+      1440880,
+      1440879,
+      1440896,
+      1440995,
+      1441102,
+      1441408,
+      1441202,
+      1441309
+    ],
+    "started": {
+      "pid": 1440880,
+      "utc": "2026-11-30T11:33:15Z"
+    },
+    "complete": {
+      "utc": "2026-11-30T11:34:08Z"
+    }
+  },
+  "audit": {
+    "contract_passed": true,
+    "quality_gate_passed": true,
+    "budget_gate_passed": false,
+    "efficiency_gate_passed": false,
+    "baseline_mean": 2.749741693440169,
+    "candidate_mean": 1.1368994138446558,
+    "relative_improvement": 0.5865431954729193,
+    "baseline_seconds": 10.961099390871823,
+    "candidate_seconds": 21.68055228702724,
+    "runtime_ratio": 1.977954173564228,
+    "cell_budget": 7.191119999624789,
+    "all_converged": false,
+    "cells": {
+      "standard": [
+        {
+          "loss": 2.5957345371006926,
+          "selected_features": 0,
+          "n_iter": [
+            87
+          ],
+          "budget_passed": true,
+          "stages": [
+            {
+              "limit": 100,
+              "used": 87,
+              "seconds": 3.3328521233052015,
+              "warnings": []
+            }
+          ],
+          "total_iterations": 87,
+          "converged": true,
+          "prep_seconds": 0.5620230920612812,
+          "fit_seconds": 3.3328521233052015,
+          "cell_seconds": 3.9513347018510103
+        },
+        {
+          "loss": 2.9520435618628698,
+          "selected_features": 0,
+          "n_iter": [
+            87
+          ],
+          "budget_passed": true,
+          "stages": [
+            {
+              "limit": 100,
+              "used": 87,
+              "seconds": 2.9558663349598646,
+              "warnings": []
+            }
+          ],
+          "total_iterations": 87,
+          "converged": true,
+          "prep_seconds": 0.4798240792006254,
+          "fit_seconds": 2.9558663349598646,
+          "cell_seconds": 3.462635837495327
+        },
+        {
+          "loss": 2.701446981356945,
+          "selected_features": 0,
+          "n_iter": [
+            81
+          ],
+          "budget_passed": true,
+          "stages": [
+            {
+              "limit": 100,
+              "used": 81,
+              "seconds": 2.9980657612904906,
+              "warnings": []
+            }
+          ],
+          "total_iterations": 81,
+          "converged": true,
+          "prep_seconds": 0.492609940469265,
+          "fit_seconds": 2.9980657612904906,
+          "cell_seconds": 3.5471288515254855
+        }
+      ],
+      "quantile": [
+        {
+          "loss": 1.1145593507608684,
+          "selected_features": 780,
+          "n_iter": [
+            18
+          ],
+          "budget_passed": false,
+          "stages": [
+            {
+              "limit": 100,
+              "used": 100,
+              "seconds": 3.308564282953739,
+              "warnings": []
+            },
+            {
+              "limit": 18,
+              "used": 18,
+              "seconds": 1.8342505963519216,
+              "warnings": []
+            }
+          ],
+          "total_iterations": 118,
+          "converged": false,
+          "prep_seconds": 2.057746760547161,
+          "fit_seconds": 5.142814879305661,
+          "cell_seconds": 7.315404756926
+        },
+        {
+          "loss": 1.1430588018736128,
+          "selected_features": 776,
+          "n_iter": [
+            22
+          ],
+          "budget_passed": true,
+          "stages": [
+            {
+              "limit": 100,
+              "used": 100,
+              "seconds": 3.182417997159064,
+              "warnings": []
+            },
+            {
+              "limit": 22,
+              "used": 22,
+              "seconds": 1.7894093319773674,
+              "warnings": []
+            }
+          ],
+          "total_iterations": 122,
+          "converged": false,
+          "prep_seconds": 2.064599555917084,
+          "fit_seconds": 4.971827329136431,
+          "cell_seconds": 7.168873275630176
+        },
+        {
+          "loss": 1.153080088899486,
+          "selected_features": 778,
+          "n_iter": [
+            15
+          ],
+          "budget_passed": false,
+          "stages": [
+            {
+              "limit": 100,
+              "used": 100,
+              "seconds": 3.509047116152942,
+              "warnings": []
+            },
+            {
+              "limit": 15,
+              "used": 15,
+              "seconds": 1.5744712194427848,
+              "warnings": []
+            }
+          ],
+          "total_iterations": 115,
+          "converged": false,
+          "prep_seconds": 1.9452032716944814,
+          "fit_seconds": 5.083518335595727,
+          "cell_seconds": 7.196274254471064
+        }
+      ]
+    },
+    "verified_files": 26,
+    "model_fits": 9,
+    "scope": "explored fabert outer-TRAIN fold6 inner CV; intentionally bounded approximate fits, no full AMLB/API/generalization or hard-real-time guarantee"
+  }
+}

@@ -1,6 +1,6 @@
 # PR #1467 multiclass-quality experiments
 
-Current status (2026-11-30): H40 prospective time-budgeted quantile probe implemented/tested; main not launched. H38/H39 remain audited negative. No full AMLB/default admission; no scheduler. Historical entries below retained.
+Current status (2026-11-30): H40 COMPLETE/audited: predictive gate passed, time gates failed. H41 prospective single-pass deadline mechanism implemented/tested; main not launched. H38/H39 remain negative. No full AMLB/default admission or scheduler.
 
 Branch: `codex/pr1467-multiclass-quality`, parent
 `2667e5df1081efcf342c44567ff9dddeb974cbf5`.
@@ -1553,3 +1553,36 @@ and timing/coefficient corruption rejection, no main data before admission.
 Commitpush/freezehash BEFORE launch; terminalmanifestFIRST then independent
 readonlyaudit/processabsence. No fullAMLB/defaultadmission, outerlabels, shared/
 localmodel/oldstage changes, subagents, otherhosts, scheduler or VPNchange.
+
+## H40 COMPLETE/audited negative; H41 prospective single-pass clock stop
+
+H40 prospective9245de48; STARTED2026-11-30T11:33:15Z/COMPLETE11:34:08Z.
+All26manifesthashesFIRST then separateframeworkreadonlyauditEXACT excluding
+stage_seconds/processesabsent. Manifestf4265d9f2c9bd7f09c9004aa8c86373ced38d3b2c7ba8ad5748edde9d21d41e1;
+savedaudit88744600ec47f25b2e57172ce01f51f82bf19b18057bb0e02e906f1277fcb07d;
+readonlyc9c10aab53f57aa36b00b5c82d7aad58fb8924391fe82aeaee8106af9d19fc0e.
+Localfullverification+h40-budgeted-quantile-audit.json. Stage52.784652/process
+56.350284s,exit0/no timeout. Ninefitcalls/sixcells: candidate118/122/115iters,
+meanTRAINCV2.7497416934->1.1368994138(-58.6543%); allcandidatefoldsqualityPASS,
+nonconverged intentionally. Candidatecell7.315405/7.168873/7.196274s; first/third
+exceed7.19112allowance. Summedstandard10.961099/candidate21.680552s=1.977954x.
+Budget+efficiencyFAIL; fixedH40proposalCLOSED,no continuation-cap adjustment.
+
+Derived/implemented DISTINCT H41: actualSciPyaccepted-iteration wallclock stop,
+ONEsklearnfit/no calibrationfit/warmrestart. Worker-local scopedcallback using
+supportedStopIteration returns lastvalidcoefs/status99; records everycallback/
+optimizerentry/coefficients. Noinstalledruntimepatch/noextraobjectivecalls.
+Evidence H40's15-22iterationcontinuations cost1.57-1.83s, defeating linear
+prediction; no unique fixed-overhead attribution. New controls BOTH usecallback;
+sixnewprocesses/interleaved3folds, retainedTRAIN/samefeatures/modelparams only.
+Control<=7.19112s;candidate<=min(7.19112,1.25freshcontrolclock),onlyclockread.
+Reserve1s; all measuredclocks/qualitymean1percent/everyfold2percent/runtime1.25
+required. Callbackchecks acceptediterations,notpreemptiveline-search/startup;
+overshootFAIL. Original60+5/390/420+5s safetyceilings unchanged/noretries.
+
+Detailedprospective:h41-deadline-quantile-protocol.md. Local3PASS2.51s/host3PASS,
+actualtinyfirstiterate-stop/EXACTuntimedcontrol/readonlycorruptionrejection;
+synthetic96x5seed104772,notmainTRAIN. Commitpush/freezehashBEFOREnewmainlaunch;
+manifestFIRST/readonlyaudit/processabsenceAFTER. No outerselection/fullAMLB/
+APIintegration/defaultclaim, no oldstage/shared/localmodelchanges/subagents/
+otherhosts/scheduler/VPNchange. H38/H40 convergence semantics remain distinct.
