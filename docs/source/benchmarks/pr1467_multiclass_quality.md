@@ -1,6 +1,6 @@
 # PR #1467 multiclass-quality experiments
 
-Current status (2026-11-30): H40 COMPLETE/audited: predictive gate passed, time gates failed. H41 prospective single-pass deadline mechanism implemented/tested; main not launched. H38/H39 remain negative. No full AMLB/default admission or scheduler.
+Current status (2026-11-30): H40/H41 COMPLETE/audited, quality gates passed but time gates failed. H42 prospective in-process dispatcher bridge implemented/tested; main not launched. No full AMLB/default admission or scheduler.
 
 Branch: `codex/pr1467-multiclass-quality`, parent
 `2667e5df1081efcf342c44567ff9dddeb974cbf5`.
@@ -1586,3 +1586,33 @@ synthetic96x5seed104772,notmainTRAIN. Commitpush/freezehashBEFOREnewmainlaunch;
 manifestFIRST/readonlyaudit/processabsenceAFTER. No outerselection/fullAMLB/
 APIintegration/defaultclaim, no oldstage/shared/localmodelchanges/subagents/
 otherhosts/scheduler/VPNchange. H38/H40 convergence semantics remain distinct.
+
+## H41 COMPLETE/audited negative; H42 prospective dispatcher mechanism
+
+H41 prospective145750d9,STARTED2026-11-30T11:42:47Z/COMPLETE11:43:34Z.
+All37manifesthashesFIRST+fourinstalleddependencyhashes, separatereadonlyaudit
+EXACT/processesabsentincludingoptimizerworkers. Manifest8510eae7d198669cda88da67d8fb17e10e34b5f8b80a7f1dcb8fbd579429b686;
+savedauditaf1aae83a669871986b3951e1cbaf193c4acc7be69fc844e2e0ed1219a77befc;
+readonly0551f9a8fcda7da6401c599dbbc590786138321e8980d6aa7023f3564c06e80c.
+Localh41-deadline-quantile-audit.json. Stage46.941958/process50.270811s,exit0.
+Sixactualfits, candidateeachONEiteration/status99/lastvalidcoefsretained.
+TRAINmeanloss2.7497416934->1.8774155597(-31.7239%),qualityPASS. Candidatecells
+4.839314/4.770858/5.547212s versus4.906900/4.461870/4.358974allowances:twoFAIL;
+combinedtime1.380178x>1.25. FixedH41proposalCLOSED,nocap/reserveextension.
+Optimizerentry4.568803/4.447600/5.254983s minusprep2.035194/2.035633/2.010742s
+shows2.41-3.24s dispatch/import/setup beforeoptimization; notsolelyspawncost.
+
+Derived/implemented DISTINCT H42: executeONEactualmultinomialtask via scoped
+joblibthreading backend in sameprocess, preserve8nativeBLAS/OpenMP/n_jobs8 and
+H41callback. Ninefixedfreshcells: PROCESS-standard,THREAD-standard,THREAD-quantile
+per3folds; extra threadstandard control mustEXACTmatchprocessstandard coefficients
+andprobabilities. Separates dispatcher effect fromincrementalquantilecost.
+Candidatebudget<=min(7.19112,1.25freshPROCESScontrolwork);onlyclockread; measure
+allbackendsetup/prep/fit/predict/artifactcost. Reportratio toTHREADcontrol also;
+no claim quantilesalonearefaster. Same1percentmean/2percentperfoldqualityguard,
+allcellbudgets and1.25PROCESSruntimegate, no hardrealtimeclaim. 60+5/390/420+5s
+safetyceilingsUNCHANGED/oneworker8threads/sequential/noretries. Fullprotocol:
+h42-threaded-quantile-protocol.md. Local2PASS1.28s/host2PASS7.07s onDIFFERENT
+synthetic102x5seed104773; exactcontrol/PID/threadcounts/corruptionrejection.
+Mainnotrunyet; commitpush/hashBEFORElaunch. No fullAMLB/API/defaultadmission,
+outerselection/shared/localmodelchanges/otherhosts/subagents/scheduler/VPNchange.
