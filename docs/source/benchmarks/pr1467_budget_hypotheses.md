@@ -1,6 +1,6 @@
 # PR1467 follow-up: measured CV budget and prediction headroom
 
-Current status (2026-11-30): H38/H39 COMPLETE and independently audited; both fixed efficiency gates failed. Paid-selector admission guard implemented/tested. No new full AMLB/default admission or active workers/scheduler. H7-H37 and all prior failures retained. Historical entries below retained.
+Current status (2026-11-30): H40 prospective time-budgeted quantile probe implemented/tested; main not launched. H38/H39 remain audited negative. No full AMLB/default admission; no scheduler. Historical entries below retained.
 
 Experimental branch: `codex/pr1467-multiclass-quality`. Original PR and all
 previous deployed code/results remain unchanged. No quality gain is claimed.
@@ -2696,3 +2696,25 @@ No justified furthertraining/fullpair ontheseclosedproposals. Ten mainfits in
 thisiteration(H38six,H39four),separatepreflightsretained. All3reports/source-study
 updated; shared/default/localmodel/PR1467/oldstages/useruntrackedpreserved.
 Noactiveworkers/scheduler/subagents/otherhosts;VPNoff.
+
+## H40 prospective: paid calibration to fit quantiles into the fixed allowance
+
+User explicitly requested time-bounded quantiles. H38 remains CLOSED; H40 is a
+new stopping mechanism from AutoGluon LinearModel's100iteration paid calibration
+and one warm-start continuation. Same representation/C1/lbfgs/tolerance/1000max,
+no sweep. Both new standard and quantile controls use the policy, six interleaved
+fresh processes on retainedfabertTRAIN3foldsplit42 only. Equal7.1911199996s/cell
+(historicalH38controlsum*1.25/3),1s reserve,20% continuation safety. Clock charges
+preprocessing/calibration/continuation/prediction/arrayserialization. No quality
+feedback to allocation. Measured overshoot fails; extrapolation is not hard
+cancellation. Originalworker60+5/stage390/external420+5s safety limits unchanged.
+
+New bounded-prediction gate: meanloss<=.99control/everyfold<=1.02control, all
+measuredcells withinallocation and sumcandidate<=1.25newcontrol. Intentional
+nonconvergence reported separately, NEVER relabels H38 as passing. Detailed
+source citations/protocol:h40-budgeted-quantile-protocol.md. Local5PASS9.63s,
+host5PASS (retainedpreflight/contracts-v1.log); actualsyntheticfits/reconstruction
+and timing/coefficient corruption rejection, no main data before admission.
+Commitpush/freezehash BEFORE launch; terminalmanifestFIRST then independent
+readonlyaudit/processabsence. No fullAMLB/defaultadmission, outerlabels, shared/
+localmodel/oldstage changes, subagents, otherhosts, scheduler or VPNchange.
