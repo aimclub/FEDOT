@@ -1,0 +1,276 @@
+{
+  "verification": {
+    "manifest_files": 43,
+    "manifest_sha": "146db68a910b73310794e85530390f5cd1500f4497c6a6e3700d907373b1ad37",
+    "saved_audit_sha": "eeb6408aa4c76cb8f0ef508db7ae6b428d37ee2da71a2806c4f896f84362ad5d",
+    "readonly_audit_sha": "f352a7e757f5b33cfc718213aaf49afe24bf17ac09b5a9c43aba1b5c5887d124",
+    "exact_excluding_stage_seconds": true,
+    "stage_seconds": 54.71158393379301,
+    "launch": {
+      "pid": 1444632,
+      "wrapper_pid": 1444631,
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 59.10345648042858
+    },
+    "processes_absent": [
+      1444632,
+      1444631,
+      1444751,
+      1444958,
+      1444904,
+      1444805,
+      1444648,
+      1444931,
+      1444778,
+      1445084,
+      1445057,
+      1444751,
+      1444978,
+      1444904,
+      1444823,
+      1444671,
+      1444931,
+      1444778,
+      1445084,
+      1445057
+    ],
+    "started": {
+      "pid": 1444632,
+      "utc": "2026-11-30T11:48:49Z"
+    },
+    "complete": {
+      "utc": "2026-11-30T11:49:44Z"
+    }
+  },
+  "audit": {
+    "contract_passed": true,
+    "thread_control_exact": true,
+    "quality_gate_passed": true,
+    "budget_gate_passed": true,
+    "efficiency_gate_passed": true,
+    "mean_losses": {
+      "process-standard": 2.749741693440169,
+      "thread-standard": 2.749741693440169,
+      "thread-quantile": 1.8157103280320779
+    },
+    "work_seconds": {
+      "process-standard": 11.244708477519453,
+      "thread-standard": 3.390506986528635,
+      "thread-quantile": 11.588592555373907
+    },
+    "combined_runtime_ratio": 1.0305818579949806,
+    "quantile_vs_same_backend_ratio": 3.41795271368512,
+    "relative_improvement": 0.33967967523507114,
+    "clock_stop_active": true,
+    "cells": {
+      "process-standard": [
+        {
+          "loss": 2.5957345371006926,
+          "selected_features": 0,
+          "n_iter": [
+            87
+          ],
+          "converged": true,
+          "prep_seconds": 0.5629848493263125,
+          "fit_seconds": 3.106096353381872,
+          "cell_seconds": 3.695589522831142,
+          "budget_passed": true,
+          "budget": 7.191119999624789,
+          "budget_stopped": false,
+          "optimizer_status": 0,
+          "optimizer_iterations": 87,
+          "worker_entry_seconds": 3.120224481448531,
+          "last_callback_seconds": 3.5523795085027814,
+          "optimizer_pid": 1444671,
+          "work_seconds": 3.7337024230509996,
+          "backend": "loky",
+          "cell_pid": 1444648
+        },
+        {
+          "loss": 2.9520435618628698,
+          "selected_features": 0,
+          "n_iter": [
+            87
+          ],
+          "converged": true,
+          "prep_seconds": 0.5408042091876268,
+          "fit_seconds": 3.160532775335014,
+          "cell_seconds": 3.726739919744432,
+          "budget_passed": true,
+          "budget": 7.191119999624789,
+          "budget_stopped": false,
+          "optimizer_status": 0,
+          "optimizer_iterations": 87,
+          "worker_entry_seconds": 3.1292527159675956,
+          "last_callback_seconds": 3.5857583824545145,
+          "optimizer_pid": 1444823,
+          "work_seconds": 3.762739712372422,
+          "backend": "loky",
+          "cell_pid": 1444805
+        },
+        {
+          "loss": 2.701446981356945,
+          "selected_features": 0,
+          "n_iter": [
+            81
+          ],
+          "converged": true,
+          "prep_seconds": 0.5462912051007152,
+          "fit_seconds": 3.0938579505309463,
+          "cell_seconds": 3.6962223993614316,
+          "budget_passed": true,
+          "budget": 7.191119999624789,
+          "budget_stopped": false,
+          "optimizer_status": 0,
+          "optimizer_iterations": 81,
+          "worker_entry_seconds": 3.084798508323729,
+          "last_callback_seconds": 3.510360086336732,
+          "optimizer_pid": 1444978,
+          "work_seconds": 3.7482663420960307,
+          "backend": "loky",
+          "cell_pid": 1444958
+        }
+      ],
+      "thread-standard": [
+        {
+          "loss": 2.5957345371006926,
+          "selected_features": 0,
+          "n_iter": [
+            87
+          ],
+          "converged": true,
+          "prep_seconds": 0.5417642910033464,
+          "fit_seconds": 0.5362376114353538,
+          "cell_seconds": 1.1318073105067015,
+          "budget_passed": true,
+          "budget": 7.191119999624789,
+          "budget_stopped": false,
+          "optimizer_status": 0,
+          "optimizer_iterations": 87,
+          "worker_entry_seconds": 0.5739560965448618,
+          "last_callback_seconds": 1.0636657252907753,
+          "optimizer_pid": 1444751,
+          "work_seconds": 1.1834411537274718,
+          "backend": "threading",
+          "cell_pid": 1444751
+        },
+        {
+          "loss": 2.9520435618628698,
+          "selected_features": 0,
+          "n_iter": [
+            87
+          ],
+          "converged": true,
+          "prep_seconds": 0.5400005066767335,
+          "fit_seconds": 0.49556756764650345,
+          "cell_seconds": 1.088768077082932,
+          "budget_passed": true,
+          "budget": 7.191119999624789,
+          "budget_stopped": false,
+          "optimizer_status": 0,
+          "optimizer_iterations": 87,
+          "worker_entry_seconds": 0.5689105316996574,
+          "last_callback_seconds": 1.0221979608759284,
+          "optimizer_pid": 1444904,
+          "work_seconds": 1.1395112639293075,
+          "backend": "threading",
+          "cell_pid": 1444904
+        },
+        {
+          "loss": 2.701446981356945,
+          "selected_features": 0,
+          "n_iter": [
+            81
+          ],
+          "converged": true,
+          "prep_seconds": 0.5433170218020678,
+          "fit_seconds": 0.4189383313059807,
+          "cell_seconds": 1.016257056966424,
+          "budget_passed": true,
+          "budget": 7.191119999624789,
+          "budget_stopped": false,
+          "optimizer_status": 0,
+          "optimizer_iterations": 81,
+          "worker_entry_seconds": 0.5734543511644006,
+          "last_callback_seconds": 0.9461561515927315,
+          "optimizer_pid": 1445057,
+          "work_seconds": 1.0675545688718557,
+          "backend": "threading",
+          "cell_pid": 1445057
+        }
+      ],
+      "thread-quantile": [
+        {
+          "loss": 1.771186120575731,
+          "selected_features": 780,
+          "n_iter": [
+            297
+          ],
+          "converged": false,
+          "prep_seconds": 2.0246235402300954,
+          "fit_seconds": 1.6480370480567217,
+          "cell_seconds": 3.7850604420527816,
+          "budget_passed": true,
+          "budget": 4.6671280288137496,
+          "budget_stopped": true,
+          "optimizer_status": 99,
+          "optimizer_iterations": 297,
+          "worker_entry_seconds": 2.053832007572055,
+          "last_callback_seconds": 3.653572770766914,
+          "optimizer_pid": 1444778,
+          "work_seconds": 3.824798851273954,
+          "backend": "threading",
+          "cell_pid": 1444778
+        },
+        {
+          "loss": 1.9410642448422442,
+          "selected_features": 776,
+          "n_iter": [
+            313
+          ],
+          "converged": false,
+          "prep_seconds": 2.019178619608283,
+          "fit_seconds": 1.6802188390865922,
+          "cell_seconds": 3.874169864691794,
+          "budget_passed": true,
+          "budget": 4.703424640465528,
+          "budget_stopped": true,
+          "optimizer_status": 99,
+          "optimizer_iterations": 313,
+          "worker_entry_seconds": 2.045613579452038,
+          "last_callback_seconds": 3.686223170720041,
+          "optimizer_pid": 1444931,
+          "work_seconds": 3.9284525252878666,
+          "backend": "threading",
+          "cell_pid": 1444931
+        },
+        {
+          "loss": 1.7348806186782582,
+          "selected_features": 778,
+          "n_iter": [
+            337
+          ],
+          "converged": false,
+          "prep_seconds": 2.042622189037502,
+          "fit_seconds": 1.641643201932311,
+          "cell_seconds": 3.7974347872659564,
+          "budget_passed": true,
+          "budget": 4.685332927620038,
+          "budget_stopped": true,
+          "optimizer_status": 99,
+          "optimizer_iterations": 337,
+          "worker_entry_seconds": 2.0698013454675674,
+          "last_callback_seconds": 3.667419862933457,
+          "optimizer_pid": 1445084,
+          "work_seconds": 3.8353411788120866,
+          "backend": "threading",
+          "cell_pid": 1445084
+        }
+      ]
+    },
+    "verified_files": 43,
+    "model_fits": 9,
+    "scope": "explored fabert TRAIN inner CV; combined dispatcher+quantile change vs process baseline, separate same-backend control; not full AMLB or hard realtime"
+  }
+}

@@ -1,0 +1,71 @@
+<div id="h42-quantile-budget">
+  <style>
+    #h42-quantile-budget { --viz-series-1:var(--chart-1); --viz-series-2:var(--chart-2); --viz-series-3:var(--chart-3); }
+    #h42-quantile-budget .plots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr)); gap:20px; }
+    #h42-quantile-budget .plot { min-width:0; }
+    #h42-quantile-budget svg { display:block; width:100%; height:270px; overflow:visible; }
+    #h42-quantile-budget svg text { fill:var(--foreground); font-size:12px; }
+    #h42-quantile-budget .legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:4px; }
+    #h42-quantile-budget .swatch { display:inline-block; width:12px; height:10px; margin-right:5px; }
+  </style>
+  <h3>Квантили в прежнем бюджете</h3>
+  <div class="text-small">H42 · fabert · только TRAIN-CV, 3 фолда</div>
+  <div class="plots">
+    <div class="plot"><h3>Суммарное время</h3><svg data-panel="time" role="img" aria-label="Исходный запуск 11,24 секунды; потоки без квантилей 3,39; потоки с квантилями 11,59 при лимите 14,06 секунды"></svg></div>
+    <div class="plot"><h3>Logloss — меньше лучше</h3><svg data-panel="loss" role="img" aria-label="Контроль 2,750; контроль через потоки 2,750; квантили через потоки 1,816"></svg></div>
+  </div>
+  <div class="legend text-small">
+    <span><i class="swatch" style="background:var(--viz-series-1)"></i>Подготовка признаков</span>
+    <span><i class="swatch" style="background:var(--viz-series-2)"></i>Обучение и запуск</span>
+    <span><i class="swatch" style="background:var(--viz-series-3)"></i>Остальные расходы</span>
+  </div>
+  <div class="text-small">Квантили: 297–337 итераций, остановка по времени. Контрольные вероятности совпали точно.</div>
+  <script>
+    (() => {
+      const root=document.getElementById('h42-quantile-budget');
+      const data=[
+        {name:'A · Процесс, стандарт',prep:1.6500802636146545,fit:9.360487079247832,total:11.244708477519453,loss:2.749741693440169},
+        {name:'B · Потоки, стандарт',prep:1.6250818194821477,fit:1.4507435103878379,total:3.390506986528635,loss:2.749741693440169},
+        {name:'C · Потоки, квантили',prep:6.08642434887588,fit:4.969899089075625,total:11.588592555373907,loss:1.8157103280320779}
+      ];
+      const cap=1.25*data[0].total;
+      const fmt=(n,d=2)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+      const ns='http://www.w3.org/2000/svg';
+      function add(svg,tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;svg.appendChild(el);return el;}
+      function draw(svg) {
+        const w=svg.parentElement.getBoundingClientRect().width, kind=svg.dataset.panel;
+        const left=64,right=w-12,top=30,bottom=226;
+        const max=(kind==='time'?Math.max(cap,...data.map(d=>d.total)):Math.max(...data.map(d=>d.loss)))*1.12;
+        const x=n=>left+n/max*(right-left);
+        svg.setAttribute('viewBox',`0 0 ${w} 270`);svg.replaceChildren();
+        add(svg,'rect',{'data-chart-frame':'',x:left,y:top,width:right-left,height:bottom-top,fill:'none',stroke:'var(--border)'});
+        add(svg,'text',{class:'axis-title','data-axis':'y',x:18,y:130,transform:'rotate(-90 18 130)','text-anchor':'middle'},'Вариант');
+        add(svg,'text',{class:'axis-title','data-axis':'x',x:(left+right)/2,y:264,'text-anchor':'middle'},kind==='time'?'Время, с':'Средний logloss');
+        const ticks=kind==='time'?[0,5,10,15]:[0,1,2,3];
+        ticks.filter(t=>t<=max).forEach(t=>{add(svg,'line',{x1:x(t),x2:x(t),y1:bottom,y2:bottom+4,stroke:'var(--border)'});add(svg,'text',{x:x(t),y:245,'text-anchor':t===0?'start':'middle'},String(t));});
+        if(kind==='time'){
+          add(svg,'line',{x1:x(cap),x2:x(cap),y1:top,y2:bottom,stroke:'var(--foreground)','stroke-dasharray':'4 4'});
+          add(svg,'text',{x:right,y:20,'text-anchor':'end'},`Лимит C: ${fmt(cap)} с`);
+        }
+        data.forEach((d,i)=>{
+          const y=57+i*60;
+          add(svg,'text',{x:left+4,y:y-7},d.name);
+          if(kind==='time'){
+            let accumulated=0;
+            [d.prep,d.fit,d.total-d.prep-d.fit].forEach((v,j)=>{add(svg,'rect',{x:x(accumulated),y,width:x(accumulated+v)-x(accumulated),height:17,fill:`var(--viz-series-${j+1})`});accumulated+=v;});
+            add(svg,'text',{x:x(d.total),y:y+32,'text-anchor':'end'},`${fmt(d.total)} с`);
+          }else{
+            add(svg,'rect',{x:left,y,width:x(d.loss)-left,height:17,fill:'var(--viz-series-2)'});
+            add(svg,'text',{x:x(d.loss),y:y+32,'text-anchor':'end'},fmt(d.loss,3));
+          }
+        });
+        // Direct labels avoid hover-only information. Verify label bounds at
+        // each responsive redraw; all values remain inside the measured SVG.
+        for(const t of svg.querySelectorAll('text')){const b=t.getBBox();if(b.x<0)t.setAttribute('x',Math.max(4,Number(t.getAttribute('x'))-b.x));}
+      }
+      const panels=[...root.querySelectorAll('svg')];
+      new ResizeObserver(()=>panels.forEach(draw)).observe(root);
+      panels.forEach(draw);
+    })();
+  </script>
+</div>

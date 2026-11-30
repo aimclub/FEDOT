@@ -243,3 +243,12 @@ New h38-h39-efficiency-20261130.html previewed at736/360px in light/dark themes,
 all labels/marks visible and no console errors, then html_render. H38 threefold
 TRAIN quality/time and H39 one-split five-fit cost projection labelled separately;
 no old charts repeated and no TRAIN/public-outer comparison.
+## User-requested time-budget follow-up: H40-H42
+
+AutoGluon paid100iteration/warm-start scheduling was implemented in H40 but
+failed actual time gates. H41 accepted-iteration stopping exposed dispatch
+latency; H42 scoped threading for ONE multiclass task removed it and passed
+all predeclared TRAIN gates. Exact three-arm controls separate dispatcher
+savings from quantile cost. Detailed sources, failed stages, budgets, audit
+hashes and limits: quantile_budget_findings_20261130.md and H40/H41/H42
+prospective protocols. No upstream runtime copied/installed or defaults changed.
