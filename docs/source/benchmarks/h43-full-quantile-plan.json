@@ -1,0 +1,225 @@
+{
+  "hypothesis": "H43",
+  "tasks": [
+    {
+      "name": "Australian",
+      "suite": "small",
+      "openml_task_id": 146818
+    },
+    {
+      "name": "blood-transfusion",
+      "suite": "small",
+      "openml_task_id": 10101
+    },
+    {
+      "name": "car",
+      "suite": "small",
+      "openml_task_id": 146821
+    },
+    {
+      "name": "christine",
+      "suite": "small",
+      "openml_task_id": 168908
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981
+    },
+    {
+      "name": "credit-g",
+      "suite": "small",
+      "openml_task_id": 31
+    },
+    {
+      "name": "dilbert",
+      "suite": "small",
+      "openml_task_id": 168909
+    },
+    {
+      "name": "fabert",
+      "suite": "small",
+      "openml_task_id": 168910
+    },
+    {
+      "name": "jasmine",
+      "suite": "small",
+      "openml_task_id": 168911
+    },
+    {
+      "name": "kc1",
+      "suite": "small",
+      "openml_task_id": 3917
+    },
+    {
+      "name": "kr-vs-kp",
+      "suite": "small",
+      "openml_task_id": 3
+    },
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12
+    },
+    {
+      "name": "phoneme",
+      "suite": "small",
+      "openml_task_id": 9952
+    },
+    {
+      "name": "segment",
+      "suite": "small",
+      "openml_task_id": 146822
+    },
+    {
+      "name": "sylvine",
+      "suite": "small",
+      "openml_task_id": 168912
+    },
+    {
+      "name": "vehicle",
+      "suite": "small",
+      "openml_task_id": 53
+    },
+    {
+      "name": "adult",
+      "suite": "medium",
+      "openml_task_id": 7592
+    },
+    {
+      "name": "Amazon_employee_access",
+      "suite": "medium",
+      "openml_task_id": 34539
+    },
+    {
+      "name": "APSFailure",
+      "suite": "medium",
+      "openml_task_id": 168868
+    },
+    {
+      "name": "bank-marketing",
+      "suite": "medium",
+      "openml_task_id": 14965
+    },
+    {
+      "name": "connect-4",
+      "suite": "medium",
+      "openml_task_id": 146195
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825
+    },
+    {
+      "name": "guillermo",
+      "suite": "medium",
+      "openml_task_id": 168337
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329
+    },
+    {
+      "name": "higgs",
+      "suite": "medium",
+      "openml_task_id": 146606
+    },
+    {
+      "name": "Jannis",
+      "suite": "medium",
+      "openml_task_id": 168330
+    },
+    {
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "suite": "medium",
+      "openml_task_id": 167119
+    },
+    {
+      "name": "KDDCup09_appetency",
+      "suite": "medium",
+      "openml_task_id": 3945
+    },
+    {
+      "name": "MiniBooNE",
+      "suite": "medium",
+      "openml_task_id": 168335
+    },
+    {
+      "name": "nomao",
+      "suite": "medium",
+      "openml_task_id": 9977
+    },
+    {
+      "name": "numerai28.6",
+      "suite": "medium",
+      "openml_task_id": 167120
+    },
+    {
+      "name": "riccardo",
+      "suite": "medium",
+      "openml_task_id": 168338
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332
+    },
+    {
+      "name": "Shuttle",
+      "suite": "medium",
+      "openml_task_id": 146212
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331
+    },
+    {
+      "name": "Airlines",
+      "suite": "large",
+      "openml_task_id": 189354
+    },
+    {
+      "name": "Albert",
+      "suite": "large",
+      "openml_task_id": 189356
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593
+    },
+    {
+      "name": "Dionis",
+      "suite": "large",
+      "openml_task_id": 189355
+    }
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "arms": [
+    "baseline",
+    "candidate"
+  ],
+  "constraint": "1h8c",
+  "job_count": 780,
+  "seed_base": 104729,
+  "no_retries": true
+}

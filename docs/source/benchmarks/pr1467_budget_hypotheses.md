@@ -1,6 +1,6 @@
 # PR1467 follow-up: measured CV budget and prediction headroom
 
-Current status (2026-11-30): H42 COMPLETE/independently audited PASS for combined single-pass deadline + thread dispatch + quantiles on explored TRAIN. H40/H41 remain audited time failures. Next transform-only optimization implemented/tested. No full AMLB/default admission or active workers/scheduler.
+Current status (2026-12-01): User-authorized H43 full39x10 paired classification benchmark prepared; integration/preflight passed, main not launched yet. H42 TRAIN success remains separate. No default promotion or scheduler.
 
 Experimental branch: `codex/pr1467-multiclass-quality`. Original PR and all
 previous deployed code/results remain unchanged. No quality gain is claimed.
@@ -2812,3 +2812,37 @@ otherhosts;VPNoff/shared/default/localmodel/PR1467/oldstages/useruntrackedpreser
 Readable findings:quantile_budget_findings_20261130.md. New H42-only chart
 h42-quantile-time-budget.html checked736/360light/dark and rendered; train-only
 labels/bridgecontrol/candidateallowance explicit. No previouschart repeated.
+
+## H43 prospective full benchmark authorized, 2026-12-01
+
+User requested the whole benchmark and parallel source research. Fixed plan:
+39classification tasks (official small+medium+large),10folds,baseline/candidate,
+780NEWjobs/3hosts,260jobs perhost,1h8c/sequentialworker. Full protocol and exact
+membership:h43-full-quantile-protocol-20261201.md/h43-full-quantile-plan.json.
+Both share copiedH29runtime, paidpolicy/portfolio disabled, explicitmodel+tuner
+seed104729+fold. Only candidate enables isolated quantile-logit hook; no graph
+forcing. Eligibleonlyexactprimaryscaling->multiclasslbfgslogit, trainedFLOATroles,
+original modelparams retained (no new maxiter default), operationcap<=7.19112s
+and actual remainingpipelinebudget. Clock scope never changes graph/cache IDs.
+Other tasks/graphs/solvers retain originalpath. No outer scores for adaptation.
+
+New host integration tests7PASS17.83s: realpipeline/FedotAPI/adapterfactory/
+serialization/rolefilter/binaryparity/cacheidentity/queuecoverage/budgetfailure.
+Localpure2PASS/host-onlyskips due existingpyarrowDLL failure; no depsinstalled.
+Initialhost4PASS32.31s+factory1PASS22.78s retained. Syntheticactualparent/callee/
+adapter/liveevolution/tuning/refit/predict bothPASS104.310133/105.744351s<=120;
+30x3probs/labelsvalid, finalscaling+lgbm both. Initialtransportfailed127before
+training because newharness lackedvenvlink; fixedONLYnewlink, retainedfailed
+paths, testednewpaths. Finalclockscopefix separately tested afterthatlifecycle.
+
+Queues are committed/hashed before launch; no retries/STARTEDreuse/capgrowth,
+mainoutercomparison deferred to fixed terminal artifacts. Failure counts and
+activation counts separate from quality; no automaticdefaultpromotion. Full
+comparison will take days, not yet results. Shared/default/localmodel/PR1467,
+oldstages/useruntrackedpreserved;VPNoff/no subagents/schedulerrecreation.
+
+Continuedsourceanalysis: AutoGluon inference-time admission accounts for shared
+ancestor costs. Implemented separatepuredependency_latency.py,5testsPASS.04s,
+zero fits/realdata. LightAutoML bounded regularization-path checkpointing studied
+but no C-list expansion admitted. Details:automl_source_study_20261201.md.
+These ideas are NOT inserted into H43's frozen candidate.
