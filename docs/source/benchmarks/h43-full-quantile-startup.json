@@ -1,0 +1,470 @@
+[
+  {
+    "host": "ruthenium",
+    "utc": "2026-12-01T08:18:06Z",
+    "markers": {
+      "STARTED": {
+        "pid": 1462252,
+        "host": "ruthenium",
+        "jobs": 260,
+        "utc": "2026-12-01T08:17:24Z"
+      }
+    },
+    "jobs": [
+      {
+        "name": "small.Australian.fold0.baseline",
+        "started": {
+          "job": {
+            "task": "Australian",
+            "suite": "small",
+            "fold": 0,
+            "side": "baseline",
+            "seed": 104729
+          },
+          "command": [
+            "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+            "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/runbenchmark.py",
+            "FEDOT",
+            "small",
+            "1h8c",
+            "-m",
+            "local",
+            "-p",
+            "1",
+            "-s",
+            "skip",
+            "-i",
+            "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/input",
+            "-o",
+            "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.Australian.fold0.baseline/results",
+            "-t",
+            "Australian",
+            "-f",
+            "0",
+            "--session",
+            "fedot.h43.small.Australian.fold0.baseline",
+            "--logging=console:info,app:debug,root:info",
+            "--extra=seed=104729",
+            "--extra=f._tuner_random_state=104729",
+            "--extra=f._portfolio=false",
+            "--extra=f._paid_allrow_tuning=false",
+            "--extra=f.parallelization_mode=sequential",
+            "--extra=f.n_jobs=8",
+            "--extra=f.preset=best_quality",
+            "--extra=f.with_tuning=true",
+            "--extra=f.final_fit_use_remaining_time=false",
+            "--extra=f._save_artifacts=info",
+            "--extra=f.logging_level=10",
+            "--extra=f._quantile_logit=false",
+            "--extra=f._quantile_logit_evidence=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.Australian.fold0.baseline/evidence",
+            "--extra=f.cache_dir=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.Australian.fold0.baseline/cache"
+          ],
+          "utc": "2026-12-01T08:17:26Z"
+        },
+        "cache_exists": true,
+        "terminal": []
+      }
+    ],
+    "processes": [
+      {
+        "pid": 1462252,
+        "argv": [
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/run_quantile_full_benchmark.py",
+          "--root",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c",
+          "--stage",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201",
+          "--host",
+          "ruthenium",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1462253,
+        "argv": [
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/runbenchmark.py",
+          "FEDOT",
+          "small",
+          "1h8c",
+          "-m",
+          "local",
+          "-p",
+          "1",
+          "-s",
+          "skip",
+          "-i",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/input",
+          "-o",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.Australian.fold0.baseline/results",
+          "-t",
+          "Australian",
+          "-f",
+          "0",
+          "--session",
+          "fedot.h43.small.Australian.fold0.baseline",
+          "--logging=console:info,app:debug,root:info",
+          "--extra=seed=104729",
+          "--extra=f._tuner_random_state=104729",
+          "--extra=f._portfolio=false",
+          "--extra=f._paid_allrow_tuning=false",
+          "--extra=f.parallelization_mode=sequential",
+          "--extra=f.n_jobs=8",
+          "--extra=f.preset=best_quality",
+          "--extra=f.with_tuning=true",
+          "--extra=f.final_fit_use_remaining_time=false",
+          "--extra=f._save_artifacts=info",
+          "--extra=f.logging_level=10",
+          "--extra=f._quantile_logit=false",
+          "--extra=f._quantile_logit_evidence=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.Australian.fold0.baseline/evidence",
+          "--extra=f.cache_dir=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.Australian.fold0.baseline/cache",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1462289,
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore /var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/exec.py",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1462290,
+        "argv": [
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python",
+          "-W",
+          "ignore",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/exec.py",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      }
+    ]
+  },
+  {
+    "host": "copper",
+    "utc": "2026-12-01T08:18:06Z",
+    "markers": {
+      "STARTED": {
+        "pid": 1621978,
+        "host": "copper",
+        "jobs": 260,
+        "utc": "2026-12-01T08:17:34Z"
+      }
+    },
+    "jobs": [
+      {
+        "name": "small.blood-transfusion.fold0.candidate",
+        "started": {
+          "job": {
+            "task": "blood-transfusion",
+            "suite": "small",
+            "fold": 0,
+            "side": "candidate",
+            "seed": 104729
+          },
+          "command": [
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/runbenchmark.py",
+            "FEDOT",
+            "small",
+            "1h8c",
+            "-m",
+            "local",
+            "-p",
+            "1",
+            "-s",
+            "skip",
+            "-i",
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/input",
+            "-o",
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.blood-transfusion.fold0.candidate/results",
+            "-t",
+            "blood-transfusion",
+            "-f",
+            "0",
+            "--session",
+            "fedot.h43.small.blood-transfusion.fold0.candidate",
+            "--logging=console:info,app:debug,root:info",
+            "--extra=seed=104729",
+            "--extra=f._tuner_random_state=104729",
+            "--extra=f._portfolio=false",
+            "--extra=f._paid_allrow_tuning=false",
+            "--extra=f.parallelization_mode=sequential",
+            "--extra=f.n_jobs=8",
+            "--extra=f.preset=best_quality",
+            "--extra=f.with_tuning=true",
+            "--extra=f.final_fit_use_remaining_time=false",
+            "--extra=f._save_artifacts=info",
+            "--extra=f.logging_level=10",
+            "--extra=f._quantile_logit=true",
+            "--extra=f._quantile_logit_evidence=/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.blood-transfusion.fold0.candidate/evidence",
+            "--extra=f.cache_dir=/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.blood-transfusion.fold0.candidate/cache"
+          ],
+          "utc": "2026-12-01T08:17:37Z"
+        },
+        "cache_exists": true,
+        "terminal": []
+      }
+    ],
+    "processes": [
+      {
+        "pid": 1621978,
+        "argv": [
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/run_quantile_full_benchmark.py",
+          "--root",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c",
+          "--stage",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201",
+          "--host",
+          "copper",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1621999,
+        "argv": [
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/runbenchmark.py",
+          "FEDOT",
+          "small",
+          "1h8c",
+          "-m",
+          "local",
+          "-p",
+          "1",
+          "-s",
+          "skip",
+          "-i",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/input",
+          "-o",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.blood-transfusion.fold0.candidate/results",
+          "-t",
+          "blood-transfusion",
+          "-f",
+          "0",
+          "--session",
+          "fedot.h43.small.blood-transfusion.fold0.candidate",
+          "--logging=console:info,app:debug,root:info",
+          "--extra=seed=104729",
+          "--extra=f._tuner_random_state=104729",
+          "--extra=f._portfolio=false",
+          "--extra=f._paid_allrow_tuning=false",
+          "--extra=f.parallelization_mode=sequential",
+          "--extra=f.n_jobs=8",
+          "--extra=f.preset=best_quality",
+          "--extra=f.with_tuning=true",
+          "--extra=f.final_fit_use_remaining_time=false",
+          "--extra=f._save_artifacts=info",
+          "--extra=f.logging_level=10",
+          "--extra=f._quantile_logit=true",
+          "--extra=f._quantile_logit_evidence=/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.blood-transfusion.fold0.candidate/evidence",
+          "--extra=f.cache_dir=/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.blood-transfusion.fold0.candidate/cache",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1622095,
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore /var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/exec.py",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1622100,
+        "argv": [
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python",
+          "-W",
+          "ignore",
+          "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/exec.py",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      }
+    ]
+  },
+  {
+    "host": "dysprosium",
+    "utc": "2026-12-01T08:18:06Z",
+    "markers": {
+      "STARTED": {
+        "pid": 1360139,
+        "host": "dysprosium",
+        "jobs": 260,
+        "utc": "2026-12-01T08:17:39Z"
+      }
+    },
+    "jobs": [
+      {
+        "name": "small.car.fold0.baseline",
+        "started": {
+          "job": {
+            "task": "car",
+            "suite": "small",
+            "fold": 0,
+            "side": "baseline",
+            "seed": 104729
+          },
+          "command": [
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/runbenchmark.py",
+            "FEDOT",
+            "small",
+            "1h8c",
+            "-m",
+            "local",
+            "-p",
+            "1",
+            "-s",
+            "skip",
+            "-i",
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/input",
+            "-o",
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.car.fold0.baseline/results",
+            "-t",
+            "car",
+            "-f",
+            "0",
+            "--session",
+            "fedot.h43.small.car.fold0.baseline",
+            "--logging=console:info,app:debug,root:info",
+            "--extra=seed=104729",
+            "--extra=f._tuner_random_state=104729",
+            "--extra=f._portfolio=false",
+            "--extra=f._paid_allrow_tuning=false",
+            "--extra=f.parallelization_mode=sequential",
+            "--extra=f.n_jobs=8",
+            "--extra=f.preset=best_quality",
+            "--extra=f.with_tuning=true",
+            "--extra=f.final_fit_use_remaining_time=false",
+            "--extra=f._save_artifacts=info",
+            "--extra=f.logging_level=10",
+            "--extra=f._quantile_logit=false",
+            "--extra=f._quantile_logit_evidence=/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.car.fold0.baseline/evidence",
+            "--extra=f.cache_dir=/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.car.fold0.baseline/cache"
+          ],
+          "utc": "2026-12-01T08:17:40Z"
+        },
+        "cache_exists": true,
+        "terminal": []
+      }
+    ],
+    "processes": [
+      {
+        "pid": 1360139,
+        "argv": [
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/run_quantile_full_benchmark.py",
+          "--root",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c",
+          "--stage",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201",
+          "--host",
+          "dysprosium",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1360140,
+        "argv": [
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/runbenchmark.py",
+          "FEDOT",
+          "small",
+          "1h8c",
+          "-m",
+          "local",
+          "-p",
+          "1",
+          "-s",
+          "skip",
+          "-i",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/input",
+          "-o",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.car.fold0.baseline/results",
+          "-t",
+          "car",
+          "-f",
+          "0",
+          "--session",
+          "fedot.h43.small.car.fold0.baseline",
+          "--logging=console:info,app:debug,root:info",
+          "--extra=seed=104729",
+          "--extra=f._tuner_random_state=104729",
+          "--extra=f._portfolio=false",
+          "--extra=f._paid_allrow_tuning=false",
+          "--extra=f.parallelization_mode=sequential",
+          "--extra=f.n_jobs=8",
+          "--extra=f.preset=best_quality",
+          "--extra=f.with_tuning=true",
+          "--extra=f.final_fit_use_remaining_time=false",
+          "--extra=f._save_artifacts=info",
+          "--extra=f.logging_level=10",
+          "--extra=f._quantile_logit=false",
+          "--extra=f._quantile_logit_evidence=/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.car.fold0.baseline/evidence",
+          "--extra=f.cache_dir=/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/jobs/small.car.fold0.baseline/cache",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1360182,
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore /var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/exec.py",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      },
+      {
+        "pid": 1360183,
+        "argv": [
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python",
+          "-W",
+          "ignore",
+          "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/exec.py",
+          ""
+        ],
+        "environment": {
+          "PYTHONPATH": "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/vendor:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/source:/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "prospective_commit": "d997a3f651fbb88da56306666b0bb80c2ac5746b",
+  "hypothesis": "H43",
+  "jobs": 780,
+  "hosts": [
+    {
+      "host": "ruthenium",
+      "manifest_sha": "b61086083c869ecdf8e92d078c13bd35107fcb066d14f347e17e7ed3c57c72f7",
+      "entries": 1570,
+      "runtime_entries": 1508,
+      "preflight": "7 passed, 5 warnings in 17.83s",
+      "stage": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201",
+      "root": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c"
+    },
+    {
+      "host": "copper",
+      "manifest_sha": "71bde88e1c680f9ab2cccfc756389186776190a36694c9cb4e85c712319383b8",
+      "entries": 1518,
+      "runtime_entries": 1508,
+      "preflight": "7 passed, 5 warnings in 44.99s",
+      "stage": "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201",
+      "root": "/var/essdata/valeryp/fedot-amlb-official-1h8c"
+    },
+    {
+      "host": "dysprosium",
+      "manifest_sha": "fd68ccfac7d0fc9ecf0be0a5eed8a631f94627733e74ce5e5e39923bbe834a56",
+      "entries": 1518,
+      "runtime_entries": 1508,
+      "preflight": "7 passed, 5 warnings in 38.30s",
+      "stage": "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201",
+      "root": "/var/essdata/borisovau/fedot-amlb-official-1h8c"
+    }
+  ],
+  "launch": [
+    {
+      "host": "ruthenium",
+      "pid": 1462252,
+      "utc": "2026-12-01T08:17:22Z",
+      "verified_entries": 1570
+    },
+    {
+      "host": "copper",
+      "pid": 1621978,
+      "utc": "2026-12-01T08:17:31Z",
+      "verified_entries": 1518
+    },
+    {
+      "host": "dysprosium",
+      "pid": 1360139,
+      "utc": "2026-12-01T08:17:36Z",
+      "verified_entries": 1518
+    }
+  ]
+}
