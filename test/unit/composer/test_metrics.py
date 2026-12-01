@@ -5,9 +5,10 @@ from typing import Callable, Dict, Tuple, Union
 import numpy as np
 import pandas as pd
 import pytest
+from golem.core.optimisers.fitness import SingleObjFitness
 from sklearn.datasets import load_breast_cancer, load_diabetes, load_linnerud, load_wine
 
-from fedot.core.composer.metrics import QualityMetric, ROCAUC
+from fedot.core.composer.metrics import QualityMetric, R2, ROCAUC
 from fedot.core.data.data import InputData, OutputData
 from fedot.core.data.data_split import train_test_data_setup
 from fedot.core.pipelines.node import PipelineNode
@@ -204,3 +205,22 @@ def test_roc_auc_multiclass_correct():
                                                pos_label=data.class_labels[i])
         roc_auc = ROCAUC.auc(fpr, tpr)
         assert roc_auc
+
+
+def test_r2_is_negated_for_minimisation():
+    target = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+    task = Task(TaskTypesEnum.regression)
+    reference = InputData(idx=np.arange(5), features=target.reshape(-1, 1), target=target,
+                          task=task, data_type=DataTypesEnum.table)
+    perfect = OutputData(idx=reference.idx, features=reference.features, predict=target,
+                         task=task, data_type=DataTypesEnum.table)
+    poor = OutputData(idx=reference.idx, features=reference.features, predict=np.array([5.0, 4.0, 3.0, 2.0, 1.0]),
+                      task=task, data_type=DataTypesEnum.table)
+
+    perfect_val = R2.metric(reference, perfect)
+    poor_val = R2.metric(reference, poor)
+
+    assert np.isclose(perfect_val, -1.0)
+    assert np.isclose(poor_val, 3.0)
+    assert SingleObjFitness(perfect_val) > SingleObjFitness(poor_val)
+    assert SingleObjFitness(poor_val) > SingleObjFitness(R2.default_value)
