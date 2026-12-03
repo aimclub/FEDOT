@@ -1715,3 +1715,37 @@ before reading results, report failures/missingness and activation separately,
 and check process absence. New source research stays outside H43: dependency
 union inference-cost prototype has five passing synthetic tests; no claimed
 model-quality or actual latency gain.
+
+## H43 status inspection 2026-12-03 10:18 UTC: Copper stopped on disk quota
+
+Read-only inspection verified all frozen manifests FIRST: Ruthenium1570,
+Copper1518, Dysprosium1518 entries, original manifest SHA values unchanged.
+Snapshot counts: 191 COMPLETE, 13 FAILED, two active jobs, and one additional
+STARTED directory interrupted before the benchmark child launch. Thus 204/780
+jobs have terminal per-job markers; COMPLETE is the runner's basic validity
+check, not the final independent probability/paired-quality audit.
+
+Ruthenium:68 COMPLETE/1FAILED, medium.higgs.fold2.candidate active; real
+framework PID2444018. Dysprosium:71 COMPLETE/0FAILED,
+medium.nomao.fold2.baseline active; framework PID2422137. Both queues are alive
+and logs were advancing at inspection. Copper:52 COMPLETE/12FAILED,
+QUEUE_FAILED with OSError(122,'Disk quota exceeded'); no matching stage
+processes remained. medium.bank-marketing.fold2.candidate has STARTED but no
+process.json: suite traceback fails opening run.log before subprocess.Popen.
+This is a prelaunch interruption, not an active training job or valid result.
+
+Failure evidence: Ruthenium Albert fold1 baseline reached the external3900s
+guard (3900.225085s, SIGTERM exit-15), no score artifact. Copper guillermo
+fold0/fold1 BOTH arms have child exit137/Killed (parent exit0); kernel/OOM cause
+not proven. Four kr-vs-kp/segment fold2 jobs report SQLite locking protocol;
+three fabert/adult jobs report Disk quota exceeded; adult fold2 baseline
+reports RecursionError. Do not equate any of these with infinite outer loss.
+
+Copper queue stopped at run.log creation. Stage jobs occupy70GiB by du; the
+filesystem still reports269029855985664 free bytes, which does not establish
+available user quota. quota utility is absent; nothing installed. Need resolve
+the user's storage quota and define an explicit continuation for ONLY unstarted
+jobs in a NEW immutable stage before the full780 can finish. No old stage
+restart, failed-job retry, deletion, source patch or automatic continuation was
+performed. Current11-12day full-suite estimate is no longer reliable with one
+shard stopped. No outer scores were consulted or candidate changes selected.
