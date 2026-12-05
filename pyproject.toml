@@ -71,6 +71,8 @@ examples = [
 ]
 extra = [
     "tensorflow>=2.8.0,<2.20.0; python_version < '3.13'",
+    # Keras 3.16 requires NumPy 2 semantics while these Python versions use NumPy 1.x.
+    "keras>=2.8.0,<3.16.0; python_version < '3.13'",
     "tensorflow>=2.20.0,<2.22.0; python_version >= '3.13' and python_version < '3.14'",
     "torch>=1.9.0,<3.0.0; python_version < '3.13' or python_version >= '3.14'",
     "torch>=1.9.0,<2.12.0; python_version >= '3.13' and python_version < '3.14'",
