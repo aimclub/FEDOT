@@ -77,7 +77,7 @@ class ApiComposer:
                      train_data: TensorData,
                      initial_pipelines: Optional[Sequence[Pipeline]] = None) -> Tuple[
                          Pipeline, Sequence[Pipeline], OptHistory
-                     ]:
+    ]:
         return self._obtain_model(
             train_data=train_data,
             context_builder=build_internal_composer_tensor_data_source_context,
@@ -107,7 +107,7 @@ class ApiComposer:
                       ],
                       initial_pipelines: Optional[Sequence[Pipeline]] = None) -> Tuple[
                           Pipeline, Sequence[Pipeline], OptHistory
-                      ]:
+    ]:
         """ Function for composing FEDOT pipeline model """
 
         with fedot_composer_timer.launch_composing():
@@ -185,7 +185,7 @@ class ApiComposer:
         best_models: List[Sequence[Pipeline]] = []
         histories: List[OptHistory] = []
         chunk_failures = []
-        previous_best_initial_pipelines: Sequence[Pipeline] = ()
+        previous_best_candidates: Sequence[Pipeline] = ()
         initial_timeout = self.params.timeout
         started_at = time.perf_counter()
 
@@ -223,10 +223,10 @@ class ApiComposer:
                 else:
                     reuse_plan = plan_chunk_initial_population(
                         reuse_enabled=chunked_ensemble_config.reuse_previous_best_initial_population,
-                        previous_best_count=len(previous_best_initial_pipelines),
+                        previous_best_count=len(previous_best_candidates),
                     )
                     reused_initial_pipelines = (
-                        previous_best_initial_pipelines
+                        self._prepare_reused_initial_pipelines(previous_best_candidates)
                         if reuse_plan.use_previous_best
                         else None
                     )
@@ -271,7 +271,7 @@ class ApiComposer:
 
             pipelines.append(pipeline)
             best_models.append(best_pipeline_candidates)
-            previous_best_initial_pipelines = self._prepare_reused_initial_pipelines(best_pipeline_candidates)
+            previous_best_candidates = best_pipeline_candidates
             if history is not None:
                 histories.append(history)
 
@@ -388,7 +388,7 @@ class ApiComposer:
                          data_source_context: ComposerTensorDataSourceContext,
                          initial_pipelines: Optional[Sequence[Pipeline]] = None) -> Tuple[
                              Pipeline, List[Pipeline], GPComposer
-                         ]:
+    ]:
         initial_population = self._merge_initial_pipelines(initial_assumption, initial_pipelines)
 
         gp_composer: GPComposer = (ComposerBuilder(task=self.params.task)

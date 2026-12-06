@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import List
+from typing import Dict, List
 
 import numpy as np
 from sklearn.model_selection import KFold
@@ -7,6 +7,8 @@ from sklearn.model_selection._split import StratifiedKFold
 
 from fedot.core.data.input_data.data import InputData
 from fedot.core.data.split.data_split import _are_stratification_allowed
+from fedot.core.operations.model import Model
+from fedot.core.pipelines.node import PipelineNode
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import TaskTypesEnum
 
@@ -16,6 +18,21 @@ class OOFSplit:
     fold_id: int
     train_ids: np.ndarray
     test_ids: np.ndarray
+
+
+def get_oof_model_levels(root: PipelineNode) -> Dict[PipelineNode, int]:
+    """Count model boundaries from the inputs; data operations keep the level."""
+    levels = {}
+
+    def visit(node):
+        if node in levels:
+            return levels[node]
+        level = max((visit(parent) for parent in node._nodes_from_with_fixed_order()), default=0)
+        levels[node] = level + int(isinstance(node.operation, Model))
+        return levels[node]
+
+    visit(root)
+    return {node: level for node, level in levels.items() if isinstance(node.operation, Model)}
 
 
 def build_oof_splits(data: InputData,

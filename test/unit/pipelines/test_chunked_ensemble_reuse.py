@@ -1,4 +1,7 @@
+from unittest.mock import Mock
+
 import numpy as np
+import pytest
 from sklearn.datasets import load_iris
 
 from fedot.api.api_utils.api_composer import ApiComposer
@@ -33,7 +36,8 @@ def test_prepare_reused_initial_pipelines_returns_unfitted_copies():
     assert pipeline.is_fitted
 
 
-def test_chunked_ensemble_reuses_previous_best_pipelines_when_enabled(monkeypatch):
+@pytest.mark.parametrize('fail_middle_chunk', [False, True])
+def test_chunked_ensemble_reuses_previous_best_pipelines_when_enabled(monkeypatch, fail_middle_chunk):
     data = _get_iris_data()
     chunks = [
         data.subset_by_positions(np.arange(0, 40)),
@@ -46,6 +50,8 @@ def test_chunked_ensemble_reuses_previous_best_pipelines_when_enabled(monkeypatc
 
     def fake_obtain_model_with_external_validation(train_data, validation_data, initial_pipelines=None):
         received_initial_pipelines.append(initial_pipelines)
+        if fail_middle_chunk and len(received_initial_pipelines) == 2:
+            raise ValueError('Middle chunk failed')
         pipeline = Pipeline(PipelineNode('logit'))
         candidate = Pipeline(PipelineNode('dt'))
         candidate.root_node.fitted_operation = object()
@@ -65,6 +71,8 @@ def test_chunked_ensemble_reuses_previous_best_pipelines_when_enabled(monkeypatc
         '_fit_chunk_pipeline_for_ensemble',
         fake_fit_chunk_pipeline_for_ensemble,
     )
+    prepare = Mock(wraps=ApiComposer._prepare_reused_initial_pipelines)
+    monkeypatch.setattr(composer, '_prepare_reused_initial_pipelines', prepare)
 
     _, best_models, _ = composer.obtain_ensemble_model(
         train_data_list=chunks,
@@ -79,6 +87,11 @@ def test_chunked_ensemble_reuses_previous_best_pipelines_when_enabled(monkeypatc
     assert not received_initial_pipelines[1][0].is_fitted
     assert received_initial_pipelines[1][0] is not best_models[0][0]
     assert len(received_initial_pipelines[2]) == 1
+    assert prepare.call_count == 2  # Only before searches that actually consume reused structures.
+    assert prepare.call_args_list[0].args[0] is best_models[0]
+    assert prepare.call_args_list[1].args[0] is best_models[0 if fail_middle_chunk else 1]
+    assert received_initial_pipelines[2][0] is not received_initial_pipelines[1][0]
+    assert all(candidates[0].is_fitted for candidates in best_models)
 
 
 def test_chunked_ensemble_does_not_reuse_previous_best_pipelines_by_default(monkeypatch):
@@ -90,6 +103,8 @@ def test_chunked_ensemble_does_not_reuse_previous_best_pipelines_by_default(monk
     validation_data = data.subset_by_positions(np.arange(120, 150))
     composer = _build_test_composer()
     received_initial_pipelines = []
+    prepare = Mock(side_effect=AssertionError('Disabled reuse must not prepare pipeline copies'))
+    monkeypatch.setattr(composer, '_prepare_reused_initial_pipelines', prepare)
 
     def fake_obtain_model_with_external_validation(train_data, validation_data, initial_pipelines=None):
         received_initial_pipelines.append(initial_pipelines)
@@ -119,6 +134,7 @@ def test_chunked_ensemble_does_not_reuse_previous_best_pipelines_by_default(monk
     )
 
     assert received_initial_pipelines == [None, None]
+    prepare.assert_not_called()
 
 
 def _build_test_composer() -> ApiComposer:

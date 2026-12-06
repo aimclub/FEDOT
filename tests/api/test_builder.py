@@ -7,6 +7,7 @@ from fedot import Fedot, FedotBuilder
 from fedot.api.builder import DEFAULT_VALUE
 from fedot.api.api_utils.api_params_repository import ApiParamsRepository
 from fedot.api.api_utils.params import ApiParams
+from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
 from fedot.core.repository.tasks import TaskTypesEnum
 
 
@@ -84,3 +85,26 @@ def test_builder_preserves_previous_values_when_new_setup_uses_default_sentinel(
 
     assert builder.api_params['timeout'] == 3
     assert builder.api_params['preset'] == 'fast_train'
+
+
+@pytest.mark.parametrize('mode', ['oof', PipelineEvaluationMode.oof, 'default'])
+def test_builder_passes_evaluation_mode_to_composer_requirements(mode):
+    builder = FedotBuilder('classification').setup_pipeline_structure(available_operations=['logit'])
+    builder.setup_pipeline_evaluation(evaluation_mode=mode)
+    # Updating another setting must not reset an explicitly selected mode.
+    builder.setup_pipeline_evaluation(cv_folds=3)
+
+    model = builder.build()
+    requirements = model.params.init_composer_requirements(datetime_composing=None)
+
+    assert requirements.evaluation_mode is PipelineEvaluationMode(mode)
+    assert requirements.cv_folds == 3
+
+
+def test_pipeline_evaluation_preserves_positional_arguments_and_default_mode():
+    builder = FedotBuilder('classification')
+    builder.setup_pipeline_evaluation('f1', 3, 2, True)
+
+    assert builder.api_params == dict(problem='classification', metric='f1', cv_folds=3,
+                                      max_pipeline_fit_time=2, collect_intermediate_metric=True)
+    assert builder.build().params.get('evaluation_mode') == 'default'
