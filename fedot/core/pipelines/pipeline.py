@@ -1,9 +1,13 @@
+import multiprocessing
+import random
+from concurrent.futures import TimeoutError as FutureTimeout
 from copy import deepcopy
 from datetime import timedelta
 from os import PathLike
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
-import func_timeout
+import numpy as np
+from joblib.externals.loky import ProcessPoolExecutor
 from golem.core.dag.graph import Graph
 from golem.core.dag.graph_delegate import GraphDelegate
 from golem.core.dag.graph_node import GraphNode
@@ -38,6 +42,17 @@ _NATIVE_TIME_LIMITED_OPERATIONS = frozenset({
     'xgboost', 'xgboostreg',
 })
 _NATIVE_FIT_TIME_FRACTION = 0.9
+
+
+def _fit_in_process(ready, pipeline, input_data, predictions_cache, fold_id, random_states):
+    random.setstate(random_states[0])
+    np.random.set_state(random_states[1])
+    with ready:
+        ready.send_bytes(b'')
+    prediction = pipeline._fit(input_data=input_data, predictions_cache=predictions_cache, fold_id=fold_id)
+    nodes = [(node.fitted_operation, node.parameters, getattr(node, 'fit_time_in_seconds', None))
+             for node in pipeline.nodes]
+    return prediction, pipeline.computation_time, nodes
 
 
 class Pipeline(GraphDelegate, Serializable):
@@ -85,21 +100,34 @@ class Pipeline(GraphDelegate, Serializable):
             OutputData: values predicted on the provided ``input_data``
         """
 
-        time = int(time.total_seconds())
-        process_state_dict = {}
-        fitted_operations = []
-        try:
-            func_timeout.func_timeout(
-                time, self._fit,
-                args=(input_data, process_state_dict, fitted_operations, predictions_cache, fold_id)
-            )
-        except func_timeout.FunctionTimedOut:
-            raise TimeoutError(f'Pipeline fitness evaluation time limit is expired (more then {time} seconds)')
+        seconds = time.total_seconds()
+        if seconds <= 0:
+            raise TimeoutError('Pipeline fit time budget is exhausted')
 
-        self.computation_time = process_state_dict['computation_time_in_seconds']
-        for node_num, _ in enumerate(self.nodes):
-            self.nodes[node_num].fitted_operation = fitted_operations[node_num]
-        return process_state_dict['train_predicted']
+        parent, child = multiprocessing.Pipe(duplex=False)
+        with parent, child:
+            executor = ProcessPoolExecutor(max_workers=1)
+            fit = None
+            try:
+                fit = executor.submit(_fit_in_process, child, self, input_data, predictions_cache,
+                                      fold_id, (random.getstate(), np.random.get_state()))
+                if not parent.poll(60):
+                    if fit.done():
+                        fit.result()
+                    raise TimeoutError('Pipeline fit worker did not start')
+                parent.recv_bytes()
+                prediction, computation_time, nodes = fit.result(timeout=seconds)
+            except FutureTimeout as error:
+                raise TimeoutError('Pipeline fit time budget is exhausted') from error
+            finally:
+                executor.shutdown(kill_workers=fit is not None and not fit.done())
+
+        for node, (operation, parameters, fit_seconds) in zip(self.nodes, nodes):
+            node.fitted_operation = operation
+            node.parameters = parameters
+            node.fit_time_in_seconds = fit_seconds
+        self.computation_time = computation_time
+        return prediction
 
     def _fit(self,
              input_data: Optional[InputData] = None,
