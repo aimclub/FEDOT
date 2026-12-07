@@ -1,0 +1,84 @@
+{
+  "observed_utc": "2026-12-07T16:47:00Z",
+  "manifest_verified_entries": {
+    "ruthenium": 1570,
+    "copper": 1518,
+    "dysprosium": 1518
+  },
+  "stage_processes": [],
+  "complete_markers": 257,
+  "failed_markers": 22,
+  "prelaunch_interrupted": 3,
+  "not_started": 498,
+  "total_plan": 780,
+  "hosts": [
+    {
+      "host": "ruthenium",
+      "queue_failed_mtime": "2026-12-04T01:52:27Z",
+      "counts": {
+        "complete": 89,
+        "failed": 5,
+        "started_directories": 95,
+        "not_started": 165
+      },
+      "usage": {
+        "jobs": {
+          "exit": 0,
+          "total_line": "116883153\ttotal",
+          "stderr": ""
+        },
+        "cache": {
+          "exit": 0,
+          "total_line": "115125968\ttotal",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "host": "copper",
+      "queue_failed_mtime": "2026-12-03T02:37:00Z",
+      "counts": {
+        "complete": 52,
+        "failed": 12,
+        "started_directories": 65,
+        "not_started": 195
+      },
+      "usage": {
+        "jobs": {
+          "exit": 0,
+          "total_line": "73394600\ttotal",
+          "stderr": ""
+        },
+        "cache": {
+          "exit": 0,
+          "total_line": "72425377\ttotal",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "host": "dysprosium",
+      "queue_failed_mtime": "2026-12-04T19:10:35Z",
+      "counts": {
+        "complete": 116,
+        "failed": 5,
+        "started_directories": 122,
+        "not_started": 138
+      },
+      "usage": {
+        "jobs": {
+          "exit": 0,
+          "total_line": "97667023\ttotal",
+          "stderr": ""
+        },
+        "cache": {
+          "exit": 0,
+          "total_line": "93061213\ttotal",
+          "stderr": ""
+        }
+      }
+    }
+  ],
+  "outer_scores_read": false,
+  "started_stages_modified": false
+}

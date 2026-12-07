@@ -1749,3 +1749,32 @@ jobs in a NEW immutable stage before the full780 can finish. No old stage
 restart, failed-job retry, deletion, source patch or automatic continuation was
 performed. Current11-12day full-suite estimate is no longer reliable with one
 shard stopped. No outer scores were consulted or candidate changes selected.
+
+## H43 status 2026-12-07: all three queues stopped on disk quota
+
+At16:47UTC all frozen manifest hashes and all4606 listed files were verified
+FIRST (1570/1518/1518). All three QUEUE_FAILED markers report OSError122,
+Disk quota exceeded; no matching queue/benchmark/framework processes remain.
+Counts:257 COMPLETE markers,22 FAILED markers,3 additional STARTED directories
+interrupted at run.log opening BEFORE subprocess.Popen;498 jobs never started.
+279/780 have terminal per-job markers (35.77%). COMPLETE still means runner
+validation, not independent probability/quality audit. No outer scores read.
+
+Ruthenium89complete/5failed/1prelaunch,165notstarted; Copper52/12/1,195notstarted;
+Dysprosium116/5/1,138notstarted. QUEUE_FAILED mtimes respectively:
+2026-12-04T01:52:27Z,2026-12-03T02:37:00Z,2026-12-04T19:10:35Z.
+Dysprosium's STARTED/log timestamps precede its queue-failure marker; no claim
+that training ran during that interval. Frozen runner traceback is at opening
+run.log, before creating that job's benchmark subprocess.
+
+Read-only du -skc: jobs116883153/73394600/97667023KiB, of which exclusive per-run
+caches115125968/72425377/93061213KiB. Caches total about267.6GiB and account for
+most allocated stage-job space; this is allocated size, not the user's quota
+limit. Old archives/results/cache evidence were not deleted or modified.
+No queue restart, retries, source edits, VPN change or scheduler creation.
+
+The full benchmark is infrastructure-blocked; no reliable completion ETA or
+full-suite quality conclusion. Continuation requires sufficient storage/quota
+and a separately frozen queue for ONLY498 never-started jobs; this inspection
+does not authorize deletion or repetition of any STARTED job. Machine-readable
+snapshot:h43-status-20261207.json. No new model-efficiency claim.
