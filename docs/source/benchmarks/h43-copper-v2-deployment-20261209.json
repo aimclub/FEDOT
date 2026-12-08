@@ -1,0 +1,26 @@
+{
+  "prospective_commit": "fd55b1eae8bc30426527b309990d7c1e2b67027b",
+  "manifest": {
+    "host": "copper",
+    "manifest_sha": "08e898845028f64807c221c32f5e6d2c8c458b630b76a010918dc4dc7b676054",
+    "entries": 1562,
+    "inherited_verified": 1508,
+    "queue_count": 194,
+    "protocol_sha": "9c036700bce60f5bb31d04173e86a19b4d4933f52a4b03eec1af679dd229875d",
+    "runner_sha": "5cb9084562533e29eda71d8df9457b8439702debc14be1229b684fafaa5bdb41"
+  },
+  "launch": {
+    "host": "copper",
+    "pid": 673109,
+    "utc": "2026-12-08T21:37:52Z",
+    "verified_entries": 1562
+  },
+  "derived_cache_repair": {
+    "old_and_new_sha256": "26766820df2b73b3f500e1528910afb5ef1e8c7483d26d1227d21232f03d6de0",
+    "raw_sha256": "8a8bc2a12d8151da589f24d01e990a3690fc4259727a9797a24be4ae748b056c",
+    "bytes": 2037531,
+    "model_fits": 0,
+    "network_calls": 0,
+    "write_open_passed": true
+  }
+}

@@ -1847,3 +1847,30 @@ Protocol:h43-copper-v2-protocol-20261209.md. Commit/push/tests/hash BEFORElaunch
 Otherhosts remain running and untouched.
 Copper-v2 preflight:11PASS1.54s; all26 existing derived dataset caches now pass
 nontruncating write-open. Local8PASS/3POSIXskips. No model fits in these checks.
+
+## H43 continuation RUNNING on all three hosts, final check2026-12-09
+
+At2026-12-08T21:39:00/01Z (December9 00:39 Moscow), exactly ONE actual framework
+worker per host, isolated child PYTHONPATH with expected harness prepend and no
+overlay. Ruthenium2812321/higgs fold3 baseline; Dysprosium3104658/nomao fold4
+candidate; Copper673368/guillermo fold2 baseline. All three active queue stages
+have STARTED and no terminal queue marker; logs advancing. Active queue sizes
+165/138/194 total497 including current jobs. Original282 directories and the
+first new failedCopper job remain excluded; no STARTED stage/source restart.
+
+Copper-v2 prospectivefd55b1eae8bc30426527b309990d7c1e2b67027b pushed BEFORElaunch.
+STARTED21:38:08Z, suite673109, manifest1562entries SHA
+08e898845028f64807c221c32f5e6d2c8c458b630b76a010918dc4dc7b676054;
+runner5cb9084562533e29eda71d8df9457b8439702debc14be1229b684fafaa5bdb41;
+protocol9c036700bce60f5bb31d04173e86a19b4d4933f52a4b03eec1af679dd229875d.
+All1508 inherited runtime entries unchanged;11preflight testsPASS and26derived
+OpenML caches write-openPASS. Only added prior-stage exclusions in diagnostic
+queue; same model/core/vendor/adapter/candidate and1h8c constraints.
+
+Proof:h43-copper-v2-deployment-20261209.json and
+h43-continuation-live-20261209.json. Automatic post-job cache cleanup enabled
+on all new queues, with inventory/protected result retention/process checks.
+A single initialCopper failure remains explicit, not treated as modelquality
+or infinite outerloss. No final comparison claimed; no outer-score adaptation.
+All three reports committed/pushed; user-untrackedfiles/oldrawdata/archives/
+shareddefaults/PR1467 preserved. VPN unchanged, no subagents or scheduler.
