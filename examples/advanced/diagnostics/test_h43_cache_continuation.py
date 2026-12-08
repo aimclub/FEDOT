@@ -13,6 +13,8 @@ def test_exclude_every_existing_job_preserve_order(tmp_path):
     for i, marker in [(0, 'COMPLETE'), (1, 'FAILED'), (3, 'STARTED')]:
         d = tmp_path / 'jobs' / run_name(q[i]); d.mkdir(); (d / marker).touch()
     assert remaining_jobs(plan, 'ruthenium', tmp_path) == [j for i, j in enumerate(q) if i not in (0, 1, 3)]
+    extra = tmp_path / 'previous'; (extra / 'jobs' / run_name(q[2])).mkdir(parents=True)
+    assert remaining_jobs(plan, 'ruthenium', tmp_path, [extra]) == q[4:]
     (tmp_path / 'jobs' / 'unknown').mkdir()
     with pytest.raises(ValueError):
         remaining_jobs(plan, 'ruthenium', tmp_path)

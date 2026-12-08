@@ -1,0 +1,54 @@
+{
+  "prospective_commit": "d8fa28e171e818f6f577af8696800682d97ab3bf",
+  "runtime_unchanged": true,
+  "queued": 498,
+  "manifests": [
+    {
+      "host": "ruthenium",
+      "manifest_sha": "8ce172cc5c7433e5db6e06ebd8b4a2b93793af4e868404b98306e7666723652b",
+      "entries": 1561,
+      "inherited_verified": 1508,
+      "queue_count": 165,
+      "protocol_sha": "e102ea17b25bcb8055a3a5c0d033c7011629a631620fd9d5184bb77dd2a38d3c",
+      "runner_sha": "da583f255260d970d2a1a0b66e6cd2df8f131a972656cf5023f6401e4d595c97"
+    },
+    {
+      "host": "copper",
+      "manifest_sha": "cbf8abe3d82efecc2b9b3a758ac03a6368adf7ce7d384c4d620a8c544a7fccf2",
+      "entries": 1561,
+      "inherited_verified": 1508,
+      "queue_count": 195,
+      "protocol_sha": "e102ea17b25bcb8055a3a5c0d033c7011629a631620fd9d5184bb77dd2a38d3c",
+      "runner_sha": "da583f255260d970d2a1a0b66e6cd2df8f131a972656cf5023f6401e4d595c97"
+    },
+    {
+      "host": "dysprosium",
+      "manifest_sha": "4274d729be00b0f0920af0ecd2a4cae6563d1244f38912ae782a8b1aaba75299",
+      "entries": 1561,
+      "inherited_verified": 1508,
+      "queue_count": 138,
+      "protocol_sha": "e102ea17b25bcb8055a3a5c0d033c7011629a631620fd9d5184bb77dd2a38d3c",
+      "runner_sha": "da583f255260d970d2a1a0b66e6cd2df8f131a972656cf5023f6401e4d595c97"
+    }
+  ],
+  "launch": [
+    {
+      "host": "ruthenium",
+      "pid": 2812263,
+      "utc": "2026-12-08T21:26:32Z",
+      "verified_entries": 1561
+    },
+    {
+      "host": "copper",
+      "pid": 668430,
+      "utc": "2026-12-08T21:26:39Z",
+      "verified_entries": 1561
+    },
+    {
+      "host": "dysprosium",
+      "pid": 3104518,
+      "utc": "2026-12-08T21:26:44Z",
+      "verified_entries": 1561
+    }
+  ]
+}

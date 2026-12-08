@@ -1811,3 +1811,39 @@ failure involved. Full protocol:h43-continuation-protocol-20261209.md.
 
 Main continuation not launched at this prospective entry. Commit/push before
 frozen per-host manifests and launch. No scheduler/subagents/VPN changes.
+
+## H43 continuation launch and Copper derived-cache mechanism, 2026-12-09
+
+Prospective d8fa28e171e818f6f577af8696800682d97ab3bf preceded all three launches.
+New1561-entry manifests: Ruthenium8ce172cc5c7433e5db6e06ebd8b4a2b93793af4e868404b98306e7666723652b;
+Copper cbf8abe3d82efecc2b9b3a758ac03a6368adf7ce7d384c4d620a8c544a7fccf2;
+Dysprosium4274d729be00b0f0920af0ecd2a4cae6563d1244f38912ae782a8b1aaba75299.
+Queues STARTED21:26:39/49/51UTC onDecember8 (December9 Moscow),165/195/138jobs.
+At21:28:08UTC Ruthenium actualframework2812321 onhiggs fold3 baseline and
+Dysprosium3104658 onnomao fold4 candidate alive with isolated PYTHONPATH/nooverlay.
+
+Copper first NEW bank-marketing fold2 baseline failed BEFOREframeworklaunch:
+OpenML _cache_compressed_file_from_file->open(data_pickle_file,'wb')->EDQUOT.
+Parent24.299160s/exit0 invalid,0fits inferredsource/traceback; emptycache removed.
+New immediate-storage-stop gate worked; no laterjob consumed. All1561manifest
+hashes verified then read-only failure audit, no stageworkers. Frozenstage/source
+unchanged. Evidence:h43-copper-storage-failure-20261209.json.
+
+Diagnostic(no model fitting): existing dataset_1461.pkl.py3 alone returnedEDQUOT
+on nontruncating write-open; a new neighboring3MiB write+fsync passed.26existing
+deriveddatasetpickles checked,25passed/1failed. Deleted ONLY failing derivative
+under user's cache authorization and rebuilt via installedOpenML from unchanged
+Parquet, network prohibited. Rebuilt2037531bytes EXACTSHA26766820df2b73b3f500e1528910afb5ef1e8c7483d26d1227d21232f03d6de0,
+rawSHA8a8bc2a12d8151da589f24d01e990a3690fc4259727a9797a24be4ae748b056c
+unchanged; nontruncating write-open nowPASS. No claim about unique NFS/kernel
+cause, modelquality, newfit or outerselection. Early metadata probes used wrong
+OpenML-version argument names and were corrected via installed signatures;
+they fitted no model. Narrow du timed out, so no whole-root scan/deletion.
+
+Derived prospective Copper-v2 queue194 NEVERSTARTEDjobs: excludes BOTH original
+H43 and firstcontinuation directories; no bank-marketing retry. Same1508runtime,
+models/flags/seeds/order/budgets, new diagnosticrunner exclusion-list support.
+Protocol:h43-copper-v2-protocol-20261209.md. Commit/push/tests/hash BEFORElaunch.
+Otherhosts remain running and untouched.
+Copper-v2 preflight:11PASS1.54s; all26 existing derived dataset caches now pass
+nontruncating write-open. Local8PASS/3POSIXskips. No model fits in these checks.

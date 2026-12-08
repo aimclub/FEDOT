@@ -13,10 +13,11 @@ from examples.advanced.diagnostics.run_quantile_full_benchmark import (
 )
 
 
-def remaining_jobs(plan, host, old_stage):
+def remaining_jobs(plan, host, old_stage, excluded_stages=()):
     queue = jobs(plan, host)
     known = {run_name(j) for j in queue}
-    present = {p.name for p in (old_stage / 'jobs').iterdir()}
+    present = {p.name for previous in [old_stage, *excluded_stages]
+               for p in (previous / 'jobs').iterdir()}
     if not present <= known:
         raise ValueError('Unexpected original job directory')
     # Exclude every existing path, including prelaunch and failed jobs.
@@ -100,12 +101,18 @@ def main(root, stage, host):
     spec = json.loads((stage / 'continuation.json').read_text())
     old = Path(spec['original_stage'])
     assert old.parent == stage.parent and old != stage
+    previous = [Path(item['stage']) for item in spec.get('additional_exclusions', [])]
+    assert len(set([old, stage, *previous])) == 2 + len(previous)
+    assert all(p.parent == stage.parent for p in previous)
     with (root / 'experiments/pr1467-followup-host.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         assert_idle(old); assert_idle(stage); verify(old); verify(stage)
         assert sha(old / 'manifest.json') == spec['original_manifest_sha']
+        for item, path in zip(spec.get('additional_exclusions', []), previous):
+            assert_idle(path); verify(path)
+            assert sha(path / 'manifest.json') == item['manifest_sha']
         plan = json.loads((stage / 'protocol.json').read_text())
-        queue = remaining_jobs(plan, host, old)
+        queue = remaining_jobs(plan, host, old, previous)
         assert queue == spec['jobs'] and len(queue) == spec['count']
         save(stage / 'STARTED', dict(pid=os.getpid(), host=host, jobs=len(queue),
              utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
@@ -116,6 +123,7 @@ def main(root, stage, host):
             name = run_name(job)
             assert '/' not in name and '\\' not in name and '..' not in name
             assert not (old / 'jobs' / name).exists()
+            assert all(not (p / 'jobs' / name).exists() for p in previous)
             run = stage / 'jobs' / name
             run.mkdir(); (run / 'cache').mkdir(); (run / 'evidence').mkdir()
             args = command(root, stage, run, job)
