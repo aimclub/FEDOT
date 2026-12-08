@@ -2943,3 +2943,36 @@ full-suite quality conclusion. Continuation requires sufficient storage/quota
 and a separately frozen queue for ONLY498 never-started jobs; this inspection
 does not authorize deletion or repetition of any STARTED job. Machine-readable
 snapshot:h43-status-20261207.json. No new model-efficiency claim.
+
+## H43 storage-only continuation admitted 2026-12-09
+
+User explicitly authorized deleting caches and continuing experiments. Verified
+all original manifests and zero workers, recorded282 exact per-run cache
+inventories, then removed ONLY jobs/*/cache under the three known H43 stages.
+Freed allocated287347113984bytes (~267.6GiB); all retained regular-file
+path/size/mtime records unchanged (3159/2688/3467), all original source manifests
+verified again. Proof:h43-cache-inventory-20261209.json and
+h43-cache-cleanup-20261209.json. UTC cleanup2026-12-08T21:22:03/17/26Z is
+December9 Moscow date. No old results/logs/history/source/archive removal.
+
+New immutable copies quantile-full-continuation-20261209 each inherit all1508
+common runtime entries byte-for-byte. Explicit fixed lists165/195/138 total498
+exclude EVERY original job directory, including failed/prelaunch cases. Same
+host/order/model+tuner seeds/native runtime/candidate flag/budgets; no new
+quality hypothesis, outer adaptation, reruns or cap extensions. Cache remains
+enabled during a job; the NEW runner removes only its exclusive cache after
+worker exit, result validation and process-absence checks. Retains inventory
+and CACHE_REMOVED evidence. First recognized quota/no-space/locking error stops
+the new queue immediately. Source/adapter/vendor/model/defaults unchanged.
+
+Local tests8PASS/3POSIXskips; each host11PASS (Ruthenium.52s,Copper.93s,
+Dysprosium.51s). Includes fake-subprocess success/error lifecycle proving
+cleanup after exit, retained predictions, no retries, immediate storage stop;
+all arithmetic/path/symlink tests; ZERO model fits. Existing full integration
+tests are not repeated. Upload helper's historical ram-v2..v7-only path regex
+rejected upload before network/write; used established explicit Python payload
+transfer into NEW validated stage instead. No approval rejection or runtime
+failure involved. Full protocol:h43-continuation-protocol-20261209.md.
+
+Main continuation not launched at this prospective entry. Commit/push before
+frozen per-host manifests and launch. No scheduler/subagents/VPN changes.

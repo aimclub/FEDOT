@@ -1,0 +1,26 @@
+[
+  {
+    "host": "ruthenium",
+    "deleted_cache_directories": 95,
+    "allocated_bytes_before": 117888942080,
+    "retained_files_unchanged": 3159,
+    "manifest_verified": 1570,
+    "utc": "2026-12-08T21:22:03Z"
+  },
+  {
+    "host": "copper",
+    "deleted_cache_directories": 65,
+    "allocated_bytes_before": 74163552256,
+    "retained_files_unchanged": 2688,
+    "manifest_verified": 1518,
+    "utc": "2026-12-08T21:22:17Z"
+  },
+  {
+    "host": "dysprosium",
+    "deleted_cache_directories": 122,
+    "allocated_bytes_before": 95294619648,
+    "retained_files_unchanged": 3467,
+    "manifest_verified": 1518,
+    "utc": "2026-12-08T21:22:26Z"
+  }
+]
