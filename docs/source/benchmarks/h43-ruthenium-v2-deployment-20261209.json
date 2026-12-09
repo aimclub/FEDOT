@@ -1,0 +1,18 @@
+{
+  "prospective_commit": "6dbdf4e78f50da44cfc806b0136c5fa84de8936c",
+  "manifest": {
+    "host": "ruthenium",
+    "manifest_sha": "d8e82188aec8335799f2667f73010cad01cfd9379f29f2ca7ec0f3515c807341",
+    "entries": 1520,
+    "inherited_verified": 1508,
+    "queue_count": 145,
+    "protocol_sha": "2172457569b7551e12c7df470909675b11746bd467ba9e4535aa5dcccbd6ec2e",
+    "runner_sha": "5cb9084562533e29eda71d8df9457b8439702debc14be1229b684fafaa5bdb41"
+  },
+  "launch": {
+    "host": "ruthenium",
+    "pid": 3149130,
+    "utc": "2026-12-09T18:21:06Z",
+    "verified_entries": 1520
+  }
+}

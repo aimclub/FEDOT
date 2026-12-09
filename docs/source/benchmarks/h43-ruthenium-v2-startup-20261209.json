@@ -1,0 +1,155 @@
+{
+  "utc": "2026-12-09T18:22:02Z",
+  "markers": {
+    "STARTED": {
+      "pid": 3149130,
+      "host": "ruthenium",
+      "jobs": 145,
+      "utc": "2026-12-09T18:21:14Z"
+    }
+  },
+  "jobs": [
+    {
+      "name": "small.vehicle.fold4.baseline",
+      "started": {
+        "job": {
+          "task": "vehicle",
+          "suite": "small",
+          "fold": 4,
+          "side": "baseline",
+          "seed": 104733
+        },
+        "command": [
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness/runbenchmark.py",
+          "FEDOT",
+          "small",
+          "1h8c",
+          "-m",
+          "local",
+          "-p",
+          "1",
+          "-s",
+          "skip",
+          "-i",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/input",
+          "-o",
+          "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/jobs/small.vehicle.fold4.baseline/results",
+          "-t",
+          "vehicle",
+          "-f",
+          "4",
+          "--session",
+          "fedot.h43.small.vehicle.fold4.baseline",
+          "--logging=console:info,app:debug,root:info",
+          "--extra=seed=104733",
+          "--extra=f._tuner_random_state=104733",
+          "--extra=f._portfolio=false",
+          "--extra=f._paid_allrow_tuning=false",
+          "--extra=f.parallelization_mode=sequential",
+          "--extra=f.n_jobs=8",
+          "--extra=f.preset=best_quality",
+          "--extra=f.with_tuning=true",
+          "--extra=f.final_fit_use_remaining_time=false",
+          "--extra=f._save_artifacts=info",
+          "--extra=f.logging_level=10",
+          "--extra=f._quantile_logit=false",
+          "--extra=f._quantile_logit_evidence=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/jobs/small.vehicle.fold4.baseline/evidence",
+          "--extra=f.cache_dir=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/jobs/small.vehicle.fold4.baseline/cache"
+        ],
+        "utc": "2026-12-09T18:21:16Z"
+      },
+      "cache_exists": true,
+      "log_size": 6019
+    }
+  ],
+  "processes": [
+    {
+      "pid": 3149130,
+      "argv": [
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/h43_cache_continuation.py",
+        "--root",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c",
+        "--stage",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209",
+        "--host",
+        "ruthenium",
+        ""
+      ],
+      "environment": {
+        "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness"
+      }
+    },
+    {
+      "pid": 3149131,
+      "argv": [
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness/runbenchmark.py",
+        "FEDOT",
+        "small",
+        "1h8c",
+        "-m",
+        "local",
+        "-p",
+        "1",
+        "-s",
+        "skip",
+        "-i",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/input",
+        "-o",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/jobs/small.vehicle.fold4.baseline/results",
+        "-t",
+        "vehicle",
+        "-f",
+        "4",
+        "--session",
+        "fedot.h43.small.vehicle.fold4.baseline",
+        "--logging=console:info,app:debug,root:info",
+        "--extra=seed=104733",
+        "--extra=f._tuner_random_state=104733",
+        "--extra=f._portfolio=false",
+        "--extra=f._paid_allrow_tuning=false",
+        "--extra=f.parallelization_mode=sequential",
+        "--extra=f.n_jobs=8",
+        "--extra=f.preset=best_quality",
+        "--extra=f.with_tuning=true",
+        "--extra=f.final_fit_use_remaining_time=false",
+        "--extra=f._save_artifacts=info",
+        "--extra=f.logging_level=10",
+        "--extra=f._quantile_logit=false",
+        "--extra=f._quantile_logit_evidence=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/jobs/small.vehicle.fold4.baseline/evidence",
+        "--extra=f.cache_dir=/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/jobs/small.vehicle.fold4.baseline/cache",
+        ""
+      ],
+      "environment": {
+        "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness"
+      }
+    },
+    {
+      "pid": 3149169,
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness/frameworks/FEDOT/venv/bin/python -W ignore /var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness/frameworks/FEDOT/exec.py",
+        ""
+      ],
+      "environment": {
+        "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness"
+      }
+    },
+    {
+      "pid": 3149170,
+      "argv": [
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness/frameworks/FEDOT/venv/bin/python",
+        "-W",
+        "ignore",
+        "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness/frameworks/FEDOT/exec.py",
+        ""
+      ],
+      "environment": {
+        "PYTHONPATH": "/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/vendor:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/source:/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-ruthenium-v2-20261209/harness"
+      }
+    }
+  ]
+}

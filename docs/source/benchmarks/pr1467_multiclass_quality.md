@@ -1903,3 +1903,21 @@ cap changes, strict process guard preserved. First job vehicle fold4 BASELINE
 was never started, not a repeat of failed CANDIDATE. Protocol:
 h43-ruthenium-v2-protocol-20261209.md. Commit/push before newfreeze/launch.
 Copper/Dysprosium continue untouched; quality/aggregate analysis deferred.
+
+## H43 Ruthenium145-job continuation STARTED2026-12-09
+
+Prospective6dbdf4e78f50da44cfc806b0136c5fa84de8936c pushed before freeze/launch.
+Manifest1520entries SHA d8e82188aec8335799f2667f73010cad01cfd9379f29f2ca7ec0f3515c807341,
+all1508 inherited runtime hashes unchanged; runner/test hashes match tested
+Copper-v2. Protocol2172457569b7551e12c7df470909675b11746bd467ba9e4535aa5dcccbd6ec2e.
+STARTED18:21:14UTC/suite3149130, firstvehicle fold4 baseline. At18:22:02UTC
+actualframework3149170 alive, one worker, isolated expectedPYTHONPATH/nooverlay,
+exclusivecache/log present, noQUEUE_FAILED. No failedjob repeated, guards and
+budgets unchanged. Deployment/startup JSON:h43-ruthenium-v2-deployment-20261209.json
+andh43-ruthenium-v2-startup-20261209.json.
+
+All three hosts now running. Last full snapshot18:17UTC has359terminal job
+markers (331COMPLETE/28FAILED),3oldprelaunch interruptions and418remaining jobs
+including active ones. Completed markers are basic runner validation, not final
+independent probability/paired-quality audit. Auto-cleanup79records plus manual
+removal of the last failedvehicle cache; no outerquality result/adaptation.
