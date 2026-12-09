@@ -3039,3 +3039,32 @@ A single initialCopper failure remains explicit, not treated as modelquality
 or infinite outerloss. No final comparison claimed; no outer-score adaptation.
 All three reports committed/pushed; user-untrackedfiles/oldrawdata/archives/
 shareddefaults/PR1467 preserved. VPN unchanged, no subagents or scheduler.
+
+## H43 status2026-12-09 evening; Ruthenium remaining-only continuation admitted
+
+At18:17UTC all seven original/continuation manifests verified FIRST. Cumulative
+331 COMPLETE/28 FAILED per-job markers;3 original prelaunch interruptions.
+Copper-v2 and Dysprosium running, one actualframework each, logs advancing.
+Ruthenium continuation stopped11:47:17UTC after vehicle fold4 candidate hit
+external3900s guard (3900.173487s, parent-15). Strict process-absence guard saw
+PID3134274 and stopped before cache cleanup/next launch. Historical PID identity
+not captured; do not infer a specific worker/tracker. Now PID absent and full
+named-PYTHONPATH scan finds no stage processes. Frozenruntime/logs unchanged.
+
+Automatic cache removal records:19 Ruthenium+1 Copperfirst+29 Copperv2+30
+Dysprosium=79, with zero retained terminal caches except failedvehicle before
+manual cleanup. Under existing authorization removed ONLY that515497984logical
+byte exclusive cache AFTER process absence; inventory/proof in newstagepreflight.
+No recurring quota error in the currently running Copperv2/Dysprosium queues.
+Full snapshot:h43-status-20261209-evening.json. No outer scores accessed.
+
+Newstage quantile-full-continuation-ruthenium-v2-20261209:145 NEVERSTARTEDjobs,
+excludes original95+firstcontinuation20directories. Same1508runtime and EXACT
+Copperv2-tested diagnosticrunner5cb9084562533e29eda71d8df9457b8439702debc14be1229b684fafaa5bdb41,
+tests954180940516ebc80b1702d493a7cc14235c77274193bdb7f794aba6a9ef3447.
+Historical11PASS1.54s reused (no codechange); new no-fit admission verifies
+original hashes/list/disjointness and process absence. No training reruns or
+cap changes, strict process guard preserved. First job vehicle fold4 BASELINE
+was never started, not a repeat of failed CANDIDATE. Protocol:
+h43-ruthenium-v2-protocol-20261209.md. Commit/push before newfreeze/launch.
+Copper/Dysprosium continue untouched; quality/aggregate analysis deferred.

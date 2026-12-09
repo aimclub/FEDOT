@@ -1,0 +1,467 @@
+{
+  "hosts": [
+    {
+      "host": "ruthenium",
+      "utc": "2026-12-09T18:17:19Z",
+      "stages": [
+        {
+          "stage": "quantile-full-benchmark-20261201",
+          "verified": 1570,
+          "markers": {
+            "STARTED": {
+              "pid": 1462252,
+              "host": "ruthenium",
+              "jobs": 260,
+              "utc": "2026-12-01T08:17:24Z"
+            },
+            "QUEUE_FAILED": {
+              "error": "OSError(122, 'Disk quota exceeded')"
+            }
+          },
+          "complete": 89,
+          "failed": [
+            {
+              "job": "large.Albert.fold1.baseline",
+              "failure": {
+                "error": "AssertionError()"
+              }
+            },
+            {
+              "job": "medium.APSFailure.fold3.baseline",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.APSFailure.fold3.candidate",
+              "failure": {
+                "error": "ValueError('NoResultError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.Fashion-MNIST.fold3.baseline",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.Fashion-MNIST.fold3.candidate",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            }
+          ],
+          "nonterminal": [
+            {
+              "job": "medium.higgs.fold3.candidate",
+              "started": "2026-12-04T01:52:22Z",
+              "log_mtime": "2026-12-04T01:52:25Z"
+            }
+          ],
+          "cache_removed": 0,
+          "terminal_caches_retained": []
+        },
+        {
+          "stage": "quantile-full-continuation-20261209",
+          "verified": 1561,
+          "markers": {
+            "STARTED": {
+              "pid": 2812263,
+              "host": "ruthenium",
+              "jobs": 165,
+              "utc": "2026-12-08T21:26:39Z"
+            },
+            "QUEUE_FAILED": {
+              "error": "RuntimeError('Stage process still alive: 3134274')"
+            }
+          },
+          "complete": 19,
+          "failed": [
+            {
+              "job": "small.vehicle.fold4.candidate",
+              "failure": {
+                "error": "AssertionError()"
+              }
+            }
+          ],
+          "nonterminal": [],
+          "cache_removed": 19,
+          "terminal_caches_retained": [
+            "small.vehicle.fold4.candidate"
+          ],
+          "queue_log_tail": "Traceback (most recent call last):\n  File \"/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/h43_cache_continuation.py\", line 169, in <module>\n    main(a.root, a.stage, a.host)\n  File \"/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/h43_cache_continuation.py\", line 148, in main\n    assert_idle(stage)\n  File \"/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/h43_cache_continuation.py\", line 71, in assert_idle\n    raise RuntimeError('Stage process still alive: ' + p.name)\nRuntimeError: Stage process still alive: 3134274\n"
+        }
+      ],
+      "processes": []
+    },
+    {
+      "host": "copper",
+      "utc": "2026-12-09T18:17:17Z",
+      "stages": [
+        {
+          "stage": "quantile-full-benchmark-20261201",
+          "verified": 1518,
+          "markers": {
+            "STARTED": {
+              "pid": 1621978,
+              "host": "copper",
+              "jobs": 260,
+              "utc": "2026-12-01T08:17:34Z"
+            },
+            "QUEUE_FAILED": {
+              "error": "OSError(122, 'Disk quota exceeded')"
+            }
+          },
+          "complete": 52,
+          "failed": [
+            {
+              "job": "medium.adult.fold2.baseline",
+              "failure": {
+                "error": "ValueError('RecursionError: maximum recursion depth exceeded while calling a Python object')"
+              }
+            },
+            {
+              "job": "medium.adult.fold2.candidate",
+              "failure": {
+                "error": "ValueError('NoResultError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold0.baseline",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore …\")"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold0.candidate",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore …\")"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold1.baseline",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore …\")"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold1.candidate",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-benchmark-20261201/harness/frameworks/FEDOT/venv/bin/python -W ignore …\")"
+              }
+            },
+            {
+              "job": "small.fabert.fold2.baseline",
+              "failure": {
+                "error": "ValueError('NoResultError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "small.fabert.fold2.candidate",
+              "failure": {
+                "error": "ValueError('NoResultError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "small.kr-vs-kp.fold2.baseline",
+              "failure": {
+                "error": "ValueError('NoResultError: locking protocol')"
+              }
+            },
+            {
+              "job": "small.kr-vs-kp.fold2.candidate",
+              "failure": {
+                "error": "ValueError('NoResultError: locking protocol')"
+              }
+            },
+            {
+              "job": "small.segment.fold2.baseline",
+              "failure": {
+                "error": "ValueError('NoResultError: locking protocol')"
+              }
+            },
+            {
+              "job": "small.segment.fold2.candidate",
+              "failure": {
+                "error": "ValueError('NoResultError: locking protocol')"
+              }
+            }
+          ],
+          "nonterminal": [
+            {
+              "job": "medium.bank-marketing.fold2.candidate",
+              "started": "2026-12-03T02:36:37Z",
+              "log_mtime": "2026-12-03T02:36:58Z"
+            }
+          ],
+          "cache_removed": 0,
+          "terminal_caches_retained": []
+        },
+        {
+          "stage": "quantile-full-continuation-20261209",
+          "verified": 1561,
+          "markers": {
+            "STARTED": {
+              "pid": 668430,
+              "host": "copper",
+              "jobs": 195,
+              "utc": "2026-12-08T21:26:49Z"
+            },
+            "QUEUE_FAILED": {
+              "error": "RuntimeError(\"Infrastructure failure; stop without retries: ValueError('OSError: [Errno 122] Disk quota exceeded')\")"
+            }
+          },
+          "complete": 0,
+          "failed": [
+            {
+              "job": "medium.bank-marketing.fold2.baseline",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            }
+          ],
+          "nonterminal": [],
+          "cache_removed": 1,
+          "terminal_caches_retained": [],
+          "queue_log_tail": "Traceback (most recent call last):\n  File \"/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/h43_cache_continuation.py\", line 169, in <module>\n    main(a.root, a.stage, a.host)\n  File \"/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/h43_cache_continuation.py\", line 157, in main\n    raise RuntimeError('Infrastructure failure; stop without retries: ' + error)\nRuntimeError: Infrastructure failure; stop without retries: ValueError('OSError: [Errno 122] Disk quota exceeded')\n"
+        },
+        {
+          "stage": "quantile-full-continuation-copper-v2-20261209",
+          "verified": 1562,
+          "markers": {
+            "STARTED": {
+              "pid": 673109,
+              "host": "copper",
+              "jobs": 194,
+              "utc": "2026-12-08T21:38:08Z"
+            }
+          },
+          "complete": 25,
+          "failed": [
+            {
+              "job": "medium.guillermo.fold2.baseline",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/venv/bin/pyth…\")"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold2.candidate",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/venv/bin/pyth…\")"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold3.baseline",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/venv/bin/pyth…\")"
+              }
+            },
+            {
+              "job": "medium.guillermo.fold3.candidate",
+              "failure": {
+                "error": "ValueError(\"CalledProcessError: Command '/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/venv/bin/pyth…\")"
+              }
+            }
+          ],
+          "nonterminal": [
+            {
+              "job": "medium.Jannis.fold3.candidate",
+              "started": "2026-12-09T17:54:55Z",
+              "log_mtime": "2026-12-09T18:17:36Z"
+            }
+          ],
+          "cache_removed": 29,
+          "terminal_caches_retained": []
+        }
+      ],
+      "processes": [
+        {
+          "pid": 673109,
+          "exe": "/var/essdata/valeryp/fedot-amlb-official-1h8c/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+          "entries": [
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/h43_cache_continuation.py"
+          ]
+        },
+        {
+          "pid": 1144949,
+          "exe": "/var/essdata/valeryp/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+          "entries": [
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/runbenchmark.py"
+          ]
+        },
+        {
+          "pid": 1145059,
+          "exe": "/bin/sh",
+          "entries": [
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/venv/bin/python -W ignore /var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/exec.py"
+          ]
+        },
+        {
+          "pid": 1145060,
+          "exe": "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/venv/bin/python",
+          "entries": [
+            "/var/essdata/valeryp/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-copper-v2-20261209/harness/frameworks/FEDOT/exec.py"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "dysprosium",
+      "utc": "2026-12-09T18:17:27Z",
+      "stages": [
+        {
+          "stage": "quantile-full-benchmark-20261201",
+          "verified": 1518,
+          "markers": {
+            "STARTED": {
+              "pid": 1360139,
+              "host": "dysprosium",
+              "jobs": 260,
+              "utc": "2026-12-01T08:17:39Z"
+            },
+            "QUEUE_FAILED": {
+              "error": "OSError(122, 'Disk quota exceeded')"
+            }
+          },
+          "complete": 116,
+          "failed": [
+            {
+              "job": "medium.Helena.fold4.baseline",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.Helena.fold4.candidate",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.connect-4.fold4.baseline",
+              "failure": {
+                "error": "ValueError('NoResultError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.connect-4.fold4.candidate",
+              "failure": {
+                "error": "ValueError('NoResultError: [Errno 122] Disk quota exceeded')"
+              }
+            },
+            {
+              "job": "medium.jungle_chess_2pcs_raw_endgame_complete.fold4.baseline",
+              "failure": {
+                "error": "ValueError('OSError: [Errno 122] Disk quota exceeded')"
+              }
+            }
+          ],
+          "nonterminal": [
+            {
+              "job": "medium.jungle_chess_2pcs_raw_endgame_complete.fold4.candidate",
+              "started": "2026-12-04T18:05:35Z",
+              "log_mtime": "2026-12-04T18:08:18Z"
+            }
+          ],
+          "cache_removed": 0,
+          "terminal_caches_retained": []
+        },
+        {
+          "stage": "quantile-full-continuation-20261209",
+          "verified": 1561,
+          "markers": {
+            "STARTED": {
+              "pid": 3104518,
+              "host": "dysprosium",
+              "jobs": 138,
+              "utc": "2026-12-08T21:26:51Z"
+            }
+          },
+          "complete": 30,
+          "failed": [],
+          "nonterminal": [
+            {
+              "job": "large.Airlines.fold5.baseline",
+              "started": "2026-12-09T18:11:08Z",
+              "log_mtime": "2026-12-09T18:17:35Z"
+            }
+          ],
+          "cache_removed": 30,
+          "terminal_caches_retained": []
+        }
+      ],
+      "processes": [
+        {
+          "pid": 3104518,
+          "exe": "/var/essdata/borisovau/fedot-amlb-official-1h8c/automlbenchmark/frameworks/FEDOT/venv/bin/python",
+          "entries": [
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/h43_cache_continuation.py"
+          ]
+        },
+        {
+          "pid": 3456274,
+          "exe": "/var/essdata/borisovau/fedot-amlb-official-1h8c/venvs/automlbenchmark/bin/python",
+          "entries": [
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/harness/runbenchmark.py"
+          ]
+        },
+        {
+          "pid": 3456326,
+          "exe": "/bin/sh",
+          "entries": [
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/harness/frameworks/FEDOT/venv/bin/python -W ignore /var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/harness/frameworks/FEDOT/exec.py"
+          ]
+        },
+        {
+          "pid": 3456327,
+          "exe": "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/harness/frameworks/FEDOT/venv/bin/python",
+          "entries": [
+            "/var/essdata/borisovau/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/harness/frameworks/FEDOT/exec.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "ruthenium_failure_audit": {
+    "process": {
+      "pid": 3134160,
+      "exit_code": -15,
+      "timed_out": true,
+      "seconds": 3900.1734874397516
+    },
+    "failed": {
+      "error": "AssertionError()"
+    },
+    "queue_failed_mtime": "2026-12-09T11:47:17Z",
+    "workers": [],
+    "pid3134274_exists": false,
+    "errors": [
+      "2026-12-09 11:04:34,537 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,545 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,552 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,562 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,573 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,578 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,583 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:04:34,587 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:08:16,829 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=((((/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_fast_ica_{'whiten': 'unit-variance'};)/n_scaling;)/n_resample;)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:08:16,841 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=(((/n_pca;)/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_scaling;)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:08:16,847 - GraphVerifier - Graph verification failed with error <Invalid pipeline configuration: Pipeline can have only one resample operation located in start of the pipeline> for rule=<function has_correct_location_of_resample at 0x7f63d0eb0e50> on graph=(((/n_poly_features;;/n_resample_{'balance': 'expand_minority', 'replace': False, 'balance_ratio': 1};)/n_scaling;)/n_poly_features;)/n_catboost_{'n_jobs': 8, 'num_trees': 3000, 'learning_rate': 0.03, 'l2_leaf_reg': 0.01, 'bootstrap_type': 'Bernoulli', 'grow_policy': 'SymmetricTree', 'max_depth': 5, 'min_data_in_leaf': 1, 'one_hot_max_size': 10, 'fold_permutation_block': 1, 'boosting_type': 'Plain', 'od_type': 'Iter', 'od_wait': 100, 'max_bin': 32, 'feature_border_type': 'GreedyLogSum', 'nan_mode': 'Min', 'verbose': False, 'allow_writing_files': False, 'use_eval_set': True, 'use_best_model': True, 'enable_categorical': True}.",
+      "2026-12-09 11:10:39,348 - ApiComposer - Hyperparameters tuning started with 26 min. timeout"
+    ],
+    "tail": [
+      "2026-12-09 11:43:35,807 - PipelineNode - Trying to fit pipeline node with operation: fast_ica",
+      "2026-12-09 11:43:35,809 - PipelineNode - Fit all parent nodes in secondary node with operation: fast_ica",
+      "2026-12-09 11:43:35,811 - PipelineNode - Trying to fit pipeline node with operation: scaling",
+      "2026-12-09 11:43:35,893 - FastICAImplementation - Switched from FastICA to default PCA on fit stage due to array must not contain infs or NaNs",
+      "[MONITORING] [local.small.1h8c.vehicle.4.FEDOT] CPU Utilization: 48.1%",
+      "[MONITORING] [local.small.1h8c.vehicle.4.FEDOT] Memory Usage: 7.4%",
+      "[MONITORING] [local.small.1h8c.vehicle.4.FEDOT] Disk Usage: 96.8%",
+      "[MONITORING] [local.small.1h8c.vehicle.4.FEDOT] CPU Utilization: 48.2%",
+      "[MONITORING] [local.small.1h8c.vehicle.4.FEDOT] Memory Usage: 7.5%",
+      "[MONITORING] [local.small.1h8c.vehicle.4.FEDOT] Disk Usage: 96.8%"
+    ],
+    "cache_size": "503441\t/var/essdata/pshevchenko/fedot-amlb-official-1h8c/experiments/pr1467-diagnostics-20261109/quantile-full-continuation-20261209/jobs/small.vehicle.fold4.candidate/cache\n"
+  },
+  "quality_scores_read": false
+}
