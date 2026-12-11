@@ -1921,3 +1921,18 @@ markers (331COMPLETE/28FAILED),3oldprelaunch interruptions and418remaining jobs
 including active ones. Completed markers are basic runner validation, not final
 independent probability/paired-quality audit. Auto-cleanup79records plus manual
 removal of the last failedvehicle cache; no outerquality result/adaptation.
+
+## H43 progress on December 12, 2026 at 02:50 Moscow time
+
+All eight stage manifests and their listed hashes passed verification. The three
+current queues each had one FEDOT child. Across 780 planned jobs, 552 passed
+the runner checks and 33 failed. Three earlier jobs stopped before launch,
+three were running and 189 had no job directory. We found no duplicate job
+directories across stages on any host. Both arms passed for 273 task-fold pairs.
+No completed or failed job retained a cache directory.
+
+Of 275 successful candidate jobs, 37 recorded at least one completed fit with
+active quantile columns across six datasets. All 275 had operation logs.
+These events include intermediate search fits and do not establish which
+pipeline was returned. No outer scores were examined. The full paired quality
+audit remains pending. See h43-status-20261212.json for the host snapshot.

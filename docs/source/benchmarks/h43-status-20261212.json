@@ -1,0 +1,197 @@
+{
+  "hosts": [
+    {
+      "host": "ruthenium",
+      "utc": "2026-12-11T23:49:44Z",
+      "ok": 186,
+      "pairs": 91,
+      "failed": [
+        "large.Albert.fold1.baseline",
+        "medium.Fashion-MNIST.fold3.candidate",
+        "medium.Fashion-MNIST.fold3.baseline",
+        "medium.APSFailure.fold3.baseline",
+        "medium.APSFailure.fold3.candidate",
+        "small.vehicle.fold4.candidate"
+      ],
+      "partial": [
+        "medium.higgs.fold3.candidate",
+        "small.vehicle.fold7.candidate"
+      ],
+      "remaining": 66,
+      "removed": 97,
+      "left": [],
+      "processes": [
+        [
+          "3149130",
+          [
+            "h43_cache_continuation.py"
+          ]
+        ],
+        [
+          "3977327",
+          [
+            "runbenchmark.py"
+          ]
+        ],
+        [
+          "3977363",
+          [
+            "exec.py"
+          ]
+        ]
+      ],
+      "markers": {
+        "STARTED": {
+          "pid": 3149130,
+          "host": "ruthenium",
+          "jobs": 145,
+          "utc": "2026-12-09T18:21:14Z"
+        }
+      }
+    },
+    {
+      "host": "copper",
+      "utc": "2026-12-11T23:50:07Z",
+      "ok": 143,
+      "pairs": 71,
+      "failed": [
+        "small.fabert.fold2.candidate",
+        "medium.adult.fold2.baseline",
+        "medium.adult.fold2.candidate",
+        "medium.guillermo.fold1.baseline",
+        "medium.guillermo.fold0.candidate",
+        "medium.guillermo.fold1.candidate",
+        "small.segment.fold2.baseline",
+        "medium.guillermo.fold0.baseline",
+        "small.fabert.fold2.baseline",
+        "small.segment.fold2.candidate",
+        "small.kr-vs-kp.fold2.candidate",
+        "small.kr-vs-kp.fold2.baseline",
+        "medium.bank-marketing.fold2.baseline",
+        "medium.guillermo.fold3.baseline",
+        "medium.guillermo.fold5.candidate",
+        "medium.guillermo.fold2.baseline",
+        "medium.guillermo.fold4.candidate",
+        "medium.guillermo.fold4.baseline",
+        "medium.guillermo.fold3.candidate",
+        "small.segment.fold5.baseline",
+        "medium.guillermo.fold5.baseline",
+        "medium.guillermo.fold2.candidate"
+      ],
+      "partial": [
+        "medium.bank-marketing.fold2.candidate",
+        "medium.adult.fold6.baseline"
+      ],
+      "remaining": 93,
+      "removed": 101,
+      "left": [],
+      "processes": [
+        [
+          "673109",
+          [
+            "h43_cache_continuation.py"
+          ]
+        ],
+        [
+          "2382739",
+          [
+            "runbenchmark.py"
+          ]
+        ],
+        [
+          "2382873",
+          [
+            "exec.py"
+          ]
+        ]
+      ],
+      "markers": {
+        "STARTED": {
+          "pid": 673109,
+          "host": "copper",
+          "jobs": 194,
+          "utc": "2026-12-08T21:38:08Z"
+        }
+      }
+    },
+    {
+      "host": "dysprosium",
+      "utc": "2026-12-11T23:49:41Z",
+      "ok": 223,
+      "pairs": 111,
+      "failed": [
+        "medium.Helena.fold4.baseline",
+        "medium.jungle_chess_2pcs_raw_endgame_complete.fold4.baseline",
+        "medium.Helena.fold4.candidate",
+        "medium.connect-4.fold4.baseline",
+        "medium.connect-4.fold4.candidate"
+      ],
+      "partial": [
+        "medium.jungle_chess_2pcs_raw_endgame_complete.fold4.candidate",
+        "medium.Robert.fold8.candidate"
+      ],
+      "remaining": 30,
+      "removed": 107,
+      "left": [],
+      "processes": [
+        [
+          "366021",
+          [
+            "runbenchmark.py"
+          ]
+        ],
+        [
+          "366079",
+          [
+            "exec.py"
+          ]
+        ],
+        [
+          "3104518",
+          [
+            "h43_cache_continuation.py"
+          ]
+        ]
+      ],
+      "markers": {
+        "STARTED": {
+          "pid": 3104518,
+          "host": "dysprosium",
+          "jobs": 138,
+          "utc": "2026-12-08T21:26:51Z"
+        }
+      }
+    }
+  ],
+  "activation": [
+    {
+      "host": "ruthenium",
+      "candidates": 92,
+      "activated": 13,
+      "tasks": [
+        "Shuttle",
+        "vehicle"
+      ],
+      "missing": 0
+    },
+    {
+      "host": "copper",
+      "candidates": 72,
+      "activated": 24,
+      "tasks": [
+        "Jannis",
+        "Volkert",
+        "fabert",
+        "segment"
+      ],
+      "missing": 0
+    },
+    {
+      "host": "dysprosium",
+      "candidates": 111,
+      "activated": 0,
+      "tasks": [],
+      "missing": 0
+    }
+  ]
+}
