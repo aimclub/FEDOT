@@ -2034,3 +2034,29 @@ unknown. No offspring fitness, training or outer data. One process per
 host, eight threads, 120 s each on Ruthenium and Copper. Local 6 passed
 with one skip, both hosts passed 7 tests on fixtures. No historical
 population passed through these operators before protocol freeze.
+
+### H46 result and H47 protocol · 2026-12-17
+
+Both H46 manifests (184 entries each) verified before separate read-only
+audits of UID lists and scores. No remaining workers. Results SHA256
+24df9f098a15f33dfc307623e61c1d8d114979bb92a019dcb0f3795da2ca07b6
+and 4ae1d113f8ac938f7e1736fc8d929ebebc9b17da822cdd493ef1444db0cdbe9b.
+395 recorded snapshots across 117 histories, 221 odd, no duplicate UIDs.
+Under full requests the unused tail cost the best tuple five times
+(four complete jobs, one incomplete) including two strict quality losses
+on vehicle. Reversing order gave 67 and 55 respectively. The score guard
+preserved the best tuple with the same slots. These are possible parent
+batches, not observations of actual pairings or descendants.
+
+H47 asks whether always excluding a worst parent can sacrifice distinct
+root operations. Reuse H46 recorded-order selections only. Keep at least
+one best tuple, then maximize distinct root operation names, then omit
+a worst remaining option, preferring the original tail on ties. Require
+same slots, even and singleton parity, exhaustive leave-one-out optimality
+and no reduced root count versus either control. Count strict gains versus
+each. Root count is a structural proxy. No claim about prediction diversity
+or quality. No fits or outer data. One read-only worker per host, 60 s,
+no retries. The first local exhaustive fixture exposed overprotection of
+tied leaders (0,0,1 with roots a,a,b). Corrected before freezing. Both
+tests now pass locally and on both hosts including all 9,330 assignments
+of three score levels and two roots at sizes 1 through 5.
