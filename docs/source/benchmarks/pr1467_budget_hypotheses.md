@@ -3133,3 +3133,36 @@ risk indicator. Telemetry cannot identify individual UIDs. No outer scores,
 training, tuning, retries or defaults. One read-only collector per source
 host, 120 s each. Require frozen hashes, final archive UID, exact independent
 reconstruction and all 120 positions. Three local synthetic tests passed.
+
+### H44 result and H45 protocol · 2026-12-17
+
+H44 archived [120 positions](h44-selection.csv). Both collectors passed
+hash checks and exact read-only reconstruction with no workers left.
+117 histories (114 complete jobs plus three incomplete jobs) all returned
+the exact recorded minimum and final archive UID. Three histories were
+absent. Among 57 complete candidates, every best recorded scaling → logit
+had strictly higher internal logloss than the winner. Three had led earlier
+on vehicle. Six of nine fabert candidates had no recorded ordinary step.
+No evidence of a dropped better recorded linear graph. Unretained offspring
+are outside this audit. H44 ledgers on Ruthenium and Copper respectively
+have SHA256 d1e77216e76b03f2a6b1498b6da0024031b3a44fa420f315166b15aa49a59071
+and a2253bdfa62f7b5c1ec7ae5d33578116baa2f89da64a4f3343c7c1c3d24c2265.
+
+25 of 57 complete candidates contain matching parameters in standalone
+and embedded linear blocks. H45 tests whether a structural key can transfer
+a fitted model between two contexts with different semantics. Historical
+cache contents are unavailable. Use the unchanged H43 runtime on Ruthenium,
+one synthetic TRAIN matrix (104801, 180 × 5, three classes), stratified
+three-fold split 42, seed 104735, real PipelineObjectiveEvaluate. L is
+scaling → logit and N adds knn. Five fresh processes run cold LN, shared
+LNLN and NLNL, then isolated LNLN and NLNL. Separate fitted operations
+and predictions by graph eligibility in the isolated evaluator, keeping
+preprocessing common. Test for wrong model class or representation and
+maximum probability change above 1e-8 on the second graph. Require cold
+and split semantics, split agreement within 1e-12, verified warm hits,
+row IDs and independently recomputed loss. No outer data, selection by
+score or historical attribution. One worker, eight threads, 10 s per fit,
+unchanged 7.19112 s hook, 90 s whole process including imports (host smoke
+took 56.59 s), 480 s suite, external 510 s. No retries. Local 4 passed,
+one host-only skip. Host 5 passed including warm L on different data.
+Only process watchdog settings changed after smoke.
