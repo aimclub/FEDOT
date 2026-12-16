@@ -1951,3 +1951,20 @@ was 0.595982 baseline and 0.596031 candidate. Binary AUC was 0.870505 and
 runs but none returned the eligible graph. Keep defaults unchanged.
 See [the full audit](h43-final-20261217.md) for missingness, time, activation,
 per-task regressions and links to the 780-job ledger.
+
+## H44 · prospective composition audit · 2026-12-17
+
+Two schema examples (candidate vehicle and fabert fold 0) showed a displaced
+linear leader and a search with zero recorded ordinary generations. Test
+whether a strictly better recorded scaling → logit graph was lost at final
+selection. Freeze all ten folds in both arms of the six H43 tasks with active
+quantile telemetry (Shuttle, vehicle, Jannis, Volkert, fabert, segment).
+Use composition history through final_choices only. Count distinct finite
+UIDs, missing scores, ordinary steps, prior archive leadership, and final
+lexicographic (TRAIN validation logloss, complexity) minima. Any strictly
+better eligible tuple flags selection for investigation. Keep missing histories
+separate. Check exact parameter overlap with embedded subgraphs as a cache
+risk indicator. Telemetry cannot identify individual UIDs. No outer scores,
+training, tuning, retries or defaults. One read-only collector per source
+host, 120 s each. Require frozen hashes, final archive UID, exact independent
+reconstruction and all 120 positions. Three local synthetic tests passed.
