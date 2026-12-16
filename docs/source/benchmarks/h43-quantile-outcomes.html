@@ -1,0 +1,23 @@
+<div id="h43-outcomes" lang="ru">
+<style>
+#h43-outcomes{font-family:var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h43-outcomes .strip{display:flex;height:24px;gap:2px;margin:10px 0}
+#h43-outcomes .strip i{background:var(--chart-1)}
+#h43-outcomes .strip i:nth-child(2){background:var(--muted-foreground);opacity:.42}
+#h43-outcomes .strip i:last-child{background:var(--chart-3)}
+#h43-outcomes .values{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#h43-outcomes .values span{white-space:nowrap}
+#h43-outcomes .values span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--chart-1)}
+#h43-outcomes .values span:nth-child(2):before{background:var(--muted-foreground);opacity:.42}
+#h43-outcomes .values span:last-child:before{background:var(--chart-3)}
+#h43-outcomes h3{margin:0 0 16px;font-weight:500}
+#h43-outcomes section+section{margin-top:22px}
+</style>
+<h3>Качество кандидата относительно исходного FEDOT</h3>
+<section>38 датасетов · средняя метрика по общим фолдам
+<div class="strip" aria-hidden="true"><i style="flex:11"></i><i style="flex:9"></i><i style="flex:18"></i></div>
+<div class="values"><span>Лучше 11</span><span>Поровну 9</span><span>Хуже 18</span></div></section>
+<section>364 пары · отдельные фолды
+<div class="strip" aria-hidden="true"><i style="flex:42"></i><i style="flex:259"></i><i style="flex:63"></i></div>
+<div class="values"><span>Лучше 42</span><span>Поровну 259</span><span>Хуже 63</span></div></section>
+</div>
