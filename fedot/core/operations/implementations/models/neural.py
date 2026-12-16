@@ -15,9 +15,11 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from fedot.core.data.split.validation_split import train_validation_indices
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.base import ModelImplementation
 from fedot.core.operations.operation_parameters import OperationParameters
+from fedot.core.repository.tasks import TaskTypesEnum
 
 
 class TorchTabularModel(ModelImplementation):
@@ -49,7 +51,7 @@ class TorchTabularModel(ModelImplementation):
         features = features.to(self.device, dtype=torch.float32)
         target = target.to(self.device)
         train_idx, validation_idx = self._train_validation_indices(
-            len(features))
+            target, stratify=input_data.task.task_type is TaskTypesEnum.classification)
         self._fit_scaler(features[train_idx])
         features = self._scale(features)
         target = self._prepare_target(target, train_idx)
@@ -71,8 +73,6 @@ class TorchTabularModel(ModelImplementation):
         if self.batch_size <= 0:
             raise ValueError('batch_size must be positive')
         self.validation_fraction = float(params.get('validation_fraction', 0.1))
-        if not 0 <= self.validation_fraction < 1:
-            raise ValueError('validation_fraction must be in [0, 1)')
         self.epochs = int(params.get('epochs', 200))
         self.patience = int(params.get('patience', 20))
         self.learning_rate = float(params.get('learning_rate', 0.01))
@@ -105,17 +105,10 @@ class TorchTabularModel(ModelImplementation):
                 'Torch tabular models currently support a single target column')
         return features, target[:, 0]
 
-    def _train_validation_indices(self, samples_count: int) -> tuple[torch.Tensor, torch.Tensor]:
-        generator = torch.Generator(device='cpu').manual_seed(
-            self.random_state)
-        indices = torch.randperm(
-            samples_count, generator=generator).to(self.device)
-        validation_count = int(
-            round(samples_count * self.validation_fraction))
-        if validation_count == 0 or samples_count < 3:
-            return indices, indices.new_empty(0)
-        validation_count = min(validation_count, samples_count - 1)
-        return indices[validation_count:], indices[:validation_count]
+    def _train_validation_indices(self, target: torch.Tensor, *,
+                                  stratify: bool = False) -> tuple[torch.Tensor, torch.Tensor]:
+        return train_validation_indices(target, self.validation_fraction,
+                                        stratify=stratify, random_seed=self.random_state)
 
     def _fit_scaler(self, features: torch.Tensor):
         self.feature_mean_ = features.mean(dim=0)
@@ -278,12 +271,6 @@ class TorchLinearClassifier(TorchClassificationModel):
 
     def _build_module(self, n_features: int, output_width: int) -> nn.Module:
         return nn.Linear(n_features, output_width)
-
-
-
-
-
-
 
 
 def resolve_torch_device(requested_device: str, input_device: str, cuda_available: bool) -> str:

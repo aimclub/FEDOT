@@ -25,7 +25,7 @@ def get_synthetic_data() -> Tuple[TensorData, TensorData]:
 def test_gpu_evaluation_strategy_fit():
     train_data, _ = get_synthetic_data()
     strategy = CuMLModelStrategy(operation_type='svc',
-                                      params=dict(kernel='rbf', C=10, gamma=1, cache_size=2000, probability=True))
+                                 params=dict(kernel='rbf', C=10, gamma=1, cache_size=2000, probability=True))
 
     operation = strategy.fit(train_data)
 

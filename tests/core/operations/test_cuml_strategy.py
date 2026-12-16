@@ -73,7 +73,7 @@ def test_cuml_kmeans_keeps_historical_two_cluster_default():
     ],
 )
 def test_cuml_environment_rejects_unsupported_runtime(monkeypatch, installed, system, release,
-                                                     cuda_available, message):
+                                                      cuda_available, message):
     monkeypatch.setattr(common, 'cuml', object() if installed else None)
     monkeypatch.setattr(common.platform, 'system', lambda: system)
     monkeypatch.setattr(common.platform, 'release', lambda: release)

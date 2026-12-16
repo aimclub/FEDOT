@@ -28,7 +28,7 @@ def test_vectorize_tfidf_strategy():
                           task=Task(TaskTypesEnum.classification))
 
     vectorizer = SklearnTextVectorizationStrategy(operation_type='tfidf',
-                                              params=None)
+                                                  params=None)
 
     vectorizer_fitted = vectorizer.fit(train_data)
 

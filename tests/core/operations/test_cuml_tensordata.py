@@ -117,7 +117,10 @@ def test_cuml_cpu_tensordata_predictions_return_to_cpu():
     assert prediction.predict.shape == (len(data.features), 2)
 
 
-@pytest.mark.parametrize('task_type', [TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering])
+@pytest.mark.parametrize('task_type',
+                         [TaskTypesEnum.classification,
+                          TaskTypesEnum.regression,
+                          TaskTypesEnum.clustering])
 def test_cuml_strategies_have_no_inputdata_runtime(task_type):
     from fedot.core.operations.strategies.models.cuml import CuMLClassificationStrategy
     from fedot.core.operations.strategies.models.cuml import CuMLClusteringStrategy
