@@ -3272,3 +3272,27 @@ complete jobs, without the same direction in stronger even batches.
 Descriptive only given repeated jobs, datasets and generations. Two
 local and two tests per host passed. No fits or outer data. One collector
 per host with 60 s cap.
+
+### H49 result · 2026-12-17
+
+Both five-file manifests passed before the separate read-only checks.
+Results matched exactly, with no remaining workers. SHA256 outputs
+045ade1f3d4624aac2acd764f3d708d42f5089a13150f3ab892d332d58a1e1fa
+and 827dbedfec2de65fec396f6faa863e3333a761ec18cb578a79cde259c1cc19cd.
+
+When the last UID had strictly lower primary TRAIN loss than its neighbor,
+64 odd transitions had 4 last-only vs 21 neighbor-only retained descendants
+(10 both, 29 neither). Complete jobs alone gave 4 vs 20 in 63 transitions.
+Vehicle contributed 37 transitions (0 vs 11), segment 27 (4 vs 10).
+The stronger even stratum had 11 vs 3 in 46 transitions (21 both,
+11 neither). The directional check passed. Primary rank alone cannot
+account for this observed pattern. Repeated folds and arms, variable
+requested sizes, ordering, filtering and survival preclude a causal estimate.
+No observed lineage identifies every attempted pairing. These histories
+cannot establish that changing parent exposure improves model quality.
+
+H44–H49 close the retrospective investigation of this contrast. Keep
+the cache partition and root-aware guard experimental. A live evaluation
+would need to record actual selection requests, pairings, failed offspring
+and retained descendants at equal fit counts before assessing internal
+quality. No new full benchmark or default change is admitted.

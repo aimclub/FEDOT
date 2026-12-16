@@ -1,0 +1,28 @@
+<div id="h49-position">
+<style>
+#h49-position{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2)}
+#h49-position .track{display:flex;height:30px;margin:6px 0}
+#h49-position .tail{background:var(--viz-series-1)}
+#h49-position .near{background:var(--viz-series-2)}
+#h49-position .other{background:color-mix(in srgb,var(--foreground) 19%,transparent)}
+#h49-position .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+#h49-position .key i{display:inline-block;width:11px;height:11px;margin-right:5px}
+#h49-position .group{margin-top:16px}
+</style>
+<h3>Кто оставил новых потомков в следующем поколении</h3>
+<div class="text-small">Последний родитель сильнее соседа по внутреннему logloss · H49</div>
+<div class="group">
+<div>Нечётная группа · 64 перехода</div>
+<div class="track" role="img" aria-label="Только последний 4, только сосед 21, оба 10, ни один 29">
+<span class="tail" style="flex:4"></span><span class="near" style="flex:21"></span><span class="other" style="flex:39"></span>
+</div>
+<div class="key text-small"><span><i class="tail"></i>Только последний 4</span><span><i class="near"></i>Только сосед 21</span><span><i class="other"></i>Оба 10 или ни один 29</span></div>
+</div>
+<div class="group">
+<div>Чётная группа · 46 переходов</div>
+<div class="track" role="img" aria-label="Только последний 11, только сосед 3, оба 21, ни один 11">
+<span class="tail" style="flex:11"></span><span class="near" style="flex:3"></span><span class="other" style="flex:32"></span>
+</div>
+<div class="key text-small"><span><i class="tail"></i>Только последний 11</span><span><i class="near"></i>Только сосед 3</span><span><i class="other"></i>Оба 21 или ни один 11</span></div>
+</div>
+</div>
