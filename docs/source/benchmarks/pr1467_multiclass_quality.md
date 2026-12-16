@@ -2001,3 +2001,36 @@ unchanged 7.19112 s hook, 90 s whole process including imports (host smoke
 took 56.59 s), 480 s suite, external 510 s. No retries. Local 4 passed,
 one host-only skip. Host 5 passed including warm L on different data.
 Only process watchdog settings changed after smoke.
+
+### H45 result and H46 protocol · 2026-12-17
+
+H45 completed on Ruthenium in 123.516 s. All 1512 entries passed verification
+before an exact separate read-only audit, with no remaining workers.
+Manifest bf74faee7e86097251849fc1c62c5092cb426acf849a496f6034dabc0befbff9,
+audit 1e5586ff6d6e72d40763324f508ad3422544ed40a6c4beed62d9b632f2bba6b6.
+Both shared-cache orders gave the second graph the wrong model on all
+three folds. L first transferred quantile logit into N (maximum probability
+change 0.8). N first suppressed all quantile fits in L (change 0.387289).
+Separate operations and predictions restored exact cold predictions in
+both orders with warm hits. The cold winner did not change. This proves
+an evaluator-level hazard of the experimental hook. Historical incidence,
+quality impact and integrated search protection remain unknown. No runtime
+or default changes. The first exclusive protocol write encountered the
+inherited H43 file before launch. The H45 protocol has a separate filename.
+
+H46 tests a distinct selection risk in frozen GOLEM. Full-batch tournament
+requests return the UID-unique list in order. Adjacent crossover pairing
+drops an odd tail above size one. Replay every H44 extended and ordinary
+snapshot in recorded order, with reversal as sensitivity only. Use actual
+Selection, ReproductionController.reproduce_uncontrolled and Crossover
+with crossover disabled, identity mutation/evaluation, real SingleObjFitness
+on UID proxies. Request all distinct parents once. Compare to moving a
+worst tuple to an otherwise unused tail when strictly worse. Require
+unchanged even and singleton batches, identical slots, unique parents,
+no lost best tuple after protection. Count lost best tuples and strictly
+lost primary scores separately. Any recorded-order loss supports exposure
+risk. This is a counterfactual, actual requested sizes and pairings are
+unknown. No offspring fitness, training or outer data. One process per
+host, eight threads, 120 s each on Ruthenium and Copper. Local 6 passed
+with one skip, both hosts passed 7 tests on fixtures. No historical
+population passed through these operators before protocol freeze.

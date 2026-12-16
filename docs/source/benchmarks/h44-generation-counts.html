@@ -1,0 +1,35 @@
+<div id="h44-generations">
+<style>
+#h44-generations{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2)}
+#h44-generations .matrix{display:grid;grid-template-columns: minmax(61px,1.8fr) repeat(10,minmax(0,1fr));gap:2px;align-items:center;margin:8px 0}
+#h44-generations .matrix span{text-align:center;padding:8px 0;font-variant-numeric:tabular-nums}
+#h44-generations .matrix b{font-weight:400}
+#h44-generations .legend{display:flex;gap:14px;flex-wrap:wrap}
+#h44-generations i{display:inline-block;width:11px;height:11px;margin-right:4px}
+#h44-generations .zero{background:color-mix(in srgb,var(--viz-series-2) 32%,transparent)}
+#h44-generations .single{background:color-mix(in srgb,var(--viz-series-1) 12%,transparent)}
+#h44-generations .many{background:color-mix(in srgb,var(--viz-series-1) 32%,transparent)}
+</style>
+<h3>Сколько поколений прошёл поиск после стартовой популяции</h3>
+<div class="text-small">H43 · кандидат с квантилями · 57 успешных запусков</div>
+<div class="matrix text-small" role="group" aria-label="Число обычных поколений в историях поиска по фолдам"></div>
+<div class="legend text-small"><span><i class="zero"></i>0</span><span><i class="single"></i>1</span><span><i class="many"></i>2 и более</span><span>— запуск не завершён успешно</span></div>
+<script>
+(()=>{
+const grid=document.getElementById('h44-generations').querySelector('.matrix');
+const data={fabert:[0,1,null,0,0,1,0,1,0,0],Volkert:[1,1,1,1,1,0,1,1,1,1],Jannis:[1,1,1,1,1,1,1,1,1,1],Shuttle:[2,1,1,2,1,1,2,3,1,1],segment:[7,5,null,3,3,5,3,3,7,2],vehicle:[5,7,3,3,null,4,14,5,16,15]};
+function cell(tag,text,style,label){
+const el=document.createElement(tag);el.textContent=text;el.className=style||'';
+if(label)el.setAttribute('aria-label',label);
+grid.appendChild(el);
+}
+cell('b','Фолд');
+for(let i=0;i<10;i++)cell('span',i);
+for(const [task,row] of Object.entries(data)){
+cell('b',task);
+row.forEach((v,f)=>cell('span',v??'—',v===null?'':v===0?'zero':v===1?'single':'many',
+task+', фолд '+f+', '+(v===null?'нет успешного запуска':'поколений '+v)));
+}
+})();
+</script>
+</div>
