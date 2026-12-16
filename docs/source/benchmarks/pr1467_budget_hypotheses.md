@@ -3249,3 +3249,26 @@ position and even tails for context. Absence of retained descendants cannot
 prove lack of mating. No model fits, real outer data or further scoring.
 One 60 s collector per source host. Two tests passed locally and on each
 host for carryover, stale/missing parents and intermediate crossover.
+
+### H48 result and H49 protocol · 2026-12-17
+
+Both five-file manifests and separate lineage reconstructions agreed.
+No unresolved branches or remaining workers. SHA256 results
+8e0970f6774aa2b4a9a6fe301ce14c1dcf4eac5c1f24be23251c35c882e88ae0
+and 24cb557f5224f3cc1d267c2feb0412870b380b9362bdc939ecefe6292e4fdd12.
+In 156 odd transitions, 23 last and 93 penultimate UIDs had new retained
+descendants. In 122 even transitions counts were 77 and 72. All five
+at-risk leaders persisted, one had a new retained descendant. Deterministic
+exclusion is contradicted. Missing descendants remain compatible with
+failed reproduction, filtering, partial batches and other mechanisms.
+
+H49 checks the alternative explanation that last parents are simply
+weaker. For all 278 transitions stratify by primary TRAIN score versus
+the adjacent parent (strictly lower, higher, equal), separately for odd
+and even batches. Count discordant pairs, complete-only sensitivity and
+task breakdown. Evidence against that explanation requires fewer last-only
+than adjacent-only descendants in the stronger odd stratum, also among
+complete jobs, without the same direction in stronger even batches.
+Descriptive only given repeated jobs, datasets and generations. Two
+local and two tests per host passed. No fits or outer data. One collector
+per host with 60 s cap.
