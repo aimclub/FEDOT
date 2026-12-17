@@ -2174,3 +2174,48 @@ original artifacts, with six crossover children and one changed pairing
 per host. Cross-host LDA differences motivated the explicit float32
 tolerance for the main within-host initial comparison. All scripts and
 fixtures retained. No main TRAIN fit before prospective push and freeze.
+
+### H50 result and H51 protocol · 2026-12-17
+
+Protocol 2e8db817 was pushed before both launches at 11:10 UTC.
+Both suites retain FAILED markers from the post-fit checker. All four
+workers finished. All 1515 hashes per host were verified before inspection.
+The original checker clipped at 1 instead of sklearn's 1 minus dtype epsilon.
+At LDA probabilities equal to one, mean loss differed by up to 3.23e-8.
+The first separate auditor restored upper clipping but omitted the float64
+log conversion and stopped. The second applied both corrections without
+changing thresholds, stage files or predictions. It reproduced every
+fitness and checked all histories, pairings, accepted offspring, row IDs,
+classes and retained UIDs. No extra fits. No workers remain.
+
+| TRAIN task | Original logloss | Guard logloss | Original / guard worker seconds |
+| --- | ---: | ---: | ---: |
+| vehicle | 0.4921448132 | 0.4921448132 | 24.77 / 22.47 |
+| segment | 0.0999002283 | 0.1104976588 | 37.82 / 32.25 |
+
+All arms evaluated 17 graphs and made 51 eight-thread Pipeline.fit calls.
+Initial predictions matched exactly within each task. The guard changed
+two of three pairings per task and avoided one missed unique leader per
+task. Eleven graphs overlapped per pair. Mechanism passed. Quality failed
+on both tasks (tie and 10.608% higher loss). On vehicle both kept the
+initial scaled LDA. On segment original child 13 combined parents 10 and
+12, giving RF a normalized combination of PCA and scaled features. The
+guard paired the elite RF instead of RF parent 12. It kept the initial RF.
+Observed times are not speed evidence. Keep defaults unchanged.
+
+Ruthenium and Copper manifest SHA256 respectively
+1220f5d20d0e5cdad3ef2e531cd0deb221c73b04773ccdd3dc2a3208d87d97e0
+and ba4cd15cbd2980cdae71d8adae9705cb6b58dea6b6e302583fd348d56ce64452.
+Separate audit SHA256 bd83c89b361c25c24ae49ac766740c074e2f3134084f4ce5b03854df70637e28
+and 2aabe85c4c11f89ad03ddd3c5541c42987b482616edb00b520dcc3bf90e0eefc.
+
+H51 tests whether displaced same-model parents are predictively redundant
+with the carried elite. Use all H50 rounds in which the initial tail was
+the elite and guard excluded another parent of the same root model.
+Require the same two graph IDs, validation rows and exact probability
+arrays in both arms. Prespecify material disagreement as mean per-fold
+total variation ≥ 0.01 and each fold ≥ 0.005. Count argmax changes
+separately. This post-H50 diagnostic tests a mechanism using existing
+internal predictions. It cannot establish causal offspring value.
+No new training, outer reads, seeds or parameter changes. One 60 s
+worker per host. Two tests passed locally and on each host.
