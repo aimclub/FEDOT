@@ -1,0 +1,25 @@
+<div id="h50-live">
+<style>
+#h50-live{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2)}
+#h50-live .pair{margin-top:16px}
+#h50-live .line{display:grid;grid-template-columns:6em minmax(0,1fr) 5em;align-items:center;gap:8px;margin:9px 0}
+#h50-live .rail{background:color-mix(in srgb,var(--foreground) 7%,transparent)}
+#h50-live .bar{height:16px;background:var(--viz-series-1)}
+#h50-live .guard{background:var(--viz-series-2)}
+#h50-live .value{text-align:right;font-variant-numeric:tabular-nums}
+#h50-live .name{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
+</style>
+<h3>Лучший logloss за три поколения</h3>
+<div class="text-small">TRAIN · 3 фолда · 51 обучение на вариант · меньше лучше</div>
+<div class="pair" role="group" aria-label="vehicle, равные результаты">
+<div class="name"><strong>vehicle</strong><span>Без изменений</span></div>
+<div class="line"><span>Штатный</span><div class="rail"><div class="bar" style="width:98.42896%"></div></div><span class="value">0,49214</span></div>
+<div class="line"><span>Защита</span><div class="rail"><div class="bar guard" style="width:98.42896%"></div></div><span class="value">0,49214</span></div>
+</div>
+<div class="pair" role="group" aria-label="segment, защита лидера увеличила logloss на 10,61 процента">
+<div class="name"><strong>segment</strong><span>Хуже на 10,61%</span></div>
+<div class="line"><span>Штатный</span><div class="rail"><div class="bar" style="width:19.98005%"></div></div><span class="value">0,09990</span></div>
+<div class="line"><span>Защита</span><div class="rail"><div class="bar guard" style="width:22.09953%"></div></div><span class="value">0,11050</span></div>
+</div>
+<div class="text-small">Общая шкала от 0 до 0,5 · Защита лидера при выборе пар</div>
+</div>

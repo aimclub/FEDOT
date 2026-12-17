@@ -3384,3 +3384,26 @@ separately. This post-H50 diagnostic tests a mechanism using existing
 internal predictions. It cannot establish causal offspring value.
 No new training, outer reads, seeds or parameter changes. One 60 s
 worker per host. Two tests passed locally and on each host.
+
+### H51 result · 2026-12-17
+
+Prospective e295fd5d. Both hosts verified all 109 pinned inputs, then
+reproduced the saved results exactly with the separate read-only command.
+No workers remain. SHA256 outputs on Ruthenium and Copper respectively
+bfbfc581a080f102abcbd4285d994e90b56e167d2bc794ed850dc17fb0ea3c5e
+and dca6bc91c37158c81f01be1366e4abaca6a65b88bc9ee5db212ee2dc5491ef29.
+
+Each task had one qualifying transition in generation three. In both
+cases the omitted graph added normalization after scaling. Matched
+graphs had identical probability arrays across arms. Comparing the elite
+to its alternative within each task gave mean total variation 0.00000335
+for vehicle LDA and 0.00071188 for segment RF. No predicted class changed
+over 761 and 2079 rows respectively. Neither met the disagreement gate.
+
+The alternative RF was a parent of the original segment winner. Nearly
+identical predictions do not establish that these graph structures are
+interchangeable for crossover. These two examples cannot identify a causal
+effect for a particular mating. H50 gives no basis to adopt the guard or
+expand the benchmark. All data comparisons used internal TRAIN predictions.
+Looking up task IDs also displayed historical H43 score lines in the run
+logs. Those scores played no role in task choice, pairing or evaluation.
