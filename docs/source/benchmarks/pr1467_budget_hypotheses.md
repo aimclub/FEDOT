@@ -3296,3 +3296,46 @@ the cache partition and root-aware guard experimental. A live evaluation
 would need to record actual selection requests, pairings, failed offspring
 and retained descendants at equal fit counts before assessing internal
 quality. No new full benchmark or default change is admitted.
+
+## H50 · live parent pairing · prospective protocol · 2026-12-17
+
+H49 located the stronger odd-tail contrast on vehicle and segment.
+Run one original → guard pair on each corresponding H43 host, Ruthenium
+and Copper. Use only the OpenML fold 0 TRAIN rows, in split-file order
+(task 53, 761 × 18, and 146822, 2079 × 19), sorted class encoding.
+Both arms share this explored TRAIN data, internal stratified three-fold
+split 42, seed 104810 and model seed 104735. No outer evaluation.
+
+Use the 1508-file H43 runtime in fresh copies, without the quantile hook.
+This bounded experimental driver uses actual GOLEM Selection,
+ReproductionController.reproduce_uncontrolled, one-point Crossover,
+single-change/add Mutation and FEDOT PipelineObjectiveEvaluate. It controls
+population replacement and evaluation counts directly. No full GPComposer,
+AMLB job, search caches, tuning or final refit. Five starting pipelines
+use scaling before logit, knn, dt, lda and rf. Allow scaling, normalization
+and PCA, at most four nodes and one classifier. Three generations each
+retain one elite and four fresh children. Shuffle the five requested
+parents with the same per-generation seed. Original keeps returned order.
+The sole intervention is H47 family_guard before pairing. Max six proposal
+batches per generation for duplicate, shape and mutation rejection. An
+invalid CV stops the stage. No replacement fit or restart.
+
+Require 17 unique evaluated graphs and 51 Pipeline.fit calls per arm,
+initial probability agreement within 1e-12 for float64 and 1e-5 for float32, verified pair and mutation
+lineage, recorded rejected proposals, retained UIDs, recomputed internal
+logloss and complexity, and final best tuple. A mechanism pass requires
+a changed pairing and zero omitted unique best tuples in the guard.
+A quality signal requires at least 1% lower best mean CV logloss on **both**
+tasks at equal fit counts. This screen cannot establish generalization.
+One worker and eight threads per host, 15 s per fold, 240 s per whole
+arm, 510 s suite, external 540 s. No additional seeds, folds or retries.
+
+Local smoke passed one test with one host-only skip. The synthetic 90-row
+one-generation guard preflight ran 27 fits on each host. Initial checks
+failed at LDA because the independent calculation took logs in float32.
+The corrected checker retains the probability dtype for clipping and
+uses double precision for logs. Both read-only audits passed on the
+original artifacts, with six crossover children and one changed pairing
+per host. Cross-host LDA differences motivated the explicit float32
+tolerance for the main within-host initial comparison. All scripts and
+fixtures retained. No main TRAIN fit before prospective push and freeze.
