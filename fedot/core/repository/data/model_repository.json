@@ -1037,7 +1037,8 @@
       "presets": [],
       "tags": [
         "linear",
-        "non_multi"
+        "non_multi",
+        "non-default"
       ]
     },
     "elasticnet": {
@@ -1053,7 +1054,8 @@
       "presets": [],
       "tags": [
         "linear",
-        "non_multi"
+        "non_multi",
+        "non-default"
       ]
     },
     "mbsgdcregr": {
@@ -1069,7 +1071,8 @@
       "presets": [],
       "tags": [
         "linear",
-        "non_multi"
+        "non_multi",
+        "non-default"
       ]
     },
     "minibatchsgd": {
@@ -1086,7 +1089,8 @@
       "tags": [
         "no_prob",
         "linear",
-        "non_multi"
+        "non_multi",
+        "non-default"
       ]
     }
   }

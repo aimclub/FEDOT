@@ -61,13 +61,22 @@ def test_fast_train_keeps_its_logical_models_when_device_changes(available_depen
     assert OperationTypesRepository('model').repository_name == 'model_repository.json'
 
 
-def test_gpu_only_models_are_filtered_without_replacing_the_repository(available_dependencies):
-    preset = OperationsPreset(Task(TaskTypesEnum.regression), 'best_quality')
+@pytest.mark.parametrize('task_type', [TaskTypesEnum.classification, TaskTypesEnum.regression])
+@pytest.mark.parametrize('preset_name', ['best_quality', 'auto', 'stable'])
+def test_general_presets_do_not_depend_on_the_data_device(available_dependencies, task_type, preset_name):
+    preset = OperationsPreset(Task(task_type), preset_name)
     cpu = preset.filter_operations_by_preset(data_device=torch.device('cpu'))
     gpu = preset.filter_operations_by_preset(data_device=torch.device('cuda:0'))
-    assert {'cd', 'elasticnet', 'mbsgdcregr'}.isdisjoint(cpu)
-    assert {'cd', 'elasticnet', 'mbsgdcregr'} <= set(gpu)
-    assert {'rfr', 'ridge', 'linear'} <= set(cpu) & set(gpu)
+    assert cpu == gpu
+    assert {'cd', 'elasticnet', 'mbsgdcregr', 'minibatchsgd'}.isdisjoint(gpu)
+
+
+def test_gpu_only_models_remain_available_on_explicit_request(available_dependencies):
+    preset = OperationsPreset(Task(TaskTypesEnum.regression), 'best_quality')
+    operations = preset.filter_available_operations(['cd', 'elasticnet', 'mbsgdcregr', 'ridge'],
+                                                    torch.device('cuda:0'))
+    assert operations == ['cd', 'elasticnet', 'mbsgdcregr', 'ridge']
+    assert OperationTypesRepository('model').repository_name == 'model_repository.json'
 
 
 def test_explicit_operation_pool_is_checked_against_data_device(available_dependencies):
