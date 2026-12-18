@@ -437,7 +437,7 @@ class NeuralTabularModelImplementation(ModelImplementation):
             return str(tensor_data.device)
         return 'cpu'
 
-    def _output(self, tensor_data: TensorData, prediction: np.ndarray) -> TensorData:
+    def _output(self, tensor_data: TensorData, prediction: np.ndarray | torch.Tensor) -> TensorData:
         prediction = as_torch(
             prediction,
             device=tensor_data.features.device,
@@ -456,6 +456,9 @@ class NeuralTabularModelImplementation(ModelImplementation):
 
     def _decode_prediction(self, prediction):
         if self._is_classification and self.classes_ is not None:
+            if isinstance(prediction, torch.Tensor):
+                classes = as_torch(self.classes_, device=prediction.device)
+                return classes[prediction.long()]
             return self.classes_[np.asarray(prediction, dtype=int)]
         return prediction
 
@@ -769,7 +772,7 @@ class TabMImplementation(NeuralTabularModelImplementation):
         return float(self._loss(prediction, tensors['y']).detach().cpu())
 
     @torch.inference_mode()
-    def _predict_raw(self, input_data: TensorData) -> np.ndarray:
+    def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
         X = as_numpy(input_data.features)
         if X.ndim == 1:
             X = X.reshape(-1, 1)
@@ -782,15 +785,14 @@ class TabMImplementation(NeuralTabularModelImplementation):
         eval_batch_size = self.params.get('eval_batch_size', 1024)
         predictions = []
         for batch_idx in torch.arange(len(x_num), device=self.device_).split(eval_batch_size):
-            predictions.append(self.model(
-                x_num[batch_idx], x_cat[batch_idx]).detach().cpu())
-        prediction = as_numpy(torch.cat(predictions))
-
-        if self._is_classification:
-            probabilities = as_numpy(F.softmax(as_torch(prediction), dim=-1))
-            return probabilities.mean(axis=1)
-        prediction = prediction.squeeze(-1).mean(axis=1)
-        return prediction * self.y_std_ + self.y_mean_
+            prediction = self.model(x_num[batch_idx], x_cat[batch_idx])
+            if self._is_classification:
+                prediction = F.softmax(prediction, dim=-1).mean(dim=1)
+            else:
+                prediction = prediction.squeeze(-1).mean(dim=1)
+                prediction = prediction * self.y_std_ + self.y_mean_
+            predictions.append(prediction)
+        return torch.cat(predictions)
 
     def _problem_type(self, y) -> str:
         return 'regression'
@@ -798,7 +800,7 @@ class TabMImplementation(NeuralTabularModelImplementation):
     def predict(self, input_data: TensorData):
         raw_prediction = self._predict_raw(input_data)
         if self._is_classification:
-            prediction = self._decode_prediction(raw_prediction.argmax(axis=1))
+            prediction = self._decode_prediction(raw_prediction.argmax(dim=1))
         else:
             prediction = raw_prediction
         return self._output(input_data, prediction)
@@ -949,7 +951,7 @@ class RTDLImplementation(NeuralTabularModelImplementation):
         return total_loss / total_size
 
     @torch.inference_mode()
-    def _predict_raw(self, input_data: TensorData) -> np.ndarray:
+    def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
         X = as_numpy(input_data.features)
         if X.ndim == 1:
             X = X.reshape(-1, 1)
@@ -962,19 +964,19 @@ class RTDLImplementation(NeuralTabularModelImplementation):
         eval_batch_size = self.params.get('eval_batch_size', 1024)
         predictions = []
         for batch_idx in torch.arange(len(x_num), device=self.device_).split(eval_batch_size):
-            predictions.append(self._forward(
-                x_num[batch_idx], x_cat[batch_idx]).detach().cpu())
-        prediction = as_numpy(torch.cat(predictions))
-
-        if self._is_classification:
-            return as_numpy(F.softmax(as_torch(prediction), dim=-1))
-        prediction = prediction.squeeze(-1)
-        return prediction * self.y_std_ + self.y_mean_
+            prediction = self._forward(x_num[batch_idx], x_cat[batch_idx])
+            if self._is_classification:
+                prediction = F.softmax(prediction, dim=-1)
+            else:
+                prediction = prediction.squeeze(-1)
+                prediction = prediction * self.y_std_ + self.y_mean_
+            predictions.append(prediction)
+        return torch.cat(predictions)
 
     def predict(self, input_data: TensorData):
         raw_prediction = self._predict_raw(input_data)
         if self._is_classification:
-            prediction = self._decode_prediction(raw_prediction.argmax(axis=1))
+            prediction = self._decode_prediction(raw_prediction.argmax(dim=1))
         else:
             prediction = raw_prediction
         return self._output(input_data, prediction)
