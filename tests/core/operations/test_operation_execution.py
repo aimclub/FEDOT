@@ -1,5 +1,6 @@
 from dataclasses import replace
 import json
+from types import SimpleNamespace
 
 from golem.utilities.singleton_meta import SingletonMeta
 import pytest
@@ -9,6 +10,7 @@ from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.operations import operation_execution as discovery
 from fedot.core.operations import operation as operation_module
 from fedot.core.operations.model import Model
+from fedot.core.operations.operation_execution_rules import resolve_operation_execution
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.operations.strategies.models.sklearn import SklearnModelStrategy
 from fedot.core.data.tensor_data.tensor_data import TensorData
@@ -158,10 +160,18 @@ def test_discovery_imports_only_dependencies_eligible_for_platform_and_storage(m
     monkeypatch.setattr(discovery.platform, 'system', lambda: system)
     monkeypatch.setattr(discovery.platform, 'release', lambda: release)
     imports = []
-    monkeypatch.setattr(discovery, 'import_module', imports.append)
+
+    def import_dependency(name):
+        imports.append(name)
+        return SimpleNamespace(is_cuml_available=lambda: True)
+
+    monkeypatch.setattr(discovery, 'import_module', import_dependency)
     environment = discovery.discover_execution_environment(metadata.implementations, torch.device('cuda:1'))
     assert environment.platform is expected
-    assert set(imports) == ({'sklearn', 'cuml', 'cupy'} if expected is ExecutionPlatform.linux else {'sklearn'})
+    expected_imports = {'sklearn'}
+    if expected is ExecutionPlatform.linux:
+        expected_imports.update({'cuml', 'cupy', 'fedot.core.operations.strategies.models.cuml'})
+    assert set(imports) == expected_imports
 
 
 def test_cpu_discovery_does_not_import_gpu_libraries_and_missing_modules_remain_unavailable(monkeypatch):
@@ -177,6 +187,54 @@ def test_cpu_discovery_does_not_import_gpu_libraries_and_missing_modules_remain_
     assert imports == ['sklearn']
     assert environment.available_dependencies == frozenset()
     assert environment.available_devices == frozenset((DeviceType.cpu,))
+
+
+@pytest.mark.parametrize('missing_dependency,strategy_available,expected', [
+    (None, False, 'sklearn'),
+    (None, True, 'cuml'),
+    ('cuml', True, 'sklearn'),
+    ('cupy', True, 'sklearn'),
+])
+def test_discovery_requires_usable_cuml_strategy(monkeypatch, missing_dependency, strategy_available, expected):
+    metadata = OperationTypesRepository('model').operation_info_by_id('rf')
+    monkeypatch.setattr(discovery.platform, 'system', lambda: 'Linux')
+    monkeypatch.setattr(discovery.platform, 'release', lambda: '6.0')
+    strategy_path = 'fedot.core.operations.strategies.models.cuml'
+    imports = []
+
+    def import_dependency(name):
+        imports.append(name)
+        if name == missing_dependency:
+            raise ImportError(name)
+        if name == strategy_path:
+            return SimpleNamespace(is_cuml_available=lambda: strategy_available)
+        return SimpleNamespace()
+
+    monkeypatch.setattr(discovery, 'import_module', import_dependency)
+    device = torch.device('cuda:1')
+    environment = discovery.discover_execution_environment(metadata.implementations, device)
+    result = resolve_operation_execution(metadata, TaskTypesEnum.classification, device, environment)
+
+    assert result.implementation_id == expected
+    assert result.device == (device if expected == 'cuml' else torch.device('cpu'))
+    assert (strategy_path in imports) == (missing_dependency is None)
+    if not strategy_available:
+        assert 'cuml' not in environment.available_dependencies
+
+
+def test_discovery_does_not_hide_unexpected_cuml_initialization_errors(monkeypatch):
+    metadata = OperationTypesRepository('model').operation_info_by_id('rf')
+    monkeypatch.setattr(discovery.platform, 'system', lambda: 'Linux')
+    monkeypatch.setattr(discovery.platform, 'release', lambda: '6.0')
+
+    def import_dependency(name):
+        if name == 'fedot.core.operations.strategies.models.cuml':
+            raise RuntimeError('unexpected initialization error')
+        return SimpleNamespace()
+
+    monkeypatch.setattr(discovery, 'import_module', import_dependency)
+    with pytest.raises(RuntimeError, match='unexpected initialization error'):
+        discovery.discover_execution_environment(metadata.implementations, torch.device('cuda:1'))
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA is unavailable')
