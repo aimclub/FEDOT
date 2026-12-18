@@ -102,8 +102,13 @@ class CuMLModelStrategy(EvaluationStrategy):
         return self._replace_predict_in_tensor_data(runtime_prediction, predict_data)
 
 
+def is_cuml_available() -> bool:
+    """Whether the optional imports for the cuML strategy completed successfully."""
+    return cuml is not None and cupy is not None
+
+
 def _validate_cuml_environment():
-    if cuml is None:
+    if not is_cuml_available():
         raise RuntimeError('cuML is not installed')
     release = platform.release().lower()
     if platform.system().lower() != 'linux' or 'microsoft' in release or 'wsl' in release:
