@@ -357,6 +357,50 @@ class NeuralTabularModelImplementation(ModelImplementation):
         self.cat_col_names = []
         self.feature_names = None
 
+    def _setup_random_state(self):
+        seed = self.params.get('random_state', 42)
+        torch.manual_seed(seed)
+        np.random.seed(seed)
+        random.seed(seed)
+        torch.set_num_threads(self.params.get('n_jobs', 1))
+        self.device_ = torch.device(self._device_from_params())
+
+    def _device_from_params(self) -> str:
+        device = self.params.get('device', 'auto')
+        if device == 'auto':
+            return 'cuda' if torch.cuda.is_available() else 'cpu'
+        return device
+
+    def _batch_size(self, n_train: int) -> int:
+        batch_size = self.params.get('batch_size', 'auto')
+        if batch_size == 'auto':
+            return min(256, n_train)
+        return min(int(batch_size), n_train)
+
+    def _train_val_split(self, X: np.ndarray, y: np.ndarray):
+        n_samples = len(X)
+        if n_samples < 2:
+            raise ValueError('At least two samples are required for a train/validation split.')
+
+        val_size = max(
+            1, int(round(n_samples * self.params.get('val_fraction', 0.2))))
+        val_size = min(val_size, n_samples - 1)
+        stratify = None
+        if self._is_classification:
+            _, counts = np.unique(y, return_counts=True)
+            n_classes = len(counts)
+            if n_classes > 1 and counts.min() >= 2:
+                # Both subsets need at least one slot per class for stratification.
+                val_size = max(n_classes, min(val_size, n_samples - n_classes))
+                stratify = y
+        return train_test_split(
+            X,
+            y,
+            test_size=val_size,
+            random_state=self.params.get('random_state', 42),
+            stratify=stratify,
+        )
+
     def _to_frame(self, tensor_data: TensorData) -> pd.DataFrame:
         features = as_numpy(tensor_data.features)
         if features.ndim == 1:
@@ -628,20 +672,6 @@ class TabMImplementation(NeuralTabularModelImplementation):
                 'share_training_batches', False),
         )
 
-    def _setup_random_state(self):
-        seed = self.params.get('random_state', 42)
-        torch.manual_seed(seed)
-        np.random.seed(seed)
-        random.seed(seed)
-        torch.set_num_threads(self.params.get('n_jobs', 1))
-        self.device_ = torch.device(self._device_from_params())
-
-    def _device_from_params(self) -> str:
-        device = self.params.get('device', 'auto')
-        if device == 'auto':
-            return 'cuda' if torch.cuda.is_available() else 'cpu'
-        return device
-
     def _output_dim(self) -> int:
         if self._is_classification:
             return len(self.classes_)
@@ -723,12 +753,6 @@ class TabMImplementation(NeuralTabularModelImplementation):
             for batch in member_permutations.split(batch_size, dim=1)
         ]
 
-    def _batch_size(self, n_train: int) -> int:
-        batch_size = self.params.get('batch_size', 'auto')
-        if batch_size == 'auto':
-            return min(256, n_train)
-        return min(int(batch_size), n_train)
-
     def _loss(self, prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
         flat_prediction_size = prediction.flatten(0, 1).shape[0]
         if len(target) != flat_prediction_size:
@@ -770,23 +794,6 @@ class TabMImplementation(NeuralTabularModelImplementation):
 
     def _problem_type(self, y) -> str:
         return 'regression'
-
-    def _train_val_split(self, X: np.ndarray, y: np.ndarray):
-        val_size = max(
-            1, int(round(len(X) * self.params.get('val_fraction', 0.2))))
-        val_size = min(val_size, len(X) - 1)
-        stratify = None
-        if self._is_classification and len(np.unique(y)) > 1:
-            _, counts = np.unique(y, return_counts=True)
-            if counts.min() >= 2 and val_size >= len(counts):
-                stratify = y
-        return train_test_split(
-            X,
-            y,
-            test_size=val_size,
-            random_state=self.params.get('random_state', 42),
-            stratify=stratify,
-        )
 
     def predict(self, input_data: TensorData):
         raw_prediction = self._predict_raw(input_data)
@@ -842,20 +849,6 @@ class RTDLImplementation(NeuralTabularModelImplementation):
         self.model = self._make_model(x_num_train.shape[1]).to(self.device_)
         self._fit_model(train_tensors, val_tensors)
         return self
-
-    def _setup_random_state(self):
-        seed = self.params.get('random_state', 42)
-        torch.manual_seed(seed)
-        np.random.seed(seed)
-        random.seed(seed)
-        torch.set_num_threads(self.params.get('n_jobs', 1))
-        self.device_ = torch.device(self._device_from_params())
-
-    def _device_from_params(self) -> str:
-        device = self.params.get('device', 'auto')
-        if device == 'auto':
-            return 'cuda' if torch.cuda.is_available() else 'cpu'
-        return device
 
     def _output_dim(self) -> int:
         if self._is_classification:
@@ -934,12 +927,6 @@ class RTDLImplementation(NeuralTabularModelImplementation):
 
         self.model.load_state_dict(best_state)
 
-    def _batch_size(self, n_train: int) -> int:
-        batch_size = self.params.get('batch_size', 'auto')
-        if batch_size == 'auto':
-            return min(256, n_train)
-        return min(int(batch_size), n_train)
-
     def _loss(self, prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
         if self._is_classification:
             return F.cross_entropy(prediction, target)
@@ -983,23 +970,6 @@ class RTDLImplementation(NeuralTabularModelImplementation):
             return as_numpy(F.softmax(as_torch(prediction), dim=-1))
         prediction = prediction.squeeze(-1)
         return prediction * self.y_std_ + self.y_mean_
-
-    def _train_val_split(self, X: np.ndarray, y: np.ndarray):
-        val_size = max(
-            1, int(round(len(X) * self.params.get('val_fraction', 0.2))))
-        val_size = min(val_size, len(X) - 1)
-        stratify = None
-        if self._is_classification and len(np.unique(y)) > 1:
-            _, counts = np.unique(y, return_counts=True)
-            if counts.min() >= 2 and val_size >= len(counts):
-                stratify = y
-        return train_test_split(
-            X,
-            y,
-            test_size=val_size,
-            random_state=self.params.get('random_state', 42),
-            stratify=stratify,
-        )
 
     def predict(self, input_data: TensorData):
         raw_prediction = self._predict_raw(input_data)
