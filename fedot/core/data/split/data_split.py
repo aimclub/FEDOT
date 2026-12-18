@@ -1,5 +1,4 @@
 from copy import deepcopy
-from dataclasses import replace
 from typing import Tuple, Optional, Union
 
 import numpy as np
@@ -10,7 +9,6 @@ from fedot.core.data.input_data.data import InputData
 from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.data.split.tensor_split import stratified_split_indices
 from fedot.core.data.tensor_data import TensorData
-from fedot.core.data.tensor_data.row_operations import take_rows
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import TaskTypesEnum
 
@@ -69,14 +67,7 @@ def _split_input_data_by_indexes(origin_input_data: Union[InputData, MultiModalD
 
 def _split_tensor_data_by_indexes(origin_tensor_data: TensorData, index: torch.Tensor) -> TensorData:
     """Return TensorData with sample-wise tensor fields sliced by first dimension."""
-    return replace(
-        origin_tensor_data,
-        idx=take_rows(origin_tensor_data.idx, index),
-        features=take_rows(origin_tensor_data.features, index),
-        target=take_rows(origin_tensor_data.target, index),
-        predict=take_rows(origin_tensor_data.predict, index),
-        categorical_features=take_rows(origin_tensor_data.categorical_features, index),
-    )
+    return origin_tensor_data.subset_rows(index)
 
 
 def train_test_tensor_data_setup(tensor_data: TensorData,

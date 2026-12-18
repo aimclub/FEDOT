@@ -22,7 +22,6 @@ from golem.visualisation.graph_viz import NodeColorType
 from fedot.core.caching.evaluation_session import PredictionCacheSession
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
-from fedot.core.data.bridges import tensordata_to_input_data
 from fedot.core.data.input_data.data import InputData
 from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.data.tensor_data.tensor_data import TensorData
@@ -143,17 +142,13 @@ class Pipeline(GraphDelegate, Serializable):
         Return CrossFitResult, or the value returned by ``on_result(pipeline, result)``.
         The optional result consumer runs inside the same time limit, so an evaluator
         can include scoring in its total budget. No fitted fold models are published.
-        Final training still uses ``fit``. The executor remains InputData-based until
-        the later TensorData migration.
+        Final training still uses ``fit``.
         """
-        input_data = tensordata_to_input_data(tensor_data)
-        input_data.supplementary_data.is_auto_preprocessed = True
-
         def cross_fit_owned_graph(graph, _cache):
             with Timer() as timer:
-                executor = PipelineOOFExecutor(graph, input_data, cv_folds, n_jobs=n_jobs, random_seed=random_seed)
+                executor = PipelineOOFExecutor(graph, tensor_data, cv_folds, n_jobs=n_jobs, random_seed=random_seed)
                 outputs = executor.predict_oof_modes(output_modes) if output_modes else {}
-                result = CrossFitResult.from_legacy(input_data, outputs)
+                result = CrossFitResult(tensor_data, outputs)
             # Like ordinary fit, expose training time before consumers calculate metrics.
             graph.computation_time = round(timer.minutes_from_start, 3)
             return result if on_result is None else on_result(graph, result)

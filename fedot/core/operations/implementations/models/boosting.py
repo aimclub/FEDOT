@@ -13,6 +13,7 @@ from fedot.core.backend.backend import Backend
 from fedot.core.backend.array_conversions import as_numpy, as_torch
 from fedot.core.data.prepared_data.prepared_data import PreparedData
 from fedot.core.data.split.data_split import train_test_tensor_data_setup
+from fedot.core.data.split.validation_split import train_validation_indices
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.base import ModelImplementation
 from fedot.core.operations.operation_parameters import OperationParameters
@@ -41,11 +42,21 @@ class BoostingImplementation(ModelImplementation):
         self.classes_ = torch.unique(data.target) if data.task.task_type == TaskTypesEnum.classification else None
         if not self.params.get('use_eval_set') or is_multi_output_target(data):
             return data, None
-        train, evaluation = train_test_tensor_data_setup(data, stratify=True)
-        if (data.task.task_type == TaskTypesEnum.classification
-                and not torch.isin(torch.unique(train.target), torch.unique(evaluation.target)).all()):
+        if self.classes_ is None and data.row_origin_idx is None:
+            return train_test_tensor_data_setup(data)
+        count = len(data.features)
+        # Preserve the previous floor(0.8 * N) training size; the shared helper
+        # rounds a validation fraction and also handles tiny training datasets.
+        validation_fraction = (count - max(1, int(count * .8))) / count
+        train, evaluation = train_validation_indices(data.target, validation_fraction,
+                                                     stratify=self.classes_ is not None,
+                                                     row_origin_idx=data.row_origin_idx)
+        # The existing eval policy requires all classes (in particular for AUC).
+        # A singleton stays in train, so its validation split must be disabled.
+        if not len(evaluation) or (self.classes_ is not None and
+                                   not torch.equal(torch.unique(data.target[evaluation]), self.classes_)):
             return data, None
-        return train, evaluation
+        return data.subset_rows(train), data.subset_rows(evaluation)
 
     def prepare_categorical_features(self, features, *, fit: bool = False):
         """Use the source encoder's vocabulary; unknown categories remain missing for the library."""

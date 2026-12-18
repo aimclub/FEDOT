@@ -25,7 +25,7 @@ def legacy_split_indices(target, train_size):
         return None
     labels = target.detach().cpu().numpy()
     train, test = train_test_split(np.arange(len(target)), train_size=train_size,
-                                  stratify=labels, random_state=42)
+                                   stratify=labels, random_state=42)
     return tuple(torch.as_tensor(indices, device=target.device) for indices in (train, test))
 
 

@@ -155,12 +155,12 @@ def validate_shape(shape, *, time_series=False):
             'invalid_axes', 'features', f'expected nonempty {layout}; got {tuple(shape)}')
 
 
-def validate_sample_index(idx, count: int):
+def validate_sample_index(idx, count: int, field: str = 'idx'):
     """Inspect row-label shape without allocating a tensor copy."""
     ndim = idx.ndim if hasattr(idx, 'ndim') else np.ndim(idx)
     if ndim != 1 or len(idx) != count:
         raise TensorDataContractError(
-            'row_alignment', 'idx', f'expected {count} one-dimensional row labels')
+            'row_alignment', field, f'expected {count} one-dimensional row labels')
 
 
 def sample_index(idx, count: int):
@@ -206,6 +206,10 @@ def validate_runtime_data(data):
             'invalid_axes', 'features', f'invalid prepared shape {tuple(shape)}')
     if data.idx is not None:
         validate_sample_index(data.idx, shape[0])
+    if data.row_origin_idx is not None:
+        validate_sample_index(data.row_origin_idx, shape[0], field='row_origin_idx')
+        if data.idx is None:
+            raise TensorDataContractError('missing_index', 'idx', 'sampled rows require individual row labels')
     validate_target_rows(data.target, shape[0])
     if data.categorical_features is None:
         if data.categorical_source_idx:
@@ -220,7 +224,7 @@ def validate_runtime_data(data):
         raise TensorDataContractError(
             'row_alignment', 'predict', 'predictions must align with samples')
     if isinstance(data.features, torch.Tensor):
-        for name in ('target', 'predict', 'idx'):
+        for name in ('target', 'predict', 'idx', 'row_origin_idx'):
             tensor = getattr(data, name)
             if isinstance(tensor, torch.Tensor) and tensor.device != data.features.device:
                 raise TensorDataContractError(

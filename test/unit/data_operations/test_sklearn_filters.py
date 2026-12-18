@@ -12,10 +12,10 @@ from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 def test_ransac_falls_back_to_unfiltered_data_when_inliers_ratio_is_too_low():
     data = TensorData(idx=torch.arange(5),
-                     features=torch.arange(5.).reshape(-1, 1),
-                     target=torch.arange(5.),
-                     task=Task(TaskTypesEnum.regression),
-                     data_type=DataTypesEnum.table)
+                      features=torch.arange(5.).reshape(-1, 1),
+                      target=torch.arange(5.),
+                      task=Task(TaskTypesEnum.regression),
+                      data_type=DataTypesEnum.table)
     implementation = NonLinearRegRANSACImplementation(OperationParameters(residual_threshold=0.1))
 
     def fit_with_too_few_inliers(*args, **kwargs):

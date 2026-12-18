@@ -41,3 +41,25 @@ def test_classifier_fits_with_all_classes_in_training(
     assert probabilities.device == data.features.device
     assert probabilities.shape == (len(labels), len(model.classes_))
     assert torch.isfinite(probabilities).all()
+
+
+@pytest.mark.unit
+def test_classifier_internal_validation_separates_original_objects(monkeypatch):
+    origins = torch.arange(10).repeat_interleave(3)
+    data = TensorData(
+        task=Task(TaskTypesEnum.classification), data_type=DataTypesEnum.tabular,
+        features=origins.float()[:, None], target=(origins % 2)[:, None],
+        idx=torch.arange(len(origins)), row_origin_idx=origins,
+    )
+    observed = []
+    original_fit_module = TorchLinearClassifier._fit_module
+
+    def fit_module(self, features, target, train_idx, validation_idx):
+        assert len(validation_idx) == 6
+        assert not torch.isin(origins[train_idx], origins[validation_idx]).any()
+        observed.append(True)
+        return original_fit_module(self, features, target, train_idx, validation_idx)
+
+    monkeypatch.setattr(TorchLinearClassifier, '_fit_module', fit_module)
+    TorchLinearClassifier(OperationParameters(epochs=1, validation_fraction=0.2)).fit(data)
+    assert observed == [True]

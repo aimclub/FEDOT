@@ -44,6 +44,10 @@ class TensorData:
             pipeline is fitted or reused for transform-like processing.
         idx: One label per sample on axis 0. Creation preserves labels when rows
             with missing targets are removed; omitted labels are row positions.
+        row_origin_idx: Original row labels after sampling, including repetitions.
+            None means idx already identifies the original rows. Sampled outputs
+            retain distinct idx labels for individual copies and use this mapping
+            to align ordinary branches with their repeated or removed source rows.
         features: Prepared feature tensor. This field is required. Raw arrays/dataframes/files are read by
             `DataReader`, cleaned, optionally reshaped for time series, transformed
             by obligatory services, converted to `torch.Tensor`, and finally moved
@@ -93,6 +97,7 @@ class TensorData:
 
     state: Union[str, StateEnum] = StateEnum.FIT
     idx: IndexType = None
+    row_origin_idx: IndexType = field(default=None, repr=False, kw_only=True)
     target: Optional[torch.Tensor] = None
     predict: TensorLike = None
     target_idx: IndexType = None
@@ -118,7 +123,7 @@ class TensorData:
     def __post_init__(self):
         # Direct construction borrows tensor storage; create_data owns its output
         # tensors. Mutable metadata is always private to the new container.
-        for name in ('task', 'idx', 'target_idx', 'categorical_idx', 'categorical_features',
+        for name in ('task', 'idx', 'row_origin_idx', 'target_idx', 'categorical_idx', 'categorical_features',
                      'categorical_source_idx', 'numerical_idx', 'features_names', 'idx_mapping',
                      'dataloader_kwargs', 'ts_terms_idx'):
             value = getattr(self, name)
@@ -143,6 +148,7 @@ class TensorData:
             features=take_rows(self.features, row_ids),
             target=take_rows(self.target, row_ids),
             idx=take_rows(self.idx, row_ids),
+            row_origin_idx=take_rows(self.row_origin_idx, row_ids),
             predict=take_rows(self.predict, row_ids),
             categorical_features=take_rows(self.categorical_features, row_ids),
             fingerprint=None,
@@ -247,6 +253,7 @@ class TensorData:
             self.data_type,
             self.state,
             self.idx,
+            self.row_origin_idx,
             self.target_idx,
             self.categorical_idx,
             self.categorical_features,
@@ -281,7 +288,7 @@ class TensorData:
         """
         device = get_device_from_str(device)
         moved = {name: getattr(self, name).to(device)
-                 for name in ('features', 'target', 'predict', 'idx')
+                 for name in ('features', 'target', 'predict', 'idx', 'row_origin_idx')
                  if isinstance(getattr(self, name), torch.Tensor)}
         for name, value in moved.items():
             setattr(self, name, value)

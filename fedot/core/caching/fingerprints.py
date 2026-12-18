@@ -85,6 +85,8 @@ def build_tensordata_metadata(td: TensorData) -> dict[str, Any]:
         "task": td.task,
         "data_type": td.data_type,
         "state": td.state,
+        "idx": td.idx,
+        "row_origin_idx": td.row_origin_idx,
         "features_shape": _tensor_shape(td.features),
         "features_dtype": _tensor_dtype(td.features),
         "target_shape": _tensor_shape(td.target),

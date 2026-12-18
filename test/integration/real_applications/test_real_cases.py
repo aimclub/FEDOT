@@ -52,8 +52,6 @@ def test_gapfilling_problem():
     assert rmse_composite < 40.0
 
 
-
-
 def test_spam_detection_problem():
     """ Simple launch of spam detection case """
     file_path_train = fedot_project_root().joinpath('test/data/spam_detection.csv')

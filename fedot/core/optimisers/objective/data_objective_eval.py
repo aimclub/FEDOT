@@ -18,6 +18,7 @@ from fedot.core.caching.normalization import stable_hash
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
 from fedot.core.data.merge.data_merger import DataMergeError
+from fedot.core.data.split.cv_folds import TensorDataFoldSource
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.optimisers.objective.evaluation_contracts import (
     AttemptRecord, EvaluationComplete, EvaluationFailure, EvaluationIncomplete,
@@ -263,4 +264,6 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
 
     @property
     def tensor_data(self):
+        if isinstance(self._data_producer, TensorDataFoldSource):
+            return self._data_producer.data
         return self._data_producer.args[0]

@@ -104,6 +104,7 @@ class Operation:
             params=params,
             predictions_cache=predictions_cache,
             fold_id=fold_id,
+            descriptive_id=descriptive_id,
         )
         return self.fitted_operation, output
 

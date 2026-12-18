@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 import torch
@@ -60,6 +61,19 @@ def test_is_tensor_transform_operation_for_model_and_transform():
     assert Model('linear')._is_tensor_transform_operation() is False
     assert Model('torch_linear')._is_tensor_transform_operation() is False
     assert DataOperation('pca')._is_tensor_transform_operation() is True
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('operation', [Model('logit'), DataOperation('scaling')])
+def test_fit_forwards_node_identity_to_prediction_cache(tensor_data, operation):
+    cache = Mock()
+    cache.load_node_prediction.return_value = None
+
+    _, output = operation.fit(None, tensor_data, predictions_cache=cache,
+                              fold_id='fold-1', descriptive_id='node-1')
+
+    cache.load_node_prediction.assert_called_once_with('node-1', 'default', 'fold-1', is_fit=True)
+    cache.save_node_prediction.assert_called_once_with('node-1', 'default', 'fold-1', output, is_fit=True)
 
 
 @pytest.mark.unit

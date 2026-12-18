@@ -122,7 +122,7 @@ def test_explicit_constant_uses_fitted_encoding_without_changing_width(method, c
 def test_imputation_rejects_partial_ohe_source_and_numeric_statistics_on_strings():
     data = categorical_data()
     for method, selectors, match in [(ImputationMethodEnum.mode, ['color__0'], 'whole encoded'),
-                                      (ImputationMethodEnum.mean, ['color'], 'Original categorical')]:
+                                     (ImputationMethodEnum.mean, ['color'], 'Original categorical')]:
         with pytest.raises(ValueError, match=match):
             OptionalTabularService(use_cache=False).fit(data, {
                 PreprocessingStepEnum.imputation: [{'method': method, 'features_idx': selectors, 'step_args': None}]})
@@ -136,7 +136,7 @@ def test_unseen_constant_after_explicit_category_scaling_is_not_encoded_as_unsca
                                             'features_idx': ['color'], 'step_args': None}],
             PreprocessingStepEnum.imputation: [{'method': ImputationMethodEnum.constant,
                                                'features_idx': ['color'],
-                                               'step_args': {'constant': '__MISSING__'}}],
+                                                'step_args': {'constant': '__MISSING__'}}],
         })
 
 

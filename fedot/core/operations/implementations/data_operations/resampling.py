@@ -4,6 +4,7 @@ from typing import Optional
 import torch
 
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.data.tensor_data.row_operations import take_rows
 from fedot.core.operations.implementations.base import TensorDataOperationImplementation
 from fedot.core.operations.operation_parameters import OperationParameters
 
@@ -78,6 +79,8 @@ class ResampleImplementation(TensorDataOperationImplementation):
         positions = (torch.cat((sampled, majority)) if self.balance == 'expand_minority'
                      else torch.cat((minority, sampled)))
         output = data.subset_rows(positions)
-        # Keep the existing fresh positional labels: resampled rows may repeat,
-        # while downstream branch alignment requires distinct output row labels.
-        return replace(output, predict=None, idx=torch.arange(len(positions), device=data.device))
+        origins = data.row_origin_idx if data.row_origin_idx is not None else data.idx
+        if origins is None:
+            origins = torch.arange(len(data.features), device=data.device)
+        return replace(output, predict=None, idx=torch.arange(len(positions), device=data.device),
+                       row_origin_idx=take_rows(origins, positions))

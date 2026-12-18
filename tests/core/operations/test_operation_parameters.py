@@ -42,6 +42,7 @@ def test_params_keeper_setdefault_and_defaults_from_repository():
     assert merged_keeper.get('alpha') == 0.75
     assert set(default_params).issubset(set(merged_keeper.to_dict()))
 
+
 @pytest.mark.parametrize('operation', ['catboost', 'catboostreg', 'catboost/1'])
 def test_catboost_legacy_alias_overrides_default_and_survives_repeated_merging(operation):
     params = OperationParameters.from_operation_type(operation, od_wait=17, od_type='IncToDec', od_pval=0.1)

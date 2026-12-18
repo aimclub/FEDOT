@@ -1,6 +1,8 @@
+from dataclasses import dataclass
 from typing import Iterator, Optional, Tuple, Union
 
 import numpy as np
+import torch
 
 from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.repository.tasks import TaskTypesEnum
@@ -9,6 +11,70 @@ from sklearn.model_selection._split import StratifiedKFold
 
 from fedot.core.data.input_data.data import InputData
 from fedot.core.data.split.data_split import _split_input_data_by_indexes
+from fedot.core.data.tensor_data import TensorData
+from fedot.core.data.common.compatibility_rules import to_tensor_canonical_data_type
+from fedot.core.repository.dataset_types import DataTypesEnum
+
+
+def tensor_cv_indices(data: TensorData, cv_folds: int, *, shuffle: bool = False,
+                      stratify: bool = True, random_seed: int = 42) -> tuple[tuple[torch.Tensor, torch.Tensor], ...]:
+    """Device-local tabular K-fold indices, shared by ordinary CV and OOF.
+
+    Validation folds partition all rows exactly once. Stratification balances
+    joint target classes across folds; singletons are rejected because a full
+    OOF pass cannot retain their class in every training subset. Explicitly
+    non-stratified classification splits must also retain all classes in train.
+    """
+    if to_tensor_canonical_data_type(data.data_type) is not DataTypesEnum.tabular or data.task.task_type not in (
+            TaskTypesEnum.classification, TaskTypesEnum.regression):
+        raise ValueError('TensorData CV supports tabular classification and regression.')
+    if data.target is None:
+        raise ValueError('TensorData CV requires target.')
+    count = len(data.features)
+    if isinstance(cv_folds, bool) or not isinstance(cv_folds, int) or not 2 <= cv_folds <= count:
+        raise ValueError('cv_folds must be an integer between 2 and the number of rows.')
+    device = data.device
+    rows = torch.arange(count, device=device)
+    order = torch.randperm(count, device=device, generator=torch.Generator(
+        device=device).manual_seed(random_seed)) if shuffle else rows
+    assignment = torch.empty_like(rows)
+    if stratify and data.task.task_type is TaskTypesEnum.classification:
+        _, groups, counts = torch.unique(data.target, dim=0, return_inverse=True, return_counts=True)
+        if bool((counts < 2).any()):
+            raise ValueError('Stratified CV requires at least two rows per class; singletons cannot be cross-fitted.')
+        grouped = order[torch.argsort(groups[order], stable=True)]
+        assignment.scatter_(0, grouped, rows % cv_folds)
+    else:
+        for fold_id, validation in enumerate(torch.tensor_split(order, cv_folds)):
+            assignment[validation] = fold_id
+    folds = tuple((rows[assignment != fold], rows[assignment == fold]) for fold in range(cv_folds))
+    if not stratify and data.task.task_type is TaskTypesEnum.classification:
+        _, groups, counts = torch.unique(data.target, dim=0, return_inverse=True, return_counts=True)
+        if any(bool((torch.bincount(groups[test], minlength=len(counts)) == counts).any()) for _, test in folds):
+            raise ValueError('Non-stratified CV removes a class from training; enable stratify=True '
+                             'or provide a split that retains every class in train.')
+    return folds
+
+
+@dataclass(frozen=True)
+class TensorDataFoldSource:
+    """Versioned folds storing one dataset and row indices, not K data copies.
+
+    As with other versioned producers, the source is immutable for the evaluation
+    session. A new dataset or split requires building a new source/version.
+    """
+
+    data: TensorData
+    indices: tuple[tuple[torch.Tensor, torch.Tensor], ...]
+    evaluation_data_version: str
+
+    def get_fold(self, index: int) -> tuple[TensorData, TensorData]:
+        train, validation = self.indices[index]
+        return self.data.subset_rows(train), self.data.subset_rows(validation)
+
+    def __call__(self) -> Iterator[Tuple[TensorData, TensorData]]:
+        for index in range(len(self.indices)):
+            yield self.get_fold(index)
 
 
 class TsInputDataSplit(TimeSeriesSplit):

@@ -92,10 +92,10 @@ def test_ransac_with_invalid_params_fit_correctly():
 def test_ransac_handles_linear_algebra_error():
     """RANSAC should fall back to unfiltered data when its inner estimator cannot fit."""
     data = TensorData(idx=torch.arange(5),
-                     features=torch.arange(5.).reshape(-1, 1),
-                     target=torch.arange(5.),
-                     task=Task(TaskTypesEnum.regression),
-                     data_type=DataTypesEnum.table)
+                      features=torch.arange(5.).reshape(-1, 1),
+                      target=torch.arange(5.),
+                      task=Task(TaskTypesEnum.regression),
+                      data_type=DataTypesEnum.table)
     implementation = LinearRegRANSACImplementation(OperationParameters(residual_threshold=0.1))
     implementation.operation.fit = Mock(side_effect=np.linalg.LinAlgError('SVD did not converge'))
 

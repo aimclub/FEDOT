@@ -130,7 +130,6 @@ class TunerBuilder:
         if self.tuner_class is IOptTuner and not hasattr(np, 'infty'):
             # iOpt 0.2.22 still uses the alias removed in NumPy 2.0.
             np.infty = np.inf
-        # TODO @artemlunev: refactor data_splitter to use tensor data
         data_splitter = DataSourceSplitter(
             self.cv_folds, validation_blocks=self.validation_blocks)
         data_producer = data_splitter.build(tensor_data)

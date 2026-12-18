@@ -21,16 +21,17 @@ class DecomposerImplementation(TensorDataOperationImplementation):
         return self
 
     def transform(self, data: TensorData) -> TensorData:
-        # Preserve the historical inference convention: a provided target is
-        # passed through, but residuals are only computed during training.
-        return replace(data, predict=None, fingerprint=None)
+        # Labels, when supplied, must describe the residual objective even on
+        # held-out rows: OOF outputs become training inputs for the next model.
+        target = self._residual_target(data) if data.target is not None else None
+        return replace(data, target=target, predict=None, fingerprint=None)
 
-    def transform_for_fit(self, data: TensorData) -> TensorData:
+    def _residual_target(self, data: TensorData) -> torch.Tensor:
         target = data.target.reshape(len(data.features), -1)
         prediction = data.predict.reshape(len(data.features), -1)
         if target.shape != prediction.shape:
             raise ValueError('Regression decompose requires matching target and prediction columns.')
-        return replace(self.transform(data), target=target - prediction)
+        return target - prediction
 
 
 class DecomposerRegImplementation(DecomposerImplementation):
@@ -51,7 +52,7 @@ class DecomposerClassImplementation(DecomposerImplementation):
     def transform(self, data: TensorData) -> TensorData:
         return replace(super().transform(data), task=Task(TaskTypesEnum.regression))
 
-    def transform_for_fit(self, data: TensorData) -> TensorData:
+    def _residual_target(self, data: TensorData) -> torch.Tensor:
         target = data.target.reshape(len(data.features), -1)
         prediction = data.predict
         classes = [values.to(target.device) for values in self.classes_]
@@ -74,4 +75,4 @@ class DecomposerClassImplementation(DecomposerImplementation):
                 raise ValueError('Binary probability columns must match the number of targets.')
             positive = torch.stack([values[1] for values in classes])
             encoded = (target == positive).to(prediction.dtype)
-        return replace(self.transform(data), target=encoded - prediction)
+        return encoded - prediction

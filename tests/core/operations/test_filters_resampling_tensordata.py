@@ -117,7 +117,7 @@ def test_ransac_default_none_threshold_uses_sklearn_mad_and_can_retry():
 
 
 @pytest.mark.parametrize('retained,accepted', [([0, 1, 2], True), ([0, 1], False), ([], False),
-                                            ([0, 1] + [2] * 5, True)])
+                                               ([0, 1] + [2] * 5, True)])
 def test_classification_filter_retains_classes_and_at_least_one_fifth(retained, accepted):
     source = torch.tensor([0] * 5 + [1] * 5 + [2] * 5)
     result = sklearn_filters.IsolationForestClassImplementation._is_inlier_mask_correct(
@@ -187,6 +187,7 @@ def test_resample_matches_sklearn_for_the_same_draws(balance, ratio, replace_sam
     assert result.target.dtype == source.target.dtype
     assert result.target.ndim == source.target.ndim
     torch.testing.assert_close(result.idx, torch.arange(len(expected_rows)))
+    torch.testing.assert_close(result.row_origin_idx, source.idx[rows])
     assert result.idx_mapping == source.idx_mapping
     assert result.predict is None
     assert source == original
@@ -198,6 +199,20 @@ def test_resample_skips_balanced_or_nonbinary_targets(target):
     result = ResampleImplementation().transform_for_fit(source)
     assert result.features is source.features
     torch.testing.assert_close(result.idx, source.idx)
+
+
+def test_resampling_keeps_root_origins_when_sampling_an_already_sampled_dataset():
+    source = resample_data()
+    partial = ResampleImplementation(OperationParameters(balance_ratio=.5)).transform_for_fit(source)
+    result = ResampleImplementation().transform_for_fit(partial)
+    positions = (result.features[:, 0] / 2).long()
+    torch.testing.assert_close(result.row_origin_idx, source.idx[positions])
+
+
+def test_resampling_without_explicit_labels_uses_original_row_positions():
+    source = replace(resample_data(host_categories=False), idx=None)
+    result = ResampleImplementation().transform_for_fit(source)
+    torch.testing.assert_close(result.row_origin_idx, (result.features[:, 0] / 2).long())
 
 
 @pytest.mark.parametrize('balance,replace_samples', [('expand_minority', True), ('reduce_majority', False)])

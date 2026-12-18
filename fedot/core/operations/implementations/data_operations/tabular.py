@@ -109,7 +109,7 @@ class PolyFeaturesImplementation(TensorDataOperationImplementation):
         if not self.retained_columns and not self.terms:
             raise ValueError('Polynomial features with include_bias=False produce an empty feature set.')
         self.term_groups = [torch.tensor([term for term in self.terms if len(term) == power],
-                                        dtype=torch.long, device=data.device)
+                                         dtype=torch.long, device=data.device)
                             for power in sorted({len(term) for term in self.terms})]
         return self
 

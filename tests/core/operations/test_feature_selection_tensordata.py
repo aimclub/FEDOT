@@ -146,7 +146,7 @@ def test_rfe_runs_in_a_tensor_pipeline_and_keeps_catalogue_task_restrictions(ope
 @pytest.mark.parametrize('operation,estimator,task_type', OPERATIONS)
 @pytest.mark.parametrize('fit_device,predict_device', [('cuda', 'cuda'), ('cpu', 'cuda'), ('cuda', 'cpu')])
 def test_cpu_rfe_fit_and_torch_selection_follow_input_device(operation, estimator, task_type,
-                                                           fit_device, predict_device, monkeypatch):
+                                                             fit_device, predict_device, monkeypatch):
     source = data(task_type, device=fit_device)
     strategy = PreprocessingDataOperationStrategy(operation)
     fitted = strategy.fit(source)

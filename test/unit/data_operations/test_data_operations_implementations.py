@@ -430,8 +430,6 @@ def test_feature_selection_of_single_features():
             assert predicted.shape == train_input.features.shape
 
 
-
-
 def test_knn_with_float_neighbors():
     """
     Check pipeline with k-nn fit and predict correctly if n_neighbors value
@@ -514,8 +512,6 @@ def test_imputation_binary_features_with_non_zero_categories_correct():
     assert np.isclose(predicted.predict[3, 0], 1)
     # Original values must not be changed by the discretization
     assert np.allclose(predicted.predict[[0, 1, 2, 4], 0], [1, 2, 1, 1])
-
-
 
 
 def test_lagged_with_multivariate_time_series():

@@ -1,17 +1,23 @@
 """Device-local row algorithms and native stratified split contracts."""
 from contextlib import contextmanager
+from dataclasses import replace
 
 import numpy as np
 import pytest
 import torch
 
 from fedot.core.data.merge.data_merger import TensorDataMerger
+from fedot.core.caching.hasher import Hasher
 from fedot.core.data.split.data_split import train_test_tensor_data_setup
 from fedot.core.data.split.tensor_split import stratified_split_indices
 from fedot.core.data.tensor_data.contracts import TensorDataContractError, select_rows
-from fedot.core.data.tensor_data.row_operations import common_row_indices, row_positions, take_rows
+from fedot.core.data.tensor_data.row_operations import (
+    common_row_indices, row_labels_equal, row_membership, row_positions, take_rows,
+)
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tools import td_values_equal
+from fedot.core.data.prepared_data.prepared_data import PreparedData
+from fedot.preprocessing.tools.tools import update_tensor_data
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
@@ -100,6 +106,43 @@ def test_host_category_selection_and_mask_validation(device):
     for mask in (torch.ones(3, dtype=torch.long, device=device), torch.ones(3, 1, dtype=torch.bool, device=device)):
         with pytest.raises(TensorDataContractError, match='one boolean per sample'):
             select_rows(torch.ones(3, 2, device=device), mask)
+
+
+def test_row_origins_are_owned_sliced_validated_and_hashed(device, monkeypatch):
+    origins = torch.tensor([40, 40, 10], device=device)
+    source = TensorData(Task(TaskTypesEnum.regression), DataTypesEnum.tabular,
+                        torch.arange(3., device=device).reshape(-1, 1), idx=torch.arange(3, device=device),
+                        row_origin_idx=origins)
+    origins.zero_()
+    with no_host_arrays(monkeypatch):
+        selected = source.subset_rows(torch.tensor([1, 2, 1], device=device))
+        assert row_labels_equal(selected.row_origin_idx, torch.tensor([40, 10, 40], device=device))
+        assert torch.equal(row_membership(selected.row_origin_idx, source.row_origin_idx, device=source.device),
+                           torch.ones(3, dtype=torch.bool, device=device))
+    assert Hasher.hash(source) != Hasher.hash(replace(source, row_origin_idx=source.row_origin_idx + 1))
+    with pytest.raises(TensorDataContractError, match='row_origin_idx'):
+        replace(source, row_origin_idx=source.row_origin_idx[:2])
+    with pytest.raises(TensorDataContractError, match='idx'):
+        replace(source, idx=None)
+    source.to('cpu')
+    assert source.row_origin_idx.device == source.features.device
+
+
+def test_host_row_alignment_helpers():
+    assert row_labels_equal(['b', 'a', 'b'], np.array(['b', 'a', 'b']))
+    assert row_positions(['a', 'b', 'c'], ['b', 'b', 'a']).tolist() == [1, 1, 0]
+    assert row_membership(['b', 'b', 'a'], ['a', 'c'], device='cpu').tolist() == [False, False, True]
+
+
+def test_optional_row_removal_preserves_origin_mapping(device, monkeypatch):
+    source = TensorData(Task(TaskTypesEnum.regression), DataTypesEnum.tabular,
+                        torch.arange(3., device=device).reshape(-1, 1), idx=torch.arange(3, device=device),
+                        row_origin_idx=torch.tensor([40, 40, 10], device=device))
+    prepared = PreparedData(features=source.features[[2, 1]], target=None, idx_mapping={0: 0},
+                            row_idx=source.idx[[2, 1]])
+    with no_host_arrays(monkeypatch):
+        updated = update_tensor_data(source, prepared).validate()
+    torch.testing.assert_close(updated.row_origin_idx, torch.tensor([10, 40], device=device))
 
 
 def test_tensor_subset_rows_repeats_all_row_fields_and_invalidates_fingerprint(device):

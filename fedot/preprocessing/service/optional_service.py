@@ -113,7 +113,7 @@ class OptionalService:
                 prepared_data, step.features_idx)
             if step.step != PreprocessingStepEnum.imputation:
                 changed_sources.update(data.idx_mapping[parent] for pos, parent in actual_mapping.items()
-                                       if pos in step.features_idx and parent in data.categorical_idx)
+                                       if parent in data.categorical_idx and pos in step.features_idx)
 
             prepared_data.idx_mapping = self._update_mapping(
                 prepared_data,

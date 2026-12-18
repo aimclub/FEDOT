@@ -46,6 +46,102 @@ def parameters(operation, **overrides):
     return OperationParameters.from_operation_type(operation, **{**params, **overrides})
 
 
+@pytest.mark.parametrize('device', ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(
+    not torch.cuda.is_available(), reason='CUDA unavailable'))])
+@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm'])
+@pytest.mark.parametrize('counts,eval_size', [([6, 5], 3), ([40, 40], 16), ([9, 1], 0),
+                                              ([1, 1, 1], 0), ([1, 1], 0)])
+def test_internal_validation_retains_classes_and_legacy_size(device, operation, counts, eval_size, monkeypatch):
+    target = torch.repeat_interleave(torch.arange(len(counts), device=device), torch.tensor(counts, device=device))
+    count = len(target)
+    source = TensorData(Task(TaskTypesEnum.classification), DataTypesEnum.tabular,
+                        torch.arange(count * 3, device=device).float().reshape(-1, 3), target=target,
+                        idx=torch.arange(count, device=device) + 100, predict=torch.arange(count, device=device),
+                        row_origin_idx=torch.arange(count, device=device) + 1000)
+    strategy = BoostingClassificationStrategy(operation, parameters(operation, use_eval_set=True))
+    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('The internal validation splitter must stay in Torch')
+
+    monkeypatch.setattr(torch.Tensor, 'cpu', forbidden)
+    monkeypatch.setattr(torch.Tensor, 'numpy', forbidden)
+    train, evaluation = implementation._training_data(source)
+    torch.testing.assert_close(torch.unique(train.target), torch.unique(source.target))
+    if eval_size:
+        assert len(evaluation.features) == eval_size
+        assert len(train.features) == count - eval_size
+        assert not bool(torch.isin(train.idx, evaluation.idx).any())
+        for part in (train, evaluation):
+            positions = part.idx - 100
+            torch.testing.assert_close(part.features, source.features[positions])
+            torch.testing.assert_close(part.target, source.target[positions])
+            torch.testing.assert_close(part.predict, positions)
+            torch.testing.assert_close(part.row_origin_idx, positions + 1000)
+            assert part.device == source.device
+        torch.testing.assert_close(torch.unique(evaluation.target), implementation.classes_)
+    else:
+        assert train is source and evaluation is None
+    assert implementation.params.get('use_eval_set') is True
+
+
+@pytest.mark.parametrize('operation', ['catboostreg', 'xgboostreg', 'lgbmreg'])
+@pytest.mark.parametrize('count', [9, 11])
+def test_boosting_regression_validation_remains_sequential(operation, count):
+    data = numeric_data(regression=True).subset_rows(torch.arange(count))
+    strategy = BoostingRegressionStrategy(operation, parameters(operation, use_eval_set=True))
+    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
+    train, evaluation = implementation._training_data(data)
+    boundary = int(count * .8)
+    torch.testing.assert_close(train.idx, data.idx[:boundary])
+    torch.testing.assert_close(evaluation.idx, data.idx[boundary:])
+
+
+@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm', 'catboostreg', 'xgboostreg', 'lgbmreg'])
+def test_boosting_internal_validation_separates_original_objects(operation):
+    regression = operation.endswith('reg')
+    source = numeric_data(regression=regression).subset_rows(torch.arange(20).repeat_interleave(3))
+    source.row_origin_idx = source.idx.clone()
+    source.idx = torch.arange(len(source.features))
+    strategy_cls = BoostingRegressionStrategy if regression else BoostingClassificationStrategy
+    strategy = strategy_cls(operation, parameters(operation, use_eval_set=True))
+    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
+
+    train, evaluation = implementation._training_data(source)
+
+    assert evaluation is not None
+    assert len(evaluation.features) == 12
+    assert not torch.isin(train.row_origin_idx, evaluation.row_origin_idx).any()
+    assert len(train.features) + len(evaluation.features) == len(source.features)
+
+
+@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm'])
+@pytest.mark.parametrize('multioutput', [False, True])
+def test_disabled_and_multioutput_eval_do_not_call_splitters(operation, multioutput):
+    source = numeric_data(multi_output=multioutput)
+    strategy = BoostingClassificationStrategy(operation, parameters(operation, use_eval_set=multioutput))
+    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
+    with patch('fedot.core.operations.implementations.models.boosting.train_validation_indices',
+               side_effect=AssertionError('unexpected split')):
+        with patch('fedot.core.operations.implementations.models.boosting.train_test_tensor_data_setup',
+                   side_effect=AssertionError('unexpected split')):
+            train, evaluation = implementation._training_data(source)
+    assert train is source and evaluation is None
+
+
+@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm'])
+def test_boosting_fits_singleton_class_without_an_invalid_eval_set(operation):
+    data = numeric_data().subset_rows(torch.arange(10))
+    data.target = torch.tensor([0] * 9 + [1])
+    fitted = BoostingClassificationStrategy(operation, parameters(operation, use_eval_set=True)).fit(data)
+    assert fitted.predict_proba(data).shape == (10, 2)
+    native = fitted.model.get_params()
+    if operation == 'catboost':
+        assert native['use_best_model'] is False
+    else:
+        assert native['early_stopping_rounds'] is None
+
+
 @pytest.mark.parametrize('operation', ['catboost', 'catboostreg'])
 def test_catboost_disables_validation_parameters_when_no_eval_set_is_used(operation):
     data = numeric_data(regression=operation.endswith('reg'))

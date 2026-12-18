@@ -19,8 +19,8 @@ def prepare_tensor_input(operation_type, parents, outputs):
     """
     is_model = [isinstance(parent.operation, Model) for parent in parents]
     merger = TensorDataMerger(outputs, parent_is_models=is_model,
-                             main_output_index=resolve_tensor_target_source(
-                                 parents, [output.target is not None for output in outputs]))
+                              main_output_index=resolve_tensor_target_source(
+                                  parents, [output.target is not None for output in outputs]))
     if get_operation_type_from_id(operation_type) not in DECOMPOSE_OPERATIONS:
         return merger.merge()
     prediction_index, feature_index = resolve_decompose_parents(parents)

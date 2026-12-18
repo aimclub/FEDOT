@@ -60,5 +60,3 @@ class KerasClassificationStrategy(EvaluationStrategy):
         # Convert prediction to output (if it is required)
         converted = self._convert_to_output(prediction, predict_data)
         return converted
-
-

@@ -412,8 +412,6 @@ def test_extract_subtree_root():
     assert all(assertion_list)
 
 
-
-
 def test_save_pipeline_with_np_int_type():
     pipeline = get_simple_ts_pipeline()
     pipeline.nodes[1].parameters["test"] = np.int32(42)

@@ -52,7 +52,8 @@ class TorchTabularModel(ModelImplementation):
         features = features.to(self.device, dtype=torch.float32)
         target = target.to(self.device)
         train_idx, validation_idx = self._train_validation_indices(
-            target, stratify=input_data.task.task_type is TaskTypesEnum.classification)
+            target, stratify=input_data.task.task_type is TaskTypesEnum.classification,
+            row_origin_idx=input_data.row_origin_idx)
         self._fit_scaler(features[train_idx])
         features = self._scale(features)
         target = self._prepare_target(target, train_idx)
@@ -107,9 +108,10 @@ class TorchTabularModel(ModelImplementation):
         return features, target[:, 0]
 
     def _train_validation_indices(self, target: torch.Tensor, *,
-                                  stratify: bool = False) -> tuple[torch.Tensor, torch.Tensor]:
+                                  stratify: bool = False, row_origin_idx=None) -> tuple[torch.Tensor, torch.Tensor]:
         return train_validation_indices(target, self.validation_fraction,
-                                        stratify=stratify, random_seed=self.random_state)
+                                        stratify=stratify, random_seed=self.random_state,
+                                        row_origin_idx=row_origin_idx)
 
     def _fit_scaler(self, features: torch.Tensor):
         self.feature_mean_ = features.mean(dim=0)

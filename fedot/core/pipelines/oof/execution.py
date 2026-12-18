@@ -1,15 +1,12 @@
-from copy import copy, deepcopy
+from copy import copy
 from dataclasses import dataclass, replace
-from typing import Dict, List, Optional, Sequence, Tuple, TYPE_CHECKING
+from typing import Dict, List, Sequence, Tuple, TYPE_CHECKING
 
-import numpy as np
+import torch
 
-from fedot.core.backend.array_conversions import as_torch
-
-from fedot.core.data.input_data.data import InputData, OutputData
-from fedot.core.data.merge.data_merger import DataMerger
-from fedot.core.data.split.data_split import _split_input_data_by_indexes
+from fedot.core.pipelines.tensor_input import prepare_tensor_input
 from fedot.core.data.tensor_data import TensorData
+from fedot.core.data.tensor_data.row_operations import row_labels_equal, row_membership, row_positions, take_rows
 from fedot.core.operations.model import Model
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.oof.oof_rules import OOFSplit, build_oof_splits, get_oof_model_levels
@@ -24,25 +21,11 @@ class CrossFitResult:
     reference: TensorData
     predictions: Dict[str, TensorData]
 
-    @classmethod
-    def from_legacy(cls, reference: InputData, predictions: Dict[str, OutputData]) -> 'CrossFitResult':
-        """Temporary adaptation at the legacy executor boundary, shared by all metrics."""
-        def tensor_data(data, prediction=None):
-            return TensorData(
-                idx=np.asarray(data.idx), features=as_torch(data.features),
-                target=None if data.target is None else as_torch(data.target),
-                predict=prediction, task=data.task, data_type=data.data_type)
-
-        return cls(tensor_data(reference), {
-            mode: tensor_data(output, as_torch(output.predict))
-            for mode, output in predictions.items()
-        })
-
 
 @dataclass(frozen=True)
 class NodeFoldResult:
-    train_output: OutputData
-    test_outputs: Dict[str, OutputData]
+    train_output: TensorData
+    test_outputs: Dict[str, TensorData]
 
 
 class PipelineOOFExecutor:
@@ -55,33 +38,35 @@ class PipelineOOFExecutor:
 
     def __init__(self,
                  pipeline: 'Pipeline',
-                 input_data: InputData,
+                 tensor_data: TensorData,
                  cv_folds: int,
                  n_jobs: int = 1,
                  random_seed: int = 42):
+        if not isinstance(tensor_data, TensorData):
+            raise TypeError('OOF execution requires TensorData.')
         self.pipeline = pipeline
-        self.input_data = input_data
+        self.tensor_data = tensor_data
         if not isinstance(pipeline.root_node.operation, Model):
             raise ValueError('OOF pipeline evaluation requires a model at the root.')
         self._model_levels = get_oof_model_levels(pipeline.root_node)
         self._splits = {
-            level: build_oof_splits(input_data, cv_folds=cv_folds, random_seed=random_seed + level)
+            level: build_oof_splits(tensor_data, cv_folds=cv_folds, random_seed=random_seed + level)
             for level in sorted(set(self._model_levels.values()))
         }
         self.pipeline.replace_n_jobs_in_nodes(n_jobs)
         self._fit_id = 0
 
-    def predict_oof(self, output_mode: str = 'default') -> OutputData:
+    def predict_oof(self, output_mode: str = 'default') -> TensorData:
         return self.predict_oof_modes((output_mode,))[output_mode]
 
-    def predict_oof_modes(self, output_modes: Sequence[str]) -> Dict[str, OutputData]:
+    def predict_oof_modes(self, output_modes: Sequence[str]) -> Dict[str, TensorData]:
         """Produce all requested root outputs from the same fitted fold models."""
         self._fit_id = 0
         return self._predict_node_oof(self.pipeline.root_node, {}, tuple(dict.fromkeys(output_modes)))
 
     def _predict_node_oof(self, node: PipelineNode,
-                          node_outputs: Dict[PipelineNode, Dict[str, OutputData]],
-                          output_modes: Sequence[str] = ('default',)) -> Dict[str, OutputData]:
+                          node_outputs: Dict[PipelineNode, Dict[str, TensorData]],
+                          output_modes: Sequence[str] = ('default',)) -> Dict[str, TensorData]:
         if node in node_outputs:
             return node_outputs[node]
         fold_outputs = {mode: [] for mode in output_modes}
@@ -94,7 +79,7 @@ class PipelineOOFExecutor:
         return outputs
 
     def _fit_node_for_fold(self, node: PipelineNode, split: OOFSplit,
-                           node_outputs: Dict[PipelineNode, Dict[str, OutputData]],
+                           node_outputs: Dict[PipelineNode, Dict[str, TensorData]],
                            transforms: Dict[PipelineNode, NodeFoldResult],
                            output_modes: Sequence[str] = ('default',)) -> NodeFoldResult:
         train_input, test_input = self._build_node_inputs(node, split, node_outputs, transforms)
@@ -114,13 +99,13 @@ class PipelineOOFExecutor:
         return NodeFoldResult(train_output, test_outputs)
 
     def _build_node_inputs(self, node: PipelineNode, split: OOFSplit,
-                           node_outputs: Dict[PipelineNode, Dict[str, OutputData]],
-                           transforms: Dict[PipelineNode, NodeFoldResult]) -> Tuple[InputData, InputData]:
+                           node_outputs: Dict[PipelineNode, Dict[str, TensorData]],
+                           transforms: Dict[PipelineNode, NodeFoldResult]) -> Tuple[TensorData, TensorData]:
         if not node.nodes_from:
             if node.direct_set:
                 raise ValueError('OOF pipeline evaluation does not support directly assigned node data yet.')
-            return (_split_input_data_by_indexes(self.input_data, split.train_ids),
-                    _split_input_data_by_indexes(self.input_data, split.test_ids))
+            return (self.tensor_data.subset_rows(split.train_ids),
+                    self.tensor_data.subset_rows(split.test_ids))
 
         train_outputs, test_outputs = [], []
         parents = node._nodes_from_with_fixed_order()
@@ -134,54 +119,44 @@ class PipelineOOFExecutor:
                     transforms[parent] = self._fit_node_for_fold(parent, split, node_outputs, transforms)
                 train_outputs.append(transforms[parent].train_output)
                 test_outputs.append(transforms[parent].test_outputs['default'])
-        return (self._merge_parent_outputs(parents, train_outputs),
-                self._merge_parent_outputs(parents, test_outputs))
+        return (self._merge_parent_outputs(node, parents, train_outputs),
+                self._merge_parent_outputs(node, parents, test_outputs))
 
     @staticmethod
-    def _merge_parent_outputs(parents: List[PipelineNode], outputs: List[OutputData]) -> InputData:
-        merged = DataMerger.get(outputs).merge()
-        merged.supplementary_data.previous_operations = [parent.operation.operation_type for parent in parents]
-        return merged
+    def _merge_parent_outputs(node: PipelineNode, parents: List[PipelineNode],
+                              outputs: List[TensorData]) -> TensorData:
+        return prepare_tensor_input(node.operation.operation_type, parents, outputs)
 
-    def _merge_fold_outputs(self, fold_outputs: List[Tuple[OOFSplit, OutputData]]) -> OutputData:
-        positions = np.concatenate([split.test_ids for split, _ in fold_outputs])
-        order = np.argsort(positions)
-        outputs = [output for _, output in fold_outputs]
-        first_output = outputs[0]
-        return replace(
-            first_output,
-            idx=np.asarray(self.input_data.idx).copy(),
-            features=self._concat_by_positions([output.features for output in outputs], order),
-            predict=self._concat_by_positions([output.predict for output in outputs], order),
-            target=self._concat_by_positions([output.target for output in outputs], order),
-            categorical_features=self._concat_by_positions([output.categorical_features for output in outputs], order),
-            task=deepcopy(first_output.task),
-            supplementary_data=deepcopy(first_output.supplementary_data),
-        )
+    def _merge_fold_outputs(self, fold_outputs: List[Tuple[OOFSplit, TensorData]]) -> TensorData:
+        first = fold_outputs[0][1]
+        count = len(self.tensor_data.features)
+        prediction = first.predict.new_empty((count, *first.predict.shape[1:]))
+        target = None if first.target is None else first.target.new_empty((count, *first.target.shape[1:]))
+        for split, output in fold_outputs:
+            positions = split.test_ids
+            expected = take_rows(self.tensor_data.idx, positions)
+            if not row_labels_equal(expected, output.idx):
+                if (expected is None or output.idx is None or len(expected) != len(output.idx)
+                        or not bool(row_membership(output.idx, expected, device=positions.device).all())):
+                    raise ValueError('OOF predictions must preserve the validation row identities.')
+                # Scatter reordered predictions directly to their source rows;
+                # fold-local features and metadata do not need to be reordered.
+                order = row_positions(expected, output.idx).to(positions.device)
+                if len(torch.unique(order)) != len(positions):
+                    raise ValueError('OOF predictions must preserve the validation row identities.')
+                positions = positions.index_select(0, order)
+            prediction.index_copy_(0, positions, output.predict)
+            if target is not None:
+                target.index_copy_(0, positions, output.target)
+        # Fold-local feature spaces may differ (e.g. selected PCA width). Only
+        # model predictions are stitched; the source owns row/feature metadata.
+        return replace(self.tensor_data, predict=prediction, target=target, task=first.task, fingerprint=None)
 
-    def _slice_output(self, output: OutputData, positions: np.ndarray) -> OutputData:
-        return replace(output, idx=self._take_rows(output.idx, positions),
-                       features=self._take_rows(output.features, positions),
-                       predict=self._take_rows(output.predict, positions),
-                       target=self._take_rows(output.target, positions),
-                       categorical_features=self._take_rows(output.categorical_features, positions),
-                       supplementary_data=deepcopy(output.supplementary_data))
+    @staticmethod
+    def _slice_output(output: TensorData, positions: torch.Tensor) -> TensorData:
+        return output.subset_rows(positions)
 
     def _next_fit_id(self) -> int:
         fit_id = self._fit_id
         self._fit_id += 1
         return fit_id
-
-    @staticmethod
-    def _concat_by_positions(values: List[Optional[np.ndarray]], order: np.ndarray) -> Optional[np.ndarray]:
-        if values[0] is None:
-            return None
-        return np.concatenate([np.asarray(value) for value in values], axis=0)[order]
-
-    @staticmethod
-    def _take_rows(data, positions: np.ndarray):
-        if data is None:
-            return None
-        if hasattr(data, 'iloc'):
-            return data.iloc[positions]
-        return np.take(data, positions, axis=0)
