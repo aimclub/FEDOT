@@ -3725,3 +3725,29 @@ plus actual AMLB parent/caller/callee synthetic transport and prediction.
 V1 selection test exposed a greedily included weak member under tied
 binary AUC. The individual-score tie break was fixed before admission.
 All preflight files retained. No real H59 task fitted before freeze.
+
+### H59 launch and first read-only checks · 2026-12-20 Moscow
+
+Prospective commit 11781a884af9d7e0601682a914e2b0ed114894bd. New sibling
+stack-capacity-20261220 on each host. Each 1506-entry manifest verified
+before launch. All timestamps below are UTC on December 19.
+
+| Host | Start | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | --- |
+| Ruthenium | 23:04:36 | 50107 | a2c90528913b3d5646b1b4c1954c91f62c3acca6b7a2d843cd9378fc81e30e0f |
+| Copper | 23:04:39 | 1346953 | ab6cacd151f0f415041f20e7425e91722e34a9035ccbde3044b8756e0ddfea38 |
+| Dysprosium | 23:04:36 | 32482 | 97ae6d97e720ffdeae6aabf73d345c9c4d1c65b5d89bb6638c7978392ef176dd |
+
+Each queue owns 13 jobs. At 23:07:18 seven completed, zero failed,
+three in progress. Manifest verification and separate read-only
+run_stack_capacity.py audit reconstructed six completed jobs through
+Australian, blood-transfusion, cnae-9, car, credit-g and jasmine.
+The seventh completed after this check. No selection from partial scores.
+Keep frozen sources intact. Do not retry started tasks.
+
+The terminal summary helper expects all three complete host audit JSONs
+in the order above. It rejects missing tasks and handles explicit failures
+separately. Local tests 4 passed, 2 host-only skips. Historical references
+available before intersection with successful H59 jobs comprise 38 H43
+baseline, 11 AutoGluon and 10 LightAutoML scores. The public file SHA256
+matches the pinned 2023Q2 analysis. No matching by dataset name alone.
