@@ -3407,3 +3407,31 @@ effect for a particular mating. H50 gives no basis to adopt the guard or
 expand the benchmark. All data comparisons used internal TRAIN predictions.
 Looking up task IDs also displayed historical H43 score lines in the run
 logs. Those scores played no role in task choice, pairing or evaluation.
+
+## H52 · structure and usable crossover points · 2026-12-19
+
+H51's same-model alternatives differed by an internal transformation.
+Test whether pairing structurally compatible but different preprocessing
+subtrees produces more distinct unseen direct children than either the
+recorded pairs or maximum structural distance. Freeze all six pre-mating
+H50 snapshots per task (vehicle, segment, both arms, three generations).
+Topology is reconstructed from each saved graph ID and must round-trip
+through the frozen FEDOT adapter. No fitness or labels in pair selection.
+
+Compare all 15 two-pair matchings of five parents. Start with the recorded
+order and break ties by enumeration order. Distance sums symmetric set
+differences of preprocessing subtrees. Compatibility counts different
+nonleaf preprocessing subtrees of identical branching shape across mates.
+Use the actual GOLEM one-point operator with every possible cut instead
+of a random draw. Hold depth and node limit at four, require one model,
+valid graphs on both sides, exclude the evaluated prefix, and deduplicate
+within a matching. Count unique reachable direct children before mutation.
+Record the maximum over all matchings as a descriptive ceiling. Require a
+strictly higher total for compatibility than both controls on each task.
+Repeated populations are dependent. This does not measure trained quality
+or the probability of drawing a child. No fit or historical job replay.
+
+Local 3 passed and one host-only skip. Each host passed 4 tests including
+a separate artificial pair with real crossover. One worker per host,
+eight threads, 120 s total per host, no retries. Frozen runtime and input
+hashes, saved cut records and a separate read-only recount are required.
