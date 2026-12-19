@@ -3635,3 +3635,30 @@ loss ratio ≤0.99 and more far wins than losses per task (tie tolerance
 no extension of H54. Archive coverage, dependent snapshots and known
 TRAIN results limit inference. One 60 s worker per host, eight threads,
 no retry. Three tests passed locally and on each host.
+
+### H58 result · 2026-12-19
+
+Both 1688-entry manifests verified before exact read-only audits of
+138 archived TRAIN fold files per task. No worker remained. No shared
+graph score discrepancy above 1e-10. Ruthenium and Copper SHA256
+798f36d5e457089eb686fe6ab4b5ac8f4a3fe0661ca4ae08f7539dfb98126748
+and 4a67301cf97ca4e9331a15eed7b3a2b895529e159c153d5b7e09a75d8f787479.
+
+| Task | No distance range | Incomplete | Duplicate | Included | Far/near geometric mean | Far wins / losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| vehicle | 20 | 2 | 3 | 5 | 1.048547 | 3 / 2 |
+| segment | 18 | 8 | 2 | 2 | 1.057854 | 1 / 1 |
+
+H58 failed both gates. All three vehicle wins were the same very small
+LDA loss difference (0.49214526 to 0.49214518) across three distinct
+recipient graphs. The farthest transfer increased vehicle logit loss
+by 25.14% and DT loss by 1.29%. Segment RF increased by 11.91% and LDA
+changed by under 0.001%. With tied distances, comparisons average over
+distinct children on each side. The small, dependent, coverage-selected
+sample cannot establish a general advantage for the nearest donor either.
+
+H52–H58 support whole-forest exchange as a way to increase reachable
+structural diversity. They do not justify ranking mates by maximum
+distance, merging fitness by affine equivalence or enabling a new default.
+There were 81 new real TRAIN fold fits across H54–H56, excluding synthetic
+preflight. H52, H53, H57 and H58 used no fits. No outer evaluation.

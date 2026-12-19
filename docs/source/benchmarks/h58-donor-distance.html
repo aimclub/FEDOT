@@ -1,0 +1,62 @@
+<section id="h58-distance" lang="ru">
+<style>
+#h58-distance {color:var(--foreground); font-variant-numeric:tabular-nums; --viz-series-1:var(--chart-1)}
+#h58-distance h3 {font-weight:500; margin:0 0 6px}
+#h58-distance .note {color:var(--muted-foreground); margin:4px 0}
+#h58-distance .plot {width:100%;display:block}
+#h58-distance .plot text {fill:var(--foreground);font-size:12px}
+</style>
+<h3>Дальний донор против ближайшего</h3>
+<div class="note">H58 · TRAIN · рост logloss означает ухудшение</div>
+<svg class="plot" role="img" aria-label="Наибольшее ухудшение у logit на vehicle и RF на segment. Разница для LDA близка к нулю."></svg>
+<div class="note">×3 — три получателя LDA с одной парой потомков</div>
+<script>
+(() => {
+  const root = document.getElementById('h58-distance');
+  const svg = root.querySelector('.plot');
+  const values = [
+    ['vehicle · logit',.6562871580040287,.8212606822637504],
+    ['vehicle · DT',11.036833425108972,11.178831053303107],
+    ['vehicle · LDA ×3',.4921452578504373,.4921451776871308],
+    ['segment · RF',.0986664321966526,.11041323262270329],
+    ['segment · LDA',.3295995453815095,.3295994981474323]
+  ];
+  const delta = values.map(([,a,b]) => 100*(b/a-1));
+  function draw() {
+    const w = Math.floor(root.clientWidth);
+    if (w < 1) return;
+    svg.setAttribute('viewBox','0 0 '+w+' 243');
+    svg.setAttribute('height',243);
+    svg.replaceChildren();
+    const add = (name, attrs, value) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+      for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+      if (value !== undefined) el.textContent = value;
+      svg.append(el);
+      return el;
+    };
+    const label = (x,y,txt,anchor='start') => add('text',{x,y,'text-anchor':anchor},txt);
+    label(1,17,'Задача и модель').setAttribute('class','axis-title');
+    svg.lastChild.setAttribute('data-axis','y');
+    const left = 111, right = w-69;
+    label(left,17,'Изменение logloss, %').setAttribute('class','axis-title');
+    svg.lastChild.setAttribute('data-axis','x');
+    const min = Math.min(0,...delta), max = Math.max(0,...delta);
+    const x = n => left+6+(n-min)/(max-min)*(right-left-12);
+    add('rect',{'data-chart-frame':'',x:left,y:27,width:right-left,height:210,fill:'none',stroke:'var(--border)'});
+    add('line',{x1:x(0),x2:x(0),y1:28,y2:236,stroke:'var(--border)'});
+    values.forEach(([name],i) => {
+      const y = 48+42*i, v = delta[i];
+      label(1,y+4,name);
+      if (Math.abs(v)<.001) add('circle',{cx:x(v),cy:y,r:3,fill:'var(--viz-series-1)'});
+      else add('rect',{x:x(0),y:y-6,width:x(v)-x(0),height:12,fill:'var(--viz-series-1)'});
+      label(w-1,y+4,Math.abs(v)<.001?'≈ 0 %':'+'+v.toFixed(2).replace('.',',')+' %','end');
+    });
+    const boxes = Array.from(svg.querySelectorAll('text'), el=>el.getBBox());
+    if (boxes[0].width+5>left) svg.firstChild.textContent = 'Получатель';
+  }
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>
+</section>
