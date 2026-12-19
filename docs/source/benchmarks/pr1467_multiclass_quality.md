@@ -2298,3 +2298,42 @@ Count a graph only once per snapshot and exclude each arm's evaluated
 prefix. No quality claim. No fits. One worker per host, eight threads,
 120 seconds, no retry. Local 2 passed with one skip. Both hosts passed
 3 tests including a distinct unequal-arity adapter fixture.
+
+### H53 result and H54 protocol · 2026-12-19
+
+H53 passed the structural gate. With the recorded pairs, whole-forest
+exchange gave 9 versus 2 novel children on vehicle and 11 versus 2 on
+segment, summed within snapshots. Even optimal pairings produced none in
+the first snapshot. The second yielded 1 per vehicle arm and 2 per segment
+arm with recorded pairs. Best matching totals were 12 and 14 respectively
+versus the H52 one-point upper bound of 4 on each task. All input forests
+and classifier heads verified. Both 1526-entry manifests and read-only
+audits passed, no workers remained. Result hashes on Ruthenium and Copper
+c2cdb60565aa1b6576a6f52f1e1fd178d47c88d1d94ede6da3642ce046e6b983
+and c848f076b923b589cd1d1f2447fda0503c21408744c78615dac40d797ed9c58f.
+
+H54 asks whether the additional structures improve TRAIN quality.
+Use only children exclusive to full-forest exchange relative to all H52
+cuts in their source snapshot. Remove graphs evaluated in either H50 arm
+and deduplicate across snapshots. This leaves 12 vehicle and 17 segment
+options. Take 12 per task, prioritizing recorded pairs, then H53 maximum
+novelty matches, then other exclusive children. Within tiers prefer less
+represented classifiers, then generation, original before guard and saved
+graph order. No selection using new scores.
+
+Compare one fixed portfolio of 12 fresh evaluations plus the five common
+starters with the 12 original H50 descendants plus those same starters.
+Reuse all archived control predictions after row, class, loss and complexity
+checks. Each portfolio represents 17 graphs and 51 fold fits. Only 36 new
+fits per task. H50 populations and results are known. This is a retrospective
+portfolio comparison, not a new independent evolution or causal test.
+H50 fold 0 TRAIN only, same IDs and features, stratified split 42, seed
+104735, no caches, tuning or outer data. Require a 1% reduction in best
+mean logloss versus H50 original on both tasks. Separately count individual
+1% improvements over each classifier's scaled starter. No expansion.
+One worker and eight threads per host, 15 s per fold, 240 s per worker.
+An invalid CV stops that host. No retries. Verify saved probabilities and
+recompute logloss with two-sided clipping and float64 logs. Local
+3 passed and one host-only skip. Both hosts passed 4 tests including
+three real synthetic fold fits on separate data and float32/64 endpoint
+checks. No real H54 candidate was fitted during preflight.
