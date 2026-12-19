@@ -1,0 +1,25 @@
+<div id="h54-transfer" class="tabular-nums">
+<style>
+#h54-transfer{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2)}
+#h54-transfer .row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 4.6em;gap:8px;align-items:center;margin:10px 0}
+#h54-transfer .num{text-align:right}
+#h54-transfer .bar{height:13px;background:var(--viz-series-1)}
+#h54-transfer .track{position:relative;background:color-mix(in srgb,var(--foreground) 7%,transparent)}
+#h54-transfer .alt{background:var(--viz-series-2)}
+#h54-transfer .ref::after{content:"";position:absolute;left:25%;width:1px;top:-4px;bottom:-4px;background:var(--foreground)}
+#h54-transfer .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:9px 0}
+#h54-transfer i{display:inline-block;width:11px;height:11px;margin-right:5px}
+#h54-transfer .duo{display:grid;gap:4px}
+#h54-transfer .duo .bar{height:10px}
+</style>
+<h3>Сколько новых графов даёт скрещивание</h3>
+<div class="text-small">H52–H53 · Сумма по шести популяциям на задачу · Одни и те же пары</div>
+<div class="legend text-small"><span><i class="bar"></i>Одна точка</span><span><i class="bar alt"></i>Все входные ветви</span></div>
+<div class="row"><span>vehicle</span><div class="duo"><div class="bar" style="width:18.182%"></div><div class="bar alt" style="width:81.818%"></div></div><span class="num">2 → 9</span></div>
+<div class="row"><span>segment</span><div class="duo"><div class="bar" style="width:18.182%"></div><div class="bar alt" style="width:100%"></div></div><span class="num">2 → 11</span></div>
+<h3>Снижение лучшего logloss на TRAIN</h3>
+<div class="text-small">H54 против H50 · 5 общих стартовых графов и 12 потомков · 3 фолда</div>
+<div class="row"><span>vehicle</span><div class="track ref"><div class="bar alt" style="width:4.4807%"></div></div><span class="num">0,18%</span></div>
+<div class="row"><span>segment</span><div class="track ref"><div class="bar alt" style="width:91.1747%"></div></div><span class="num">3,65%</span></div>
+<div class="text-small">Шкала от 0 до 4% · Вертикальная отметка — порог 1%</div>
+</div>
