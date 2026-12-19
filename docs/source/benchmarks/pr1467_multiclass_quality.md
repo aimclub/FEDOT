@@ -2497,3 +2497,66 @@ structural diversity. They do not justify ranking mates by maximum
 distance, merging fitness by affine equivalence or enabling a new default.
 There were 81 new real TRAIN fold fits across H54–H56, excluding synthetic
 preflight. H52, H53, H57 and H58 used no fits. No outer evaluation.
+
+## H59 · capacity of fixed FEDOT graphs · prospective 2026-12-20
+
+Pause evolution. Use one new AMLB diagnostic job per classification task
+in [the plan](h59-stack-capacity-plan.json), OpenML fold 0 only, 39 tasks,
+seed 104729. Assign by task index modulo three to the H43 hosts. Keep
+the original parent, task loader, encoder, caller, callee and FEDOT core.
+Only the child exec.py in new copies runs a fixed graph experiment.
+H43's 780 jobs and all earlier screens remain closed. No optimizer,
+portfolio mode, quantile hook, tuning, retries or new tree limits.
+
+On three stratified TRAIN folds (shuffle seed 42) and full TRAIN, fit a
+FEDOT Pipeline with three primary boosters (CatBoost, LightGBM, XGBoost)
+and a logit root. No scaling branch. Capture the actual parent matrix
+supplied to logit on fit and prediction. Check row order and targets.
+The internal early-stopping splits of the native wrappers still apply.
+Also fit one separate LightGBM pipeline at num_leaves=15 (within 2–256).
+Eight Pipeline.fit calls per task if complete, plus one cross-fitted
+head. No models are chosen using outer outcomes.
+
+* A selects a default booster by pooled TRAIN out-of-fold (OOF) AUC or
+  logloss. Its probabilities come from the corresponding native branch.
+* B adds only the fixed leaf alternative to A. This is a bounded probe,
+  not a claim about the best possible tuned model.
+* C is the native full-TRAIN logit stack. D clones its logit settings,
+  fits on OOF probabilities and predicts from the very same full-TRAIN
+  branches as C. D is the sole primary prediction returned to AMLB.
+* Secondary D_bag uses D's head on the average of three fold models'
+  output matrices. D_weighted greedily adds ten members with replacement
+  from the three base families using OOF performance. Break ties by
+  individual OOF performance then fixed order. Apply these weights to
+  bagged probabilities. Report all four individual models separately.
+
+Seal all predictions before the experiment reads test targets. The
+AMLB parent still transports those labels for scoring. Require identical
+OOF partitions, one prediction per TRAIN row, finite normalized outputs,
+reconstructed native and OOF probabilities and agreement with the AMLB
+primary metric within 1e-5. Independent post-run audit checks frozen
+hashes first. Report failures separately, without imputed scores.
+For D versus C require mean paired AUC gain ≥0.001 on binary tasks and
+geometric mean logloss ratio ≤0.99 on multiclass tasks, with more wins
+than losses in each cohort and ≥80% overall coverage. Treat ties within
+1e-8 as equal. Compare other arms descriptively. Include existing valid
+H43 baseline fold 0 and unambiguous AutoGluon_benchmark and lightautoml
+2023Q2 public 1h8c_gp3 records on matching task IDs and fold only.
+Public results used different hardware and versions. One fold per task,
+historical exploration and a finite menu cannot establish an oracle
+ceiling or justify default changes.
+
+One sequential worker per host, eight threads, 324 s per pipeline fit,
+3240 s for the shared experiment including prediction and evidence.
+AMLB duration and training duration each ≤3600 s. Prediction is charged
+inside training and reported separately as zero, so no inference timing
+claim. H43 queue guard 3900 s plus five seconds termination grace,
+exclusive directories, host lock, stop after three infrastructure errors.
+No overlap or repeat of started jobs. All arms share compute in one job.
+
+Local preflight 3 passed and 2 host-only skips. Each host passed 5 tests
+including binary and multiclass synthetic fits and corruption detection,
+plus actual AMLB parent/caller/callee synthetic transport and prediction.
+V1 selection test exposed a greedily included weak member under tied
+binary AUC. The individual-score tie break was fixed before admission.
+All preflight files retained. No real H59 task fitted before freeze.
