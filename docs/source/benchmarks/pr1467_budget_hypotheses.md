@@ -3435,3 +3435,31 @@ Local 3 passed and one host-only skip. Each host passed 4 tests including
 a separate artificial pair with real crossover. One worker per host,
 eight threads, 120 s total per host, no retries. Frozen runtime and input
 hashes, saved cut records and a separate read-only recount are required.
+
+### H52 result and H53 protocol · 2026-12-19
+
+Both 1521-entry manifests passed before the read-only recount, no
+workers remained. H52 result hashes on Ruthenium and Copper respectively
+0b5348791bd97ac3398b748721394ee8eeea8cdb95ebff9c4425b10e7bf4c162
+and ab99a667d9d824ee317c2f00dc770ec9c880803fc3f4d6d5a9856e5061c68241.
+On vehicle the six within-snapshot counts summed to 2 recorded, 3
+distant and 3 compatible. Segment gave 2, 4 and 3. Compatibility missed
+the gate. In every first and second snapshot even the best of 15
+matchings yielded zero new direct children. Root swaps can merely exchange
+the parents. Primary transforms are excluded as cuts in this operator.
+The first snapshots have identical preprocessing throughout.
+
+H53 changes the crossover itself. Exchange the entire set of input
+branches between the two classifiers, even when incoming arities differ.
+No new model or transform parameters. Rebuild and verify both children
+with the same adapter and node and depth limits. Require preservation of
+each head and the other parent's complete input forest. Test the same
+12 snapshots. Compare recorded pairs with frozen H52 direct children
+before mutation. Require strictly higher total unique novel count for
+each task and at least one new child in each second snapshot at the
+recorded pairs. Separately maximize unique novel count over all 15
+matchings, keeping the first maximum. Compare that upper bound to H52's.
+Count a graph only once per snapshot and exclude each arm's evaluated
+prefix. No quality claim. No fits. One worker per host, eight threads,
+120 seconds, no retry. Local 2 passed with one skip. Both hosts passed
+3 tests including a distinct unequal-arity adapter fixture.
