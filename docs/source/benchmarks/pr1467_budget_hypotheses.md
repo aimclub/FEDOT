@@ -3566,3 +3566,35 @@ on every validation fold. Same vehicle TRAIN split only. One Ruthenium
 worker, eight threads, three 15 s fold fits, 120 s total. No repeats,
 parameter search, extra folds or RF extrapolation. Local 1 passed and one
 skip. Host 2 passed including a separate synthetic three-fold run.
+
+### H56 result and H57 protocol · 2026-12-19
+
+H56 passed on vehicle. The 1604-entry manifest
+92ab0dc74e4b9cb0daf56a31c61e4cef052538a9788afff2357b7e3ad4d1c2cd
+verified before an exact read-only audit. Result SHA256
+0c2ef616e0f8bac63036cd4007c5e647f471b14429fcf535392b15f8df4df2f8.
+Three fits in 21.87 s overall, zero remaining workers. Width fell from
+36/58/36 to 18/29/18. Maximum relative Gram discrepancy was 4.86e-16.
+Fold losses 0.427324, 0.450570 and 0.498723 averaged 0.45887241 versus
+0.45889809 for duplication, a relative change of −0.00560%. Maximum
+fold mean TV was 0.000883, with zero changes in predicted class. This
+supports the compact representation for this logit input. Finite solver
+differences remain. No RF, speed or generalization conclusion.
+
+H57 asks whether nominal structural diversity can share evaluation
+without removing distinct parents. In each H50 original then H54 fresh
+archive (29 unique graphs), route each graph to the first seen signature.
+Replace only a raw normalization followed immediately by scaling with
+raw scaling, even inside parallel inputs. Preserve head, branch
+multiplicity and every other transform. The continuous affine identity
+may break under preprocessing, finite precision or classifier decisions.
+No quality or predictions enter the routing. Recompute all TRAIN scores
+and compare held-out internal predictions with the actual earlier record.
+Require ≥3 skipped graphs per task, same best graph with first-tie rule,
+absolute relative change ≤1% for each routed loss, mean TV <0.01 and
+zero argmax flips on every fold. Report hypothetical fold savings only.
+Separately count lost raw and distinct effective novel H53 children across
+all edges if later equivalent parents were removed in each H50 snapshot.
+This measures reachability before mutation. It does not simulate survival.
+No fits or new data. One worker per host, eight threads, 60 s per task,
+no retries. Three tests passed locally and on each host.
