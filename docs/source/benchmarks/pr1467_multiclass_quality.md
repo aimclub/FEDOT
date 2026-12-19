@@ -2433,3 +2433,40 @@ all edges if later equivalent parents were removed in each H50 snapshot.
 This measures reachability before mutation. It does not simulate survival.
 No fits or new data. One worker per host, eight threads, 60 s per task,
 no retries. Three tests passed locally and on each host.
+
+### H57 result and H58 protocol · 2026-12-19
+
+Both 1634-file manifests verified before exact read-only audits. No
+workers remained. Ruthenium and Copper results SHA256 respectively
+4f662fe6726237f78d26c0a0644085d75f45e952da0bfa6100cddfe362fc0d33
+and e034c341751589bba29bded8f04a84492797e2838a5957aece02be078c828bc8.
+H57 failed on both tasks. Reusing the earlier score would have skipped
+21/87 vehicle and 24/87 segment fold evaluations while retaining the
+same archive winner. But for DT with parallel PCA the substitution
+changed 66 and 30 classes and altered loss by −4.8004% and +1.3158%.
+Even without PCA the DT discrepancies exceeded 1%. Both KNN matches per
+task were exact. Segment logit and RF changed one and four classes.
+Thus these signatures are unsafe as general fitness cache keys.
+Removing later matching parents would have dropped one parent in each
+vehicle second snapshot, losing zero reachable direct transfers over all
+edges. No segment snapshot contained a matching pair. No actual pruning
+or savings, and no isolated attribution to column order or roundoff.
+
+H58 tests structural distance in donor selection at fixed recipient.
+Enumerate all five recipients in each of six H50 snapshots per task.
+For each recipient consider the four other full input forests from H53,
+deduplicate identical children and exclude graphs in that arm's evaluated
+prefix. Use H52 symmetric subtree difference before the exchange. Compare
+the nearest and farthest remaining distances, averaging actual child
+losses over distinct tied children. Use only recipients with at least two
+distances and archived scores for every novel option, including middle
+distances. Count each identical recipient and two extreme child sets
+once. Recheck all 46 graph records per task against their three TRAIN
+fold probability files. For overlapping IDs use original H50 before
+guard and report any score mismatch. H54 adds only disjoint graphs.
+Require at least two distinct contrasts, a geometric mean far/near
+loss ratio ≤0.99 and more far wins than losses per task (tie tolerance
+1e-10 on the ratio). Report coverage. No new fits, no proxy scores,
+no extension of H54. Archive coverage, dependent snapshots and known
+TRAIN results limit inference. One 60 s worker per host, eight threads,
+no retry. Three tests passed locally and on each host.
