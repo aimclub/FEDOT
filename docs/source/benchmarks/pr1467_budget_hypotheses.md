@@ -3869,3 +3869,34 @@ with binary and multiclass synthetic data, corruption detection and
 separate all-row checks. Each also passed actual AMLB parent/caller/callee
 synthetic transport and a separate read-only audit. Preflight inputs and
 outputs retained. No actual H60 task was run before the prospective push.
+
+### H60 launch · 2026-12-20
+
+Prospective commit c548ff111a560175a994d56bc2845596d038badb pushed
+before launch. New isolated single-capacity-20261220 on each host.
+All three inherited 1506-entry H59 manifests checked before copying.
+Each new 1510-entry manifest checked before launch. The child exec.py
+is a diagnostic copy of single_capacity.py with the frozen H59 helpers.
+The H59 runtime sources, vendor and experiment artifacts remain untouched.
+The H43 queue provides exclusive directories, locking and timing guards.
+
+| Host | Start UTC | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | --- |
+| Ruthenium | 19:24:35 | 65513 | 09336bfbe28c9dd03a20cfcb42ebfefc3777fee61b52e4aa630393ac8692ec34 |
+| Copper | 19:24:38 | 1664655 | e2249b7747fbcc19cd15f60d860bfa2a7de641937b16e1a7d7388a534f405116 |
+| Dysprosium | 19:24:34 | 47709 | 06bd305043045a8636a441f8c4011820c4dbca78e74f78a5142423183dcc4f52 |
+
+Confirmed live benchmark parents and real framework children on all three
+hosts with isolated paths and no operation defaults overlay. Each queue
+owns 13 tasks. Before any terminal comparison check the manifest pin and
+file hashes, then run the separate read-only run_single_capacity.py audit.
+Use summarize_single_capacity.py with host audits in plan order. Before
+intersection with completed H60 jobs, valid historical fold 1 references
+cover 37 H43, 11 AutoGluon and 10 LightAutoML scores.
+
+At 19:25:54 UTC four jobs completed, zero failed, three active.
+The first independent checks covered Australian, blood-transfusion and
+car. Each had 25 fits, reconstructed OOF selection and matching AMLB
+exports. All-row fits used 621/673/1555 rows with no evaluation subset
+and reached the selected 106/11/62 rounds, respectively. No decision
+based on partial external scores. No reuse of started jobs.
