@@ -63,4 +63,12 @@ def discover_execution_environment(implementations: Sequence[OperationImplementa
         except ImportError:
             continue
         dependencies.add(dependency)
+
+    # The strategy imports concrete estimators, not just the top-level modules.
+    # Its optional-import guard may have disabled cuML even when both import above.
+    if {'cuml', 'cupy'}.issubset(dependencies):
+        cuml_strategy = import_module('fedot.core.operations.strategies.models.cuml')
+        if not cuml_strategy.is_cuml_available():
+            dependencies.discard('cuml')
+
     return ExecutionEnvironment(execution_platform, devices, frozenset(dependencies))
