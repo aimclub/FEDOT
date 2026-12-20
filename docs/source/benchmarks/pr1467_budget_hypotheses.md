@@ -3751,3 +3751,56 @@ separately. Local tests 4 passed, 2 host-only skips. Historical references
 available before intersection with successful H59 jobs comprise 38 H43
 baseline, 11 AutoGluon and 10 LightAutoML scores. The public file SHA256
 matches the pinned 2023Q2 analysis. No matching by dataset name alone.
+
+### H59 final audit · 2026-12-20
+
+All 39 fold-zero jobs terminated once. Ruthenium, Copper and Dysprosium
+finished at 00:18:02, 00:26:09 and 00:13:20 UTC respectively, with no
+remaining queue or training processes. Each 1506-entry manifest verified
+before separate read-only reconstruction. 38 valid jobs (97.4%). Dionis
+timed out in the first inner native Pipeline.fit at its 324 s limit.
+The wrapper returned zero after 383.84 s with a missing result. No score
+imputed or retry. Median valid AMLB duration 103.15 s, maximum 1887.8 s
+for the shared experiment. This does not isolate any arm's training cost.
+
+The primary D versus C gate passed. The inputs to both final logistic
+heads at inference were identical. Only D trained its head on cross-fitted
+predictions. All counts below refer to external fold 0, with ties at 1e-8.
+Binary effect is mean AUC difference. Multiclass effect is geometric
+mean of paired logloss ratios minus one. Positive AUC and negative loss
+changes favor the first arm.
+
+| Comparison | Binary wins/ties/losses | AUC change | Multiclass wins/ties/losses | Logloss change |
+| --- | ---: | ---: | ---: | ---: |
+| D vs C | 18/1/3 | +0.004658 | 13/0/3 | −4.66% |
+| B vs A | 0/20/2 | −0.000071 | 1/15/0 | −0.15% |
+| C vs B | 10/0/12 | −0.001762 | 2/0/14 | +37.62% |
+| D_bag vs D | 7/0/15 | +0.001023 | 4/0/12 | +8.03% |
+| D_weighted vs D | 9/0/13 | +0.001707 | 11/0/5 | −0.96% |
+| D vs historical H43 baseline | 9/0/12 | −0.004880 | 8/0/8 | +0.25% |
+
+Descriptive D versus A check after the main analysis. D beat the single
+TRAIN-selected booster on 18/22 binary tasks (mean AUC +0.002826) and
+5/16 multiclass tasks (median relative loss +2.38%). The geometric
+multiclass ratio was 1.3100, sensitive to Shuttle (D 0.0005490, A
+0.0000164). Excluding Shuttle for sensitivity gives 1.0555. All tasks
+remain in the primary result. No per-task winner selected on outer labels.
+
+On fabert, C/D loss was 0.89771/0.75469 versus H43 1.03313. On vehicle
+it was 0.47004/0.41589 versus 0.30625. Covertype remained at 0.32686
+for D versus 0.05835 for public AutoGluon and 0.08168 for LightAutoML.
+D won 1/10 and 2/10 comparisons with those historical systems respectively
+on seven binary and three multiclass tasks. Hardware, software versions,
+coverage and a single fold limit those comparisons. The tested menu shows
+a benefit from cross-fitting this fixed graph, without establishing a
+general improvement over searched FEDOT or a quality ceiling.
+
+[Summary](h59-summary.json) includes all arm comparisons and task scores.
+Binary values in the JSON are **1 − AUC**. [Ruthenium](h59-ruthenium.json),
+[Copper](h59-copper.json) and [Dysprosium](h59-dysprosium.json) include
+individual models and the separate TRAIN selection records.
+[Export verification](h59-exports.json) matched all 38 exported prediction
+matrices to D (maximum absolute difference 1.11e-16), classes and truth.
+All 37 valid H43 pairs matched row counts and ordered label digests.
+Guillermo lacks H43 and Dionis lacks H59. Digests do not distinguish
+permutations within a class. No runtime, default or optimizer change.

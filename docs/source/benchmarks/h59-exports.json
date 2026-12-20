@@ -1,0 +1,230 @@
+{
+  "APSFailure": {
+    "csv_sha": "3be220b4c1c684679e936987e2907d45dfece1b2d58b1167a08af4264104317a",
+    "label_digest": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 7600
+  },
+  "Airlines": {
+    "csv_sha": "2794e7e03f778d2779bb0990e0e2e1a7b52ca46ba12747ad833b1ade86be67e2",
+    "label_digest": "81523cf0317645b8a5f4cf7336dd1472f88b12c8be28d8d66d44265b9f659d71",
+    "max_error": 9.71445146547012e-17,
+    "rows": 53939
+  },
+  "Albert": {
+    "csv_sha": "98ff51194f266713eeb9b0c0567fe8643b327e7f5be1c551ae4edf7cb64d7887",
+    "label_digest": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 42524
+  },
+  "Amazon_employee_access": {
+    "csv_sha": "f74b79bbcc5c790dec83074825ad95b9565762b285f7be9917e820209e0084f8",
+    "label_digest": "a9fc9c95643c766bbed9b838fd816e12ea7c8697bcc9ea7a869187b36aacbf0f",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 3277
+  },
+  "Australian": {
+    "csv_sha": "25a67204c6a1e7d954820e70cd94fbc7d5629f77b0190b63b249a5e523701a42",
+    "label_digest": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 69
+  },
+  "Covertype": {
+    "csv_sha": "4191ec3dc6e62b4bad51ff0edfa979de1c91195991de59bb95e1091d96b3bdc1",
+    "label_digest": "e739eec433bfce97c65db40eca13989cc1448cceb864903aa8400e03af335c5c",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 58102
+  },
+  "Fashion-MNIST": {
+    "csv_sha": "f0ace6f187fce49d62dc539387dccb9632b770f214b083c21f074dada623694f",
+    "label_digest": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 7000
+  },
+  "Helena": {
+    "csv_sha": "3bd2823c1c149707cc71d0d7b513542e203b9d054902e8aaf3581ff9a6fb38cc",
+    "label_digest": "48970301e040a07b2373aa2d101736b90ae2e0dd157219cfc5018952e7318ea1",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 6520
+  },
+  "Jannis": {
+    "csv_sha": "18099e7bb5e1df704240415be70bc249a10aa32ee10613b7b5bde196e8e8090e",
+    "label_digest": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 8374
+  },
+  "KDDCup09_appetency": {
+    "csv_sha": "2dda49255e1f61aa61241f8b837994c7b76634956d49f6e4df3dfe18544b4666",
+    "label_digest": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 5000
+  },
+  "MiniBooNE": {
+    "csv_sha": "2f59e73b370b4c39b9cfa0bf323792f1e413b6ba82b9ea899341a379ce76b433",
+    "label_digest": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 13007
+  },
+  "Robert": {
+    "csv_sha": "c1719328ab369e30b8d3fac8273cf9b4d145a81e7c3e81369799c1b6a186b9a5",
+    "label_digest": "18a4bfa39d1f79cf54f1acf98c09a86bd62c57ed08c3a964501a5bab0f9e4473",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 1000
+  },
+  "Shuttle": {
+    "csv_sha": "262cd367cb788edc94c52f5b8e8089bf6d89c2542fdc7a85488a0c132a2729ec",
+    "label_digest": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 5800
+  },
+  "Volkert": {
+    "csv_sha": "e4121f991cad09b17677b1c1f3cd8abec90a1927f115fbd012ec079270da8ce3",
+    "label_digest": "618b0381c5006bbfb0e77224dccb4dad2cbb3b72047e3ef12670570dcb40ac1a",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 5831
+  },
+  "adult": {
+    "csv_sha": "7f54523cf340cfb74b063108ec14852798e6245c718a6c91b9828418c94e7e92",
+    "label_digest": "42404dfd7d11fded079ef7eb06e969bc8f85809a9e1cfac34e6df68c777ff9b3",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 4885
+  },
+  "bank-marketing": {
+    "csv_sha": "277c1c01e0db77bfb3b289aac2a399e76de37fef3fe6102ab69a861f1d8a9e2d",
+    "label_digest": "86e337f05d3880e3f101c0c961cdb3a9c862371d13f2daa2da605829a04aa00a",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 4522
+  },
+  "blood-transfusion": {
+    "csv_sha": "97b3499ca11f4c69c98eebcf14c37459ff95e77b6679f1cd86c6d2a76d0399df",
+    "label_digest": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52",
+    "max_error": 8.326672684688674e-17,
+    "rows": 75
+  },
+  "car": {
+    "csv_sha": "dc7a913cd889b92f5627485e1b8777c73ca28372add092ed12b88ccdf7a581fe",
+    "label_digest": "f39db04314e43fbd45f8c6d47b55c57882aeda28dcb958e2b64a819c1c4fc9c7",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 173
+  },
+  "christine": {
+    "csv_sha": "3674aebba993b971fd2a23e731d6b8d66e71cff3fe9110b661f13176c16fc2c0",
+    "label_digest": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 542
+  },
+  "cnae-9": {
+    "csv_sha": "04311aee826644858f3490719777b1575550242ffee3b7bb68058044e6235319",
+    "label_digest": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 108
+  },
+  "connect-4": {
+    "csv_sha": "1cb0e3cbe9595cd6001c6212293dfd809000ffa9b0d935955adc3a092197e239",
+    "label_digest": "8b833f38afb16cd6fd27d8270a16e5ed6d1f5d8de4a154dab00ecd974920dd78",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 6756
+  },
+  "credit-g": {
+    "csv_sha": "912742c932a84ddcef85c4921a82f5448f524b4835127f99ec1571373eb2a8d1",
+    "label_digest": "8cf6fe4bc30501fa3c0d94c2c0686446a2ebfcd4ac48c604f04b2e452f79c43a",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 100
+  },
+  "dilbert": {
+    "csv_sha": "61ae0d28926e092d13004a70be3df38cf65dbce54f76b0632fed89316eb4c720",
+    "label_digest": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 1000
+  },
+  "fabert": {
+    "csv_sha": "2e236ebc650b326207a9b5b0e4e1828b198bffcc1013155c118175692625772d",
+    "label_digest": "d96c57d2c9ebd52e8e50d634822b46922b1613996a65ed2e428489136d8e75e2",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 824
+  },
+  "guillermo": {
+    "csv_sha": "59a3363cf1882d6b6123d68cf9261166da4341d285c8fb319b652213f4d45183",
+    "label_digest": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 2000
+  },
+  "higgs": {
+    "csv_sha": "8954321573e594e73d1b20d467af938528afcfd25530aa29f3276de56a9795d9",
+    "label_digest": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 9805
+  },
+  "jasmine": {
+    "csv_sha": "57b7e6be86cbcaf78fe1cb127f13609d2d015b023653195dc8cc518e3b1cad84",
+    "label_digest": "39ff5110b35efa70d7571e884b16ace753934901736b056219408ce8032b4001",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 299
+  },
+  "jungle_chess_2pcs_raw_endgame_complete": {
+    "csv_sha": "3a9ba02aa9535833362bd8f20a65f92113db377db9fdbf4432efd146ef8f7783",
+    "label_digest": "e5823bbfbedf49aef357abf82ed3462a10b21b95931ee2f9509ca62ef5065989",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 4482
+  },
+  "kc1": {
+    "csv_sha": "1a8310aac3ef70adc6a896350149fcc7fa58c74eaba81e617f1ccee6755e0b85",
+    "label_digest": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 211
+  },
+  "kr-vs-kp": {
+    "csv_sha": "5cb21c816ee083aa83f5715e96c200ee4862901f435544e527467a9b90cc9b94",
+    "label_digest": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 320
+  },
+  "mfeat-factors": {
+    "csv_sha": "e723d51d675b03bf009a7ca2ee74fb3a3ca83534661ef514b976821ebff06672",
+    "label_digest": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 200
+  },
+  "nomao": {
+    "csv_sha": "a5a0bf5f1a5fedf8988f6b3d3c61a7c306e34052cafeb46bf47b09a6317102e4",
+    "label_digest": "25f52e9de557e3285ef182b376d6558f9768c8ae95d2877377b60fa64f8370d3",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 3447
+  },
+  "numerai28.6": {
+    "csv_sha": "32963cb5190fbfdc410e1cff9362e3386840188e1843e23efef0d80955db49dc",
+    "label_digest": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e",
+    "max_error": 5.551115123125783e-17,
+    "rows": 9632
+  },
+  "phoneme": {
+    "csv_sha": "1680ad8f70d50d8f3ce5e0460848cbd9351fd1e4464e8c6078cb585451dda11b",
+    "label_digest": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 541
+  },
+  "riccardo": {
+    "csv_sha": "36bf562908a057dc1aaadf82ad114a13e0f974f1a5515660c378005972dda9fc",
+    "label_digest": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 2000
+  },
+  "segment": {
+    "csv_sha": "8f59aefc690f2baf0683ae120b1baba7600fae3f33d8b6f14e4d73eb4f3b0597",
+    "label_digest": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 231
+  },
+  "sylvine": {
+    "csv_sha": "9ea8f540cfa24d8318f5042b15db85da651c5b183428bdf343e91f08a58a6d7d",
+    "label_digest": "8dd1bc828cbc89d4dce73e4c5d8ce336904a03541b101e55b51cae37bd778fa4",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 513
+  },
+  "vehicle": {
+    "csv_sha": "f1a8571ed2d074eb6589c7934ccdb96ca54ad776d190d00c9e160ab581cb3224",
+    "label_digest": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3",
+    "max_error": 1.1102230246251565e-16,
+    "rows": 85
+  }
+}

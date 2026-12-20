@@ -1,0 +1,58 @@
+<section id="h59-outcomes" lang="ru">
+<style>
+#h59-outcomes{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h59-outcomes h3{margin:0 0 8px;font-weight:500}
+#h59-outcomes .legend{display:flex;flex-wrap:wrap;gap:4px 14px}
+#h59-outcomes .legend i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#h59-outcomes .group{font-weight:500;margin:16px 0 4px}
+#h59-outcomes .pair{display:grid;grid-template-columns: minmax(104px,1fr) minmax(70px,2.1fr) 80px;gap:8px;align-items:center;min-height:32px}
+#h59-outcomes .track{display:flex;height:13px;position:relative}
+#h59-outcomes .track::after{content:'';position:absolute;left:50%;height:19px;top:-3px;border-left:1px solid var(--foreground);opacity:.55}
+#h59-outcomes .win{background:var(--viz-series-1)}
+#h59-outcomes .tie{background:var(--border)}
+#h59-outcomes .loss{background:var(--viz-series-2)}
+#h59-outcomes .count{display:grid;grid-template-columns:repeat(3,1fr);text-align:right}
+#h59-outcomes .foot{margin-top:10px;color:var(--muted-foreground)}
+</style>
+<h3>Как часто OOF-стекинг выигрывает на внешнем фолде</h3>
+<div class="legend"><span><i class="win"></i>Победы</span><span><i class="tie"></i>Ничьи</span><span><i class="loss"></i>Поражения</span></div>
+<div class="groups"></div>
+<div class="foot text-small">AMLB · fold 0 · линия на 50% · справа число задач<br>AutoGluon и LightAutoML — исторические результаты на другом оборудовании</div>
+<script>
+(() => {
+  const root = document.getElementById('h59-outcomes');
+  const groups = root.querySelector('.groups');
+  const rows = [
+    ['Тот же граф без OOF',[18,1,3],[13,0,3]],
+    ['Один бустинг¹',[18,0,4],[5,0,11]],
+    ['FEDOT с поиском',[9,0,12],[8,0,8]],
+    ['AutoGluon',[1,0,6],[0,0,3]],
+    ['LightAutoML',[2,0,5],[0,0,3]]
+  ];
+  const add = (parent,cls,content='') => {
+    const el=document.createElement('div');
+    el.className=cls;
+    el.textContent=content;
+    parent.append(el);
+    return el;
+  };
+  ['Бинарные задачи · AUC','Многоклассовые задачи · logloss'].forEach((title,i)=>{
+    add(groups,'group',title);
+    rows.forEach(row=>{
+      const values=row[i+1], total=values.reduce((a,b)=>a+b,0);
+      const line=add(groups,'pair');
+      line.setAttribute('role','img');
+      line.setAttribute('aria-label',row[0]+'. Побед '+values[0]+', ничьих '+values[1]+', поражений '+values[2]);
+      add(line,'name text-small',row[0]);
+      const track=add(line,'track');
+      const count=add(line,'count');
+      ['win','tie','loss'].forEach((cls,j)=>{
+        add(track,cls).style.width=(100*values[j]/total)+'%';
+        add(count,'',values[j]);
+      });
+    });
+  });
+  add(groups,'foot text-small','¹ Выбран по внутренней проверке из CatBoost, LightGBM и XGBoost.');
+})();
+</script>
+</section>
