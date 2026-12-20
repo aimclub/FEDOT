@@ -58,6 +58,8 @@ class TableTypesCorrector:
         # Column ids for transformation due to number of unique values
         self.numerical_into_str = []
         self.categorical_into_float = []
+        # Fitted labels for promoted numeric levels, with None for ambiguous matches
+        self.numerical_category_labels = {}
 
         # Indices of columns with filed string into numerical transformation
         self.string_columns_transformation_failed = {}
@@ -119,6 +121,7 @@ class TableTypesCorrector:
         # Ordering is important because after removing incorrect features - indices are obsolete
         data.features = data.features.astype(object)
         data.features = self.remove_incorrect_features(data.features, self.features_converted_columns)
+        self._reuse_fitted_category_labels(data.features, after_numeric_coercion=False)
         data.features = apply_type_transformation(data.features, self.feature_type_ids, self.log)
         if data.target is not None:
             data.target = apply_type_transformation(data.target, self.target_type_ids, self.log)
@@ -128,6 +131,7 @@ class TableTypesCorrector:
 
         # Convert column types
         self._into_numeric_features_transformation_for_predict(data)
+        self._reuse_fitted_category_labels(data.features, after_numeric_coercion=True)
         self._into_categorical_features_transformation_for_predict(data)
         self._retain_columns_info_without_types_conflicts(data)
         return data
@@ -292,6 +296,7 @@ class TableTypesCorrector:
         Perform automated categorical features determination. If feature column
         contains int or float values with few unique values (less than 13)
         """
+        self.numerical_category_labels = {}
         if data.categorical_idx is None:
             feature_type_ids = data.supplementary_data.col_type_ids['features']
             is_numeric_type = np.isin(feature_type_ids, [TYPE_TO_ID[int], TYPE_TO_ID[float]])
@@ -318,8 +323,17 @@ class TableTypesCorrector:
                 if data.features.dtype != object:
                     data.features = data.features.astype(object)
                 # Convert into string
-                data.features[:, cat_col_ids] = num_df.apply(
-                    convert_num_column_into_string_array).to_numpy()
+                categorical_columns = num_df.apply(convert_num_column_into_string_array)
+                data.features[:, cat_col_ids] = categorical_columns.to_numpy()
+                for col_id in cat_col_ids:
+                    labels = {}
+                    for value, label in zip(num_df[col_id], categorical_columns[col_id]):
+                        if not isinstance(label, str) or isinstance(value, (bool, np.bool_)):
+                            continue
+                        if labels.setdefault(value, label) != label:
+                            # Equal values can have different spellings, such as signed zero.
+                            labels[value] = None
+                    self.numerical_category_labels[col_id] = labels
                 # Columns need to be transformed into categorical (string) ones
                 self.numerical_into_str.extend(cat_col_ids.difference(self.numerical_into_str))
                 # Update information about column types (in-place)
@@ -347,6 +361,19 @@ class TableTypesCorrector:
                     )
             else:
                 self.log.info('Preprocessing was unable to define the categorical columns')
+
+    def _reuse_fitted_category_labels(self, features: np.ndarray, after_numeric_coercion: bool):
+        """Restore unambiguous fit labels while the source values are still numeric."""
+        for col_id, labels in getattr(self, 'numerical_category_labels', {}).items():
+            if (col_id in self.categorical_into_float) != after_numeric_coercion:
+                continue
+            column = features[:, col_id]
+            for row_id, value in enumerate(column):
+                if not isinstance(value, (int, float, np.integer, np.floating)) or isinstance(value, bool):
+                    continue
+                label = labels.get(value)
+                if label is not None:
+                    column[row_id] = label
 
     def _into_categorical_features_transformation_for_predict(self, data: InputData):
         """ Apply conversion into categorical string column for every signed column """
