@@ -4,15 +4,10 @@ from typing import Iterable
 from fedot.core.operations.operation_parameter_rules import (
     collect_changed_keys,
     merge_operation_default_params,
+    parameter_aliases,
     resolve_setdefault_value,
 )
 from fedot.core.repository.default_params_repository import DefaultOperationParamsRepository
-
-
-_PARAMETER_ALIASES_BY_OPERATION = {
-    'catboost': (('early_stopping_rounds', 'od_wait'),),
-    'catboostreg': (('early_stopping_rounds', 'od_wait'),),
-}
 
 
 class OperationParameters:
@@ -39,9 +34,7 @@ class OperationParameters:
     @staticmethod
     def from_operation_type(operation_type: str, **parameters):
         default_parameters = get_default_params(operation_type)
-        parameters = merge_operation_default_params(
-            default_parameters, parameters,
-            _PARAMETER_ALIASES_BY_OPERATION.get(operation_type.split('/')[0], ()))
+        parameters = merge_operation_default_params(default_parameters, parameters, parameter_aliases(operation_type))
         return OperationParameters(**parameters)
 
     def update(self, **params):

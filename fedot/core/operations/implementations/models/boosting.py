@@ -16,6 +16,7 @@ from fedot.core.data.split.data_split import train_test_tensor_data_setup
 from fedot.core.data.split.validation_split import train_validation_indices
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.base import ModelImplementation
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.core.utils import default_fedot_data_dir, is_multi_output_target
@@ -86,13 +87,8 @@ class BoostingImplementation(ModelImplementation):
         categories = as_torch(encoded, device=data.device, dtype=data.features.dtype)
         return torch.cat((original.numerical_features, categories), dim=1)
 
-    @staticmethod
-    def _target_tensor(data: TensorData):
-        target = data.target
-        return target.reshape(-1) if target.ndim == 2 and target.shape[1] == 1 else target
-
     def _prepare_target(self, data: TensorData):
-        return as_numpy(self._target_tensor(data))
+        return as_numpy(model_fit_target(data))
 
     @staticmethod
     def _prepare_prediction(prediction, data: TensorData):
@@ -122,7 +118,7 @@ class FedotXGBoostImplementation(BoostingImplementation):
         return as_torch(features, device=self._model_device, contiguous=True)
 
     def _prepare_target(self, data: TensorData):
-        return as_torch(self._target_tensor(data), device=self._model_device, contiguous=True)
+        return as_torch(model_fit_target(data), device=self._model_device, contiguous=True)
 
     def _predict(self, data: TensorData, *, probabilities: bool) -> torch.Tensor:
         features = self._prepare_features(data)
@@ -279,7 +275,7 @@ class FedotCatBoostImplementation(BoostingImplementation):
         if evaluation is not None:
             self.model.fit(train_pool, eval_set=self._prepare_features(evaluation, with_target=True))
         else:
-            for name in ('early_stopping_rounds', 'od_wait', 'od_type', 'od_pval'):
+            for name in ('early_stopping_rounds', 'od_type', 'od_pval'):
                 self.model._init_params.pop(name, None)
             self.model._init_params['use_best_model'] = False
             self.params.update(use_best_model=False)

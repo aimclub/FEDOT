@@ -387,3 +387,16 @@ def test_native_categories_keep_numeric_block_of_directly_constructed_data(opera
     fitted = strategy.fit(data)
     strategy.output_mode = 'probs'
     assert strategy.predict(fitted, data).predict.shape == (90,)
+
+
+@pytest.mark.parametrize('strategy, operation', [
+    (BoostingClassificationStrategy, 'catboost'), (BoostingClassificationStrategy, 'xgboost'),
+    (BoostingClassificationStrategy, 'lgbm'), (BoostingRegressionStrategy, 'catboostreg'),
+    (BoostingRegressionStrategy, 'xgboostreg'), (BoostingRegressionStrategy, 'lgbmreg'),
+])
+def test_boosting_strategy_uses_shared_operation_mapping(strategy, operation):
+    implementation = strategy._operations_by_types[operation]
+    assert strategy(operation).operation_impl is implementation
+    assert strategy(operation).implementation_info == str(implementation)
+    with pytest.raises(ValueError, match='Impossible to obtain'):
+        strategy('rf')

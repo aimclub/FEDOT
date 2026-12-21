@@ -7,6 +7,7 @@ import torch
 from fedot.core.backend.array_conversions import as_numpy, as_torch
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.base import ModelImplementation
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.utils import default_fedot_data_dir
 
@@ -32,10 +33,7 @@ class BaseFoundationalImplementation(ModelImplementation):
 
     def fit(self, input_data: TensorData):
         features = self._prepare_features(input_data, fit=True)
-        target = input_data.target
-        if target.ndim == 2 and target.shape[1] == 1:
-            target = target.reshape(-1)
-        self.model.fit(X=features, y=as_numpy(target))
+        self.model.fit(X=features, y=as_numpy(model_fit_target(input_data)))
         return self.model
 
     def predict(self, input_data: TensorData) -> torch.Tensor:

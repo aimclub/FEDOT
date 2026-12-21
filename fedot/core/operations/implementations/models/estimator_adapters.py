@@ -1,6 +1,5 @@
 from typing import Callable, Optional
 
-import numpy as np
 import torch
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis
 from sklearn.multiclass import OneVsRestClassifier
@@ -11,6 +10,7 @@ from fedot.core.backend.array_conversions import as_numpy, as_torch
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.utils import is_multi_output_target
 from fedot.core.operations.implementations.base import ModelImplementation
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 
 
@@ -23,7 +23,7 @@ class SklearnModelAdapter(ModelImplementation):
 
     def fit(self, train_data: TensorData):
         self.is_multi_target = is_multi_output_target(train_data)
-        self.model.fit(as_numpy(train_data.features), as_numpy(train_data.target))
+        self.model.fit(as_numpy(train_data.features), as_numpy(model_fit_target(train_data)))
         return self.model
 
     def predict(self, input_data: TensorData) -> torch.Tensor:
@@ -133,7 +133,7 @@ class LDAImplementation(DiscriminantAnalysisImplementation):
 
     def fit(self, train_data: TensorData):
         self.check_and_correct_params()
-        features, target = as_numpy(train_data.features), as_numpy(train_data.target)
+        features, target = as_numpy(train_data.features), as_numpy(model_fit_target(train_data))
         try:
             self.model.fit(features, target)
         except (ValueError, IndexError):

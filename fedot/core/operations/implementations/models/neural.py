@@ -3,22 +3,15 @@ from __future__ import annotations
 from abc import abstractmethod
 import copy
 from dataclasses import replace
-import random
 from typing import Any, Optional, Sequence
 
-import numpy as np
-import pandas as pd
-from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import KBinsDiscretizer, QuantileTransformer
 import torch
 from torch import nn
-from torch.nn import functional as F
 
-from fedot.core.backend.array_conversions import as_numpy, as_torch
 from fedot.core.data.split.validation_split import train_validation_indices
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.base import ModelImplementation
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.tasks import TaskTypesEnum
 
@@ -101,11 +94,11 @@ class TorchTabularModel(ModelImplementation):
         if features.ndim != 2:
             raise ValueError(
                 f'Torch tabular models require 2D features, got shape {tuple(features.shape)}')
-        target = input_data.target.reshape(len(features), -1)
-        if target.shape[1] != 1:
+        target = model_fit_target(input_data)
+        if target.ndim != 1:
             raise ValueError(
                 'Torch tabular models currently support a single target column')
-        return features, target[:, 0]
+        return features, target
 
     def _train_validation_indices(self, target: torch.Tensor, *,
                                   stratify: bool = False, row_origin_idx=None) -> tuple[torch.Tensor, torch.Tensor]:

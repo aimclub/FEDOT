@@ -19,7 +19,7 @@ from fedot.utilities.random import ImplementationRandomStateHandler
 
 
 class BoostingStrategy(EvaluationStrategy):
-    __operations_by_types = {
+    _operations_by_types = {
         'catboost': FedotCatBoostClassificationImplementation,
         'catboostreg': FedotCatBoostRegressionImplementation,
         'xgboost': FedotXGBoostClassificationImplementation,
@@ -31,14 +31,6 @@ class BoostingStrategy(EvaluationStrategy):
     def __init__(self, operation_type: str, params: Optional[OperationParameters] = None):
         self.operation_impl = self._convert_to_operation(operation_type)
         super().__init__(operation_type, params)
-
-    def _convert_to_operation(self, operation_type: str):
-        if operation_type in self.__operations_by_types.keys():
-            return self.__operations_by_types[operation_type]
-
-        else:
-            raise ValueError(
-                f'Impossible to obtain Boosting Strategy for {operation_type}')
 
     def fit(self, train_data: TensorData):
         if train_data.task.task_type == TaskTypesEnum.ts_forecasting:
@@ -66,39 +58,24 @@ class BoostingStrategy(EvaluationStrategy):
 
 
 class BoostingClassificationStrategy(BoostingStrategy):
-    def __init__(self, operation_type: str, params: Optional[OperationParameters] = None):
-        super().__init__(operation_type, params)
-
     def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
-        if self.output_mode in ['labels']:
-            prediction = trained_operation.predict(predict_data)
-        elif (self.output_mode in ['probs', 'full_probs', 'default'] and
-              predict_data.task.task_type is TaskTypesEnum.classification):
-            n_classes = len(trained_operation.classes_)
-
-            prediction = trained_operation.predict_proba(predict_data)
-            if n_classes < 2:
-                raise ValueError(
-                    'Data set contain only 1 target class. Please reformat your data.')
-            if is_multi_output_model(trained_operation):
-                # Native CatBoost/XGBoost return positive probabilities per target;
-                # the LightGBM wrapper already has a class axis.
-                if prediction.ndim == 2:
-                    prediction = torch.stack((1 - prediction, prediction), dim=-1)
-            if prediction.shape[-1] == 2 and self.output_mode != 'full_probs':
-                prediction = prediction[..., 1]
-        else:
-            raise ValueError(
-                f'Output mode {self.output_mode} is not supported')
-
+        prediction = self._classification_output(
+            lambda: trained_operation.predict(predict_data),
+            lambda: self._probabilities(trained_operation, predict_data),
+            len(trained_operation.classes_))
         return self._replace_predict_in_tensor_data(prediction, predict_data)
+
+    @staticmethod
+    def _probabilities(trained_operation, predict_data: TensorData) -> torch.Tensor:
+        prediction = trained_operation.predict_proba(predict_data)
+        if is_multi_output_model(trained_operation) and prediction.ndim == 2:
+            # Native CatBoost/XGBoost return positive probabilities per target;
+            # the LightGBM wrapper already has a class axis.
+            prediction = torch.stack((1 - prediction, prediction), dim=-1)
+        return prediction
 
 
 class BoostingRegressionStrategy(BoostingStrategy):
-    def __init__(self, operation_type: str, params: Optional[OperationParameters] = None):
-        super().__init__(operation_type, params)
-
     def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
         prediction = trained_operation.predict(predict_data)
-
         return self._replace_predict_in_tensor_data(prediction, predict_data)

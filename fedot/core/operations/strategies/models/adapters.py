@@ -42,22 +42,12 @@ class AdapterClassificationStrategy(AdapterModelStrategy):
     }
 
     def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
-        if self.output_mode == 'labels':
-            prediction = trained_operation.predict(predict_data)
-        elif self.output_mode in ['probs', 'full_probs', 'default']:
-            prediction = trained_operation.predict_proba(predict_data)
-            if len(trained_operation.classes_) < 2:
-                raise ValueError('Data set contain only 1 target class. Please reformat your data.')
-            if prediction.shape[-1] == 2 and self.output_mode != 'full_probs':
-                prediction = prediction[..., 1]
-        else:
-            raise ValueError(f'Output mode {self.output_mode!r} is not supported')
+        prediction = self._classification_output(
+            lambda: trained_operation.predict(predict_data),
+            lambda: trained_operation.predict_proba(predict_data),
+            len(trained_operation.classes_))
         return self._replace_predict_in_tensor_data(prediction, predict_data)
 
 
 class AdapterRegressionStrategy(AdapterModelStrategy):
     _operations_by_types = {'knnreg': KnnRegressionAdapter}
-
-    def predict_for_fit(self, trained_operation, predict_data: TensorData) -> TensorData:
-        prediction = trained_operation.predict_for_fit(predict_data)
-        return self._replace_predict_in_tensor_data(prediction, predict_data)

@@ -5,11 +5,8 @@ import torch
 from sklearn.cluster import KMeans as SklearnKmeans
 from sklearn.ensemble import (
     AdaBoostRegressor,
-    ExtraTreesClassifier,
     ExtraTreesRegressor,
     GradientBoostingRegressor,
-    HistGradientBoostingClassifier,
-    HistGradientBoostingRegressor,
     RandomForestClassifier,
     RandomForestRegressor,
 )
@@ -22,16 +19,17 @@ from sklearn.linear_model import (
 )
 from sklearn.multioutput import MultiOutputClassifier, MultiOutputRegressor
 from sklearn.naive_bayes import BernoulliNB as SklearnBernoulliNB, MultinomialNB as SklearnMultinomialNB
-from sklearn.neural_network import MLPClassifier, MLPRegressor
+from sklearn.neural_network import MLPClassifier
 from sklearn.svm import LinearSVR as SklearnSVR
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
 from fedot.core.backend.array_conversions import as_numpy, as_torch
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.operations.strategies.base import EvaluationStrategy
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
-from fedot.core.utils import is_multi_output_target
+from fedot.core.utils import is_multi_output_model, is_multi_output_target
 from fedot.utilities.random import ImplementationRandomStateHandler
 
 
@@ -51,7 +49,7 @@ class SklearnModelStrategy(EvaluationStrategy):
 
     def fit(self, train_data: TensorData):
         features = as_numpy(train_data.features)
-        target = self._sklearn_compatible_target(as_numpy(train_data.target))
+        target = as_numpy(model_fit_target(train_data))
         implementation = self.operation_impl(**self.params_for_fit.to_dict())
         multi_output = is_multi_output_target(train_data)
         non_multi_models = OperationTypesRepository().suitable_operation(
@@ -63,12 +61,6 @@ class SklearnModelStrategy(EvaluationStrategy):
             implementation.is_multi_target = multi_output
             implementation.fit(features, target)
         return implementation
-
-    @staticmethod
-    def _sklearn_compatible_target(target):
-        if target is not None and target.ndim == 2 and target.shape[1] == 1:
-            return target.reshape(-1)
-        return target
 
     def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
         prediction = trained_operation.predict(as_numpy(predict_data.features))
@@ -92,28 +84,27 @@ class SklearnClassificationStrategy(SklearnModelStrategy):
 
     def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
         features = as_numpy(predict_data.features)
-        if self.output_mode == 'labels':
-            return self._output(trained_operation.predict(features), predict_data)
-        if self.output_mode not in ['probs', 'full_probs', 'default']:
-            raise ValueError(f'Output mode {self.output_mode!r} is not supported')
-
         classes = trained_operation.classes_
-        prediction = trained_operation.predict_proba(features)
-        if isinstance(classes, list):
-            # Trees and MultiOutputClassifier expose one probability matrix per target.
-            if any(len(target_classes) < 2 for target_classes in classes):
-                raise ValueError('Data set contain only 1 target class. Please reformat your data.')
-            prediction = torch.stack([as_torch(p, device=predict_data.device) for p in prediction], dim=1)
-        else:
-            if len(classes) < 2:
-                raise ValueError('Data set contain only 1 target class. Please reformat your data.')
-            prediction = as_torch(prediction, device=predict_data.device)
-            if trained_operation.is_multi_target:
-                # MLPClassifier returns positive probabilities for each binary target.
-                prediction = torch.stack((1 - prediction, prediction), dim=-1)
-        if prediction.shape[-1] == 2 and self.output_mode != 'full_probs':
-            prediction = prediction[..., 1]
+        # Trees and MultiOutputClassifier expose classes per target; their counts are equal (see model_fit_target).
+        n_classes = len(classes[0]) if isinstance(classes, list) else len(classes)
+        prediction = self._classification_output(
+            lambda: trained_operation.predict(features),
+            lambda: self._probabilities(trained_operation, features, predict_data.device),
+            n_classes)
         return self._output(prediction, predict_data)
+
+    @staticmethod
+    def _probabilities(trained_operation, features, device) -> torch.Tensor:
+        prediction = trained_operation.predict_proba(features)
+        if isinstance(prediction, list):
+            # Trees and MultiOutputClassifier expose one probability matrix per target.
+            return torch.stack([as_torch(p, device=device) for p in prediction], dim=1)
+        prediction = as_torch(prediction, device=device)
+        # Estimators pickled before the flag was stored on the fitted instance are single-target.
+        if is_multi_output_model(trained_operation):
+            # MLPClassifier returns positive probabilities for each binary target.
+            prediction = torch.stack((1 - prediction, prediction), dim=-1)
+        return prediction
 
 
 class SklearnRegressionStrategy(SklearnModelStrategy):

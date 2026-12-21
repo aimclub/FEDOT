@@ -7,7 +7,9 @@ import torch
 
 from fedot.core.backend.array_conversions import as_cupy, as_torch
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
+from fedot.core.operations.schemas import validate_classification_output_mode
 from fedot.core.operations.strategies.base import EvaluationStrategy
 from fedot.utilities.random import ImplementationRandomStateHandler
 
@@ -69,7 +71,6 @@ class CuMLModelStrategy(EvaluationStrategy):
         validate_cuml_tensor_operation(self.operation_type)
 
         features, device = self._features_to_cuml(train_data.features, self.dtype)
-        target = self._target_to_cuml(train_data.target, self.dtype, device)
         parameters = adapt_cuml_parameters(self.operation_type, self.params_for_fit.to_dict())
         operation_implementation = self.operation_impl(**parameters)
         with warnings.catch_warnings():
@@ -78,7 +79,7 @@ class CuMLModelStrategy(EvaluationStrategy):
                 if self.operation_type == 'kmeans':
                     operation_implementation.fit(features)
                 else:
-                    operation_implementation.fit(features, target)
+                    operation_implementation.fit(features, self._target_to_cuml(train_data, self.dtype, device))
         return operation_implementation
 
     @staticmethod
@@ -88,12 +89,11 @@ class CuMLModelStrategy(EvaluationStrategy):
         return as_cupy(features), device
 
     @staticmethod
-    def _target_to_cuml(target: Optional[torch.Tensor], dtype: torch.dtype, device: torch.device):
-        if target is None:
-            return None
-        if len(target.shape) > 1 and target.shape[1] != 1:
+    def _target_to_cuml(train_data: TensorData, dtype: torch.dtype, device: torch.device):
+        target = model_fit_target(train_data)
+        if target.ndim != 1:
             raise ValueError('cuML model engines currently support a single target column')
-        target = as_torch(target.reshape(-1), device=device, dtype=dtype, contiguous=True)
+        target = as_torch(target, device=device, dtype=dtype, contiguous=True)
         return as_cupy(target)
 
     def _convert_cuml_output(self, prediction, predict_data: TensorData) -> TensorData:
@@ -148,22 +148,15 @@ class CuMLClassificationStrategy(CuMLModelStrategy):
         predict_data: TensorData,
     ) -> TensorData:
         features, _ = self._features_to_cuml(predict_data.features, self.dtype)
-        if self.output_mode == 'labels':
+        if hasattr(trained_operation, 'predict_proba'):
+            prediction = self._classification_output(
+                lambda: trained_operation.predict(features),
+                lambda: trained_operation.predict_proba(features),
+                len(trained_operation.classes_))
+        elif validate_classification_output_mode(self.output_mode) in ('labels', 'default', False):
             prediction = trained_operation.predict(features)
-        elif self.output_mode in ['probs', 'full_probs', 'default', False]:
-            if not hasattr(trained_operation, 'predict_proba'):
-                if self.output_mode in ['probs', 'full_probs']:
-                    raise ValueError(f'cuML {self.operation_type!r} does not provide class probabilities')
-                prediction = trained_operation.predict(features)
-            else:
-                prediction = trained_operation.predict_proba(features)
-                n_classes = prediction.shape[1]
-                if n_classes < 2:
-                    raise ValueError('Data set contains only 1 target class. Please reformat your data.')
-                if n_classes == 2 and self.output_mode != 'full_probs':
-                    prediction = prediction[:, 1]
         else:
-            raise ValueError(f'Output mode {self.output_mode!r} is not supported')
+            raise ValueError(f'cuML {self.operation_type!r} does not provide class probabilities')
         return self._convert_cuml_output(prediction, predict_data)
 
 

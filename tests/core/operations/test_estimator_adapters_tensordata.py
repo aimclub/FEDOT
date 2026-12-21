@@ -70,8 +70,9 @@ def test_knn_preserves_neighbor_rounding_and_small_sample_correction(operation, 
     assert strategy.predict(fitted, data).predict.shape == (n_samples,)
 
 
-@pytest.mark.parametrize('target_columns', [0, 1, 2])
-def test_knn_regression_preserves_native_target_shape(target_columns):
+@pytest.mark.parametrize('target_columns, expected_shape', [(0, (48,)), (1, (48,)), (2, (48, 2))])
+def test_knn_regression_follows_shared_single_target_shape(target_columns, expected_shape):
+    """Regression: knnreg fitted on an (N, 1) target used to predict (N, 1) unlike every other regressor."""
     data = make_data('knnreg')
     if target_columns:
         data.target = torch.stack([data.target * (i + 1) for i in range(target_columns)], dim=1)
@@ -79,7 +80,7 @@ def test_knn_regression_preserves_native_target_shape(target_columns):
     fitted = strategy.fit(data)
     output = strategy.predict_for_fit(fitted, data)
 
-    assert output.predict.shape == data.target.shape
+    assert output.predict.shape == expected_shape
     torch.testing.assert_close(output.predict, torch.as_tensor(fitted.model.predict(data.features.numpy())))
 
 
@@ -135,22 +136,6 @@ def test_adapters_fit_in_tensor_pipeline(operation):
     assert isinstance(output, TensorData)
     assert output.predict.shape == (48,)
     assert torch.isfinite(output.predict).all()
-
-
-def test_regression_strategy_keeps_implementation_fit_stage_hook():
-    data = make_data('knnreg')
-    strategy = AdapterRegressionStrategy('knnreg')
-
-    class FitStageModel:
-        def predict_for_fit(self, data):
-            return torch.ones_like(data.target)
-
-        def predict(self, data):
-            return torch.zeros_like(data.target)
-
-    model = FitStageModel()
-    assert strategy.predict_for_fit(model, data).predict.sum() == len(data.target)
-    assert strategy.predict(model, data).predict.sum() == 0
 
 
 def test_cnn_keeps_its_legacy_strategy_and_output_contract(monkeypatch):
