@@ -5,6 +5,7 @@ from golem.core.optimisers.genetic.operators.base_mutations import get_mutation_
 
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
+from fedot.core.pipelines.pipeline_composer_requirements import PipelineComposerRequirements
 from fedot.core.pipelines.tuning.hyperparams import ParametersChanger
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import TaskTypesEnum
@@ -96,14 +97,21 @@ def boosting_mutation(pipeline: Pipeline, requirements, graph_gen_params, **kwar
     return pipeline
 
 
-def add_resample_mutation(pipeline: Pipeline, **kwargs):
+def add_resample_mutation(pipeline: Pipeline, requirements: PipelineComposerRequirements, **kwargs) -> Pipeline:
     """
     Add resample operation before all primary operations in pipeline
 
+    The mutation follows the composer search space: when ``resample`` is not an
+    allowed primary operation (excluded by the user, preset or execution device),
+    the pipeline is returned unchanged.
+
     :param pipeline: pipeline to insert resample
+    :param requirements: composer requirements defining the allowed primary operations
 
     :return: mutated pipeline
     """
+    if 'resample' not in requirements.primary:
+        return pipeline
     resample_node = PipelineNode('resample')
 
     p_nodes = [p_node for p_node in pipeline.primary_nodes]

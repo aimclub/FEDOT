@@ -65,7 +65,9 @@ class OperationsPreset:
 
         excluded = ['mlp', 'svc', 'svr', 'arima', 'exog_ts', 'text_clean',
                     'lda', 'qda', 'lgbm', 'polyfit',
-                    'resample', 'stl_arima']
+                    'resample', 'stl_arima',
+                    # experimental tabular networks with optional dependencies
+                    'tabm', 'tabmreg', 'realmlp', 'realmlpreg', 'tab_resnet', 'tab_resnetreg']
         excluded_tree = []
 
         self.modification_using = preset_spec.modification is not None
