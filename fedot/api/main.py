@@ -160,10 +160,10 @@ class Fedot:
         self.data_analyser = InputAnalyser(safe_mode=safe_mode)
 
         self.target: Optional[TargetType] = None
-        self.prediction: Optional[OutputData] = None
+        self.prediction: Optional[TensorData] = None
         self._is_in_sample_prediction = True
-        self.train_data: Optional[Union[InputData, InputDataList]] = None
-        self.test_data: Optional[InputData] = None
+        self.train_data: Optional[TensorData] = None
+        self.test_data: Optional[TensorData] = None
 
         # Outputs
         self.current_pipeline: Optional[Union[Pipeline, PipelineEnsemble]] = None
@@ -174,7 +174,7 @@ class Fedot:
 
         fedot_composer_timer.reset_timer()
 
-    def _init_remote_if_necessary(self, train_data: Union[InputData, InputDataList]):
+    def _init_remote_if_necessary(self, train_data: TensorData):
         remote = RemoteEvaluator()
         if remote.is_enabled and remote.remote_task_params is not None:
             task = self.params.task
