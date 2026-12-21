@@ -385,6 +385,7 @@
     "n_epochs": 30,
     "val_fraction": 0.2,
     "use_early_stopping": false,
+    "enable_categorical": true,
     "predict_batch_size": "auto",
     "verbosity": 0
   },
@@ -395,6 +396,7 @@
     "n_epochs": 30,
     "val_fraction": 0.2,
     "use_early_stopping": false,
+    "enable_categorical": true,
     "predict_batch_size": "auto",
     "verbosity": 0
   },

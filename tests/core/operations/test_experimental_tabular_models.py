@@ -1,3 +1,4 @@
+from copy import deepcopy
 from dataclasses import replace
 import pickle
 
@@ -21,6 +22,8 @@ from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
+from fedot.preprocessing.service.tabular_optional_service import OptionalTabularService
+from fedot.preprocessing.tools.preprocessor_types import ImputationMethodEnum, PreprocessingStepEnum
 from fedot.utilities.random import ImplementationRandomStateHandler
 
 
@@ -382,7 +385,7 @@ def test_tabm_validation_loss_is_batched_and_matches_full_batch():
     features, target = make_classification(n_samples=60, n_features=4, n_redundant=0, random_state=42)
     data = _make_tensor_data(features, target, 'classification')
     fitted = NeuralTabularClassificationStrategy('tabm', OperationParameters(**_fast_tensor_params('tabm'))).fit(data)
-    x_num, x_cat = fitted.preprocessor.transform(features)
+    x_num, x_cat = fitted.preprocessor.transform(features, np.empty((len(features), 0), dtype=object))
     tensors = fitted._to_torch_tensors(x_num, x_cat, torch.as_tensor(target))
     calls = []
     forward = fitted._forward
@@ -396,3 +399,81 @@ def test_tabm_validation_loss_is_batched_and_matches_full_batch():
 
     assert max(batch_sizes) == 7
     assert batched == pytest.approx(full, rel=1e-5)
+
+
+def _categorical_frame_data():
+    import pandas as pd
+    from fedot import create_data
+
+    rng = np.random.default_rng(0)
+    frame = pd.DataFrame({
+        'num': rng.normal(size=80),
+        'color': rng.choice(list('abcde'), size=80),
+        'flag': rng.choice(['x', 'y'], size=80),
+    })
+    target = frame['color'].isin(['a', 'b']).astype(int).values
+    return create_data(frame, target=target, task='classification', backend='cpu')
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('operation', ['tabm', 'ft_transformer', 'tab_resnet'])
+def test_tabular_networks_embed_original_categories_instead_of_one_hot_columns(operation):
+    pytest.importorskip('tabm' if operation == 'tabm' else 'rtdl_revisiting_models')
+    data = _categorical_frame_data()
+    assert len(data.categorical_idx) == 7  # one-hot columns of the two categorical sources
+
+    strategy = NeuralTabularClassificationStrategy(operation, OperationParameters(**_fast_tensor_params(operation)))
+    fitted = strategy.fit(data)
+    strategy.output_mode = 'full_probs'
+    probabilities = strategy.predict(fitted, data).predict
+
+    assert fitted.preprocessor.cat_encoder.cardinalities == [5, 2]
+    assert probabilities.shape == (len(data.features), 2)
+
+
+@pytest.mark.unit
+def test_realmlp_receives_one_column_per_original_category():
+    pytest.importorskip('pytabkit')
+    data = _categorical_frame_data()
+
+    params = OperationParameters(**_fast_tensor_params('realmlp'))
+    fitted = NeuralTabularClassificationStrategy('realmlp', params).fit(data)
+
+    assert len(fitted.cat_col_names) == 2
+    assert fitted.predict(data).predict.shape == (len(data.features),)
+
+
+@pytest.mark.unit
+def test_realmlp_without_native_categories_uses_encoded_features():
+    pytest.importorskip('pytabkit')
+    data = _categorical_frame_data()
+
+    params = OperationParameters(**_fast_tensor_params('realmlp'), enable_categorical=False)
+    fitted = NeuralTabularClassificationStrategy('realmlp', params).fit(data)
+
+    assert fitted.cat_col_names == []
+    assert len(fitted.feature_names) == data.features.shape[1]
+    assert fitted.predict(data).predict.shape == (len(data.features),)
+
+
+@pytest.mark.unit
+def test_tabm_accepts_categories_mixed_with_a_numeric_imputation_constant():
+    pytest.importorskip('tabm')
+    import pandas as pd
+    from fedot import create_data
+
+    rng = np.random.default_rng(0)
+    color = rng.choice(['red', 'blue', 'green'], size=60).astype(object)
+    color[::6] = np.nan
+    frame = pd.DataFrame({'value': rng.normal(size=60), 'color': color})
+    data = create_data(frame, target=np.arange(60) % 2, task='classification', use_cache=False)
+    service = OptionalTabularService(use_cache=False).fit(data, {PreprocessingStepEnum.imputation: [
+        {'method': ImputationMethodEnum.constant, 'features_idx': [1], 'step_args': {'constant': 0}}]})
+    imputed = service.predict(deepcopy(data))
+    assert {type(value) for value in imputed.categorical_features[:, 0]} == {str, int}
+
+    strategy = NeuralTabularClassificationStrategy('tabm', OperationParameters(**_fast_tensor_params('tabm')))
+    fitted = strategy.fit(imputed)
+
+    assert fitted.preprocessor.cat_encoder.cardinalities == [4]
+    assert strategy.predict(fitted, imputed).predict.shape == (len(imputed.features),)

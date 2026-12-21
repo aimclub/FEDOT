@@ -17,10 +17,8 @@ def legacy_predict(model, data, family, classification):
     """Reproduce the original PR #1479 prediction path, including output wrapping."""
     from fedot.core.operations.implementations.models.neural import as_numpy, as_torch
 
-    X = as_numpy(data.features)
-    if X.ndim == 1:
-        X = X.reshape(-1, 1)
-    x_num, x_cat = model.preprocessor.transform(X)
+    original = data.get_not_encoded_data()
+    x_num, x_cat = model.preprocessor.transform(as_numpy(original.numerical_features), original.categorical_features)
     x_num = as_torch(x_num, dtype=torch.float32, device=model.device_)
     x_cat = as_torch(x_cat, dtype=torch.long, device=model.device_)
     model.model.eval()

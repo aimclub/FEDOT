@@ -12,8 +12,8 @@ from profiling.benchmark_neural_prediction_device import compare, parse_args, su
 
 
 class NumericPreprocessor:
-    def transform(self, features):
-        return features, np.empty((len(features), 0), dtype=np.int64)
+    def transform(self, numerical, categorical):
+        return numerical, np.empty((len(numerical), 0), dtype=np.int64)
 
 
 class Network(nn.Module):

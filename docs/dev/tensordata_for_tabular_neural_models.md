@@ -62,6 +62,11 @@ imported are removed from the search pool before composing.
   preprocessing runs on CPU with sklearn; targets, softmax, TabM member
   averaging and inverse target scaling stay in Torch on the model device.
   RealMLP is trained by `pytabkit`.
+- TabM and the RTDL networks receive the numerical block and the original
+  categories (`TensorData.get_not_encoded_data()`), so each source category is
+  one embedded column rather than its one-hot expansion. RealMLP receives the
+  same blocks as a pandas frame with `category` columns, or the encoded
+  features with `enable_categorical=False` (a tuned parameter).
 - `device='auto'` follows the actual input tensor device for every family,
   including a CUDA ordinal such as `cuda:1`; inside a pipeline the execution
   device is set explicitly. `n_jobs` limits Torch threads only during the

@@ -1228,6 +1228,11 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[0.0, 0.1, 0.2, 0.3]],
                     'type': 'categorical'
                 },
+                'enable_categorical': {
+                    'hyperopt-dist': hp.choice,
+                    'sampling-scope': [[True, False]],
+                    'type': 'categorical'
+                },
             },
             'realmlpreg': {
                 'lr': {
@@ -1243,6 +1248,11 @@ class PipelineSearchSpace(SearchSpace):
                 'p_drop': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2, 0.3]],
+                    'type': 'categorical'
+                },
+                'enable_categorical': {
+                    'hyperopt-dist': hp.choice,
+                    'sampling-scope': [[True, False]],
                     'type': 'categorical'
                 },
             },

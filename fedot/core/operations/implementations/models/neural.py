@@ -383,25 +383,26 @@ class NeuralTabularModelImplementation(ModelImplementation):
         if len(input_data.features) < 2:
             raise ValueError('At least two samples are required to fit a neural tabular model.')
         self._setup_random_state(input_data)
-        features = input_data.features
-        if features.ndim == 1:
-            features = features.reshape(-1, 1)
+        original = input_data.get_not_encoded_data()
         target = self._encode_target(model_fit_target(input_data))
         train, validation = train_validation_indices(
             target, self.params.get('val_fraction', 0.2), stratify=self._is_classification,
             random_seed=self.params.get('random_state', 42), row_origin_idx=input_data.row_origin_idx)
-        train_features = as_numpy(features[train])
-        categorical_idx = as_numpy(input_data.categorical_idx)
+        # Original categories are a host array; only the row positions cross the device boundary.
+        train_rows, validation_rows = train.cpu().numpy(), validation.cpu().numpy()
+        train_numerical = as_numpy(original.numerical_features[train])
+        train_categorical = original.categorical_features[train_rows]
         self.preprocessor = TabMPreprocessor(
-            categorical_idx=[] if categorical_idx is None else categorical_idx,
             random_state=self.params.get('random_state', 42),
             num_emb_n_bins=self.params.get('num_emb_n_bins', self._default_num_emb_n_bins()),
-        ).fit(train_features)
-        x_num, x_cat = self.preprocessor.transform(train_features)
+        ).fit(train_numerical, train_categorical)
+        x_num, x_cat = self.preprocessor.transform(train_numerical, train_categorical)
         train_tensors = self._to_torch_tensors(x_num, x_cat, target[train], fit_regression_target=True)
         val_tensors = None
         if len(validation):
-            val_num, val_cat = self.preprocessor.transform(as_numpy(features[validation]))
+            val_num, val_cat = self.preprocessor.transform(
+                as_numpy(original.numerical_features[validation]),
+                original.categorical_features[validation_rows])
             val_tensors = self._to_torch_tensors(val_num, val_cat, target[validation])
         self.model = self._make_model(x_num.shape[1]).to(self.device_)
         self._fit_model(train_tensors, val_tensors)
@@ -512,10 +513,9 @@ class NeuralTabularModelImplementation(ModelImplementation):
     @torch.inference_mode()
     @scoped_torch_threads
     def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
-        X = as_numpy(input_data.features)
-        if X.ndim == 1:
-            X = X.reshape(-1, 1)
-        x_num, x_cat = self.preprocessor.transform(X)
+        original = input_data.get_not_encoded_data()
+        x_num, x_cat = self.preprocessor.transform(as_numpy(original.numerical_features),
+                                                   original.categorical_features)
         x_num = as_torch(
             x_num, dtype=torch.float32, device=self.device_)
         x_cat = as_torch(x_cat, dtype=torch.long, device=self.device_)
@@ -551,25 +551,29 @@ class NeuralTabularModelImplementation(ModelImplementation):
         return self._output(input_data, prediction)
 
     def _to_frame(self, tensor_data: TensorData) -> pd.DataFrame:
-        features = as_numpy(tensor_data.features)
-        if features.ndim == 1:
-            features = features.reshape(-1, 1)
+        """Numerical block plus one pandas ``category`` column per original categorical source.
 
-        feature_names = as_numpy(tensor_data.features_names)
-        if feature_names is None or len(feature_names) != features.shape[1]:
-            feature_names = np.array(
-                [f'f_{i}' for i in range(features.shape[1])])
+        With ``enable_categorical=False`` the encoded ``features`` are used and no column is categorical.
+        """
+        if not self.params.get('enable_categorical', True):
+            features = as_numpy(tensor_data.features)
+            self.feature_names = [f'f_{i}' for i in range(features.shape[1])]
+            self.cat_col_names = []
+            return pd.DataFrame(features, columns=self.feature_names)
+        original = tensor_data.get_not_encoded_data()
+        numerical = as_numpy(original.numerical_features)
+        n_numerical = numerical.shape[1]
+        n_columns = n_numerical + original.categorical_features.shape[1]
+        feature_names = original.features_names
+        if feature_names is None or len(set(map(str, feature_names))) != n_columns:
+            feature_names = [f'f_{i}' for i in range(n_columns)]
         feature_names = [str(name) for name in feature_names]
         self.feature_names = feature_names
 
-        frame = pd.DataFrame(features, columns=feature_names)
-        categorical_idx = as_numpy(tensor_data.categorical_idx)
-        if categorical_idx is None:
-            categorical_idx = []
-        self.cat_col_names = [feature_names[int(
-            idx)] for idx in categorical_idx if int(idx) < len(feature_names)]
-        for col in self.cat_col_names:
-            frame[col] = frame[col].astype('category')
+        frame = pd.DataFrame(numerical, columns=feature_names[:n_numerical])
+        self.cat_col_names = feature_names[n_numerical:]
+        for position, col in enumerate(self.cat_col_names):
+            frame[col] = pd.Series(original.categorical_features[:, position]).astype('category')
         return frame
 
     def _device(self, tensor_data: TensorData) -> str:
@@ -621,14 +625,13 @@ class TabMCategoryEncoder:
         self.cardinalities = []
 
     def fit(self, values: np.ndarray):
+        # Values are compared as text: constant imputation can mix a numeric fill value into string categories.
         self.mappings = []
         self.cardinalities = []
         for col_idx in range(values.shape[1]):
             col = values[:, col_idx]
-            col = col[~pd.isna(col)]
-            categories = np.unique(col)
-            mapping = {category: idx for idx,
-                       category in enumerate(categories.tolist())}
+            categories = sorted(set(map(str, col[~pd.isna(col)])))
+            mapping = {category: idx for idx, category in enumerate(categories)}
             self.mappings.append(mapping)
             self.cardinalities.append(len(mapping))
         return self
@@ -638,7 +641,7 @@ class TabMCategoryEncoder:
         for col_idx, mapping in enumerate(self.mappings):
             unknown_idx = len(mapping)
             encoded[:, col_idx] = [
-                mapping.get(value, unknown_idx) if not pd.isna(
+                mapping.get(str(value), unknown_idx) if not pd.isna(
                     value) else unknown_idx
                 for value in values[:, col_idx]
             ]
@@ -646,9 +649,9 @@ class TabMCategoryEncoder:
 
 
 class TabMPreprocessor:
-    def __init__(self, categorical_idx: np.ndarray, random_state: int, num_emb_n_bins: int):
-        self.categorical_idx = np.asarray(categorical_idx, dtype=int)
-        self.numerical_idx = None
+    """Prepare the numerical block and the original categories of ``TensorData.get_not_encoded_data()``."""
+
+    def __init__(self, random_state: int, num_emb_n_bins: int):
         self.cat_encoder = TabMCategoryEncoder()
         self.num_imputer = None
         self.num_quantile_transformer = None
@@ -657,16 +660,10 @@ class TabMPreprocessor:
         self.random_state = random_state
         self.num_emb_n_bins = num_emb_n_bins
 
-    def fit(self, features: np.ndarray):
-        all_idx = np.arange(features.shape[1])
-        self.categorical_idx = self.categorical_idx[self.categorical_idx <
-                                                    features.shape[1]]
-        self.numerical_idx = np.setdiff1d(all_idx, self.categorical_idx)
-
-        if len(self.categorical_idx) > 0:
-            self.cat_encoder.fit(features[:, self.categorical_idx])
-        if len(self.numerical_idx) > 0:
-            numerical = features[:, self.numerical_idx].astype(np.float32)
+    def fit(self, numerical: np.ndarray, categorical: np.ndarray):
+        self.cat_encoder.fit(categorical)
+        if numerical.shape[1] > 0:
+            numerical = numerical.astype(np.float32)
             n_quantiles = min(max(len(numerical) // 2, 10),
                               1000, len(numerical))
             self.num_imputer = SimpleImputer(add_indicator=True)
@@ -696,10 +693,9 @@ class TabMPreprocessor:
             self.num_col_mask = np.array([], dtype=bool)
         return self
 
-    def transform(self, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        if len(self.numerical_idx) > 0:
-            numerical = features[:, self.numerical_idx].astype(np.float32)
-            numerical = self.num_imputer.transform(numerical)
+    def transform(self, numerical: np.ndarray, categorical: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        if self.num_imputer is not None:
+            numerical = self.num_imputer.transform(numerical.astype(np.float32))
             quantile_features = self.num_quantile_transformer.transform(
                 numerical)
             if self.num_bins_encoder is not None:
@@ -709,15 +705,8 @@ class TabMPreprocessor:
                 numerical = quantile_features
             numerical = numerical[:, self.num_col_mask].astype(np.float32)
         else:
-            numerical = np.empty((len(features), 0), dtype=np.float32)
-
-        if len(self.categorical_idx) > 0:
-            categorical = self.cat_encoder.transform(
-                features[:, self.categorical_idx])
-        else:
-            categorical = np.empty((len(features), 0), dtype=np.int64)
-
-        return numerical, categorical
+            numerical = np.empty((len(numerical), 0), dtype=np.float32)
+        return numerical, self.cat_encoder.transform(categorical)
 
 
 class TabMNetwork(nn.Module):
@@ -929,7 +918,7 @@ class ResNetRegressor(ResNetImplementation):
 
 
 class RealMLPImplementation(NeuralTabularModelImplementation):
-    _excluded_params = {'device', 'n_jobs'}
+    _excluded_params = {'device', 'n_jobs', 'enable_categorical'}
 
     @scoped_torch_threads
     def fit(self, input_data: TensorData):
