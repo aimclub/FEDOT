@@ -79,6 +79,12 @@ def test_explicit_operation_pool_is_checked_against_data_device(available_depend
         preset.composer_params_based_on_preset({'available_operations': ['cd']}, data_device=torch.device('cpu'))
 
 
+def test_explicit_empty_operation_pool_is_rejected(available_dependencies):
+    preset = OperationsPreset(Task(TaskTypesEnum.regression), 'fast_train')
+    with pytest.raises(ValueError, match='No operations are available'):
+        preset.composer_params_based_on_preset({'available_operations': []}, data_device=torch.device('cpu'))
+
+
 def test_multi_output_search_pool_excludes_single_target_gpu_only_models(available_dependencies):
     preset = OperationsPreset(Task(TaskTypesEnum.regression), 'best_quality')
     operations = preset.filter_available_operations(['cd', 'ridge', 'rfr'], torch.device('cuda:0'), multi_output=True)

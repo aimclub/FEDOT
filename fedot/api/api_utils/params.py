@@ -177,11 +177,14 @@ class ApiParams(UserDict):
         preset = self['preset']
 
         # define available operations
-        if not self.get('available_operations'):
+        if self.get('available_operations') is None:
             available_operations = OperationsPreset(
                 self.task, preset).filter_operations_by_preset(
                     data_device=self._execution_device, multi_output=self._execution_multi_output)
             self['available_operations'] = available_operations
+
+        if not self['available_operations']:
+            raise ValueError('No operations are available: available_operations is empty.')
 
         primary_operations, secondary_operations = \
             PipelineOperationRepository.divide_operations(

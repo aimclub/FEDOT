@@ -102,7 +102,7 @@ class OperationsPreset:
             known, self.task.task_type, data_device, multi_output)}
         # Extension operations have their own capabilities; keep their existing query path.
         result = [name for name in operation_names if name not in metadata or name in available]
-        if operation_names and not result:
+        if not result:
             raise ValueError(f'No operations are available for TensorData on {data_device}.')
         return result
 
