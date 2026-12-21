@@ -649,7 +649,7 @@ class Fedot:
             elif task.task_type == TaskTypesEnum.regression:
                 plot_biplot(self.prediction)
             elif task.task_type == TaskTypesEnum.classification:
-                self.predict_proba(self.test_data)
+                self.predict_proba(self.test_data, probs_for_all_classes=True)
                 plot_roc_auc(self.test_data, self.prediction)
             else:
                 self.log.error('Not supported yet')
