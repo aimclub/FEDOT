@@ -538,3 +538,29 @@ def test_main_facade_get_metrics_keeps_sign_of_negative_r2():
 
     assert metrics['r2'] < 0
     assert metrics['rmse'] > 0
+
+
+def test_main_facade_final_fit_refits_on_original_train_data_without_copy():
+    model = Fedot(problem='classification')
+    model.train_data = _minimal_tensordata_for_fit()
+    original_features = model.train_data.features.clone()
+    fitted_with = []
+
+    class RecordingPipeline(_StubPipeline):
+        def fit(self, tensor_data, n_jobs=1):
+            fitted_with.append(tensor_data)
+
+    model.current_pipeline = RecordingPipeline()
+    model.history = SimpleNamespace(is_empty=lambda: False)
+    fit_context = main_module.FitDataContext(
+        recommendations_for_data=None,
+        sampling_stage_plan=None,
+        chunked_ensemble_plan=None,
+        ensemble_validation_data=None,
+        class_representatives=None,
+    )
+
+    model._finalize_fit_model_if_required(fit_context=fit_context, predefined_model=None)
+
+    assert len(fitted_with) == 1 and fitted_with[0] is model.train_data
+    torch.testing.assert_close(model.train_data.features, original_features)

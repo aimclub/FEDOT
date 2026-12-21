@@ -1,5 +1,4 @@
 import logging
-from copy import deepcopy
 from dataclasses import dataclass, fields
 from enum import Enum
 from typing import Any, List, Optional, Sequence, Tuple, Union
@@ -250,7 +249,6 @@ class Fedot:
         if predefined_model is not None and not isinstance(self.current_pipeline, PipelineEnsemble):
             return
 
-        full_train_not_preprocessed = deepcopy(self.train_data)
         with fedot_composer_timer.launch_train_inference():
             final_fit_plan = plan_final_fit(
                 history=self.history,
@@ -258,10 +256,7 @@ class Fedot:
                 is_pipeline_ensemble=isinstance(self.current_pipeline, PipelineEnsemble),
             )
             if final_fit_plan.action is FinalFitAction.fit_pipeline_on_full_data:
-                self._fit_final_pipeline(
-                    fit_context.recommendations_for_data,
-                    full_train_not_preprocessed,
-                )
+                self._fit_final_pipeline(fit_context.recommendations_for_data, self.train_data)
                 self.log.message('Final pipeline was fitted')
             elif final_fit_plan.action is FinalFitAction.finalize_ensemble:
                 self._finalize_pipeline_ensemble(validation_data=fit_context.ensemble_validation_data)
@@ -269,18 +264,14 @@ class Fedot:
             else:
                 self.log.message('Already fitted initial pipeline is used')
 
-    def _fit_final_pipeline(self,
-                            recommendations: Optional[dict],
-                            full_train_not_preprocessed: Union[InputData, MultiModalData]):
+    def _fit_final_pipeline(self, recommendations: Optional[dict], train_data: TensorData):
+        """Refit on the full training data; pipeline fit does not mutate its TensorData input."""
         if recommendations is not None:
             # if data was cut we need to refit pipeline on full data
-            self.data_processor.accept_and_apply_recommendations(full_train_not_preprocessed,
+            self.data_processor.accept_and_apply_recommendations(train_data,
                                                                  {k: v for k, v in recommendations.items()
                                                                   if k != 'cut'})
-        self.current_pipeline.fit(
-            full_train_not_preprocessed,
-            n_jobs=self.params.n_jobs
-        )
+        self.current_pipeline.fit(train_data, n_jobs=self.params.n_jobs)
 
     def _finalize_pipeline_ensemble(self, validation_data: Optional[InputData] = None):
         self.current_pipeline.finalize(validation_data=validation_data)
