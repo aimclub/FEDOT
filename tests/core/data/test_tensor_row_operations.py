@@ -250,3 +250,10 @@ def test_stratified_tensordata_split_keeps_all_row_fields_on_device(device, monk
         assert torch.equal(part.idx.float(), part.features[:, 0])
         assert torch.equal(part.predict, part.idx.float())
         assert torch.equal(part.target, target[part.idx])
+
+
+def test_stratified_holdout_keeps_rare_class_in_both_parts(device):
+    target = torch.tensor([0] * 98 + [1] * 2, device=device)
+    train, test = stratified_split_indices(target, 80)
+    assert len(train) == 80 and len(test) == 20
+    assert set(target[train].tolist()) == set(target[test].tolist()) == {0, 1}
