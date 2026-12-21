@@ -257,10 +257,11 @@ class FedotCatBoostImplementation(BoostingImplementation):
             categories = self.prepare_categorical_features(original.categorical_features)
             width = numerical.shape[1]
             names = original.features_names
-            features = FeaturesData(num_feature_data=numerical if numerical.shape[1] else None,
-                                    cat_feature_data=categories if categories.shape[1] else None,
-                                    num_feature_names=names[:width] if names is not None else None,
-                                    cat_feature_names=names[width:] if names is not None else None)
+            has_numerical, has_categorical = width > 0, categories.shape[1] > 0
+            features = FeaturesData(num_feature_data=numerical if has_numerical else None,
+                                    cat_feature_data=categories if has_categorical else None,
+                                    num_feature_names=names[:width] if names is not None and has_numerical else None,
+                                    cat_feature_names=names[width:] if names is not None and has_categorical else None)
             names = None
         else:
             features = as_numpy(data.features)

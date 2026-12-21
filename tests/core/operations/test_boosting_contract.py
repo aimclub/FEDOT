@@ -400,3 +400,16 @@ def test_boosting_strategy_uses_shared_operation_mapping(strategy, operation):
     assert strategy(operation).implementation_info == str(implementation)
     with pytest.raises(ValueError, match='Impossible to obtain'):
         strategy('rf')
+
+
+@pytest.mark.parametrize('categorical_idx', [[], [0, 1]])
+def test_catboost_fits_named_tables_with_a_single_feature_kind(categorical_idx):
+    rng = np.random.RandomState(17)
+    values = rng.randint(0, 3, size=(60, 2))
+    features = values.astype(str).astype(object) if categorical_idx else values.astype(np.float32)
+    data = create_data(features, target=values[:, 0] % 2, task='classification', categorical_idx=categorical_idx,
+                       features_names=['first', 'second'], use_cache=False)
+    strategy = BoostingClassificationStrategy('catboost', parameters('catboost', enable_categorical=True))
+    fitted = strategy.fit(data)
+    assert fitted.features_names == ['first', 'second']
+    assert strategy.predict(fitted, data).predict.shape == (60,)
