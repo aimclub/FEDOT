@@ -9,7 +9,6 @@ from typing import Any, Optional, Sequence
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import KBinsDiscretizer, QuantileTransformer
 import torch
 from torch import nn
@@ -354,19 +353,42 @@ class NeuralTabularModelImplementation(ModelImplementation):
         self.cat_col_names = []
         self.feature_names = None
 
-    def _setup_random_state(self):
+    def fit(self, input_data: TensorData):
+        if len(input_data.features) < 2:
+            raise ValueError('At least two samples are required to fit a neural tabular model.')
+        self._setup_random_state(input_data)
+        features = input_data.features
+        if features.ndim == 1:
+            features = features.reshape(-1, 1)
+        target = self._encode_target(input_data.target.reshape(-1))
+        train, validation = train_validation_indices(
+            target, self.params.get('val_fraction', 0.2), stratify=self._is_classification,
+            random_seed=self.params.get('random_state', 42), row_origin_idx=input_data.row_origin_idx)
+        train_features = as_numpy(features[train])
+        categorical_idx = as_numpy(input_data.categorical_idx)
+        self.preprocessor = TabMPreprocessor(
+            categorical_idx=[] if categorical_idx is None else categorical_idx,
+            random_state=self.params.get('random_state', 42),
+            num_emb_n_bins=self.params.get('num_emb_n_bins', self._default_num_emb_n_bins()),
+        ).fit(train_features)
+        x_num, x_cat = self.preprocessor.transform(train_features)
+        train_tensors = self._to_torch_tensors(x_num, x_cat, target[train], fit_regression_target=True)
+        val_tensors = None
+        if len(validation):
+            val_num, val_cat = self.preprocessor.transform(as_numpy(features[validation]))
+            val_tensors = self._to_torch_tensors(val_num, val_cat, target[validation])
+        self.model = self._make_model(x_num.shape[1]).to(self.device_)
+        self._fit_model(train_tensors, val_tensors)
+        self.model.eval()
+        return self
+
+    def _setup_random_state(self, input_data: TensorData):
         seed = self.params.get('random_state', 42)
         torch.manual_seed(seed)
         np.random.seed(seed)
         random.seed(seed)
         torch.set_num_threads(self.params.get('n_jobs', 1))
-        self.device_ = torch.device(self._device_from_params())
-
-    def _device_from_params(self) -> str:
-        device = self.params.get('device', 'auto')
-        if device == 'auto':
-            return 'cuda' if torch.cuda.is_available() else 'cpu'
-        return device
+        self.device_ = torch.device(self._device(input_data))
 
     def _batch_size(self, n_train: int) -> int:
         batch_size = self.params.get('batch_size', 'auto')
@@ -374,29 +396,133 @@ class NeuralTabularModelImplementation(ModelImplementation):
             return min(256, n_train)
         return min(int(batch_size), n_train)
 
-    def _train_val_split(self, X: np.ndarray, y: np.ndarray):
-        n_samples = len(X)
-        if n_samples < 2:
-            raise ValueError('At least two samples are required for a train/validation split.')
-
-        val_size = max(
-            1, int(round(n_samples * self.params.get('val_fraction', 0.2))))
-        val_size = min(val_size, n_samples - 1)
-        stratify = None
+    def _output_dim(self) -> int:
         if self._is_classification:
-            _, counts = np.unique(y, return_counts=True)
-            n_classes = len(counts)
-            if n_classes > 1 and counts.min() >= 2:
-                # Both subsets need at least one slot per class for stratification.
-                val_size = max(n_classes, min(val_size, n_samples - n_classes))
-                stratify = y
-        return train_test_split(
-            X,
-            y,
-            test_size=val_size,
-            random_state=self.params.get('random_state', 42),
-            stratify=stratify,
-        )
+            return len(self.classes_)
+        return 1
+
+    def _to_torch_tensors(self, x_num: np.ndarray, x_cat: np.ndarray, y: torch.Tensor,
+                          fit_regression_target: bool = False) -> dict[str, torch.Tensor]:
+        target = as_torch(y, dtype=torch.long if self._is_classification else torch.float32, device=self.device_)
+        if not self._is_classification:
+            if fit_regression_target:
+                self.y_mean_ = target.mean()
+                self.y_std_ = target.std(correction=0)
+            target = (target - self.y_mean_) / (self.y_std_ + 1e-30)
+        return {
+            'x_num': as_torch(x_num, dtype=torch.float32, device=self.device_),
+            'x_cat': as_torch(x_cat, dtype=torch.long, device=self.device_),
+            'y': target,
+        }
+
+    def _make_optimizer(self):
+        return torch.optim.AdamW(
+            self.model.parameters(), lr=self.params.get('lr', 0.001),
+            weight_decay=self.params.get('weight_decay', 0.0001))
+
+    def _fit_model(self, train_tensors: dict[str, torch.Tensor], val_tensors: Optional[dict[str, torch.Tensor]]):
+        optimizer = self._make_optimizer()
+        n_train = len(train_tensors['y'])
+        batch_size = self._batch_size(n_train)
+        best_loss = float('inf')
+        best_state = copy.deepcopy(self.model.state_dict()) if val_tensors is not None else None
+        remaining_patience = self.params.get('patience', 6)
+
+        for _ in range(self.params.get('n_epochs', 30)):
+            self.model.train()
+            for batch_idx in self._batch_indices(n_train, batch_size):
+                optimizer.zero_grad()
+                prediction = self._forward(
+                    train_tensors['x_num'][batch_idx], train_tensors['x_cat'][batch_idx])
+                loss = self._loss(prediction, train_tensors['y'][batch_idx])
+                loss.backward()
+                gradient_norm = self.params.get('gradient_clipping_norm', 1.0)
+                if gradient_norm is not None and gradient_norm != 'none':
+                    torch.nn.utils.clip_grad_norm_(
+                        self.model.parameters(), gradient_norm)
+                optimizer.step()
+
+            if val_tensors is None:
+                continue
+            val_loss = self._validation_loss(val_tensors)
+            if val_loss < best_loss:
+                best_loss = val_loss
+                remaining_patience = self.params.get('patience', 6)
+                best_state = copy.deepcopy(self.model.state_dict())
+            else:
+                remaining_patience -= 1
+                if remaining_patience < 0:
+                    break
+
+        if best_state is not None:
+            self.model.load_state_dict(best_state)
+
+    def _batch_indices(self, n_train: int, batch_size: int):
+        return torch.randperm(n_train, device=self.device_).split(batch_size)
+
+    def _forward(self, x_num: torch.Tensor, x_cat: torch.Tensor) -> torch.Tensor:
+        return self.model(x_num, x_cat)
+
+    def _loss(self, prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        if self._is_classification:
+            return F.cross_entropy(prediction, target)
+        return F.mse_loss(prediction.squeeze(-1), target)
+
+    @torch.inference_mode()
+    def _validation_loss(self, tensors: dict[str, torch.Tensor]) -> float:
+        self.model.eval()
+        batch_size = self.params.get(
+            'eval_batch_size', self._batch_size(len(tensors['y'])))
+        total_loss = 0.0
+        total_size = 0
+        for batch_idx in torch.arange(len(tensors['y']), device=self.device_).split(batch_size):
+            prediction = self._forward(
+                tensors['x_num'][batch_idx], tensors['x_cat'][batch_idx])
+            loss = self._loss(prediction, tensors['y'][batch_idx])
+            n_batch = len(batch_idx)
+            total_loss += float(loss.detach().cpu()) * n_batch
+            total_size += n_batch
+        return total_loss / total_size
+
+    @torch.inference_mode()
+    def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
+        X = as_numpy(input_data.features)
+        if X.ndim == 1:
+            X = X.reshape(-1, 1)
+        x_num, x_cat = self.preprocessor.transform(X)
+        x_num = as_torch(
+            x_num, dtype=torch.float32, device=self.device_)
+        x_cat = as_torch(x_cat, dtype=torch.long, device=self.device_)
+
+        self.model.eval()
+        eval_batch_size = self.params.get('eval_batch_size', 1024)
+        predictions = []
+        for batch_idx in torch.arange(len(x_num), device=self.device_).split(eval_batch_size):
+            prediction = self._forward(x_num[batch_idx], x_cat[batch_idx])
+            if self._is_classification:
+                prediction = F.softmax(prediction, dim=-1)
+            else:
+                prediction = prediction.squeeze(-1)
+            prediction = self._aggregate_prediction(prediction)
+            if not self._is_classification:
+                prediction = prediction * self.y_std_ + self.y_mean_
+            predictions.append(prediction)
+        return torch.cat(predictions)
+
+    def _aggregate_prediction(self, prediction: torch.Tensor) -> torch.Tensor:
+        return prediction
+
+    def predict(self, input_data: TensorData):
+        raw_prediction = self._predict_raw(input_data)
+        if self._is_classification:
+            prediction = self._decode_prediction(raw_prediction.argmax(dim=1))
+        else:
+            prediction = raw_prediction
+        return self._output(input_data, prediction)
+
+    def predict_proba(self, input_data: TensorData):
+        prediction = self._predict_raw(input_data)
+        return self._output(input_data, prediction)
 
     def _to_frame(self, tensor_data: TensorData) -> pd.DataFrame:
         features = as_numpy(tensor_data.features)
@@ -443,9 +569,12 @@ class NeuralTabularModelImplementation(ModelImplementation):
 
     def _encode_target(self, y):
         if self._is_classification:
+            if isinstance(y, torch.Tensor):
+                self.classes_, encoded = torch.unique(y, return_inverse=True)
+                return encoded
             self.classes_, encoded = np.unique(y, return_inverse=True)
             return encoded.astype(np.int64)
-        return y.astype(np.float32)
+        return y.float() if isinstance(y, torch.Tensor) else y.astype(np.float32)
 
     @property
     def _is_classification(self) -> bool:
@@ -628,37 +757,7 @@ def make_tabm_parameter_groups(model: nn.Module) -> list[dict]:
 
 
 class TabMImplementation(NeuralTabularModelImplementation):
-    def fit(self, input_data: TensorData):
-        self._setup_random_state()
-        X = as_numpy(input_data.features)
-        if X.ndim == 1:
-            X = X.reshape(-1, 1)
-        y = self._encode_target(self._target(input_data))
-
-        X_train, X_val, y_train, y_val = self._train_val_split(X, y)
-        categorical_idx = as_numpy(input_data.categorical_idx)
-        if categorical_idx is None:
-            categorical_idx = np.array([], dtype=int)
-        self.preprocessor = TabMPreprocessor(
-            categorical_idx=categorical_idx,
-            random_state=self.params.get('random_state', 42),
-            num_emb_n_bins=self.params.get(
-                'num_emb_n_bins', self._default_num_emb_n_bins()),
-        ).fit(X_train)
-
-        x_num_train, x_cat_train = self.preprocessor.transform(X_train)
-        x_num_val, x_cat_val = self.preprocessor.transform(X_val)
-        train_tensors = self._to_torch_tensors(
-            x_num_train, x_cat_train, y_train, fit_regression_target=True)
-        val_tensors = self._to_torch_tensors(x_num_val, x_cat_val, y_val)
-
-        arch_type = self.params.get('arch_type', 'tabm-mini')
-        self.model = self._make_model(
-            x_num_train.shape[1], arch_type).to(self.device_)
-        self._fit_model(train_tensors, val_tensors)
-        return self
-
-    def _make_model(self, n_num_features: int, arch_type: str) -> nn.Module:
+    def _make_model(self, n_num_features: int) -> nn.Module:
         return TabMNetwork(
             n_num_features=n_num_features,
             cat_cardinalities=self.preprocessor.cat_encoder.cardinalities,
@@ -667,81 +766,21 @@ class TabMImplementation(NeuralTabularModelImplementation):
             dropout=self.params.get('dropout', 0.1),
             tabm_k=self.params.get('tabm_k', 8),
             n_blocks=self.params.get('n_blocks', 2),
-            arch_type=arch_type,
+            arch_type=self.params.get('arch_type', 'tabm-mini'),
             share_training_batches=self.params.get(
                 'share_training_batches', False),
         )
 
-    def _output_dim(self) -> int:
-        if self._is_classification:
-            return len(self.classes_)
-        return 1
+    def _make_optimizer(self):
+        return torch.optim.AdamW(
+            make_tabm_parameter_groups(self.model), lr=self.params.get('lr', 0.002),
+            weight_decay=self.params.get('weight_decay', 0.0003))
+
+    def _aggregate_prediction(self, prediction: torch.Tensor) -> torch.Tensor:
+        return prediction.mean(dim=1)
 
     def _default_num_emb_n_bins(self) -> int:
         return 0 if self._is_classification else 16
-
-    def _to_torch_tensors(
-        self,
-        x_num: np.ndarray,
-        x_cat: np.ndarray,
-        y: np.ndarray,
-        fit_regression_target: bool = False,
-    ) -> dict[str, torch.Tensor]:
-        if self._is_classification:
-            y_tensor = as_torch(
-                y, dtype=torch.long, device=self.device_)
-        else:
-            y = y.astype(np.float32)
-            if fit_regression_target:
-                self.y_mean_ = float(np.mean(y))
-                self.y_std_ = float(np.std(y))
-            y = (y - self.y_mean_) / (self.y_std_ + 1e-30)
-            y_tensor = as_torch(
-                y, dtype=torch.float32, device=self.device_)
-
-        return {
-            'x_num': as_torch(x_num, dtype=torch.float32, device=self.device_),
-            'x_cat': as_torch(x_cat, dtype=torch.long, device=self.device_),
-            'y': y_tensor,
-        }
-
-    def _fit_model(self, train_tensors: dict[str, torch.Tensor], val_tensors: dict[str, torch.Tensor]):
-        optimizer = torch.optim.AdamW(
-            make_tabm_parameter_groups(self.model),
-            lr=self.params.get('lr', 0.002),
-            weight_decay=self.params.get('weight_decay', 0.0003),
-        )
-        n_train = len(train_tensors['y'])
-        batch_size = self._batch_size(n_train)
-        best_loss = float('inf')
-        best_state = copy.deepcopy(self.model.state_dict())
-        remaining_patience = self.params.get('patience', 6)
-
-        for _ in range(self.params.get('n_epochs', 30)):
-            self.model.train()
-            for batch_idx in self._batch_indices(n_train, batch_size):
-                optimizer.zero_grad()
-                prediction = self.model(
-                    train_tensors['x_num'][batch_idx], train_tensors['x_cat'][batch_idx])
-                loss = self._loss(prediction, train_tensors['y'][batch_idx])
-                loss.backward()
-                gradient_norm = self.params.get('gradient_clipping_norm', 1.0)
-                if gradient_norm is not None and gradient_norm != 'none':
-                    torch.nn.utils.clip_grad_norm_(
-                        self.model.parameters(), gradient_norm)
-                optimizer.step()
-
-            val_loss = self._validation_loss(val_tensors)
-            if val_loss < best_loss:
-                best_loss = val_loss
-                remaining_patience = self.params.get('patience', 6)
-                best_state = copy.deepcopy(self.model.state_dict())
-            else:
-                remaining_patience -= 1
-                if remaining_patience < 0:
-                    break
-
-        self.model.load_state_dict(best_state)
 
     def _batch_indices(self, n_train: int, batch_size: int):
         if self.model.share_training_batches:
@@ -768,43 +807,8 @@ class TabMImplementation(NeuralTabularModelImplementation):
         prediction = self.model(tensors['x_num'], tensors['x_cat'])
         return float(self._loss(prediction, tensors['y']).detach().cpu())
 
-    @torch.inference_mode()
-    def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
-        X = as_numpy(input_data.features)
-        if X.ndim == 1:
-            X = X.reshape(-1, 1)
-        x_num, x_cat = self.preprocessor.transform(X)
-        x_num = as_torch(
-            x_num, dtype=torch.float32, device=self.device_)
-        x_cat = as_torch(x_cat, dtype=torch.long, device=self.device_)
-
-        self.model.eval()
-        eval_batch_size = self.params.get('eval_batch_size', 1024)
-        predictions = []
-        for batch_idx in torch.arange(len(x_num), device=self.device_).split(eval_batch_size):
-            prediction = self.model(x_num[batch_idx], x_cat[batch_idx])
-            if self._is_classification:
-                prediction = F.softmax(prediction, dim=-1).mean(dim=1)
-            else:
-                prediction = prediction.squeeze(-1).mean(dim=1)
-                prediction = prediction * self.y_std_ + self.y_mean_
-            predictions.append(prediction)
-        return torch.cat(predictions)
-
     def _problem_type(self, y) -> str:
         return 'regression'
-
-    def predict(self, input_data: TensorData):
-        raw_prediction = self._predict_raw(input_data)
-        if self._is_classification:
-            prediction = self._decode_prediction(raw_prediction.argmax(dim=1))
-        else:
-            prediction = raw_prediction
-        return self._output(input_data, prediction)
-
-    def predict_proba(self, input_data: TensorData):
-        prediction = self._predict_raw(input_data)
-        return self._output(input_data, prediction)
 
 
 class TabMClassifier(TabMImplementation, NeuralTabularClassificationImplementation):
@@ -821,166 +825,11 @@ class TabMRegressor(TabMImplementation):
 
 
 class RTDLImplementation(NeuralTabularModelImplementation):
-    def fit(self, input_data: TensorData):
-        self._setup_random_state()
-        X = as_numpy(input_data.features)
-        if X.ndim == 1:
-            X = X.reshape(-1, 1)
-        y = self._encode_target(self._target(input_data))
-
-        X_train, X_val, y_train, y_val = self._train_val_split(X, y)
-        categorical_idx = as_numpy(input_data.categorical_idx)
-        if categorical_idx is None:
-            categorical_idx = np.array([], dtype=int)
-        self.preprocessor = TabMPreprocessor(
-            categorical_idx=categorical_idx,
-            random_state=self.params.get('random_state', 42),
-            num_emb_n_bins=self.params.get(
-                'num_emb_n_bins', self._default_num_emb_n_bins()),
-        ).fit(X_train)
-
-        x_num_train, x_cat_train = self.preprocessor.transform(X_train)
-        x_num_val, x_cat_val = self.preprocessor.transform(X_val)
-        train_tensors = self._to_torch_tensors(
-            x_num_train, x_cat_train, y_train, fit_regression_target=True)
-        val_tensors = self._to_torch_tensors(x_num_val, x_cat_val, y_val)
-
-        self.model = self._make_model(x_num_train.shape[1]).to(self.device_)
-        self._fit_model(train_tensors, val_tensors)
-        return self
-
-    def _output_dim(self) -> int:
-        if self._is_classification:
-            return len(self.classes_)
-        return 1
-
     def _default_num_emb_n_bins(self) -> int:
         return 0
 
     def _make_model(self, n_num_features: int) -> nn.Module:
         raise NotImplementedError()
-
-    def _forward(self, x_num: torch.Tensor, x_cat: torch.Tensor) -> torch.Tensor:
-        raise NotImplementedError()
-
-    def _to_torch_tensors(
-        self,
-        x_num: np.ndarray,
-        x_cat: np.ndarray,
-        y: np.ndarray,
-        fit_regression_target: bool = False,
-    ) -> dict[str, torch.Tensor]:
-        if self._is_classification:
-            y_tensor = as_torch(
-                y, dtype=torch.long, device=self.device_)
-        else:
-            y = y.astype(np.float32)
-            if fit_regression_target:
-                self.y_mean_ = float(np.mean(y))
-                self.y_std_ = float(np.std(y))
-            y = (y - self.y_mean_) / (self.y_std_ + 1e-30)
-            y_tensor = as_torch(
-                y, dtype=torch.float32, device=self.device_)
-
-        return {
-            'x_num': as_torch(x_num, dtype=torch.float32, device=self.device_),
-            'x_cat': as_torch(x_cat, dtype=torch.long, device=self.device_),
-            'y': y_tensor,
-        }
-
-    def _fit_model(self, train_tensors: dict[str, torch.Tensor], val_tensors: dict[str, torch.Tensor]):
-        optimizer = torch.optim.AdamW(
-            self.model.parameters(),
-            lr=self.params.get('lr', 0.001),
-            weight_decay=self.params.get('weight_decay', 0.0001),
-        )
-        n_train = len(train_tensors['y'])
-        batch_size = self._batch_size(n_train)
-        best_loss = float('inf')
-        best_state = copy.deepcopy(self.model.state_dict())
-        remaining_patience = self.params.get('patience', 6)
-
-        for _ in range(self.params.get('n_epochs', 30)):
-            self.model.train()
-            for batch_idx in torch.randperm(n_train, device=self.device_).split(batch_size):
-                optimizer.zero_grad()
-                prediction = self._forward(
-                    train_tensors['x_num'][batch_idx], train_tensors['x_cat'][batch_idx])
-                loss = self._loss(prediction, train_tensors['y'][batch_idx])
-                loss.backward()
-                gradient_norm = self.params.get('gradient_clipping_norm', 1.0)
-                if gradient_norm is not None and gradient_norm != 'none':
-                    torch.nn.utils.clip_grad_norm_(
-                        self.model.parameters(), gradient_norm)
-                optimizer.step()
-
-            val_loss = self._validation_loss(val_tensors)
-            if val_loss < best_loss:
-                best_loss = val_loss
-                remaining_patience = self.params.get('patience', 6)
-                best_state = copy.deepcopy(self.model.state_dict())
-            else:
-                remaining_patience -= 1
-                if remaining_patience < 0:
-                    break
-
-        self.model.load_state_dict(best_state)
-
-    def _loss(self, prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
-        if self._is_classification:
-            return F.cross_entropy(prediction, target)
-        return F.mse_loss(prediction.squeeze(-1), target)
-
-    @torch.inference_mode()
-    def _validation_loss(self, tensors: dict[str, torch.Tensor]) -> float:
-        self.model.eval()
-        batch_size = self.params.get(
-            'eval_batch_size', self._batch_size(len(tensors['y'])))
-        total_loss = 0.0
-        total_size = 0
-        for batch_idx in torch.arange(len(tensors['y']), device=self.device_).split(batch_size):
-            prediction = self._forward(
-                tensors['x_num'][batch_idx], tensors['x_cat'][batch_idx])
-            loss = self._loss(prediction, tensors['y'][batch_idx])
-            n_batch = len(batch_idx)
-            total_loss += float(loss.detach().cpu()) * n_batch
-            total_size += n_batch
-        return total_loss / total_size
-
-    @torch.inference_mode()
-    def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
-        X = as_numpy(input_data.features)
-        if X.ndim == 1:
-            X = X.reshape(-1, 1)
-        x_num, x_cat = self.preprocessor.transform(X)
-        x_num = as_torch(
-            x_num, dtype=torch.float32, device=self.device_)
-        x_cat = as_torch(x_cat, dtype=torch.long, device=self.device_)
-
-        self.model.eval()
-        eval_batch_size = self.params.get('eval_batch_size', 1024)
-        predictions = []
-        for batch_idx in torch.arange(len(x_num), device=self.device_).split(eval_batch_size):
-            prediction = self._forward(x_num[batch_idx], x_cat[batch_idx])
-            if self._is_classification:
-                prediction = F.softmax(prediction, dim=-1)
-            else:
-                prediction = prediction.squeeze(-1)
-                prediction = prediction * self.y_std_ + self.y_mean_
-            predictions.append(prediction)
-        return torch.cat(predictions)
-
-    def predict(self, input_data: TensorData):
-        raw_prediction = self._predict_raw(input_data)
-        if self._is_classification:
-            prediction = self._decode_prediction(raw_prediction.argmax(dim=1))
-        else:
-            prediction = raw_prediction
-        return self._output(input_data, prediction)
-
-    def predict_proba(self, input_data: TensorData):
-        prediction = self._predict_raw(input_data)
-        return self._output(input_data, prediction)
 
 
 class FTTransformerImplementation(RTDLImplementation):

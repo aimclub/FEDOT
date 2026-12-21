@@ -1,5 +1,6 @@
 """Compare pre/post patch-3 prediction on the same fitted neural model."""
 import argparse
+import copy
 import json
 from pathlib import Path
 import platform
@@ -85,8 +86,14 @@ def compare(model, data, family, classification, warmup=3, repeats=10):
     if not isinstance(raw, torch.Tensor) or raw.device != device:
         raise RuntimeError('Apply patch #3 before running this benchmark')
     del raw
-    before = lambda: legacy_predict(model, data, family, classification)
-    after = lambda: model.predict_proba(data) if classification else model.predict(data)
+    # The previous fit stored target scaling as host floats, not CUDA tensors.
+    legacy_model = copy.copy(model)
+    if not classification:
+        legacy_model.y_mean_ = float(model.y_mean_)
+        legacy_model.y_std_ = float(model.y_std_)
+
+    def before(): return legacy_predict(legacy_model, data, family, classification)
+    def after(): return model.predict_proba(data) if classification else model.predict(data)
     expected, actual = before().predict, after().predict
     if expected.device != device or actual.device != device:
         raise AssertionError('Prediction device differs from input data device')
