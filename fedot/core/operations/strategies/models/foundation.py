@@ -68,13 +68,11 @@ class BaseFoundationalStrategy(EvaluationStrategy):
 
     def fit(self, train_data: TensorData):
         self._raise_if_not_available()
-        max_samples = self.params_for_fit.get('max_samples')
-        if max_samples is None:
-            max_samples = self._default_max_samples['cuda' if train_data.device.type == 'cuda' else 'cpu']
+        # Device and the device-dependent max_samples are bound by prepare_execution_params.
         check_data_size(
             data=train_data,
-            device=self.params_for_fit.get('device', 'auto'),
-            max_samples=max_samples,
+            device=self.params_for_fit.get('device'),
+            max_samples=self.params_for_fit.get('max_samples'),
             max_features=self.params_for_fit.get('max_features', 500),
         )
         if train_data.task.task_type == TaskTypesEnum.ts_forecasting:

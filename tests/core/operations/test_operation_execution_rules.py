@@ -6,6 +6,7 @@ import torch
 from fedot.core.operations.operation_execution_rules import (
     ExecutionEnvironment,
     resolve_operation_execution,
+    select_operation_task,
 )
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_implementation import (
@@ -156,3 +157,18 @@ def test_multi_output_uses_declared_cpu_capability_before_training():
 def test_unsupported_multi_output_has_no_implicit_fallback():
     with pytest.raises(ValueError, match='No available implementation'):
         resolve_operation_execution(operation(GPU), TASK, torch.device('cuda:0'), ENVIRONMENT, multi_output=True)
+
+
+T = TaskTypesEnum
+
+
+@pytest.mark.parametrize('operation_tasks,task,expected', [
+    ((T.regression, T.ts_forecasting), T.ts_forecasting, T.ts_forecasting),
+    ((T.regression,), T.ts_forecasting, T.regression),
+    ((T.classification, T.clustering), T.regression, T.clustering),
+    ((T.clustering, T.classification), T.regression, T.clustering),
+    ((T.classification,), T.regression, T.classification),
+    ((T.regression,), T.classification, None),
+])
+def test_select_operation_task_prefers_the_task_then_compatible_priority(operation_tasks, task, expected):
+    assert select_operation_task(operation_tasks, task) is expected

@@ -3,7 +3,6 @@ from collections import UserDict
 from copy import deepcopy, copy
 from dataclasses import dataclass
 from typing import Any, Dict, Optional, Union
-import torch
 
 from golem.core.log import LoggerAdapter, default_log
 from golem.core.optimisers.genetic.gp_params import GPAlgorithmParameters
@@ -13,14 +12,15 @@ from golem.utilities.utilities import determine_n_jobs
 from fedot.api.api_utils.api_data_rules import TensorDataCreationRequest
 from fedot.api.api_utils.api_params_repository import ApiParamsRepository
 from fedot.api.api_utils.api_params_rules import (
+    OperationsExecutionScope,
     build_label_encoded_preset_name,
     merge_param_recommendations,
     normalize_timeout_and_generations,
+    resolve_operations_execution_scope,
     resolve_task,
     should_update_available_operations,
 )
 from fedot.api.api_utils.presets import OperationsPreset
-from fedot.core.utils import is_multi_output_target
 from fedot.api.api_utils.schemas import validate_creation_trace
 from fedot.api.api_utils.tensor_data_config import resolve_tensor_data_config
 from fedot.core.data.common.enums import StateEnum
@@ -68,8 +68,6 @@ class ApiParams(UserDict):
         self.composer_requirements = None
         self.graph_generation_params = None
         self.optimizer_params = None
-        self._execution_device = torch.device('cpu')
-        self._execution_multi_output = False
 
     def prepare_creation(
         self,
@@ -103,19 +101,16 @@ class ApiParams(UserDict):
 
     def update_available_operations_by_preset(self, data: Union[InputData, TensorData]):
         """ Updates available_operations by preset and data type"""
-        if isinstance(data, TensorData):
-            self._execution_device = data.device
-            self._execution_multi_output = is_multi_output_target(data)
+        scope = resolve_operations_execution_scope(data)
         preset = self.get('preset')
         if should_update_available_operations(preset):
             preset_operations = OperationsPreset(
                 task=self.task, preset_name=preset)
             self.data = preset_operations.composer_params_based_on_preset(
-                self.data, data.data_type, data_device=self._execution_device,
-                multi_output=self._execution_multi_output)
+                self.data, data.data_type, data_device=scope.device, multi_output=scope.multi_output)
         elif self.get('available_operations') is not None:
             self['available_operations'] = OperationsPreset(self.task, preset).filter_available_operations(
-                self['available_operations'], self._execution_device, self._execution_multi_output)
+                self['available_operations'], scope.device, scope.multi_output)
 
     def accept_and_apply_recommendations(self, input_data: Union[InputData, MultiModalData, TensorData],
                                          recommendations: Dict):
@@ -135,12 +130,13 @@ class ApiParams(UserDict):
             if 'label_encoded' in recommendations:
                 self.log.info("Change preset due to label encoding")
                 self.change_preset_for_label_encoded_data(
-                    input_data.task, input_data.data_type)
+                    input_data.task, input_data.data_type, resolve_operations_execution_scope(input_data))
 
             # update api params with recommendations obtained using meta rules
             self.data = merge_param_recommendations(self.data, recommendations)
 
-    def change_preset_for_label_encoded_data(self, task: Task, data_type: DataTypesEnum):
+    def change_preset_for_label_encoded_data(self, task: Task, data_type: DataTypesEnum,
+                                             scope: OperationsExecutionScope):
         """ Change preset on tree like preset, if data had been label encoded """
         preset_name = build_label_encoded_preset_name(self.get('preset'))
         preset_operations = OperationsPreset(
@@ -148,7 +144,7 @@ class ApiParams(UserDict):
 
         self.pop('available_operations', None)
         self.data = preset_operations.composer_params_based_on_preset(
-            self.data, data_type, data_device=self._execution_device, multi_output=self._execution_multi_output)
+            self.data, data_type, data_device=scope.device, multi_output=scope.multi_output)
 
     def _get_task_with_params(self, problem: str, task_params: Optional[TaskParams] = None) -> Task:
         """ Creates Task from problem name and task_params"""
@@ -163,16 +159,17 @@ class ApiParams(UserDict):
         self.timeout = timeout_resolution.timeout
         self['num_of_generations'] = timeout_resolution.num_of_generations
 
-    def init_params_for_composing(self, datetime_composing: Optional[datetime.timedelta], multi_objective: bool):
+    def init_params_for_composing(self, datetime_composing: Optional[datetime.timedelta], multi_objective: bool,
+                                  scope: OperationsExecutionScope):
         """ Method to initialize ``PipelineComposerRequirements``, ``GPAlgorithmParameters``,
         ``GraphGenerationParams``"""
-        self.init_composer_requirements(datetime_composing)
+        self.init_composer_requirements(datetime_composing, scope)
         self.init_optimizer_params(multi_objective=multi_objective)
         self.init_graph_generation_params(
             requirements=self.composer_requirements)
 
-    def init_composer_requirements(self, datetime_composing: Optional[datetime.timedelta]) \
-            -> PipelineComposerRequirements:
+    def init_composer_requirements(self, datetime_composing: Optional[datetime.timedelta],
+                                   scope: OperationsExecutionScope) -> PipelineComposerRequirements:
         """ Method to initialize ``PipelineComposerRequirements``"""
         preset = self['preset']
 
@@ -180,7 +177,7 @@ class ApiParams(UserDict):
         if self.get('available_operations') is None:
             available_operations = OperationsPreset(
                 self.task, preset).filter_operations_by_preset(
-                    data_device=self._execution_device, multi_output=self._execution_multi_output)
+                    data_device=scope.device, multi_output=scope.multi_output)
             self['available_operations'] = available_operations
 
         if not self['available_operations']:

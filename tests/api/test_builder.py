@@ -6,6 +6,7 @@ import pytest
 from fedot import Fedot, FedotBuilder
 from fedot.api.builder import DEFAULT_VALUE
 from fedot.api.api_utils.api_params_repository import ApiParamsRepository
+from fedot.api.api_utils.api_params_rules import OperationsExecutionScope
 from fedot.api.api_utils.params import ApiParams
 from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
 from fedot.core.repository.tasks import TaskTypesEnum
@@ -95,7 +96,8 @@ def test_builder_passes_evaluation_mode_to_composer_requirements(mode):
     builder.setup_pipeline_evaluation(cv_folds=3)
 
     model = builder.build()
-    requirements = model.params.init_composer_requirements(datetime_composing=None)
+    requirements = model.params.init_composer_requirements(datetime_composing=None,
+                                                           scope=OperationsExecutionScope())
 
     assert requirements.evaluation_mode is PipelineEvaluationMode(mode)
     assert requirements.cv_folds == 3

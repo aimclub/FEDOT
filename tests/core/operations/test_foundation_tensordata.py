@@ -75,11 +75,18 @@ def parameters(operation, **overrides):
     return params
 
 
+def prepared_strategy(operation, **overrides):
+    """Strategy with CPU execution parameters, as Operation prepares them before fit."""
+    strategy = STRATEGIES[operation](operation, parameters(operation, **overrides))
+    strategy.params_for_fit = strategy.prepare_execution_params(strategy.params_for_fit.copy(), torch.device('cpu'))
+    return strategy
+
+
 @pytest.mark.parametrize('operation', ['tabpfn', 'tabicl'])
 @pytest.mark.parametrize('n_classes', [2, 3])
 def test_classification_modes_preserve_labels_and_metadata(operation, n_classes):
     data = make_data(n_classes=n_classes)
-    strategy = STRATEGIES[operation](operation, parameters(operation))
+    strategy = prepared_strategy(operation)
     fitted = pickle.loads(pickle.dumps(strategy.fit(data)))
     inference = replace(data, target=None)
     torch.testing.assert_close(fitted.classes_, torch.unique(data.target))
@@ -137,7 +144,7 @@ def test_tabpfn_restores_categories_and_recomputes_indices_after_ohe(operation):
     data = replace(data, numerical_idx=[0, 3], categorical_idx=[1, 2],
                    idx_mapping={0: 0, 1: 1, 2: 1, 3: 2},
                    categorical_features=categories, categorical_source_idx=[1])
-    strategy = STRATEGIES[operation](operation, parameters(operation, enable_categorical=True))
+    strategy = prepared_strategy(operation, enable_categorical=True)
     fitted = strategy.fit(data)
 
     assert fitted.model.categorical_features_indices == [2]
@@ -162,7 +169,7 @@ def test_tabpfn_category_recovery_supports_category_only_input():
     data = replace(data, categorical_idx=[0, 1, 2, 3], numerical_idx=[],
                    idx_mapping={i: 0 for i in range(4)},
                    categorical_features=categories, categorical_source_idx=[0])
-    strategy = foundation.TabPFNClassificationStrategy('tabpfn', parameters('tabpfn', enable_categorical=True))
+    strategy = prepared_strategy('tabpfn', enable_categorical=True)
     fitted = strategy.fit(data)
 
     assert fitted.model.features.shape == (12, 1)
@@ -173,8 +180,7 @@ def test_tabpfn_category_recovery_supports_category_only_input():
 @pytest.mark.parametrize('enable_categorical', [False, True])
 def test_numeric_tabpfn_does_not_rebuild_numeric_storage(enable_categorical):
     data = make_data()
-    strategy = foundation.TabPFNClassificationStrategy(
-        'tabpfn', parameters('tabpfn', enable_categorical=enable_categorical))
+    strategy = prepared_strategy('tabpfn', enable_categorical=enable_categorical)
     fitted = strategy.fit(data)
     features = fitted._prepare_features(data)
 
@@ -185,7 +191,7 @@ def test_numeric_tabpfn_does_not_rebuild_numeric_storage(enable_categorical):
 @pytest.mark.parametrize('limit,maximum', [('max_samples', 5), ('max_features', 2)])
 def test_existing_size_limits_reject_data_without_truncation(limit, maximum):
     data = make_data()
-    strategy = foundation.TabICLClassificationStrategy('tabicl', parameters('tabicl', **{limit: maximum}))
+    strategy = prepared_strategy('tabicl', **{limit: maximum})
     with pytest.raises(ValueError, match='too many'):
         strategy.fit(data)
     assert data.features.shape == (12, 4)

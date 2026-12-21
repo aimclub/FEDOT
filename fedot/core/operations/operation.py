@@ -16,10 +16,10 @@ from fedot.core.operations.hyperparameters_preprocessing import HyperparametersP
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.operation_migration_rules import operation_migration_hint
 from fedot.core.operations.operation_execution import FittedOperationExecution, discover_execution_environment
-from fedot.core.operations.operation_execution_rules import resolve_operation_execution
+from fedot.core.operations.operation_execution_rules import resolve_operation_execution, select_operation_task
 from fedot.core.repository.operation_types_repository import OperationMetaInfo
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
-from fedot.core.repository.tasks import Task, TaskTypesEnum, compatible_task_types
+from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.core.utils import is_multi_output_target
 from fedot.utilities.custom_errors import AbstractMethodNotImplementError
 
@@ -274,26 +274,9 @@ def _eval_strategy_for_task(operation_type: str, current_task_type: TaskTypesEnu
         raise ValueError(f'{operation_type} is not implemented '
                          f'in {operations_repo.repository_name}')
 
-    acceptable_task_types = operation_info.task_type
+    task_type = select_operation_task(operation_info.task_type, current_task_type)
+    if task_type is None:
+        raise ValueError(f'Operation {operation_type} can not be used as a part of {current_task_type}.'
+                         f'{_migration_hint_suffix(operation_type)}')
 
-    # If the operation can't be used directly for the task type from data
-    set_acceptable_types = set(acceptable_task_types)
-    if current_task_type not in acceptable_task_types:
-
-        # Search the supplementary task types, that can be included in pipeline
-        # which solves main task
-        globally_compatible_task_types = compatible_task_types(
-            current_task_type)
-        globally_set = set(globally_compatible_task_types)
-
-        comp_types_acceptable_for_operation = sorted(
-            list(set_acceptable_types.intersection(globally_set)))
-        if len(comp_types_acceptable_for_operation) == 0:
-            raise ValueError(
-                f'Operation {operation_type} can not be used as a part of {current_task_type}.'
-                f'{_migration_hint_suffix(operation_type)}')
-        current_task_type = comp_types_acceptable_for_operation[0]
-
-    strategy = operations_repo.operation_info_by_id(
-        operation_type).current_strategy(current_task_type)
-    return strategy
+    return operation_info.current_strategy(task_type)

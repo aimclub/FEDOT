@@ -1,5 +1,6 @@
 """Execution environment discovery and state carried by a fitted estimator."""
 from dataclasses import dataclass
+from functools import lru_cache
 from importlib import import_module
 import platform
 from typing import Sequence
@@ -63,23 +64,16 @@ def discover_execution_environment(implementations: Sequence[OperationImplementa
     A real TensorData already owns storage on its device; no second hardware choice
     is necessary. Import failures make optional variants unavailable before fitting.
     Other initialization errors remain visible rather than disguising a broken setup.
+    Platform and import probes are process-wide facts and are cached, so repeated
+    resolution for nodes, folds and candidates does not retry failed imports.
     """
-    system = platform.system().lower()
-    release = platform.release().lower()
-    execution_platform = (ExecutionPlatform.wsl if system == 'linux' and ('microsoft' in release or 'wsl' in release)
-                          else ExecutionPlatform(system))
+    execution_platform = current_execution_platform()
     devices = frozenset((DeviceType.cpu, DeviceType(data_device.type)))
-    dependencies = set()
     required = {dependency for implementation in implementations
                 if (not implementation.platforms or execution_platform in implementation.platforms)
                 and devices.intersection(implementation.devices)
                 for dependency in implementation.requires}
-    for dependency in sorted(required):
-        try:
-            import_module(dependency)
-        except ImportError:
-            continue
-        dependencies.add(dependency)
+    dependencies = {dependency for dependency in sorted(required) if is_dependency_importable(dependency)}
 
     # The strategy imports concrete estimators, not just the top-level modules.
     # Its optional-import guard may have disabled cuML even when both import above.
@@ -89,3 +83,20 @@ def discover_execution_environment(implementations: Sequence[OperationImplementa
             dependencies.discard('cuml')
 
     return ExecutionEnvironment(execution_platform, devices, frozenset(dependencies))
+
+
+@lru_cache(maxsize=None)
+def current_execution_platform() -> ExecutionPlatform:
+    system = platform.system().lower()
+    release = platform.release().lower()
+    return (ExecutionPlatform.wsl if system == 'linux' and ('microsoft' in release or 'wsl' in release)
+            else ExecutionPlatform(system))
+
+
+@lru_cache(maxsize=None)
+def is_dependency_importable(dependency: str) -> bool:
+    try:
+        import_module(dependency)
+    except ImportError:
+        return False
+    return True

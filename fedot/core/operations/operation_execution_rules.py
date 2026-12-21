@@ -1,6 +1,6 @@
 """Pure implementation selection; discovery, imports and fitting belong to the caller."""
 from dataclasses import dataclass
-from typing import FrozenSet, Optional, TYPE_CHECKING
+from typing import FrozenSet, Optional, Sequence, TYPE_CHECKING
 
 import torch
 
@@ -29,6 +29,18 @@ class OperationExecutionResolution:
         return f'{self.implementation_id}:{self.device}:{self.strategy.module}.{self.strategy.name}'
 
 
+def select_operation_task(operation_tasks: Sequence[TaskTypesEnum],
+                          task_type: TaskTypesEnum) -> Optional[TaskTypesEnum]:
+    """Return the task an operation solves within ``task_type``.
+
+    The task itself wins; otherwise the first compatible auxiliary task in the
+    priority order of :func:`compatible_task_types`. ``None`` means incompatible.
+    """
+    if task_type in operation_tasks:
+        return task_type
+    return next((task for task in compatible_task_types(task_type) if task in operation_tasks), None)
+
+
 def find_operation_execution(operation: 'OperationMetaInfo', task_type: TaskTypesEnum,
                              data_device: torch.device,
                              environment: ExecutionEnvironment,
@@ -39,11 +51,9 @@ def find_operation_execution(operation: 'OperationMetaInfo', task_type: TaskType
     denote usable modules, not merely installed distribution names. WSL is a separate
     platform and requires explicit support in a variant's metadata.
     """
-    if task_type not in operation.task_type:
-        compatible = sorted(set(operation.task_type).intersection(compatible_task_types(task_type)))
-        if not compatible:
-            return None
-        task_type = compatible[0]
+    task_type = select_operation_task(operation.task_type, task_type)
+    if task_type is None:
+        return None
 
     requested = DeviceType(data_device.type)
     candidates = (requested,) if requested is DeviceType.cpu else (requested, DeviceType.cpu)

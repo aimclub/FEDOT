@@ -150,12 +150,23 @@ def test_cache_restores_state_and_replaces_an_incompatible_execution(tmp_path, m
     torch.testing.assert_close(actual.predict, expected.predict)
 
 
+@pytest.fixture
+def uncached_discovery():
+    """Probes are process-wide caches; patched probes must neither read nor leave cached facts."""
+    discovery.current_execution_platform.cache_clear()
+    discovery.is_dependency_importable.cache_clear()
+    yield
+    discovery.current_execution_platform.cache_clear()
+    discovery.is_dependency_importable.cache_clear()
+
+
 @pytest.mark.parametrize('system,release,expected', [
     ('Linux', '6.0', ExecutionPlatform.linux),
     ('Linux', '5.15-microsoft-standard-WSL2', ExecutionPlatform.wsl),
     ('Windows', '10', ExecutionPlatform.windows),
 ])
-def test_discovery_imports_only_dependencies_eligible_for_platform_and_storage(monkeypatch, system, release, expected):
+def test_discovery_imports_only_dependencies_eligible_for_platform_and_storage(monkeypatch, uncached_discovery,
+                                                                               system, release, expected):
     metadata = OperationTypesRepository('model').operation_info_by_id('rf')
     monkeypatch.setattr(discovery.platform, 'system', lambda: system)
     monkeypatch.setattr(discovery.platform, 'release', lambda: release)
@@ -174,7 +185,8 @@ def test_discovery_imports_only_dependencies_eligible_for_platform_and_storage(m
     assert set(imports) == expected_imports
 
 
-def test_cpu_discovery_does_not_import_gpu_libraries_and_missing_modules_remain_unavailable(monkeypatch):
+def test_cpu_discovery_does_not_import_gpu_libraries_and_missing_modules_remain_unavailable(monkeypatch,
+                                                                                            uncached_discovery):
     metadata = OperationTypesRepository('model').operation_info_by_id('rf')
     imports = []
 
@@ -195,7 +207,8 @@ def test_cpu_discovery_does_not_import_gpu_libraries_and_missing_modules_remain_
     ('cuml', True, 'sklearn'),
     ('cupy', True, 'sklearn'),
 ])
-def test_discovery_requires_usable_cuml_strategy(monkeypatch, missing_dependency, strategy_available, expected):
+def test_discovery_requires_usable_cuml_strategy(monkeypatch, uncached_discovery,
+                                                 missing_dependency, strategy_available, expected):
     metadata = OperationTypesRepository('model').operation_info_by_id('rf')
     monkeypatch.setattr(discovery.platform, 'system', lambda: 'Linux')
     monkeypatch.setattr(discovery.platform, 'release', lambda: '6.0')
@@ -222,7 +235,7 @@ def test_discovery_requires_usable_cuml_strategy(monkeypatch, missing_dependency
         assert 'cuml' not in environment.available_dependencies
 
 
-def test_discovery_does_not_hide_unexpected_cuml_initialization_errors(monkeypatch):
+def test_discovery_does_not_hide_unexpected_cuml_initialization_errors(monkeypatch, uncached_discovery):
     metadata = OperationTypesRepository('model').operation_info_by_id('rf')
     monkeypatch.setattr(discovery.platform, 'system', lambda: 'Linux')
     monkeypatch.setattr(discovery.platform, 'release', lambda: '6.0')
@@ -235,6 +248,27 @@ def test_discovery_does_not_hide_unexpected_cuml_initialization_errors(monkeypat
     monkeypatch.setattr(discovery, 'import_module', import_dependency)
     with pytest.raises(RuntimeError, match='unexpected initialization error'):
         discovery.discover_execution_environment(metadata.implementations, torch.device('cuda:1'))
+
+
+def test_discovery_probes_platform_and_failed_imports_once_per_process(monkeypatch, uncached_discovery):
+    metadata = OperationTypesRepository('model').operation_info_by_id('rf')
+    imports, systems = [], []
+
+    def missing(name):
+        imports.append(name)
+        raise ImportError(name)
+
+    def system():
+        systems.append(True)
+        return 'Linux'
+
+    monkeypatch.setattr(discovery, 'import_module', missing)
+    monkeypatch.setattr(discovery.platform, 'system', system)
+    for device in ('cuda:0', 'cuda:0', 'cpu'):
+        environment = discovery.discover_execution_environment(metadata.implementations, torch.device(device))
+        assert environment.available_dependencies == frozenset()
+    assert sorted(imports) == ['cuml', 'cupy', 'sklearn']
+    assert len(systems) == 1
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA is unavailable')
