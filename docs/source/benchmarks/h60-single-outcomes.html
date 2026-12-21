@@ -1,0 +1,71 @@
+<section id="h60-outcomes" lang="ru" aria-label="Результаты одиночных моделей на внешнем фолде 1 AMLB">
+<style>
+#h60-outcomes{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h60-outcomes h3{margin:0 0 8px;font-weight:500}
+#h60-outcomes .legend{display:flex;flex-wrap:wrap;gap:4px 15px}
+#h60-outcomes i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#h60-outcomes .win{background:var(--viz-series-1)}
+#h60-outcomes .draw{background:var(--border)}
+#h60-outcomes .loss{background:var(--viz-series-2)}
+#h60-outcomes .cohort{margin:15px 0 4px;font-weight:500}
+#h60-outcomes .line{display:grid;grid-template-columns: minmax(164px,1fr) minmax(70px,2fr) 78px 83px;gap:10px;align-items:center;min-height:32px}
+#h60-outcomes .bar{display:flex;height:12px}
+#h60-outcomes .counts{display:grid;grid-template-columns:repeat(3,1fr);text-align:right}
+#h60-outcomes .effect{text-align:right}
+#h60-outcomes .note{margin-top:10px;color:var(--muted-foreground)}
+@media(max-width:490px){
+#h60-outcomes .line{grid-template-columns:1fr 84px;gap:2px 12px;margin:6px 0}
+#h60-outcomes .effect{grid-area:1/2}
+}
+</style>
+<h3>Одиночные модели FEDOT · AMLB, фолд 1</h3>
+<div class="legend"><span><i class="win"></i>Лучше</span><span><i class="draw"></i>Без изменений</span><span><i class="loss"></i>Хуже</span></div>
+<div class="rows"></div>
+<div class="note text-small">Число задач и среднее изменение метрики. Для logloss взято геометрическое среднее отношений.</div>
+<script>
+(() => {
+  const root = document.getElementById('h60-outcomes');
+  const rows = root.querySelector('.rows');
+  function add(parent, cls, value = '') {
+    const node = document.createElement('div');
+    node.className = cls;
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  const groups = [
+    ['22 бинарные задачи · AUC ↑', [
+      ['CatBoost с L2 = 3',14,0,8,'+0,00284'],
+      ['LightGBM с L2 = 3',12,0,10,'+0,00060'],
+      ['XGBoost с L2 = 3',14,0,8,'+0,00100'],
+      ['Выбор из 6 против 3',14,2,6,'+0,00425'],
+      ['Обучение на всех строках',13,1,8,'−0,00055']
+    ]],
+    ['14 многоклассовых задач · logloss ↓', [
+      ['CatBoost с L2 = 3',1,0,13,'+12,80%'],
+      ['LightGBM с L2 = 3',4,0,10,'+5,35%'],
+      ['XGBoost с L2 = 3',7,0,7,'+8,63%'],
+      ['Выбор из 6 против 3',1,10,3,'+3,87%'],
+      ['Обучение на всех строках',11,0,3,'+0,37%'],
+      ['Калибровка вероятностей',12,0,2,'−3,99%']
+    ]]
+  ];
+  for (const [heading, data] of groups) {
+    add(rows,'cohort',heading);
+    for (const [label,w,t,l,delta] of data) {
+      const line = add(rows,'line');
+      line.setAttribute('role','img');
+      line.setAttribute('aria-label',label + '. Лучше ' + w + ', без изменений ' + t + ', хуже ' + l + '. Изменение ' + delta);
+      add(line,'name',label);
+      const bar = add(line,'bar');
+      const counts = add(line,'counts');
+      [w,t,l].forEach((value,i) => {
+        add(bar,['win','draw','loss'][i]).style.flex = String(value);
+        add(counts,'',value);
+      });
+      add(line,'effect',delta);
+    }
+  }
+})();
+</script>
+</section>

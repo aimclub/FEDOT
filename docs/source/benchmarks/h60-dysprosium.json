@@ -1,0 +1,474 @@
+{
+  "verified": 1510,
+  "host": "dysprosium",
+  "results": {
+    "car": {
+      "status": "valid",
+      "seconds": 30.8,
+      "metric": "logloss",
+      "scores": {
+        "catboost": 0.40366428985480174,
+        "lgbm": 0.40743773841430797,
+        "xgboost": 0.0838932105501206,
+        "catboost_l2": 0.4146153696111328,
+        "lgbm_l2": 0.41194326433789374,
+        "xgboost_l2": 0.08784141478276355,
+        "calibrated": 0.08706757992929924,
+        "refit": 0.07707428620547159,
+        "default": 0.0838932105501206,
+        "primary": 0.08784141478276355
+      },
+      "choice": {
+        "default": "xgboost",
+        "selected": "xgboost_l2",
+        "scores": {
+          "catboost": 0.43496251752137616,
+          "lgbm": 0.43613971611172175,
+          "xgboost": 0.22340865024855797,
+          "catboost_l2": 0.4431461737534734,
+          "lgbm_l2": 0.4386983362812451,
+          "xgboost_l2": 0.21720926704063567
+        },
+        "rounds": 62,
+        "slope": 1.02703544061996
+      },
+      "rounds": {
+        "catboost": 289,
+        "lgbm": 46,
+        "xgboost": 34,
+        "catboost_l2": 518,
+        "lgbm_l2": 95,
+        "xgboost_l2": 33,
+        "refit": 62
+      },
+      "horizon_reached": true,
+      "label_digest": "f39db04314e43fbd45f8c6d47b55c57882aeda28dcb958e2b64a819c1c4fc9c7"
+    },
+    "credit-g": {
+      "status": "valid",
+      "seconds": 25.9,
+      "metric": "1-auc",
+      "scores": {
+        "catboost": 0.26428571428571435,
+        "lgbm": 0.2897619047619048,
+        "xgboost": 0.27047619047619054,
+        "catboost_l2": 0.25380952380952393,
+        "calibrated": 0.25380952380952393,
+        "lgbm_l2": 0.2823809523809524,
+        "xgboost_l2": 0.2628571428571428,
+        "refit": 0.2661904761904762,
+        "default": 0.27047619047619054,
+        "primary": 0.25380952380952393
+      },
+      "choice": {
+        "default": "xgboost",
+        "selected": "catboost_l2",
+        "scores": {
+          "catboost": 0.24596707818930041,
+          "lgbm": 0.26449735449735456,
+          "xgboost": 0.24008230452674895,
+          "catboost_l2": 0.23689006466784246,
+          "lgbm_l2": 0.26402998236331565,
+          "xgboost_l2": 0.24453556731334514
+        },
+        "rounds": 211,
+        "slope": 1.0
+      },
+      "rounds": {
+        "catboost": 220,
+        "lgbm": 14,
+        "xgboost": 13,
+        "catboost_l2": 281,
+        "lgbm_l2": 25,
+        "xgboost_l2": 37,
+        "refit": 211
+      },
+      "horizon_reached": true,
+      "label_digest": "8cf6fe4bc30501fa3c0d94c2c0686446a2ebfcd4ac48c604f04b2e452f79c43a"
+    },
+    "jasmine": {
+      "status": "valid",
+      "seconds": 54.9,
+      "metric": "1-auc",
+      "scores": {
+        "catboost": 0.12187919463087249,
+        "lgbm": 0.12035794183445192,
+        "xgboost": 0.14192393736017905,
+        "catboost_l2": 0.11897091722595077,
+        "calibrated": 0.11897091722595077,
+        "lgbm_l2": 0.1282326621923937,
+        "xgboost_l2": 0.12894854586129745,
+        "refit": 0.11217002237136464,
+        "default": 0.14192393736017905,
+        "primary": 0.11897091722595077
+      },
+      "choice": {
+        "default": "xgboost",
+        "selected": "catboost_l2",
+        "scores": {
+          "catboost": 0.14538263757652703,
+          "lgbm": 0.14679000125394914,
+          "xgboost": 0.14490269687833246,
+          "catboost_l2": 0.1357655137362913,
+          "lgbm_l2": 0.1396319492916297,
+          "xgboost_l2": 0.15132724409728437
+        },
+        "rounds": 334,
+        "slope": 1.0
+      },
+      "rounds": {
+        "catboost": 137,
+        "lgbm": 37,
+        "xgboost": 43,
+        "catboost_l2": 283,
+        "lgbm_l2": 38,
+        "xgboost_l2": 6,
+        "refit": 334
+      },
+      "horizon_reached": true,
+      "label_digest": "39ff5110b35efa70d7571e884b16ace753934901736b056219408ce8032b4001"
+    },
+    "mfeat-factors": {
+      "status": "valid",
+      "seconds": 148.8,
+      "metric": "logloss",
+      "scores": {
+        "catboost": 0.0746633572360489,
+        "calibrated": 0.07518688456862754,
+        "lgbm": 0.1521593518977898,
+        "xgboost": 0.14568951630535745,
+        "catboost_l2": 0.09019157782067017,
+        "lgbm_l2": 0.12679196450379704,
+        "xgboost_l2": 0.13352962460335,
+        "refit": 0.053825945432849596,
+        "default": 0.0746633572360489,
+        "primary": 0.0746633572360489
+      },
+      "choice": {
+        "default": "catboost",
+        "selected": "catboost",
+        "scores": {
+          "catboost": 0.11013050628808316,
+          "lgbm": 0.1495787278727094,
+          "xgboost": 0.1660692028324393,
+          "catboost_l2": 0.1171032437195862,
+          "lgbm_l2": 0.14674421838633117,
+          "xgboost_l2": 0.1566881906940671
+        },
+        "rounds": 1223,
+        "slope": 0.8709329063795079
+      },
+      "rounds": {
+        "catboost": 1115,
+        "lgbm": 79,
+        "xgboost": 48,
+        "catboost_l2": 2996,
+        "lgbm_l2": 100,
+        "xgboost_l2": 91,
+        "refit": 1223
+      },
+      "horizon_reached": true,
+      "label_digest": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+    },
+    "sylvine": {
+      "status": "valid",
+      "seconds": 35.0,
+      "metric": "1-auc",
+      "scores": {
+        "catboost": 0.011703550583657574,
+        "lgbm": 0.018300097276264582,
+        "xgboost": 0.013466682879377467,
+        "catboost_l2": 0.011141172178988357,
+        "calibrated": 0.011141172178988357,
+        "lgbm_l2": 0.013223492217898869,
+        "xgboost_l2": 0.016080982490272344,
+        "refit": 0.010609192607003881,
+        "default": 0.011703550583657574,
+        "primary": 0.011141172178988357
+      },
+      "choice": {
+        "default": "catboost",
+        "selected": "catboost_l2",
+        "scores": {
+          "catboost": 0.01960499159976903,
+          "lgbm": 0.021195203308167043,
+          "xgboost": 0.021564324322290385,
+          "catboost_l2": 0.01750822620608683,
+          "lgbm_l2": 0.020004214225645578,
+          "xgboost_l2": 0.020798802708392516
+        },
+        "rounds": 835,
+        "slope": 1.0
+      },
+      "rounds": {
+        "catboost": 547,
+        "lgbm": 49,
+        "xgboost": 75,
+        "catboost_l2": 718,
+        "lgbm_l2": 84,
+        "xgboost_l2": 33,
+        "refit": 835
+      },
+      "horizon_reached": true,
+      "label_digest": "8dd1bc828cbc89d4dce73e4c5d8ce336904a03541b101e55b51cae37bd778fa4"
+    },
+    "Amazon_employee_access": {
+      "status": "valid",
+      "seconds": 95.8,
+      "metric": "1-auc",
+      "scores": {
+        "catboost": 0.18103188310442198,
+        "lgbm": 0.1702185623817748,
+        "xgboost": 0.1680708048907531,
+        "catboost_l2": 0.1664404967513775,
+        "lgbm_l2": 0.18063094552731862,
+        "xgboost_l2": 0.16376929297913756,
+        "calibrated": 0.16376929297913756,
+        "refit": 0.16747282534199637,
+        "default": 0.1702185623817748,
+        "primary": 0.16376929297913756
+      },
+      "choice": {
+        "default": "lgbm",
+        "selected": "xgboost_l2",
+        "scores": {
+          "catboost": 0.21538672409979698,
+          "lgbm": 0.18983584094024775,
+          "xgboost": 0.19113947398499354,
+          "catboost_l2": 0.1969791026763168,
+          "lgbm_l2": 0.18962046880889782,
+          "xgboost_l2": 0.18941560135026236
+        },
+        "rounds": 95,
+        "slope": 1.0
+      },
+      "rounds": {
+        "catboost": 2083,
+        "lgbm": 100,
+        "xgboost": 84,
+        "catboost_l2": 3000,
+        "lgbm_l2": 99,
+        "xgboost_l2": 100,
+        "refit": 95
+      },
+      "horizon_reached": true,
+      "label_digest": "a9fc9c95643c766bbed9b838fd816e12ea7c8697bcc9ea7a869187b36aacbf0f"
+    },
+    "connect-4": {
+      "status": "valid",
+      "seconds": 288.4,
+      "metric": "logloss",
+      "scores": {
+        "catboost": 0.4529664762355155,
+        "lgbm": 0.4878155848714185,
+        "xgboost": 0.4336344444518785,
+        "calibrated": 0.426115725682194,
+        "catboost_l2": 0.458899425583741,
+        "lgbm_l2": 0.4891989304764216,
+        "xgboost_l2": 0.43683711535969544,
+        "refit": 0.4280110988607301,
+        "default": 0.4336344444518785,
+        "primary": 0.4336344444518785
+      },
+      "choice": {
+        "default": "xgboost",
+        "selected": "xgboost",
+        "scores": {
+          "catboost": 0.45760553577027774,
+          "lgbm": 0.48926532084412866,
+          "xgboost": 0.4446900800457329,
+          "catboost_l2": 0.46577858636569636,
+          "lgbm_l2": 0.49125703161949325,
+          "xgboost_l2": 0.44774022426382637
+        },
+        "rounds": 100,
+        "slope": 1.2049855441863466
+      },
+      "rounds": {
+        "catboost": 3000,
+        "lgbm": 100,
+        "xgboost": 100,
+        "catboost_l2": 3000,
+        "lgbm_l2": 100,
+        "xgboost_l2": 100,
+        "refit": 100
+      },
+      "horizon_reached": true,
+      "label_digest": "8b833f38afb16cd6fd27d8270a16e5ed6d1f5d8de4a154dab00ecd974920dd78"
+    },
+    "Helena": {
+      "status": "valid",
+      "seconds": 1929.7,
+      "metric": "logloss",
+      "scores": {
+        "catboost": 2.5929107057232135,
+        "lgbm": 2.774264565264718,
+        "xgboost": 2.775351034363202,
+        "catboost_l2": 2.590123177664471,
+        "calibrated": 2.5901166216224345,
+        "lgbm_l2": 2.675033724297795,
+        "xgboost_l2": 2.7227162392850217,
+        "refit": 2.5927502961241324,
+        "default": 2.5929107057232135,
+        "primary": 2.590123177664471
+      },
+      "choice": {
+        "default": "catboost",
+        "selected": "catboost_l2",
+        "scores": {
+          "catboost": 2.6508139969400224,
+          "lgbm": 2.8335609273525897,
+          "xgboost": 2.832772777449615,
+          "catboost_l2": 2.616337299529408,
+          "lgbm_l2": 2.7249093360512022,
+          "xgboost_l2": 2.7765583316921267
+        },
+        "rounds": 1786,
+        "slope": 1.0000621739821014
+      },
+      "rounds": {
+        "catboost": 1194,
+        "lgbm": 33,
+        "xgboost": 28,
+        "catboost_l2": 1227,
+        "lgbm_l2": 48,
+        "xgboost_l2": 31,
+        "refit": 981
+      },
+      "horizon_reached": false,
+      "label_digest": "b3ee55344a5bed8c6ba47a2f15d636c8d1f23e4b97072068128c9e1eeab35cf4"
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "status": "valid",
+      "seconds": 139.8,
+      "metric": "logloss",
+      "scores": {
+        "catboost": 0.2954000413525318,
+        "lgbm": 0.2883426412275825,
+        "xgboost": 0.280653872746028,
+        "calibrated": 0.27142288135803655,
+        "catboost_l2": 0.30873718979827786,
+        "lgbm_l2": 0.2883957252402538,
+        "xgboost_l2": 0.28741905421049957,
+        "refit": 0.27450872367695456,
+        "default": 0.280653872746028,
+        "primary": 0.280653872746028
+      },
+      "choice": {
+        "default": "xgboost",
+        "selected": "xgboost",
+        "scores": {
+          "catboost": 0.3001828851462259,
+          "lgbm": 0.2865520581231993,
+          "xgboost": 0.28164858029233647,
+          "catboost_l2": 0.3120035516488294,
+          "lgbm_l2": 0.2897230807318219,
+          "xgboost_l2": 0.286817324386093
+        },
+        "rounds": 100,
+        "slope": 1.2770529049127282
+      },
+      "rounds": {
+        "catboost": 3000,
+        "lgbm": 100,
+        "xgboost": 100,
+        "catboost_l2": 3000,
+        "lgbm_l2": 100,
+        "xgboost_l2": 100,
+        "refit": 100
+      },
+      "horizon_reached": true,
+      "label_digest": "e5823bbfbedf49aef357abf82ed3462a10b21b95931ee2f9509ca62ef5065989"
+    },
+    "nomao": {
+      "status": "valid",
+      "seconds": 276.3,
+      "metric": "1-auc",
+      "scores": {
+        "catboost": 0.0038534970124574075,
+        "lgbm": 0.004827077156535742,
+        "xgboost": 0.00410833501713348,
+        "catboost_l2": 0.0038526722939956626,
+        "calibrated": 0.0038526722939956626,
+        "lgbm_l2": 0.005003979266577918,
+        "xgboost_l2": 0.004131014774831243,
+        "refit": 0.0038526722939956626,
+        "default": 0.00410833501713348,
+        "primary": 0.0038526722939956626
+      },
+      "choice": {
+        "default": "xgboost",
+        "selected": "catboost_l2",
+        "scores": {
+          "catboost": 0.005422518157962353,
+          "lgbm": 0.005724525353533516,
+          "xgboost": 0.005374307853693416,
+          "catboost_l2": 0.00502790072025161,
+          "lgbm_l2": 0.005761075325335097,
+          "xgboost_l2": 0.005317172734010445
+        },
+        "rounds": 2735,
+        "slope": 1.0
+      },
+      "rounds": {
+        "catboost": 2677,
+        "lgbm": 100,
+        "xgboost": 99,
+        "catboost_l2": 2992,
+        "lgbm_l2": 100,
+        "xgboost_l2": 100,
+        "refit": 2735
+      },
+      "horizon_reached": true,
+      "label_digest": "4617f14c43f36265471b800ed22089175061201ee568dd3147a3430d38212904"
+    },
+    "Robert": {
+      "status": "failed"
+    },
+    "Airlines": {
+      "status": "valid",
+      "seconds": 1549.0,
+      "metric": "1-auc",
+      "scores": {
+        "catboost": 0.2783566670220884,
+        "calibrated": 0.2783566670220884,
+        "lgbm": 0.278020070426921,
+        "xgboost": 0.2805374727034653,
+        "catboost_l2": 0.2784455780963542,
+        "lgbm_l2": 0.27816814423792835,
+        "xgboost_l2": 0.2807529373519603,
+        "refit": 0.27656914535491883,
+        "default": 0.2783566670220884,
+        "primary": 0.2783566670220884
+      },
+      "choice": {
+        "default": "catboost",
+        "selected": "catboost",
+        "scores": {
+          "catboost": 0.2829923319546628,
+          "lgbm": 0.2841311069255018,
+          "xgboost": 0.28624298052325414,
+          "catboost_l2": 0.2829975893465646,
+          "lgbm_l2": 0.28407999358590275,
+          "xgboost_l2": 0.2863203298797077
+        },
+        "rounds": 3000,
+        "slope": 1.0
+      },
+      "rounds": {
+        "catboost": 3000,
+        "lgbm": 100,
+        "xgboost": 100,
+        "catboost_l2": 3000,
+        "lgbm_l2": 100,
+        "xgboost_l2": 100,
+        "refit": 3000
+      },
+      "horizon_reached": true,
+      "label_digest": "81523cf0317645b8a5f4cf7336dd1472f88b12c8be28d8d66d44265b9f659d71"
+    },
+    "Dionis": {
+      "status": "failed"
+    }
+  }
+}

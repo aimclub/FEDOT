@@ -3900,3 +3900,76 @@ car. Each had 25 fits, reconstructed OOF selection and matching AMLB
 exports. All-row fits used 621/673/1555 rows with no evaluation subset
 and reached the selected 106/11/62 rounds, respectively. No decision
 based on partial external scores. No reuse of started jobs.
+
+### H60 final audit · 2026-12-21
+
+**The primary hypothesis failed.** Selecting among six single models by
+TRAIN OOF score instead of three defaults cleared the binary criterion
+and missed both multiclass criteria. The selector chose L2 = 3 on 20/22
+binary and 4/14 multiclass tasks. Of the four changed multiclass choices,
+one improved on the external fold. Keep the existing defaults.
+
+All 39 jobs terminated on 2026-12-20 UTC. The separate read-only audits
+followed verification of each pinned manifest and all 1510 entries per
+host. No workers remained. [Ruthenium](h60-ruthenium.json) finished at
+22:05:20 with 12 valid jobs, [Copper](h60-copper.json) at 22:04:10 with
+13 and [Dysprosium](h60-dysprosium.json) at 21:48:18 with 11. The audits
+reconstructed TRAIN splits, OOF selection, fit sizes and penalties,
+round counts, calibration, class order, exported predictions and scores.
+The frozen summarizer reproduced the [paired results and per-task
+scores](h60-summary.json) exactly. Local diagnostic tests passed 4 with
+2 host-only skips.
+
+The 36 valid tasks (92.31%) completed 900 fits. AMLB duration had median
+159.65 s and maximum 3022.3 s for the entire diagnostic per task. Three
+invalid jobs left another 32 completed fit records. All three benchmark
+parents exited zero. No score was imputed and no job was repeated.
+
+- Fashion-MNIST completed 18 inner fits. The first full TRAIN CatBoost
+  fit timed out with 131 s allocated from the remaining budget. The child
+  subsequently exited 139. The cause of that exit code remains unresolved.
+- Robert completed 13 inner fits and exhausted the shared 3240 s budget.
+- Dionis completed one CatBoost fit. The next LightGBM fit hit 324 s.
+
+Each comparison counts wins, ties and losses for the first arm at the
+frozen 1e-8 tolerance. Binary values in the JSON are 1 − AUC. The table
+reports mean AUC gain (higher is better) and the geometric mean of paired
+logloss ratios minus one (lower is better). Only the first row determines
+the primary decision. The refit and temperature arms independently modify
+the six-way selection. Binary calibration is the identity by design.
+
+| Comparison | Binary W/T/L | Δ AUC | Multiclass W/T/L | Δ logloss |
+| --- | ---: | ---: | ---: | ---: |
+| Six choices vs three defaults | 14/2/6 | +0.004252 | 1/10/3 | +3.87% |
+| All-row refit vs selected | 13/1/8 | −0.000552 | 11/0/3 | +0.37% |
+| Temperature vs selected | 0/22/0 | 0 | 12/0/2 | −3.99% |
+| CatBoost L2 = 3 vs native | 14/0/8 | +0.002841 | 1/0/13 | +12.80% |
+| LightGBM L2 = 3 vs native | 12/0/10 | +0.000605 | 4/0/10 | +5.35% |
+| XGBoost L2 = 3 vs native | 14/0/8 | +0.001004 | 7/0/7 | +8.63% |
+| Selected vs historical H43 baseline | 6/0/14 | +0.001000 | 5/1/8 | −5.64% |
+| Temperature vs historical H43 baseline | 6/0/14 | +0.001000 | 9/0/5 | −9.40% |
+
+**Temperature calibration** gave the most consistent secondary multiclass
+result. Median relative logloss change was −1.31%. In a post hoc sensitivity
+check, dropping any one task left the geometric change between −4.41% and
+−2.56%. The all-row refit had median change −2.51% but was sensitive to
+Shuttle (0.0003573 to 0.0010119). Excluding Shuttle would give −7.33%.
+The reported result includes it and the short Helena refit (981 of 1786
+requested rounds). The other 35 refits reached their target.
+
+All 34 H43 pairs matched class and ordered target digests. The binary
+gain over H43 before rounding was +0.00099964, with losses on 14 of 20
+tasks. For each public AMLB 2023Q2 1h8c_gp3 reference, exact task and fold
+matching left seven binary and three multiclass tasks. Both the selected
+and the calibrated arm beat AutoGluon benchmark once in ten pairs and
+LightAutoML once in ten. On fabert, calibration reduced logloss from
+0.85307 to 0.83805, versus 1.12935 for H43, 0.66598 for AutoGluon and
+0.75102 for LightAutoML. On Covertype the corresponding H60 change was
+0.32883 to 0.31178, versus 0.05870 and 0.08150 for the public frameworks.
+
+Hardware and versions differ across historical runs. The small public
+intersection limits generalization. H60 measures attainable results for a
+fixed menu on one previously explored fold. It cannot establish a global
+single-model ceiling or isolate optimizer effects. H59 used fold 0.
+External scores were used only for reporting. No changes to the runtime,
+defaults or search policy followed this audit.
