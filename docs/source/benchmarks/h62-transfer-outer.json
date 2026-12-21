@@ -1,0 +1,327 @@
+{
+  "train_sha": "a85db99d1d18711eb0459842aa5dc47df5e9c8e56a5f17c6b6cd7156080d361a",
+  "descriptive_outer": {
+    "base": {
+      "1-auc": {
+        "n": 22,
+        "wins": 13,
+        "losses": 7,
+        "ties": 2,
+        "auc_gain": 0.003567432487655781
+      },
+      "logloss": {
+        "n": 14,
+        "wins": 1,
+        "losses": 2,
+        "ties": 11,
+        "loss_ratio": 1.0353143552190867
+      }
+    },
+    "six": {
+      "1-auc": {
+        "n": 22,
+        "wins": 1,
+        "losses": 3,
+        "ties": 18,
+        "auc_gain": -0.0006849218796337295
+      },
+      "logloss": {
+        "n": 14,
+        "wins": 1,
+        "losses": 0,
+        "ties": 13,
+        "loss_ratio": 0.9967205038396756
+      }
+    }
+  },
+  "tasks": {
+    "Australian": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.07385398981324276,
+        "base": 0.09252971137521226,
+        "six": 0.07385398981324276
+      }
+    },
+    "christine": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.18265001838210249,
+        "base": 0.17589629770836446,
+        "six": 0.18265001838210249
+      }
+    },
+    "dilbert": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.031590131421966865,
+        "base": 0.031590131421966865,
+        "six": 0.031590131421966865
+      }
+    },
+    "kc1": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.169518156424581,
+        "base": 0.1611382681564245,
+        "six": 0.169518156424581
+      }
+    },
+    "phoneme": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.038295630412591763,
+        "base": 0.041012216404886614,
+        "six": 0.038295630412591763
+      }
+    },
+    "vehicle": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.4912863423847248,
+        "base": 0.4912863423847248,
+        "six": 0.4912863423847248
+      }
+    },
+    "APSFailure": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.011510801217881617,
+        "base": 0.009969376906607819,
+        "six": 0.011510801217881617
+      }
+    },
+    "higgs": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.20515212519951875,
+        "base": 0.2069432342591241,
+        "six": 0.20515212519951875
+      }
+    },
+    "KDDCup09_appetency": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.17512623576058328,
+        "base": 0.1942394853104359,
+        "six": 0.17512623576058328
+      }
+    },
+    "numerai28.6": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.46494887880040303,
+        "base": 0.46658163534801933,
+        "six": 0.46494887880040303
+      }
+    },
+    "Shuttle": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.00035727565497146356,
+        "base": 0.00022719743024968476,
+        "six": 0.00035727565497146356
+      }
+    },
+    "Albert": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.24350967363554954,
+        "base": 0.24337293676190674,
+        "six": 0.24350967363554954
+      }
+    },
+    "blood-transfusion": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.16130604288499018,
+        "base": 0.16130604288499018,
+        "six": 0.14619883040935677
+      }
+    },
+    "cnae-9": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.36412757615317376,
+        "base": 0.36412757615317376,
+        "six": 0.36412757615317376
+      }
+    },
+    "fabert": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.8530672121119893,
+        "base": 0.8530672121119893,
+        "six": 0.8530672121119893
+      }
+    },
+    "kr-vs-kp": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.0031309929161285055,
+        "base": 0.002896168447418912,
+        "six": 0.002896168447418912
+      }
+    },
+    "segment": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.08452088177919863,
+        "base": 0.08167433077772725,
+        "six": 0.08452088177919863
+      }
+    },
+    "adult": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.07546102627898132,
+        "base": 0.0736518658822598,
+        "six": 0.07546102627898132
+      }
+    },
+    "bank-marketing": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.06732378252851567,
+        "base": 0.07204819608557411,
+        "six": 0.06732378252851567
+      }
+    },
+    "guillermo": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.10729166666666679,
+        "base": 0.10897083333333335,
+        "six": 0.10729166666666679
+      }
+    },
+    "Jannis": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.6813043975372641,
+        "base": 0.6813043975372641,
+        "six": 0.6813043975372641
+      }
+    },
+    "MiniBooNE": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.013950964847941894,
+        "base": 0.014159145376474336,
+        "six": 0.013950964847941894
+      }
+    },
+    "riccardo": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.00046266666666661127,
+        "base": 0.00046266666666661127,
+        "six": 0.0008253333333333446
+      }
+    },
+    "Volkert": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.8453354515743197,
+        "base": 0.8453354515743197,
+        "six": 0.8453354515743197
+      }
+    },
+    "Covertype": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.3288268216553429,
+        "base": 0.3288268216553429,
+        "six": 0.3288268216553429
+      }
+    },
+    "car": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.0838932105501206,
+        "base": 0.0838932105501206,
+        "six": 0.08784141478276355
+      }
+    },
+    "credit-g": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.25380952380952393,
+        "base": 0.27047619047619054,
+        "six": 0.25380952380952393
+      }
+    },
+    "jasmine": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.11897091722595077,
+        "base": 0.14192393736017905,
+        "six": 0.11897091722595077
+      }
+    },
+    "mfeat-factors": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.0746633572360489,
+        "base": 0.0746633572360489,
+        "six": 0.0746633572360489
+      }
+    },
+    "sylvine": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.011141172178988357,
+        "base": 0.011703550583657574,
+        "six": 0.011141172178988357
+      }
+    },
+    "Amazon_employee_access": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.16376929297913756,
+        "base": 0.1702185623817748,
+        "six": 0.16376929297913756
+      }
+    },
+    "connect-4": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.4336344444518785,
+        "base": 0.4336344444518785,
+        "six": 0.4336344444518785
+      }
+    },
+    "Helena": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 2.590123177664471,
+        "base": 2.5929107057232135,
+        "six": 2.590123177664471
+      }
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "metric": "logloss",
+      "scores": {
+        "transfer": 0.280653872746028,
+        "base": 0.280653872746028,
+        "six": 0.280653872746028
+      }
+    },
+    "nomao": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.0038526722939956626,
+        "base": 0.00410833501713348,
+        "six": 0.0038526722939956626
+      }
+    },
+    "Airlines": {
+      "metric": "1-auc",
+      "scores": {
+        "transfer": 0.2784455780963542,
+        "base": 0.2783566670220884,
+        "six": 0.2783566670220884
+      }
+    }
+  }
+}

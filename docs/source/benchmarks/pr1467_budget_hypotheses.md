@@ -4113,3 +4113,36 @@ results have already been explored. This lookup is descriptive only,
 with no gate, model fitting, reranking or downstream adaptive use.
 One local process, 30 s bound. The synthetic reporting test confirms
 that a worse frozen choice remains selected and missing tasks fail.
+
+### H62 descriptive external audit · 2026-12-21
+
+Pushed 826096d3c7575462b6b6f39b061710d637a79171 before the lookup.
+Verified the reporting script and frozen TRAIN choices against this
+commit. The local process took 0.062 s. Independently checked every
+lookup against h60-summary.json and recomputed paired means, geometric
+ratios and win/tie/loss counts. [External lookup](h62-transfer-outer.json)
+SHA256 9c8a7d8c02b5896b155263a698479c05db3712071d3826d71f7a4157703d3a92.
+
+| Historical comparison | Binary W/T/L | Δ AUC | Multiclass W/T/L | Δ logloss |
+| --- | ---: | ---: | ---: | ---: |
+| Transferred three vs three defaults | 13/2/7 | +0.003567 | 1/11/2 | +3.53% |
+| Transferred three vs six choices | 1/18/3 | −0.000685 | 1/13/0 | −0.33% |
+
+The binary improvement over defaults persisted on this archived fold.
+The multiclass improvement observed internally reversed, with only
+three changed scores. The same external score as the six-way selector
+occurred on 31/36 tasks. This measures a restricted menu and uses
+previously explored records. It establishes neither a quality ceiling
+nor a measured runtime saving. No further settings were chosen from
+these scores. Combined local checks for H61 and H62 passed 8 with
+2 host-only skips.
+
+### H61 progress · 2026-12-21 12:35 UTC
+
+All three queues remain active, 22 jobs have valid terminal markers and
+none has failed. Separate manifest-first checks now cover 21 completed
+jobs (6 Ruthenium, 6 Copper, 9 Dysprosium) including verified splits,
+model parameters, root counts, probabilities and exports. On fabert the
+first root used 5930 rows in native and XT and 5021 in rows and both.
+Final quality comparison awaits all terminal results. Do not start any
+of the queued jobs separately.

@@ -1,0 +1,64 @@
+<section id="h62-transfer" lang="ru" aria-label="Сравнение трёх конфигураций, выбранных по другим датасетам, с тремя стандартными конфигурациями FEDOT">
+<style>
+#h62-transfer{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h62-transfer h3{margin:0 0 6px;font-weight:500}
+#h62-transfer .key{display:flex;flex-wrap:wrap;gap:4px 16px}
+#h62-transfer i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#h62-transfer .win{background:var(--viz-series-1)}
+#h62-transfer .tie{background:var(--border)}
+#h62-transfer .loss{background:var(--viz-series-2)}
+#h62-transfer .cohort{margin:16px 0 4px;font-weight:500}
+#h62-transfer .line{display:grid;grid-template-columns:146px 1fr 98px 84px;gap:10px;align-items:center;min-height:32px}
+#h62-transfer .stack{display:flex;height:14px}
+#h62-transfer .values{display:grid;grid-template-columns:repeat(3,1fr);text-align:right}
+#h62-transfer .effect{text-align:right}
+#h62-transfer .annotation{color:var(--muted-foreground);margin-top:8px}
+@media(max-width:500px){
+#h62-transfer .line{grid-template-columns:1fr 92px;gap:4px 12px;margin:6px 0}
+#h62-transfer .effect{grid-area:1/2}
+}
+</style>
+<h3>Три настройки по опыту других задач против трёх стандартных</h3>
+<div class="key"><span><i class="win"></i>Лучше</span><span><i class="tie"></i>Ничья</span><span><i class="loss"></i>Хуже</span></div>
+<div class="rows"></div>
+<div class="annotation text-small">H62 · число задач и изменение метрики · внешний фолд 1 из архива H60</div>
+<script>
+(() => {
+  const root = document.getElementById('h62-transfer');
+  const rows = root.querySelector('.rows');
+  const add = (parent, cls, label = '') => {
+    const node = document.createElement('div');
+    node.className = cls;
+    node.textContent = label;
+    parent.append(node);
+    return node;
+  };
+  const groups = [
+    ['22 бинарные задачи · средний AUC ↑', [
+      ['Внутренняя CV',18,2,2,'+0,00397'],
+      ['Внешний фолд',13,2,7,'+0,00357']
+    ]],
+    ['14 многоклассовых задач · logloss ↓', [
+      ['Внутренняя CV',3,11,0,'−1,26%'],
+      ['Внешний фолд',1,11,2,'+3,53%']
+    ]]
+  ];
+  for (const [heading, data] of groups) {
+    add(rows,'cohort',heading);
+    for (const [label,w,t,l,delta] of data) {
+      const line = add(rows,'line');
+      line.setAttribute('role','img');
+      line.setAttribute('aria-label',label + '. Лучше ' + w + ', ничья ' + t + ', хуже ' + l + '. Изменение ' + delta);
+      add(line,'name',label);
+      const stack = add(line,'stack');
+      const values = add(line,'values');
+      [w,t,l].forEach((value,i) => {
+        add(stack,['win','tie','loss'][i]).style.flex = String(value);
+        add(values,'',value);
+      });
+      add(line,'effect',delta);
+    }
+  }
+})();
+</script>
+</section>
