@@ -3316,3 +3316,66 @@ fold from internal round accounting. The simplest supported candidate
 is the size rule alone. These single-node experiments leave the search
 algorithm, shared installation and FEDOT defaults unchanged. They
 provide no estimate of full-optimizer gains or ten-fold stability.
+
+## H68 and H69 · prospective 2026-12-21
+
+**H68.** Do the TRAIN-size leaf rule and per-round row sampling
+complement each other in one LightGBM node? The H61 sampling and H63
+size screens used different folds. Complete a matched two-by-two
+experiment on fold 3, seed 104732, using the [fixed plan](h68-leaf-sampling-plan.json).
+Include all 38 tasks with valid H63 controls. Dionis has no control
+after its timeout and will not be retried. Reuse the two recorded H63
+arms on the original hosts. Add only the two missing cells, in order.
+
+| Model | Leaf limit | bagging_freq | Evidence |
+| --- | --- | ---: | --- |
+| Native | 31 | 0 | Frozen H63 |
+| Schedule | H63 TRAIN-size rule | 0 | Frozen H63 |
+| Rows | 31 | 1 | New |
+| Combined | H63 TRAIN-size rule | 1 | New, AMLB export |
+
+Keep bagging_fraction 0.85, minimum 20, learning rate 0.1, 100 rounds
+and patience 30. Check the original manifest, task and host mapping,
+fit and validation fingerprints, all other canonical parameters, every
+retained tree and row count, label order, external predictions, exports
+and budgets. Require at least 32 complete tasks and mean sampled root
+fractions between 0.83 and 0.87 for both new arms. Exclude constant
+tree sentinels. Average per task before averaging across tasks.
+
+Primary comparison adds sampling to the size rule. Require mean binary
+AUC gain ≥0.001 and geometric multiclass logloss ratio ≤0.99 with
+more wins than losses in each cohort (1e-8 tolerance). Require the
+same against Rows to claim an advantage over both individual rules.
+Report both new arms versus native, plus the interaction as the
+sampling AUC gain under the schedule minus that under 31 leaves and
+the corresponding ratio of geometric logloss ratios. All outer results
+are exploratory on this previously studied fold. No optimizer or tuning.
+
+**H69.** Can a single positive temperature correct confidence on
+multiclass tasks while preserving the winning class? Adapt the
+[AutoGluon log probability transform](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/core/src/autogluon/core/calibrate/temperature_scaling.py).
+Use a bounded scalar minimization on [0.5, 2] with at most 50 iterations
+and retain 1 if fitting does not improve logloss. This is our solver.
+Record one additional probability prediction on the combined model's
+actual validation set. Match its loss to the retained round. On that
+set use two shuffled halves (seed 104869), fit each temperature on the
+opposite half, pool predictions and compare to unscaled logloss.
+Require at least 12 tasks, ≥1% geometric reduction and more wins than
+losses. The validation data already influenced early stopping.
+Separately fit one temperature on the entire internal validation set
+and save its external probabilities for descriptive comparison only.
+Never use outer labels for calibration or choices. No binary changes.
+
+Run leaf-sampling-20261221 in new isolated copies. One worker per
+host with eight threads. Charge both fits, calibration and exports to
+3240 s computation, at most 324 s per pipeline, AMLB training and
+duration ≤3600 s and outer guard 3900 s plus five seconds termination
+grace. No new fits on control arms, retries, extensions or default
+changes. Protocol SHA256
+d2f9d62f87049e705b30be400a1e409967463134e76e2e5d3e7936a8cf68e0c9.
+
+Local preflight passed four tests with three host-only skips. Each
+server passed all seven tests including matched binary, multiclass
+and categorical fixtures, a 10002-row fixture, corrupted fingerprint
+rejection and both calibration directions. Each passed the synthetic
+AMLB parent/child run and separate read-only audit. No main task yet.
