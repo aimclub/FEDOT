@@ -4302,3 +4302,47 @@ generalization claim. Rounds have unequal costs across settings.
 Read-only extraction from verified artifacts, one local replay with a
 30 s bound. No changes to started stages. Five local synthetic tests
 passed, including a late reversal invisible to the prefix selector.
+
+## H66 · minimum leaf Hessian on small multiclass tasks · prospective 2026-12-21
+
+H63/H64 TRAIN trees on mfeat-factors showed median two leaves for all
+four settings. In an exploratory scan, 620 of 870 native trees below
+31 leaves had total serialized leaf weight less than would be needed
+for another leaf at minimum Hessian 1.0. This preliminary count included
+any zero-weight constant-tree sentinels. H66 excludes one-leaf trees
+from the mass check. Sufficient aggregate weight does not ensure a
+valid split. The probe tests the suspected mechanism directly.
+
+[LightAutoML](https://github.com/sb-ai-lab/LightAutoML/blob/2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a/lightautoml/ml_algo/boost_lgbm.py)
+allows log-scale min_sum_hessian_in_leaf from 0.001 to 10 when estimated
+trials exceed 30. Test one value, the logarithmic midpoint 0.1, through
+the equivalent min_child_weight parameter. Keep all other native settings
+including 31 leaves, minimum 20 rows, 100 rounds, validation, patience 30,
+learning rate 0.1 and bagging off. The experimental 1.0 default originally
+protected against unstable Newton updates with rare classes on Dionis.
+No rule change for large tasks, including Dionis.
+
+[Five fixed jobs](h66-leaf-weight-plan.json) cover every H63 small
+multiclass task (at most 5000 TRAIN rows). Use vehicle, cnae-9, segment,
+car and mfeat-factors with the same host, fold 3 and seed 104732 as H63.
+Fit only the new candidate. Reuse its exact H63 native control from
+the frozen evidence. Check actual split fingerprints, classes, targets,
+canonical parameters except the intervention, all retained trees,
+internal losses at retained rounds, external probabilities and exports.
+Compare median leaves over the common prefix of retained rounds.
+Report the fraction of sub-limit nonconstant trees whose Hessian sum
+divided by the configured threshold plus 0.001 falls below the current
+number of leaves plus one.
+
+Require all five pairs, increased median leaves on mfeat-factors, at least
+1% geometric improvement on internal validation logloss, more wins than
+losses and no task with more than 2% internal degradation. The motivating
+task is exploratory. The same validation set also controls stopping.
+External logloss is descriptive only. No selection using external scores.
+
+Use new leaf-weight-20261221 copies. Wait for the H63 queue to finish
+before training on that host. One worker per host, eight threads, 324 s
+per fit, 3240 s computation, 3600 s AMLB training and duration, 3900 s
+guard plus five seconds termination grace. No retries, extra values or
+default changes. Local tests passed 4 with 1 host-only skip. Require
+host preflight and pinned files before launch.

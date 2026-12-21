@@ -1,0 +1,56 @@
+{
+  "tasks": [
+    {
+      "name": "car",
+      "suite": "small",
+      "openml_task_id": 146821,
+      "host": "dysprosium"
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981,
+      "host": "copper"
+    },
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium"
+    },
+    {
+      "name": "segment",
+      "suite": "small",
+      "openml_task_id": 146822,
+      "host": "copper"
+    },
+    {
+      "name": "vehicle",
+      "suite": "small",
+      "openml_task_id": 53,
+      "host": "ruthenium"
+    }
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "folds": [
+    3
+  ],
+  "constraint": "1h8c",
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "hypothesis": "H66",
+  "job_count": 5,
+  "h63_manifests": [
+    "94e761a225c976af6d4b3fd5eb21994cd71bde174e254160f9340cc18e6d7f4a",
+    "b1ffbd2efbd33409757a055159ab8fb9467d39b453e664daef0c3309a64e98a0",
+    "1df724e1f82a533b0d60eeaa0cb6b9bebaa6bcd12719b5d45ebfb4beac9f2fc9"
+  ],
+  "min_child_weight": 0.1
+}
