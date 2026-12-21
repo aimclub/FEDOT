@@ -31,6 +31,23 @@ def prepare_device_params(params: OperationParameters, device: torch.device) -> 
     return params
 
 
+def ensure_execution_device_available(device: torch.device, operation_type: str):
+    """Fail clearly before restoring fitted state bound to a device this process cannot use.
+
+    Unpickling such state otherwise fails inside the library, or aborts the process (cuML).
+    """
+    if device.type == DeviceType.cuda.value:
+        available = torch.cuda.is_available() and (device.index or 0) < torch.cuda.device_count()
+    elif device.type == DeviceType.mps.value:
+        available = torch.backends.mps.is_available()
+    else:
+        available = True
+    if not available:
+        raise RuntimeError(f'Fitted operation {operation_type!r} is bound to execution device {str(device)!r}, '
+                           'which is unavailable in this environment. Load the pipeline where this device '
+                           'is available, or refit it on the available device.')
+
+
 def filter_available_operations(operations, task_type, data_device: torch.device, multi_output: bool = False):
     """Filter a search pool without changing its presets or creating estimators."""
     implementations = [variant for operation in operations for variant in operation.implementations]
