@@ -1,0 +1,212 @@
+{
+  "valid": 38,
+  "failed": [
+    "Dionis"
+  ],
+  "reduced": 12,
+  "expanded": 15,
+  "mechanism_passed": true,
+  "primary": {
+    "1-auc": {
+      "n": 22,
+      "wins": 14,
+      "losses": 8,
+      "ties": 0,
+      "auc_gain": 0.0012312279639755625,
+      "passed": true
+    },
+    "logloss": {
+      "n": 16,
+      "wins": 10,
+      "losses": 6,
+      "ties": 0,
+      "loss_ratio": 0.936165816042926,
+      "passed": true
+    }
+  },
+  "primary_passed": true,
+  "strata": {
+    "16": {
+      "n": 14,
+      "paired": {
+        "1-auc": {
+          "n": 9,
+          "wins": 3,
+          "losses": 6,
+          "ties": 0,
+          "auc_gain": -6.016902385551514e-05,
+          "passed": false
+        },
+        "logloss": {
+          "n": 5,
+          "wins": 3,
+          "losses": 2,
+          "ties": 0,
+          "loss_ratio": 0.9815450120481619,
+          "passed": true
+        }
+      },
+      "median_leaves": {
+        "native": 27.5,
+        "schedule": 16.0
+      }
+    },
+    "32": {
+      "n": 9,
+      "paired": {
+        "1-auc": {
+          "n": 5,
+          "wins": 4,
+          "losses": 1,
+          "ties": 0,
+          "auc_gain": 0.0018060398667463673,
+          "passed": true
+        },
+        "logloss": {
+          "n": 4,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "loss_ratio": 0.9972183281244003,
+          "passed": false
+        }
+      },
+      "median_leaves": {
+        "native": 31.0,
+        "schedule": 32
+      }
+    },
+    "64": {
+      "n": 11,
+      "paired": {
+        "1-auc": {
+          "n": 5,
+          "wins": 4,
+          "losses": 1,
+          "ties": 0,
+          "auc_gain": 0.0018860711412893583,
+          "passed": true
+        },
+        "logloss": {
+          "n": 6,
+          "wins": 4,
+          "losses": 2,
+          "ties": 0,
+          "loss_ratio": 0.983142567541545,
+          "passed": true
+        }
+      },
+      "median_leaves": {
+        "native": 31.0,
+        "schedule": 64.0
+      }
+    },
+    "128": {
+      "n": 1,
+      "paired": {
+        "1-auc": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "auc_gain": 0.0018650164480185083,
+          "passed": true
+        },
+        "logloss": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "passed": false
+        }
+      },
+      "median_leaves": {
+        "native": 31.0,
+        "schedule": 128.0
+      }
+    },
+    "244": {
+      "n": 3,
+      "paired": {
+        "1-auc": {
+          "n": 2,
+          "wins": 2,
+          "losses": 0,
+          "ties": 0,
+          "auc_gain": 0.0036514824669824364,
+          "passed": true
+        },
+        "logloss": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "loss_ratio": 0.42779268121147257,
+          "passed": true
+        }
+      },
+      "median_leaves": {
+        "native": 31.0,
+        "schedule": 244.0
+      }
+    }
+  },
+  "small_tasks": 14,
+  "relaxed_max_increased": 5,
+  "secondary": {
+    "minimum vs native": {
+      "1-auc": {
+        "n": 9,
+        "wins": 6,
+        "losses": 3,
+        "ties": 0,
+        "auc_gain": -0.005356444911173288,
+        "passed": false
+      },
+      "logloss": {
+        "n": 5,
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "loss_ratio": 1.0151094808889336,
+        "passed": false
+      }
+    },
+    "joint vs schedule": {
+      "1-auc": {
+        "n": 9,
+        "wins": 3,
+        "losses": 5,
+        "ties": 1,
+        "auc_gain": -0.004530019055675726,
+        "passed": false
+      },
+      "logloss": {
+        "n": 5,
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "loss_ratio": 1.0305363424892056,
+        "passed": false
+      }
+    },
+    "joint vs minimum": {
+      "1-auc": {
+        "n": 9,
+        "wins": 3,
+        "losses": 6,
+        "ties": 0,
+        "auc_gain": 0.0007662568316420475,
+        "passed": false
+      },
+      "logloss": {
+        "n": 5,
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "loss_ratio": 0.9964617863866738,
+        "passed": false
+      }
+    }
+  }
+}

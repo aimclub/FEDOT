@@ -1,0 +1,633 @@
+{
+  "verified": 1516,
+  "host": "ruthenium",
+  "results": {
+    "Australian": {
+      "status": "valid",
+      "seconds": 24.9,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.07385398981324276,
+        "schedule": 0.07470288624787769,
+        "minimum": 0.08319185059422751,
+        "joint": 0.09337860780984719
+      },
+      "rounds": {
+        "native": 31,
+        "schedule": 37,
+        "minimum": 22,
+        "joint": 35
+      },
+      "fit_rows": 496,
+      "eval_rows": 125,
+      "train_rows": 621,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 31,
+          "median": 20,
+          "max_leaves": 24,
+          "at_limit": 0,
+          "small_leaves": 95,
+          "measured_leaves": 632
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 37,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 37,
+          "small_leaves": 68,
+          "measured_leaves": 592
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 22,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 22,
+          "small_leaves": 586,
+          "measured_leaves": 682
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 35,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 35,
+          "small_leaves": 376,
+          "measured_leaves": 560
+        }
+      },
+      "label_digest": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "christine": {
+      "status": "valid",
+      "seconds": 103.5,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.19013902316144926,
+        "schedule": 0.18304489317955908,
+        "minimum": 0.18053948067155956,
+        "joint": 0.1788918996201032
+      },
+      "rounds": {
+        "native": 43,
+        "schedule": 45,
+        "minimum": 30,
+        "joint": 55
+      },
+      "fit_rows": 3900,
+      "eval_rows": 976,
+      "train_rows": 4876,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 43,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 43,
+          "small_leaves": 22,
+          "measured_leaves": 1333
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 45,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 45,
+          "small_leaves": 7,
+          "measured_leaves": 720
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 30,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 30,
+          "small_leaves": 165,
+          "measured_leaves": 930
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 55,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 55,
+          "small_leaves": 95,
+          "measured_leaves": 880
+        }
+      },
+      "label_digest": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "dilbert": {
+      "status": "valid",
+      "seconds": 74.4,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.04705196764490946,
+        "schedule": 0.04566838143818348
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100
+      },
+      "fit_rows": 7200,
+      "eval_rows": 1800,
+      "train_rows": 9000,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 500,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 266,
+          "small_leaves": 309,
+          "measured_leaves": 11179
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 500,
+          "median": 32.0,
+          "max_leaves": 32,
+          "at_limit": 257,
+          "small_leaves": 356,
+          "measured_leaves": 11304
+        }
+      },
+      "label_digest": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "kc1": {
+      "status": "valid",
+      "seconds": 24.3,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.18445692883895126,
+        "schedule": 0.17509363295880132,
+        "minimum": 0.16436840313244805,
+        "joint": 0.17245488593803193
+      },
+      "rounds": {
+        "native": 25,
+        "schedule": 32,
+        "minimum": 22,
+        "joint": 36
+      },
+      "fit_rows": 1518,
+      "eval_rows": 380,
+      "train_rows": 1898,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 25,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 25,
+          "small_leaves": 137,
+          "measured_leaves": 775
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 32,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 32,
+          "small_leaves": 110,
+          "measured_leaves": 512
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 22,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 22,
+          "small_leaves": 484,
+          "measured_leaves": 682
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 36,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 36,
+          "small_leaves": 342,
+          "measured_leaves": 576
+        }
+      },
+      "label_digest": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "phoneme": {
+      "status": "valid",
+      "seconds": 20.5,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.058019691132404794,
+        "schedule": 0.06157594915868159,
+        "minimum": 0.054455201027363453,
+        "joint": 0.0634034706444071
+      },
+      "rounds": {
+        "native": 67,
+        "schedule": 100,
+        "minimum": 78,
+        "joint": 99
+      },
+      "fit_rows": 3890,
+      "eval_rows": 973,
+      "train_rows": 4863,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 67,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 67,
+          "small_leaves": 283,
+          "measured_leaves": 2077
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 100,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 100,
+          "small_leaves": 175,
+          "measured_leaves": 1600
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 78,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 78,
+          "small_leaves": 1109,
+          "measured_leaves": 2418
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 99,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 99,
+          "small_leaves": 540,
+          "measured_leaves": 1584
+        }
+      },
+      "label_digest": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "vehicle": {
+      "status": "valid",
+      "seconds": 25.7,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.5125251592813324,
+        "schedule": 0.47383579934514963,
+        "minimum": 0.47976118419667296,
+        "joint": 0.4702960754501188
+      },
+      "rounds": {
+        "native": 41,
+        "schedule": 42,
+        "minimum": 38,
+        "joint": 36
+      },
+      "fit_rows": 608,
+      "eval_rows": 153,
+      "train_rows": 761,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 164,
+          "median": 23.0,
+          "max_leaves": 27,
+          "at_limit": 0,
+          "small_leaves": 667,
+          "measured_leaves": 3513
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 168,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 145,
+          "small_leaves": 412,
+          "measured_leaves": 2594
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 152,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 88,
+          "small_leaves": 2596,
+          "measured_leaves": 3904
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 144,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 132,
+          "small_leaves": 1206,
+          "measured_leaves": 2254
+        }
+      },
+      "label_digest": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "APSFailure": {
+      "status": "valid",
+      "seconds": 31.7,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.009555168026008642,
+        "schedule": 0.00911944180096258
+      },
+      "rounds": {
+        "native": 66,
+        "schedule": 43
+      },
+      "fit_rows": 54720,
+      "eval_rows": 13680,
+      "train_rows": 68400,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 66,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 66,
+          "small_leaves": 213,
+          "measured_leaves": 2046
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 43,
+          "median": 64,
+          "max_leaves": 64,
+          "at_limit": 43,
+          "small_leaves": 433,
+          "measured_leaves": 2752
+        }
+      },
+      "label_digest": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "Fashion-MNIST": {
+      "status": "valid",
+      "seconds": 246.9,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.2683981542702482,
+        "schedule": 0.2683179908435177
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 88
+      },
+      "fit_rows": 50400,
+      "eval_rows": 12600,
+      "train_rows": 63000,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 1000,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 944,
+          "small_leaves": 472,
+          "measured_leaves": 30478
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 880,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 683,
+          "small_leaves": 1737,
+          "measured_leaves": 49182
+        }
+      },
+      "label_digest": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "higgs": {
+      "status": "valid",
+      "seconds": 41.4,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.20753435928278996,
+        "schedule": 0.20382290303828388
+      },
+      "rounds": {
+        "native": 99,
+        "schedule": 99
+      },
+      "fit_rows": 70596,
+      "eval_rows": 17649,
+      "train_rows": 88245,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 99,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 99,
+          "small_leaves": 47,
+          "measured_leaves": 3069
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 99,
+          "median": 64,
+          "max_leaves": 64,
+          "at_limit": 99,
+          "small_leaves": 205,
+          "measured_leaves": 6336
+        }
+      },
+      "label_digest": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "KDDCup09_appetency": {
+      "status": "valid",
+      "seconds": 61.8,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.2696354663573405,
+        "schedule": 0.2606736997201877
+      },
+      "rounds": {
+        "native": 7,
+        "schedule": 6
+      },
+      "fit_rows": 36000,
+      "eval_rows": 9000,
+      "train_rows": 45000,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 7,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 7,
+          "small_leaves": 10,
+          "measured_leaves": 217
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 6,
+          "median": 32.0,
+          "max_leaves": 32,
+          "at_limit": 6,
+          "small_leaves": 8,
+          "measured_leaves": 192
+        }
+      },
+      "label_digest": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "numerai28.6": {
+      "status": "valid",
+      "seconds": 27.3,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.4709249860163416,
+        "schedule": 0.4699818544461135
+      },
+      "rounds": {
+        "native": 11,
+        "schedule": 19
+      },
+      "fit_rows": 69350,
+      "eval_rows": 17338,
+      "train_rows": 86688,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 11,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 11,
+          "small_leaves": 0,
+          "measured_leaves": 341
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 19,
+          "median": 64,
+          "max_leaves": 64,
+          "at_limit": 19,
+          "small_leaves": 0,
+          "measured_leaves": 1216
+        }
+      },
+      "label_digest": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "Shuttle": {
+      "status": "valid",
+      "seconds": 24.9,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.0009694994486684947,
+        "schedule": 0.0009909983740823854
+      },
+      "rounds": {
+        "native": 89,
+        "schedule": 91
+      },
+      "fit_rows": 41760,
+      "eval_rows": 10440,
+      "train_rows": 52200,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 623,
+          "median": 2,
+          "max_leaves": 31,
+          "at_limit": 107,
+          "small_leaves": 456,
+          "measured_leaves": 5327
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 637,
+          "median": 2,
+          "max_leaves": 64,
+          "at_limit": 81,
+          "small_leaves": 489,
+          "measured_leaves": 8358
+        }
+      },
+      "label_digest": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "Albert": {
+      "status": "valid",
+      "seconds": 224.2,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.24779447393414933,
+        "schedule": 0.24270035237964982
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 82
+      },
+      "fit_rows": 306172,
+      "eval_rows": 76544,
+      "train_rows": 382716,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 2,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 244,
+          "minimum": 20,
+          "trees": 82,
+          "median": 244.0,
+          "max_leaves": 244,
+          "at_limit": 82,
+          "small_leaves": 199,
+          "measured_leaves": 20008
+        }
+      },
+      "label_digest": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    }
+  }
+}

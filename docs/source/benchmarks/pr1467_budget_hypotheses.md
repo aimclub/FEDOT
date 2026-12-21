@@ -4346,3 +4346,85 @@ per fit, 3240 s computation, 3600 s AMLB training and duration, 3900 s
 guard plus five seconds termination grace. No retries, extra values or
 default changes. Local tests passed 4 with 1 host-only skip. Require
 host preflight and pinned files before launch.
+
+### H66 launch · 2026-12-21
+
+Pushed 232f26b328d90522af7f9f666aef5a7e49f1272e before launch.
+Each host passed four tests, synthetic AMLB transport and a separate
+weight and probability export check. Each new copy has 1520 verified
+entries, including the protocol with SHA256
+eac4ac525cc33596f60dee6d6cb0117c8d28243b200ac2b1424832f7538e7e4e.
+Confirmed isolated parents and children without a defaults overlay.
+
+| Host | Start UTC | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | --- |
+| Ruthenium | 16:21:30 | 91171 | f39ff1fa3a29eea1b013d29e181e9f863277c01bd327180fbe89c33446b2b7ad |
+| Copper | 16:23:37 | 2000056 | 1bddc67eae8e312b9c4b9de1b260f3448c244c17480bda9e9d0084378328eb0d |
+| Dysprosium | 16:23:31 | 75020 | bdbaea44eca33cd46b8e95516fd1d0e74ea66044464d6d9d7c692031af241fcf |
+
+## H63–H65 · audited results · 2026-12-21
+
+All three queues finished at 16:17:51, 16:21:12 and 16:20:24 UTC in
+the order above. Each independent audit verified the pinned 1516 entries.
+Audits for [Ruthenium](h63-ruthenium.json), [Copper](h63-copper.json) and
+[Dysprosium](h63-dysprosium.json) accompany the [summary](h63-summary.json).
+38 of 39 jobs produced 104 completed models. Valid jobs had median
+AMLB duration 36.25 s and maximum 430.4 s, including multiple fits.
+Dionis failed on the first native fit at the 324 s pipeline limit.
+Only train.npy survived in evidence. The parent returned code 0 after
+355.04 s with NoResultError. No paired score, retry or imputation.
+
+**H63 passed.** Rechecked splits, parameters, retained trees, validation
+curves, class order, prediction files and budgets. The scheduled cap
+reduced median leaves in 12 of 14 small tasks. All 15 valid tasks
+assigned at least 64 leaves produced trees with more than 31 leaves.
+On the explored outer fold the average AUC difference was +0.001231
+(14 wins, 8 losses). Multiclass geometric mean logloss fell 6.38%
+(10 wins, 6 losses). Medians were +0.000427 and −0.73%. All tasks
+remain in the primary analysis. Omitting Covertype in a sensitivity
+check leaves a 1.37% reduction. Omitting kc1 leaves +0.000844 AUC,
+below the registered +0.001 cutoff. These checks show task sensitivity.
+
+| Cap | Tasks | Median leaves before → after | Binary n | Δ AUC | Multiclass n | Δ logloss |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 14 | 27.5 → 16 | 9 | −0.000060 | 5 | −1.85% |
+| 32 | 9 | 31 → 32 | 5 | +0.001806 | 4 | −0.28% |
+| 64 | 11 | 31 → 64 | 5 | +0.001886 | 6 | −1.69% |
+| 128 | 1 | 31 → 128 | 1 | +0.001865 | 0 | — |
+| 244 | 3 | 31 → 244 | 2 | +0.003651 | 1 | −57.22% |
+
+**H64, descriptive.** Reducing the minimum from 20 to 3 increased
+the realized maximum leaf count in five small tasks at cap 31.
+Independent recalculation confirmed all three contrasts on 9 binary
+and 5 multiclass tasks. A uniform reduction has weak support.
+
+| Change | Binary W/T/L | Δ AUC | Multiclass W/T/L | Δ logloss |
+| --- | ---: | ---: | ---: | ---: |
+| Minimum 20 → 3 at 31 | 6/0/3 | −0.005356 | 3/0/2 | +1.51% |
+| Minimum 20 → 3 at 16 | 3/1/5 | −0.004530 | 4/0/1 | +3.05% |
+| Cap 31 → 16 at minimum 3 | 3/0/6 | +0.000766 | 3/0/2 | −0.35% |
+
+**H65 passed on internal validation.** [Replay](h65-summary.json) from
+[Ruthenium](h65-ruthenium.json), [Copper](h65-copper.json) and
+[Dysprosium](h65-dysprosium.json) after manifest verification. The
+25-round decision matched the full winner in 31/38 and came within
+1% in 34/38. Geometric loss ratio to the better minimum was 1.003574.
+The worst miss was kr-vs-kp (+8.23%). Checked the choices, minima
+and costs separately. The replay charged 4224 of 6540 evaluated
+rounds, saving 35.41% relative to completing both arms. No wall-time
+estimate. No extra training or external predictions.
+
+## H67 · incremental value of the second prefix · prospective 2026-12-21
+
+H65 chose native in 11 cases. Its two-full-curve comparator does
+not measure whether these switches justify probing an extra model.
+Use the frozen H65 choices and internal curves only. Compare logloss
+at the actually retained rounds against always using the size rule.
+Require all 38, a geometric ratio ≤0.99 and more wins than losses
+(1e-8 tolerance) to support extra exploration. Always-native is a
+secondary comparison. Charge the chosen full curve including patience
+and the other prefix against the single comparator's actual rounds.
+Count losses over 2%. No new cutoff search, fits or external scores.
+Same-validation evidence is exploratory. One local read-only evaluation
+bounded at 30 s. Two synthetic tests passed. Script SHA256
+e92322ab678f8988b095e55bb4e5acd4af33a34002b83da38ff091f7aeedd696.

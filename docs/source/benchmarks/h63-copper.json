@@ -1,0 +1,609 @@
+{
+  "verified": 1516,
+  "host": "copper",
+  "results": {
+    "blood-transfusion": {
+      "status": "valid",
+      "seconds": 37.6,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.32748538011695905,
+        "schedule": 0.3284600389863548,
+        "minimum": 0.36159844054580903,
+        "joint": 0.31676413255360625
+      },
+      "rounds": {
+        "native": 8,
+        "schedule": 8,
+        "minimum": 8,
+        "joint": 13
+      },
+      "fit_rows": 538,
+      "eval_rows": 135,
+      "train_rows": 673,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 8,
+          "median": 19.5,
+          "max_leaves": 20,
+          "at_limit": 0,
+          "small_leaves": 4,
+          "measured_leaves": 156
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 8,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 8,
+          "small_leaves": 2,
+          "measured_leaves": 128
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 8,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 8,
+          "small_leaves": 183,
+          "measured_leaves": 248
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 13,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 13,
+          "small_leaves": 121,
+          "measured_leaves": 208
+        }
+      },
+      "label_digest": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "cnae-9": {
+      "status": "valid",
+      "seconds": 49.0,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.5952531764488467,
+        "schedule": 0.5902292315714464,
+        "minimum": 0.5494787086864298,
+        "joint": 0.5583368938828478
+      },
+      "rounds": {
+        "native": 35,
+        "schedule": 35,
+        "minimum": 32,
+        "joint": 30
+      },
+      "fit_rows": 777,
+      "eval_rows": 195,
+      "train_rows": 972,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 315,
+          "median": 14,
+          "max_leaves": 26,
+          "at_limit": 0,
+          "small_leaves": 704,
+          "measured_leaves": 4377
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 315,
+          "median": 14,
+          "max_leaves": 16,
+          "at_limit": 131,
+          "small_leaves": 678,
+          "measured_leaves": 3958
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 288,
+          "median": 16.0,
+          "max_leaves": 31,
+          "at_limit": 74,
+          "small_leaves": 2539,
+          "measured_leaves": 5214
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 270,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 149,
+          "small_leaves": 1672,
+          "measured_leaves": 3598
+        }
+      },
+      "label_digest": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "fabert": {
+      "status": "valid",
+      "seconds": 66.9,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.8497330406132839,
+        "schedule": 0.8532852729896315
+      },
+      "rounds": {
+        "native": 76,
+        "schedule": 79
+      },
+      "fit_rows": 5930,
+      "eval_rows": 1483,
+      "train_rows": 7413,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 532,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 532,
+          "small_leaves": 2561,
+          "measured_leaves": 16492
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 553,
+          "median": 32,
+          "max_leaves": 32,
+          "at_limit": 553,
+          "small_leaves": 2738,
+          "measured_leaves": 17696
+        }
+      },
+      "label_digest": "ecfe59e3307c2ce95ce2b8326e824b1b83fc2f3396cdfac614c3e07dc8445795"
+    },
+    "kr-vs-kp": {
+      "status": "valid",
+      "seconds": 34.8,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.00031309929161282835,
+        "schedule": 0.00011741223435479675,
+        "minimum": 7.827482290323484e-05,
+        "joint": 0.00011741223435479675
+      },
+      "rounds": {
+        "native": 69,
+        "schedule": 91,
+        "minimum": 50,
+        "joint": 92
+      },
+      "fit_rows": 2300,
+      "eval_rows": 576,
+      "train_rows": 2876,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 69,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 67,
+          "small_leaves": 339,
+          "measured_leaves": 2133
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 91,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 91,
+          "small_leaves": 110,
+          "measured_leaves": 1456
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 50,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 50,
+          "small_leaves": 883,
+          "measured_leaves": 1550
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 92,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 92,
+          "small_leaves": 394,
+          "measured_leaves": 1472
+        }
+      },
+      "label_digest": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "segment": {
+      "status": "valid",
+      "seconds": 28.9,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.06909204297573833,
+        "schedule": 0.06740334385351791,
+        "minimum": 0.06828527079821527,
+        "joint": 0.06717358110438557
+      },
+      "rounds": {
+        "native": 40,
+        "schedule": 43,
+        "minimum": 39,
+        "joint": 43
+      },
+      "fit_rows": 1663,
+      "eval_rows": 416,
+      "train_rows": 2079,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 280,
+          "median": 23.0,
+          "max_leaves": 31,
+          "at_limit": 117,
+          "small_leaves": 599,
+          "measured_leaves": 5613
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 301,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 169,
+          "small_leaves": 354,
+          "measured_leaves": 3647
+        },
+        "minimum": {
+          "limit": 31,
+          "minimum": 3,
+          "trees": 273,
+          "median": 24,
+          "max_leaves": 31,
+          "at_limit": 122,
+          "small_leaves": 2334,
+          "measured_leaves": 5475
+        },
+        "joint": {
+          "limit": 16,
+          "minimum": 3,
+          "trees": 301,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 165,
+          "small_leaves": 1041,
+          "measured_leaves": 3570
+        }
+      },
+      "label_digest": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "adult": {
+      "status": "valid",
+      "seconds": 42.4,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.08645198198829196,
+        "schedule": 0.08595443436011618
+      },
+      "rounds": {
+        "native": 94,
+        "schedule": 78
+      },
+      "fit_rows": 35166,
+      "eval_rows": 8792,
+      "train_rows": 43958,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 94,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 94,
+          "small_leaves": 169,
+          "measured_leaves": 2914
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 78,
+          "median": 32.0,
+          "max_leaves": 32,
+          "at_limit": 78,
+          "small_leaves": 120,
+          "measured_leaves": 2496
+        }
+      },
+      "label_digest": "f276f75be22ab2c554784b2a7e1a53eb187e130a0b4d0d5bedc221f147578b30"
+    },
+    "bank-marketing": {
+      "status": "valid",
+      "seconds": 32.3,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.0707054468104451,
+        "schedule": 0.07028755052638358
+      },
+      "rounds": {
+        "native": 74,
+        "schedule": 95
+      },
+      "fit_rows": 32552,
+      "eval_rows": 8138,
+      "train_rows": 40690,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 74,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 74,
+          "small_leaves": 123,
+          "measured_leaves": 2294
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 95,
+          "median": 32,
+          "max_leaves": 32,
+          "at_limit": 95,
+          "small_leaves": 212,
+          "measured_leaves": 3040
+        }
+      },
+      "label_digest": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "guillermo": {
+      "status": "valid",
+      "seconds": 291.6,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.10229687499999995,
+        "schedule": 0.09795416666666668
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100
+      },
+      "fit_rows": 14400,
+      "eval_rows": 3600,
+      "train_rows": 18000,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 99,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 100,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 100,
+          "small_leaves": 263,
+          "measured_leaves": 6400
+        }
+      },
+      "label_digest": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "Jannis": {
+      "status": "valid",
+      "seconds": 52.5,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.6891846870490786,
+        "schedule": 0.6849393223921076
+      },
+      "rounds": {
+        "native": 99,
+        "schedule": 86
+      },
+      "fit_rows": 60288,
+      "eval_rows": 15072,
+      "train_rows": 75360,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 396,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 396,
+          "small_leaves": 411,
+          "measured_leaves": 12276
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 344,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 344,
+          "small_leaves": 953,
+          "measured_leaves": 22016
+        }
+      },
+      "label_digest": "53d0581e4fb3a1e095bb43f4af78f7de19bc20b6371c38266eeb927dd79e1804"
+    },
+    "MiniBooNE": {
+      "status": "valid",
+      "seconds": 52.5,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.016345904684940238,
+        "schedule": 0.01448088823692173
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100
+      },
+      "fit_rows": 93645,
+      "eval_rows": 23412,
+      "train_rows": 117057,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 22,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 128,
+          "minimum": 20,
+          "trees": 100,
+          "median": 128.0,
+          "max_leaves": 128,
+          "at_limit": 100,
+          "small_leaves": 547,
+          "measured_leaves": 12800
+        }
+      },
+      "label_digest": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+    },
+    "riccardo": {
+      "status": "valid",
+      "seconds": 125.8,
+      "metric": "1-auc",
+      "scores": {
+        "native": 5.33333333330166e-06,
+        "schedule": 8.000000000008e-06
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100
+      },
+      "fit_rows": 14400,
+      "eval_rows": 3600,
+      "train_rows": 18000,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 21,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 100,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 100,
+          "small_leaves": 295,
+          "measured_leaves": 6400
+        }
+      },
+      "label_digest": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "Volkert": {
+      "status": "valid",
+      "seconds": 71.3,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.9065321950437196,
+        "schedule": 0.8816847754985305
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 99
+      },
+      "fit_rows": 41983,
+      "eval_rows": 10496,
+      "train_rows": 52479,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 1000,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 1000,
+          "small_leaves": 1192,
+          "measured_leaves": 31000
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 990,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 990,
+          "small_leaves": 2651,
+          "measured_leaves": 63360
+        }
+      },
+      "label_digest": "f135fe63bdcaaf18d433f19dfbe5788d6bc6f06c7b95c72c43e79eda662a1eaa"
+    },
+    "Covertype": {
+      "status": "valid",
+      "seconds": 179.0,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.3510487035107899,
+        "schedule": 0.1501760661106921
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100
+      },
+      "fit_rows": 418328,
+      "eval_rows": 104583,
+      "train_rows": 522911,
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 700,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 700,
+          "small_leaves": 327,
+          "measured_leaves": 21700
+        },
+        "schedule": {
+          "limit": 244,
+          "minimum": 20,
+          "trees": 700,
+          "median": 244.0,
+          "max_leaves": 244,
+          "at_limit": 630,
+          "small_leaves": 7887,
+          "measured_leaves": 161095
+        }
+      },
+      "label_digest": "dd79046ac34eb0acbe4ce5b04b88cdda57bff76948e03a58387a6bc0e7916ec7"
+    }
+  }
+}

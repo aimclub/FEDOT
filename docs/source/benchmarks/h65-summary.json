@@ -1,0 +1,584 @@
+{
+  "passed": true,
+  "valid": 38,
+  "failed": [
+    "Dionis"
+  ],
+  "within_one_percent": 34,
+  "agreement": 31,
+  "loss_ratio": 1.0035739059958417,
+  "paid_rounds": 4224,
+  "total_rounds": 6540,
+  "tasks": {
+    "Australian": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.3275076279468634,
+        "schedule": 0.3213218254380291
+      },
+      "prefix": {
+        "native": 0.3374168666430013,
+        "schedule": 0.3355492221719076
+      },
+      "paid_rounds": 92,
+      "total_rounds": 128
+    },
+    "christine": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.5563957362637144,
+        "schedule": 0.5456859078695395
+      },
+      "prefix": {
+        "native": 0.5584548278145297,
+        "schedule": 0.5555604848234329
+      },
+      "paid_rounds": 100,
+      "total_rounds": 148
+    },
+    "dilbert": {
+      "early": "schedule",
+      "full": "native",
+      "ratio": 1.0037699319619204,
+      "best": {
+        "native": 0.05531039893662243,
+        "schedule": 0.05551891537740017
+      },
+      "prefix": {
+        "native": 0.23313975927681574,
+        "schedule": 0.2317352603647307
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "kc1": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.3412347847030348,
+        "schedule": 0.33071003627782103
+      },
+      "prefix": {
+        "native": 0.3412347847030348,
+        "schedule": 0.3333860416238526
+      },
+      "paid_rounds": 87,
+      "total_rounds": 117
+    },
+    "phoneme": {
+      "early": "native",
+      "full": "native",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.2766511387367534,
+        "schedule": 0.2905164910859669
+      },
+      "prefix": {
+        "native": 0.3080369974542445,
+        "schedule": 0.3269350899024278
+      },
+      "paid_rounds": 122,
+      "total_rounds": 197
+    },
+    "vehicle": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.47323511146674163,
+        "schedule": 0.45376934048732376
+      },
+      "prefix": {
+        "native": 0.5007574926762706,
+        "schedule": 0.4946786830190877
+      },
+      "paid_rounds": 97,
+      "total_rounds": 143
+    },
+    "APSFailure": {
+      "early": "native",
+      "full": "native",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.020311654496148832,
+        "schedule": 0.021681867621765914
+      },
+      "prefix": {
+        "native": 0.0228035424694339,
+        "schedule": 0.022824902329456182
+      },
+      "paid_rounds": 121,
+      "total_rounds": 169
+    },
+    "Fashion-MNIST": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.27563954652605693,
+        "schedule": 0.2744620228507305
+      },
+      "prefix": {
+        "native": 0.36475981656332906,
+        "schedule": 0.342766259336954
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "higgs": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.5484152447061712,
+        "schedule": 0.5450280874288412
+      },
+      "prefix": {
+        "native": 0.5717747272501983,
+        "schedule": 0.5641501528428416
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "KDDCup09_appetency": {
+      "early": "native",
+      "full": "native",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.08280847342993093,
+        "schedule": 0.08314015207692584
+      },
+      "prefix": {
+        "native": 0.08280847342993093,
+        "schedule": 0.08314015207692584
+      },
+      "paid_rounds": 62,
+      "total_rounds": 73
+    },
+    "numerai28.6": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.6918977659675879,
+        "schedule": 0.6917029214542368
+      },
+      "prefix": {
+        "native": 0.6918977659675879,
+        "schedule": 0.6917029214542368
+      },
+      "paid_rounds": 74,
+      "total_rounds": 90
+    },
+    "Shuttle": {
+      "early": "native",
+      "full": "schedule",
+      "ratio": 1.01089533492998,
+      "best": {
+        "native": 0.0007259620361655142,
+        "schedule": 0.0007181376855555458
+      },
+      "prefix": {
+        "native": 0.00599133619445533,
+        "schedule": 0.006000175734111131
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Albert": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.5901514113536376,
+        "schedule": 0.584321584479246
+      },
+      "prefix": {
+        "native": 0.6134473624344199,
+        "schedule": 0.6033993383006928
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "blood-transfusion": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.4985343195612412,
+        "schedule": 0.49773061472150026
+      },
+      "prefix": {
+        "native": 0.4985343195612412,
+        "schedule": 0.49773061472150026
+      },
+      "paid_rounds": 63,
+      "total_rounds": 76
+    },
+    "cnae-9": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.42399636271715513,
+        "schedule": 0.4230778694084704
+      },
+      "prefix": {
+        "native": 0.44175223776974687,
+        "schedule": 0.4413627326014491
+      },
+      "paid_rounds": 90,
+      "total_rounds": 130
+    },
+    "fabert": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.8586326991869169,
+        "schedule": 0.8522280751502067
+      },
+      "prefix": {
+        "native": 0.9505567963962993,
+        "schedule": 0.9430309430501731
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "kr-vs-kp": {
+      "early": "native",
+      "full": "schedule",
+      "ratio": 1.0822997220256176,
+      "best": {
+        "native": 0.03512346632200715,
+        "schedule": 0.03245262435831596
+      },
+      "prefix": {
+        "native": 0.09305873735812917,
+        "schedule": 0.09525946865303167
+      },
+      "paid_rounds": 124,
+      "total_rounds": 199
+    },
+    "segment": {
+      "early": "native",
+      "full": "native",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.1413562650538211,
+        "schedule": 0.14551957038193597
+      },
+      "prefix": {
+        "native": 0.16203595753585953,
+        "schedule": 0.1662208593504927
+      },
+      "paid_rounds": 95,
+      "total_rounds": 143
+    },
+    "adult": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.29283918284552196,
+        "schedule": 0.29262306196837357
+      },
+      "prefix": {
+        "native": 0.3080210586619,
+        "schedule": 0.3078133339980626
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "bank-marketing": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.19716024671878446,
+        "schedule": 0.196657025624842
+      },
+      "prefix": {
+        "native": 0.20975360940443735,
+        "schedule": 0.20944079426662957
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "guillermo": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.40517352454696265,
+        "schedule": 0.39097466688806404
+      },
+      "prefix": {
+        "native": 0.4637737100121688,
+        "schedule": 0.4323808849101243
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Jannis": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.7020979503609874,
+        "schedule": 0.6950339984418671
+      },
+      "prefix": {
+        "native": 0.7393120207830814,
+        "schedule": 0.721323117707591
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "MiniBooNE": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.14381476620651382,
+        "schedule": 0.1354883646637752
+      },
+      "prefix": {
+        "native": 0.20740975340486031,
+        "schedule": 0.18419244927635345
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "riccardo": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.022222858257934214,
+        "schedule": 0.013479959422192189
+      },
+      "prefix": {
+        "native": 0.19056739094898809,
+        "schedule": 0.11990494331021778
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Volkert": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.8872550877171301,
+        "schedule": 0.8645669385861574
+      },
+      "prefix": {
+        "native": 1.0355081963672543,
+        "schedule": 0.9781632727240631
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Covertype": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.352665719148182,
+        "schedule": 0.1527070219582268
+      },
+      "prefix": {
+        "native": 0.4898060745551574,
+        "schedule": 0.2830972190274132
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "car": {
+      "early": "native",
+      "full": "schedule",
+      "ratio": 1.0043584143408424,
+      "best": {
+        "native": 0.3973054453751952,
+        "schedule": 0.3955813379986921
+      },
+      "prefix": {
+        "native": 0.42582113450427783,
+        "schedule": 0.4271277797904823
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "credit-g": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.5298256128537925,
+        "schedule": 0.5200766449712805
+      },
+      "prefix": {
+        "native": 0.5298256128537925,
+        "schedule": 0.5200766449712805
+      },
+      "paid_rounds": 74,
+      "total_rounds": 101
+    },
+    "jasmine": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.3984552075336109,
+        "schedule": 0.38841460891669227
+      },
+      "prefix": {
+        "native": 0.4020175003652975,
+        "schedule": 0.4013111618288855
+      },
+      "paid_rounds": 95,
+      "total_rounds": 143
+    },
+    "mfeat-factors": {
+      "early": "native",
+      "full": "native",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.14251179857974516,
+        "schedule": 0.14291845732549138
+      },
+      "prefix": {
+        "native": 0.18363915399788994,
+        "schedule": 0.185573549445526
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "sylvine": {
+      "early": "native",
+      "full": "schedule",
+      "ratio": 1.014464370353636,
+      "best": {
+        "native": 0.15247080224549678,
+        "schedule": 0.15029685290213435
+      },
+      "prefix": {
+        "native": 0.1903385998144175,
+        "schedule": 0.1942255329877722
+      },
+      "paid_rounds": 111,
+      "total_rounds": 186
+    },
+    "Amazon_employee_access": {
+      "early": "schedule",
+      "full": "native",
+      "ratio": 1.0036077867237014,
+      "best": {
+        "native": 0.1636970086639585,
+        "schedule": 0.16428759255852599
+      },
+      "prefix": {
+        "native": 0.18138713022303077,
+        "schedule": 0.17983713939231452
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "connect-4": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.4836374915268722,
+        "schedule": 0.43333836820842214
+      },
+      "prefix": {
+        "native": 0.6060136707385948,
+        "schedule": 0.5593147983004989
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Helena": {
+      "early": "native",
+      "full": "native",
+      "ratio": 1.0,
+      "best": {
+        "native": 2.775974094286173,
+        "schedule": 2.8002704990794705
+      },
+      "prefix": {
+        "native": 2.7815452940443515,
+        "schedule": 2.8002704990794705
+      },
+      "paid_rounds": 87,
+      "total_rounds": 117
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "early": "native",
+      "full": "schedule",
+      "ratio": 1.0197606289755656,
+      "best": {
+        "native": 0.2792581486059238,
+        "schedule": 0.27384676430042393
+      },
+      "prefix": {
+        "native": 0.39657507241554896,
+        "schedule": 0.3970337010853024
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "nomao": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.07449900272155457,
+        "schedule": 0.07449885069058544
+      },
+      "prefix": {
+        "native": 0.13449643684838444,
+        "schedule": 0.13327926133680762
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Robert": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 1.37681350510548,
+        "schedule": 1.3622305345082508
+      },
+      "prefix": {
+        "native": 1.5370939818277334,
+        "schedule": 1.5267344300400043
+      },
+      "paid_rounds": 125,
+      "total_rounds": 200
+    },
+    "Airlines": {
+      "early": "schedule",
+      "full": "schedule",
+      "ratio": 1.0,
+      "best": {
+        "native": 0.6078897244985387,
+        "schedule": 0.6056195794872739
+      },
+      "prefix": {
+        "native": 0.6159450204676321,
+        "schedule": 0.608585494614404
+      },
+      "paid_rounds": 105,
+      "total_rounds": 180
+    }
+  }
+}
