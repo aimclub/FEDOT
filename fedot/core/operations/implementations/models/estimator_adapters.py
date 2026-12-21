@@ -1,5 +1,6 @@
 from typing import Callable, Optional
 
+import numpy as np
 import torch
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis
 from sklearn.multiclass import OneVsRestClassifier

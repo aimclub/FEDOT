@@ -360,7 +360,7 @@ class NeuralTabularModelImplementation(ModelImplementation):
         features = input_data.features
         if features.ndim == 1:
             features = features.reshape(-1, 1)
-        target = self._encode_target(input_data.target.reshape(-1))
+        target = self._encode_target(model_fit_target(input_data))
         train, validation = train_validation_indices(
             target, self.params.get('val_fraction', 0.2), stratify=self._is_classification,
             random_seed=self.params.get('random_state', 42), row_origin_idx=input_data.row_origin_idx)
@@ -545,12 +545,6 @@ class NeuralTabularModelImplementation(ModelImplementation):
         for col in self.cat_col_names:
             frame[col] = frame[col].astype('category')
         return frame
-
-    def _target(self, tensor_data: TensorData):
-        target = as_numpy(tensor_data.target)
-        if target is not None and target.ndim > 1 and target.shape[1] == 1:
-            target = target.ravel()
-        return target
 
     def _device(self, tensor_data: TensorData) -> str:
         device = self.params.get('device', 'auto')
@@ -919,7 +913,7 @@ class RealMLPImplementation(NeuralTabularModelImplementation):
 
     def fit(self, input_data: TensorData):
         X = self._to_frame(input_data)
-        y = self._encode_target(self._target(input_data))
+        y = self._encode_target(as_numpy(model_fit_target(input_data)))
         model_cls = self._model_cls()
 
         params = {

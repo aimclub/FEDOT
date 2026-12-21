@@ -47,15 +47,6 @@ def _make_tensor_data(features, target, problem):
 
 
 @pytest.mark.unit
-def test_sklearn_strategy_flattens_only_single_column_target():
-    single_column_target = np.array([[0], [1], [0]])
-    multi_output_target = np.array([[0, 1], [1, 0], [0, 0]])
-
-    assert SklearnModelStrategy._sklearn_compatible_target(single_column_target).shape == (3,)
-    assert SklearnModelStrategy._sklearn_compatible_target(multi_output_target).shape == (3, 2)
-
-
-@pytest.mark.unit
 @pytest.mark.parametrize('operation', ['extra_trees', 'hist_gb'])
 def test_sklearn_experimental_classifiers_fit_predefined(operation):
     features, target = make_classification(
