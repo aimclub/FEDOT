@@ -1,0 +1,1028 @@
+{
+  "verified": 1520,
+  "host": "copper",
+  "results": {
+    "blood-transfusion": {
+      "status": "valid",
+      "seconds": 35.7,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.32748538011695905,
+        "schedule": 0.3284600389863548,
+        "rows": 0.3148148148148149,
+        "combined": 0.3148148148148149
+      },
+      "rounds": {
+        "native": 8,
+        "schedule": 8,
+        "rows": 8,
+        "combined": 8
+      },
+      "train_rows": 673,
+      "split": [
+        [
+          538,
+          "dd9ce8c8b9ed1883c26135fde5f7ad4b8dcc44d1de77bdcc362e539e5ac90b55"
+        ],
+        [
+          135,
+          "4d7d68ffdfd020f1d8d17c5ffc7eacb03c6cc75e54e750f1895cc942e05a2fcd"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 8,
+          "median": 19.5,
+          "max_leaves": 20,
+          "at_limit": 0,
+          "small_leaves": 4,
+          "measured_leaves": 156
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 8,
+          "median": 16.0,
+          "max_leaves": 16,
+          "at_limit": 8,
+          "small_leaves": 2,
+          "measured_leaves": 128
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 8,
+          "roots": 8,
+          "median": 16.0,
+          "max_leaves": 17,
+          "fraction": 0.8478159851301115
+        },
+        "combined": {
+          "limit": 16,
+          "trees": 8,
+          "roots": 8,
+          "median": 16.0,
+          "max_leaves": 16,
+          "fraction": 0.8478159851301115
+        }
+      },
+      "internal": {
+        "native": 0.4985343195612412,
+        "schedule": 0.49773061472150026,
+        "rows": 0.49353278820237534,
+        "combined": 0.4931886344133467
+      },
+      "calibration": null,
+      "label_digest": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "cnae-9": {
+      "status": "valid",
+      "seconds": 35.3,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.5952531764488467,
+        "schedule": 0.5902292315714464,
+        "rows": 0.6034214333988471,
+        "combined": 0.6003513655010289
+      },
+      "rounds": {
+        "native": 35,
+        "schedule": 35,
+        "rows": 39,
+        "combined": 39
+      },
+      "train_rows": 972,
+      "split": [
+        [
+          777,
+          "56d946ec09eddb2b72a4c1f7a079caa9a50479e8d6d542ab6cd0a3e406d89c86"
+        ],
+        [
+          195,
+          "ae51c736156f37495abe1b9d3fd02cb26c5e511feea895e1307dd376fc4decef"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 315,
+          "median": 14,
+          "max_leaves": 26,
+          "at_limit": 0,
+          "small_leaves": 704,
+          "measured_leaves": 4377
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 315,
+          "median": 14,
+          "max_leaves": 16,
+          "at_limit": 131,
+          "small_leaves": 678,
+          "measured_leaves": 3958
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 351,
+          "roots": 351,
+          "median": 11.0,
+          "max_leaves": 24,
+          "fraction": 0.8503118503118504
+        },
+        "combined": {
+          "limit": 16,
+          "trees": 351,
+          "roots": 351,
+          "median": 11.0,
+          "max_leaves": 16,
+          "fraction": 0.8503118503118504
+        }
+      },
+      "internal": {
+        "native": 0.42399636271715513,
+        "schedule": 0.4230778694084704,
+        "rows": 0.43310003608469055,
+        "combined": 0.4334301946643093
+      },
+      "calibration": {
+        "raw": 0.43343019466430943,
+        "crossfit": 0.43629913055915626,
+        "halves": [
+          0.9829764024596099,
+          0.8557553136675927
+        ],
+        "full": 0.924290191851259,
+        "seconds": 0.06479112402303144,
+        "outer": 0.6086289647954208
+      },
+      "label_digest": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "fabert": {
+      "status": "valid",
+      "seconds": 81.5,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.8497330406132839,
+        "schedule": 0.8532852729896315,
+        "rows": 0.8512203964085108,
+        "combined": 0.8604965724793204
+      },
+      "rounds": {
+        "native": 76,
+        "schedule": 79,
+        "rows": 76,
+        "combined": 76
+      },
+      "train_rows": 7413,
+      "split": [
+        [
+          5930,
+          "ef2443d5356ced82cd8fc123be3ddbaf97eaebef1b00c62aed1ad18c2ec5cab1"
+        ],
+        [
+          1483,
+          "dcd537523897380c8f07d10a513cb1a3ce09fa84319cb8141b3ff4196d248770"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 532,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 532,
+          "small_leaves": 2561,
+          "measured_leaves": 16492
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 553,
+          "median": 32,
+          "max_leaves": 32,
+          "at_limit": 553,
+          "small_leaves": 2738,
+          "measured_leaves": 17696
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 532,
+          "roots": 532,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8504348983757877
+        },
+        "combined": {
+          "limit": 32,
+          "trees": 532,
+          "roots": 532,
+          "median": 32.0,
+          "max_leaves": 32,
+          "fraction": 0.8504348983757877
+        }
+      },
+      "internal": {
+        "native": 0.8586326991869169,
+        "schedule": 0.8522280751502067,
+        "rows": 0.8606696624199774,
+        "combined": 0.8674015335328514
+      },
+      "calibration": {
+        "raw": 0.8674015335328513,
+        "crossfit": 0.8680827944660312,
+        "halves": [
+          1.011377329456036,
+          0.9621186910288316
+        ],
+        "full": 0.9867282233312504,
+        "seconds": 0.08848539198515937,
+        "outer": 0.8603454027914528
+      },
+      "label_digest": "ecfe59e3307c2ce95ce2b8326e824b1b83fc2f3396cdfac614c3e07dc8445795"
+    },
+    "kr-vs-kp": {
+      "status": "valid",
+      "seconds": 32.8,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.00031309929161282835,
+        "schedule": 0.00011741223435479675,
+        "rows": 0.0002348244687095935,
+        "combined": 0.00015654964580635866
+      },
+      "rounds": {
+        "native": 69,
+        "schedule": 91,
+        "rows": 66,
+        "combined": 99
+      },
+      "train_rows": 2876,
+      "split": [
+        [
+          2300,
+          "0d0f18289904522201afcaf061e45b5edb15ce58776d3820352ccad06e93fabb"
+        ],
+        [
+          576,
+          "fc05a7474c76fda62fd2e99fd1cf0179f2e52c7b0ae85ea085082e270ac661ff"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 69,
+          "median": 31,
+          "max_leaves": 31,
+          "at_limit": 67,
+          "small_leaves": 339,
+          "measured_leaves": 2133
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 91,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 91,
+          "small_leaves": 110,
+          "measured_leaves": 1456
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 66,
+          "roots": 66,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8517325428194994
+        },
+        "combined": {
+          "limit": 16,
+          "trees": 99,
+          "roots": 99,
+          "median": 16.0,
+          "max_leaves": 16,
+          "fraction": 0.8511945542380326
+        }
+      },
+      "internal": {
+        "native": 0.03512346632200715,
+        "schedule": 0.03245262435831596,
+        "rows": 0.037155906321155986,
+        "combined": 0.03446523672525117
+      },
+      "calibration": null,
+      "label_digest": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "segment": {
+      "status": "valid",
+      "seconds": 27.4,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.06909204297573833,
+        "schedule": 0.06740334385351791,
+        "rows": 0.05742365434594876,
+        "combined": 0.056381219168626845
+      },
+      "rounds": {
+        "native": 40,
+        "schedule": 43,
+        "rows": 48,
+        "combined": 55
+      },
+      "train_rows": 2079,
+      "split": [
+        [
+          1663,
+          "ceb587aac9eaae11dd3e4c124972b228cb186b853d4ee6cecaacf0aedd813c6d"
+        ],
+        [
+          416,
+          "da817018e992868dda4c0ea2d96fa03aca15d49aa024c83f925ec7e3d5271c69"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 280,
+          "median": 23.0,
+          "max_leaves": 31,
+          "at_limit": 117,
+          "small_leaves": 599,
+          "measured_leaves": 5613
+        },
+        "schedule": {
+          "limit": 16,
+          "minimum": 20,
+          "trees": 301,
+          "median": 16,
+          "max_leaves": 16,
+          "at_limit": 169,
+          "small_leaves": 354,
+          "measured_leaves": 3647
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 336,
+          "roots": 315,
+          "median": 14.0,
+          "max_leaves": 31,
+          "fraction": 0.8505168513587034
+        },
+        "combined": {
+          "limit": 16,
+          "trees": 385,
+          "roots": 344,
+          "median": 11.0,
+          "max_leaves": 16,
+          "fraction": 0.8508911465689634
+        }
+      },
+      "internal": {
+        "native": 0.1413562650538211,
+        "schedule": 0.14551957038193597,
+        "rows": 0.13671516784836377,
+        "combined": 0.13555663161562498
+      },
+      "calibration": {
+        "raw": 0.13555663161562498,
+        "crossfit": 0.13677783169487948,
+        "halves": [
+          1.0161565308446305,
+          1.1698096016895805
+        ],
+        "full": 1.0985836603931376,
+        "seconds": 0.023971226008143276,
+        "outer": 0.06052466800777346
+      },
+      "label_digest": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "adult": {
+      "status": "valid",
+      "seconds": 45.3,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.08645198198829196,
+        "schedule": 0.08595443436011618,
+        "rows": 0.08721564098972234,
+        "combined": 0.08695678719937461
+      },
+      "rounds": {
+        "native": 94,
+        "schedule": 78,
+        "rows": 86,
+        "combined": 78
+      },
+      "train_rows": 43958,
+      "split": [
+        [
+          35166,
+          "ad9d61b58ff4cdaf5e7bac59b8365082146c55050dd50eff66cf10c9d8934555"
+        ],
+        [
+          8792,
+          "e7ccd89723e12bc49d25415c46cc275bf576ecadda3e2011c45c63daa1e25e0c"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 94,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 94,
+          "small_leaves": 169,
+          "measured_leaves": 2914
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 78,
+          "median": 32.0,
+          "max_leaves": 32,
+          "at_limit": 78,
+          "small_leaves": 120,
+          "measured_leaves": 2496
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 86,
+          "roots": 86,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8500384885506481
+        },
+        "combined": {
+          "limit": 32,
+          "trees": 78,
+          "roots": 78,
+          "median": 32.0,
+          "max_leaves": 32,
+          "fraction": 0.8499570535059359
+        }
+      },
+      "internal": {
+        "native": 0.29283918284552196,
+        "schedule": 0.29262306196837357,
+        "rows": 0.2932311956110532,
+        "combined": 0.29298943834437835
+      },
+      "calibration": null,
+      "label_digest": "f276f75be22ab2c554784b2a7e1a53eb187e130a0b4d0d5bedc221f147578b30"
+    },
+    "bank-marketing": {
+      "status": "valid",
+      "seconds": 49.7,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.0707054468104451,
+        "schedule": 0.07028755052638358,
+        "rows": 0.06993192434017381,
+        "combined": 0.07039883168984484
+      },
+      "rounds": {
+        "native": 74,
+        "schedule": 95,
+        "rows": 99,
+        "combined": 87
+      },
+      "train_rows": 40690,
+      "split": [
+        [
+          32552,
+          "6b50e674f3660f188f66d3408b5c208e9aa38725327ce9fa0517b5aca73c67a4"
+        ],
+        [
+          8138,
+          "ba6f8315d3d6065452c772d4081fa482a74e19b6d67c77bd386e18dcef52369d"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 74,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 74,
+          "small_leaves": 123,
+          "measured_leaves": 2294
+        },
+        "schedule": {
+          "limit": 32,
+          "minimum": 20,
+          "trees": 95,
+          "median": 32,
+          "max_leaves": 32,
+          "at_limit": 95,
+          "small_leaves": 212,
+          "measured_leaves": 3040
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 99,
+          "roots": 99,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8500568476606816
+        },
+        "combined": {
+          "limit": 32,
+          "trees": 87,
+          "roots": 87,
+          "median": 32.0,
+          "max_leaves": 32,
+          "fraction": 0.8500680078982382
+        }
+      },
+      "internal": {
+        "native": 0.19716024671878446,
+        "schedule": 0.196657025624842,
+        "rows": 0.1974271408869529,
+        "combined": 0.19648771011035557
+      },
+      "calibration": null,
+      "label_digest": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "guillermo": {
+      "status": "valid",
+      "seconds": 263.2,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.10229687499999995,
+        "schedule": 0.09795416666666668,
+        "rows": 0.10326770833333332,
+        "combined": 0.0978010416666667
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "rows": 96,
+        "combined": 92
+      },
+      "train_rows": 18000,
+      "split": [
+        [
+          14400,
+          "d2289ff1a2333bad82179fbe5929113dfc533632edb2d12030c9337d7381ec35"
+        ],
+        [
+          3600,
+          "8c1dd53baa5981c3354553869b2df131959df6841f5f8e585291cb5411ebdc05"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 99,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 100,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 100,
+          "small_leaves": 263,
+          "measured_leaves": 6400
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 96,
+          "roots": 96,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8502669270833333
+        },
+        "combined": {
+          "limit": 64,
+          "trees": 92,
+          "roots": 92,
+          "median": 64.0,
+          "max_leaves": 64,
+          "fraction": 0.8502498490338164
+        }
+      },
+      "internal": {
+        "native": 0.40517352454696265,
+        "schedule": 0.39097466688806404,
+        "rows": 0.4095001228923,
+        "combined": 0.39418298778348343
+      },
+      "calibration": null,
+      "label_digest": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "Jannis": {
+      "status": "valid",
+      "seconds": 76.9,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.6891846870490786,
+        "schedule": 0.6849393223921076,
+        "rows": 0.6901268012658903,
+        "combined": 0.6866855408014624
+      },
+      "rounds": {
+        "native": 99,
+        "schedule": 86,
+        "rows": 100,
+        "combined": 82
+      },
+      "train_rows": 75360,
+      "split": [
+        [
+          60288,
+          "1eb47a3f4efcdde7e7f86511a0d3d5d70239be47713ff7a0de4bae5a6e39ebe4"
+        ],
+        [
+          15072,
+          "794d422504548144de6d0cd768f80742e8a520ac3fe26166ae26f3aa6522c2d6"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 396,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 396,
+          "small_leaves": 411,
+          "measured_leaves": 12276
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 344,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 344,
+          "small_leaves": 953,
+          "measured_leaves": 22016
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 400,
+          "roots": 400,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8499696457006369
+        },
+        "combined": {
+          "limit": 64,
+          "trees": 328,
+          "roots": 328,
+          "median": 64.0,
+          "max_leaves": 64,
+          "fraction": 0.8499476901118533
+        }
+      },
+      "internal": {
+        "native": 0.7020979503609874,
+        "schedule": 0.6950339984418671,
+        "rows": 0.7011547038040198,
+        "combined": 0.6986691979003835
+      },
+      "calibration": {
+        "raw": 0.698669197900384,
+        "crossfit": 0.6988202736277525,
+        "halves": [
+          1.0230325126007087,
+          0.9930284396329802
+        ],
+        "full": 1.0080626140058568,
+        "seconds": 0.21988106501521543,
+        "outer": 0.6867396730598078
+      },
+      "label_digest": "53d0581e4fb3a1e095bb43f4af78f7de19bc20b6371c38266eeb927dd79e1804"
+    },
+    "MiniBooNE": {
+      "status": "valid",
+      "seconds": 56.3,
+      "metric": "1-auc",
+      "scores": {
+        "native": 0.016345904684940238,
+        "schedule": 0.01448088823692173,
+        "rows": 0.016292820114162554,
+        "combined": 0.01524594435928861
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "rows": 100,
+        "combined": 98
+      },
+      "train_rows": 117057,
+      "split": [
+        [
+          93645,
+          "6e1467a7a5398db002d31a2ce81141944e759cf3020a27bbf1b49c37f931dd93"
+        ],
+        [
+          23412,
+          "2587cece6766b20cde87ad4e1dd6622952f1ad674e54674925b7831466d9896f"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 22,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 128,
+          "minimum": 20,
+          "trees": 100,
+          "median": 128.0,
+          "max_leaves": 128,
+          "at_limit": 100,
+          "small_leaves": 547,
+          "measured_leaves": 12800
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 100,
+          "roots": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.850011960061936
+        },
+        "combined": {
+          "limit": 128,
+          "trees": 98,
+          "roots": 98,
+          "median": 128.0,
+          "max_leaves": 128,
+          "fraction": 0.8500002724139472
+        }
+      },
+      "internal": {
+        "native": 0.14381476620651382,
+        "schedule": 0.1354883646637752,
+        "rows": 0.14385517170949125,
+        "combined": 0.13507170568188123
+      },
+      "calibration": null,
+      "label_digest": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+    },
+    "riccardo": {
+      "status": "valid",
+      "seconds": 134.7,
+      "metric": "1-auc",
+      "scores": {
+        "native": 5.33333333330166e-06,
+        "schedule": 8.000000000008e-06,
+        "rows": 4.533333333334166e-05,
+        "combined": 6.933333333336567e-05
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "rows": 100,
+        "combined": 100
+      },
+      "train_rows": 18000,
+      "split": [
+        [
+          14400,
+          "d7edbc05878ab3cb1f20a48cc9cebe7e9d1ff0faff7b63fd54eff5ba5f8e4903"
+        ],
+        [
+          3600,
+          "d69e48229a4e1a209d39f51c0f018f4b5af89d76c2290e53490f620a67061a36"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 100,
+          "small_leaves": 21,
+          "measured_leaves": 3100
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 100,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 100,
+          "small_leaves": 295,
+          "measured_leaves": 6400
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 100,
+          "roots": 100,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.85030625
+        },
+        "combined": {
+          "limit": 64,
+          "trees": 100,
+          "roots": 100,
+          "median": 64.0,
+          "max_leaves": 64,
+          "fraction": 0.85030625
+        }
+      },
+      "internal": {
+        "native": 0.022222858257934214,
+        "schedule": 0.013479959422192189,
+        "rows": 0.02260653580350269,
+        "combined": 0.015575633607062406
+      },
+      "calibration": null,
+      "label_digest": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "Volkert": {
+      "status": "valid",
+      "seconds": 110.3,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.9065321950437196,
+        "schedule": 0.8816847754985305,
+        "rows": 0.9086247174889739,
+        "combined": 0.8800729486606214
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 99,
+        "rows": 100,
+        "combined": 100
+      },
+      "train_rows": 52479,
+      "split": [
+        [
+          41983,
+          "3d2017a1730debfcead4a84773ab6715450789431d3915c52cf2c3edb55dd1a0"
+        ],
+        [
+          10496,
+          "92fb66a4458b5bacd10b0ad7ac1fe54240149b584b7adc6f99ac9f1dff96e882"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 1000,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 1000,
+          "small_leaves": 1192,
+          "measured_leaves": 31000
+        },
+        "schedule": {
+          "limit": 64,
+          "minimum": 20,
+          "trees": 990,
+          "median": 64.0,
+          "max_leaves": 64,
+          "at_limit": 990,
+          "small_leaves": 2651,
+          "measured_leaves": 63360
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 1000,
+          "roots": 1000,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8500383488554892
+        },
+        "combined": {
+          "limit": 64,
+          "trees": 1000,
+          "roots": 1000,
+          "median": 64.0,
+          "max_leaves": 64,
+          "fraction": 0.8500383488554892
+        }
+      },
+      "internal": {
+        "native": 0.8872550877171301,
+        "schedule": 0.8645669385861574,
+        "rows": 0.8874672381303437,
+        "combined": 0.8642177489405871
+      },
+      "calibration": {
+        "raw": 0.864217748940587,
+        "crossfit": 0.8583109136982596,
+        "halves": [
+          1.1097278770554664,
+          1.1416502789300305
+        ],
+        "full": 1.1257711552531084,
+        "seconds": 0.395823078986723,
+        "outer": 0.8729815904106119
+      },
+      "label_digest": "f135fe63bdcaaf18d433f19dfbe5788d6bc6f06c7b95c72c43e79eda662a1eaa"
+    },
+    "Covertype": {
+      "status": "valid",
+      "seconds": 185.2,
+      "metric": "logloss",
+      "scores": {
+        "native": 0.3510487035107899,
+        "schedule": 0.1501760661106921,
+        "rows": 0.35180737769498654,
+        "combined": 0.1469105531203507
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "rows": 100,
+        "combined": 100
+      },
+      "train_rows": 522911,
+      "split": [
+        [
+          418328,
+          "e16e4c76b187c9b5cbc973219021acf5174f02f39939d4a6f9a1c56b74314d34"
+        ],
+        [
+          104583,
+          "5f11d167ccb9110feee7f7c2c8cff4335e782977337dd941c3f8d273bc5b358b"
+        ]
+      ],
+      "structure": {
+        "native": {
+          "limit": 31,
+          "minimum": 20,
+          "trees": 700,
+          "median": 31.0,
+          "max_leaves": 31,
+          "at_limit": 700,
+          "small_leaves": 327,
+          "measured_leaves": 21700
+        },
+        "schedule": {
+          "limit": 244,
+          "minimum": 20,
+          "trees": 700,
+          "median": 244.0,
+          "max_leaves": 244,
+          "at_limit": 630,
+          "small_leaves": 7887,
+          "measured_leaves": 161095
+        },
+        "rows": {
+          "limit": 31,
+          "trees": 700,
+          "roots": 700,
+          "median": 31.0,
+          "max_leaves": 31,
+          "fraction": 0.8500504149853704
+        },
+        "combined": {
+          "limit": 244,
+          "trees": 700,
+          "roots": 700,
+          "median": 244.0,
+          "max_leaves": 244,
+          "fraction": 0.8500504149853704
+        }
+      },
+      "internal": {
+        "native": 0.352665719148182,
+        "schedule": 0.1527070219582268,
+        "rows": 0.35292154433605,
+        "combined": 0.1489294363947744
+      },
+      "calibration": {
+        "raw": 0.1489294363947744,
+        "crossfit": 0.1293488199917474,
+        "halves": [
+          0.6232212053224384,
+          0.624064652163866
+        ],
+        "full": 0.6236425826163087,
+        "seconds": 1.6580726489773951,
+        "outer": 0.12705847785943128
+      },
+      "label_digest": "dd79046ac34eb0acbe4ce5b04b88cdda57bff76948e03a58387a6bc0e7916ec7"
+    }
+  }
+}

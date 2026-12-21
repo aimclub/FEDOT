@@ -1,0 +1,567 @@
+{
+  "summary": {
+    "combined": {
+      "n": 38,
+      "rounds": 3369,
+      "paid": 3249,
+      "saved": 0.0356188780053428,
+      "tree_equivalent_saved": 0.0831766917293233,
+      "shortened": 13,
+      "changed": 0,
+      "ratio": 1.0,
+      "worst": 1.0,
+      "passed": false
+    },
+    "schedule": {
+      "n": 38,
+      "rounds": 3264,
+      "paid": 3113,
+      "saved": 0.046262254901960786,
+      "tree_equivalent_saved": 0.09494695198705272,
+      "shortened": 14,
+      "changed": 0,
+      "ratio": 1.0,
+      "worst": 1.0,
+      "passed": false
+    }
+  },
+  "failed": [],
+  "tasks": {
+    "combined": {
+      "Australian": {
+        "paid": 60,
+        "kept": 39,
+        "rounds": 69,
+        "retained": 39,
+        "ratio": 1.0
+      },
+      "christine": {
+        "paid": 92,
+        "kept": 63,
+        "rounds": 93,
+        "retained": 63,
+        "ratio": 1.0
+      },
+      "dilbert": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "kc1": {
+        "paid": 79,
+        "kept": 53,
+        "rounds": 83,
+        "retained": 53,
+        "ratio": 1.0
+      },
+      "phoneme": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "vehicle": {
+        "paid": 79,
+        "kept": 53,
+        "rounds": 83,
+        "retained": 53,
+        "ratio": 1.0
+      },
+      "APSFailure": {
+        "paid": 72,
+        "kept": 48,
+        "rounds": 78,
+        "retained": 48,
+        "ratio": 1.0
+      },
+      "Fashion-MNIST": {
+        "paid": 100,
+        "kept": 89,
+        "rounds": 100,
+        "retained": 89,
+        "ratio": 1.0
+      },
+      "higgs": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "KDDCup09_appetency": {
+        "paid": 19,
+        "kept": 7,
+        "rounds": 37,
+        "retained": 7,
+        "ratio": 1.0
+      },
+      "numerai28.6": {
+        "paid": 24,
+        "kept": 11,
+        "rounds": 41,
+        "retained": 11,
+        "ratio": 1.0
+      },
+      "Shuttle": {
+        "paid": 100,
+        "kept": 98,
+        "rounds": 100,
+        "retained": 98,
+        "ratio": 1.0
+      },
+      "Albert": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "blood-transfusion": {
+        "paid": 20,
+        "kept": 8,
+        "rounds": 38,
+        "retained": 8,
+        "ratio": 1.0
+      },
+      "cnae-9": {
+        "paid": 60,
+        "kept": 39,
+        "rounds": 69,
+        "retained": 39,
+        "ratio": 1.0
+      },
+      "fabert": {
+        "paid": 100,
+        "kept": 76,
+        "rounds": 100,
+        "retained": 76,
+        "ratio": 1.0
+      },
+      "kr-vs-kp": {
+        "paid": 100,
+        "kept": 99,
+        "rounds": 100,
+        "retained": 99,
+        "ratio": 1.0
+      },
+      "segment": {
+        "paid": 81,
+        "kept": 55,
+        "rounds": 85,
+        "retained": 55,
+        "ratio": 1.0
+      },
+      "adult": {
+        "paid": 100,
+        "kept": 78,
+        "rounds": 100,
+        "retained": 78,
+        "ratio": 1.0
+      },
+      "bank-marketing": {
+        "paid": 100,
+        "kept": 87,
+        "rounds": 100,
+        "retained": 87,
+        "ratio": 1.0
+      },
+      "guillermo": {
+        "paid": 100,
+        "kept": 92,
+        "rounds": 100,
+        "retained": 92,
+        "ratio": 1.0
+      },
+      "Jannis": {
+        "paid": 100,
+        "kept": 82,
+        "rounds": 100,
+        "retained": 82,
+        "ratio": 1.0
+      },
+      "MiniBooNE": {
+        "paid": 100,
+        "kept": 98,
+        "rounds": 100,
+        "retained": 98,
+        "ratio": 1.0
+      },
+      "riccardo": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Volkert": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Covertype": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "car": {
+        "paid": 100,
+        "kept": 96,
+        "rounds": 100,
+        "retained": 96,
+        "ratio": 1.0
+      },
+      "credit-g": {
+        "paid": 46,
+        "kept": 28,
+        "rounds": 58,
+        "retained": 28,
+        "ratio": 1.0
+      },
+      "jasmine": {
+        "paid": 73,
+        "kept": 49,
+        "rounds": 79,
+        "retained": 49,
+        "ratio": 1.0
+      },
+      "mfeat-factors": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "sylvine": {
+        "paid": 100,
+        "kept": 75,
+        "rounds": 100,
+        "retained": 75,
+        "ratio": 1.0
+      },
+      "Amazon_employee_access": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "connect-4": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Helena": {
+        "paid": 44,
+        "kept": 26,
+        "rounds": 56,
+        "retained": 26,
+        "ratio": 1.0
+      },
+      "jungle_chess_2pcs_raw_endgame_complete": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "nomao": {
+        "paid": 100,
+        "kept": 99,
+        "rounds": 100,
+        "retained": 99,
+        "ratio": 1.0
+      },
+      "Robert": {
+        "paid": 100,
+        "kept": 99,
+        "rounds": 100,
+        "retained": 99,
+        "ratio": 1.0
+      },
+      "Airlines": {
+        "paid": 100,
+        "kept": 80,
+        "rounds": 100,
+        "retained": 80,
+        "ratio": 1.0
+      }
+    },
+    "schedule": {
+      "Australian": {
+        "paid": 58,
+        "kept": 37,
+        "rounds": 67,
+        "retained": 37,
+        "ratio": 1.0
+      },
+      "christine": {
+        "paid": 68,
+        "kept": 45,
+        "rounds": 75,
+        "retained": 45,
+        "ratio": 1.0
+      },
+      "dilbert": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "kc1": {
+        "paid": 51,
+        "kept": 32,
+        "rounds": 62,
+        "retained": 32,
+        "ratio": 1.0
+      },
+      "phoneme": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "vehicle": {
+        "paid": 64,
+        "kept": 42,
+        "rounds": 72,
+        "retained": 42,
+        "ratio": 1.0
+      },
+      "APSFailure": {
+        "paid": 66,
+        "kept": 43,
+        "rounds": 73,
+        "retained": 43,
+        "ratio": 1.0
+      },
+      "Fashion-MNIST": {
+        "paid": 100,
+        "kept": 88,
+        "rounds": 100,
+        "retained": 88,
+        "ratio": 1.0
+      },
+      "higgs": {
+        "paid": 100,
+        "kept": 99,
+        "rounds": 100,
+        "retained": 99,
+        "ratio": 1.0
+      },
+      "KDDCup09_appetency": {
+        "paid": 18,
+        "kept": 6,
+        "rounds": 36,
+        "retained": 6,
+        "ratio": 1.0
+      },
+      "numerai28.6": {
+        "paid": 34,
+        "kept": 19,
+        "rounds": 49,
+        "retained": 19,
+        "ratio": 1.0
+      },
+      "Shuttle": {
+        "paid": 100,
+        "kept": 91,
+        "rounds": 100,
+        "retained": 91,
+        "ratio": 1.0
+      },
+      "Albert": {
+        "paid": 100,
+        "kept": 82,
+        "rounds": 100,
+        "retained": 82,
+        "ratio": 1.0
+      },
+      "blood-transfusion": {
+        "paid": 20,
+        "kept": 8,
+        "rounds": 38,
+        "retained": 8,
+        "ratio": 1.0
+      },
+      "cnae-9": {
+        "paid": 55,
+        "kept": 35,
+        "rounds": 65,
+        "retained": 35,
+        "ratio": 1.0
+      },
+      "fabert": {
+        "paid": 100,
+        "kept": 79,
+        "rounds": 100,
+        "retained": 79,
+        "ratio": 1.0
+      },
+      "kr-vs-kp": {
+        "paid": 100,
+        "kept": 91,
+        "rounds": 100,
+        "retained": 91,
+        "ratio": 1.0
+      },
+      "segment": {
+        "paid": 66,
+        "kept": 43,
+        "rounds": 73,
+        "retained": 43,
+        "ratio": 1.0
+      },
+      "adult": {
+        "paid": 100,
+        "kept": 78,
+        "rounds": 100,
+        "retained": 78,
+        "ratio": 1.0
+      },
+      "bank-marketing": {
+        "paid": 100,
+        "kept": 95,
+        "rounds": 100,
+        "retained": 95,
+        "ratio": 1.0
+      },
+      "guillermo": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Jannis": {
+        "paid": 100,
+        "kept": 86,
+        "rounds": 100,
+        "retained": 86,
+        "ratio": 1.0
+      },
+      "MiniBooNE": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "riccardo": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Volkert": {
+        "paid": 100,
+        "kept": 99,
+        "rounds": 100,
+        "retained": 99,
+        "ratio": 1.0
+      },
+      "Covertype": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "car": {
+        "paid": 100,
+        "kept": 70,
+        "rounds": 100,
+        "retained": 70,
+        "ratio": 1.0
+      },
+      "credit-g": {
+        "paid": 34,
+        "kept": 19,
+        "rounds": 49,
+        "retained": 19,
+        "ratio": 1.0
+      },
+      "jasmine": {
+        "paid": 62,
+        "kept": 40,
+        "rounds": 70,
+        "retained": 40,
+        "ratio": 1.0
+      },
+      "mfeat-factors": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "sylvine": {
+        "paid": 100,
+        "kept": 98,
+        "rounds": 100,
+        "retained": 98,
+        "ratio": 1.0
+      },
+      "Amazon_employee_access": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "connect-4": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Helena": {
+        "paid": 42,
+        "kept": 25,
+        "rounds": 55,
+        "retained": 25,
+        "ratio": 1.0
+      },
+      "jungle_chess_2pcs_raw_endgame_complete": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "nomao": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Robert": {
+        "paid": 100,
+        "kept": 100,
+        "rounds": 100,
+        "retained": 100,
+        "ratio": 1.0
+      },
+      "Airlines": {
+        "paid": 75,
+        "kept": 50,
+        "rounds": 80,
+        "retained": 50,
+        "ratio": 1.0
+      }
+    }
+  }
+}

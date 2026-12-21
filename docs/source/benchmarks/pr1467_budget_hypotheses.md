@@ -4587,3 +4587,90 @@ Six synthetic tests passed including tie, late recovery and cap cases.
 Read-only extraction with pinned manifests and one local replay with
 a 30 s bound. Script SHA256
 1c166c8fa95dfdc742d8df696c6bb8554ac049b2fa7133df6b0cac8b80f52b21.
+
+## H68–H70 · audited results · 2026-12-21 UTC
+
+38/38 jobs completed, with 76 new fits and 76 reused controls.
+[Ruthenium](h68-ruthenium.json), [Copper](h68-copper.json) and
+[Dysprosium](h68-dysprosium.json) finished at 21:16:32, 21:22:00 and
+21:13:23 UTC respectively. All workers exited. Independent framework
+audits verified each pinned 1520-entry stage and 1516-entry reference,
+including matched data fingerprints, canonical settings, trees, labels,
+probabilities, exports and budgets. Median job duration was 37.9 s and
+maximum 423.3 s including both fits. Mean sampled root fractions were
+0.850282 for Rows (12825 nonconstant roots) and 0.850321 for Combined
+(12056). Recomputed all paired summaries independently. Two additional
+synthetic tests cover control mismatches and separate decision rules.
+
+**H68.** The [combined model](h68-summary.json) passed against native
+and against Rows. The primary comparison against Schedule missed the
+binary AUC criterion, so the overall incremental hypothesis failed.
+All comparisons use the same 22 binary and 16 multiclass tasks on
+explored outer fold 3. Positive AUC and negative geometric logloss
+changes favor the first model. Counts are wins, ties and losses.
+
+| Comparison | Binary W/T/L | Mean Δ AUC | Multiclass W/T/L | Δ logloss |
+| --- | ---: | ---: | ---: | ---: |
+| Combined vs Schedule | 12/0/10 | +0.000679 | 10/0/6 | −2.65% |
+| Combined vs Rows | 13/1/8 | +0.001304 | 14/0/2 | −6.83% |
+| Combined vs Native | 13/1/8 | +0.001910 | 10/0/6 | −8.86% |
+| Rows vs Native | 12/0/10 | +0.000605 | 6/0/10 | −2.18% |
+
+The interaction was +0.000073 AUC and a 0.995215 logloss ratio of
+ratios. The marginal sampling effect was similar at both leaf limits.
+For Combined vs Schedule the median changes were +0.000178 and −0.67%.
+Omitting one task at a time gave mean AUC changes from +0.000061 to
++0.001352 and geometric logloss reductions from 1.66% to 3.05%.
+Against Native the median changes were +0.000319 and −1.01%.
+Excluding Covertype in that sensitivity check left a 4.01% reduction.
+All tasks remain in the reported comparisons. No inference about
+full search, all ten folds or the omitted Dionis task.
+
+**H69 failed the internal win criterion.** On 16 tasks cross-fitted
+calibration reduced geometric validation logloss by 1.43% with eight
+wins and eight losses. The worst increase was 12.27% on mfeat-factors.
+Four pairs of half-sample temperatures fell on opposite sides of 1.
+The full-validation temperature exceeded 1 on eight tasks. Median
+calibration block time was 0.138 s, maximum 1.658 s including the
+extra validation prediction. A separate calculation using powers of
+probabilities and a manual row permutation confirmed cross-fitted
+losses, scaled exports and invariant argmax. Descriptively, external
+logloss fell 3.00% with ten wins and six losses. External labels did
+not enter parameter or gate choices.
+
+**H70 fell short of the 5% round target.** Pushed 653fcc41 before
+the [replay](h70-summary.json) from [Ruthenium](h70-ruthenium.json),
+[Copper](h70-copper.json) and [Dysprosium](h70-dysprosium.json).
+Verified the extraction source and stage hashes. The local rule
+matched the pinned upstream AdaptiveES class with max_patience=30
+on 1000 synthetic histories and all 76 real curves. Combined used
+3249 of 3369 rounds (−3.56%, 13 shortened runs). Schedule used 3113
+of 3264 (−4.63%, 14 shortened runs). No retained iteration changed.
+Class-weighted tree counts fell from 17024 to 15608 (−8.32%) and
+16683 to 15099 (−9.49%) respectively. These are replay estimates.
+No measured speedup or additional training.
+
+## H71 · confidence threshold for calibration · prospective 2026-12-21 UTC
+
+The disagreement between H69 half-sample estimates and the internal
+loss increases suggest sampling noise. Test one conservative rule on
+the same frozen internal predictions. On each calibration fit half,
+compute the per-row logloss derivative at inverse temperature 1 as
+the probability-weighted mean log probability minus the log probability
+of the observed class. Use the already fitted H69 half temperature
+only when the absolute mean derivative exceeds 1.96 sample standard
+errors and the proposed change opposes the gradient. Otherwise keep
+identity. This normal approximation is a heuristic, particularly
+with rare labels. No threshold search or formal significance claim.
+
+Pool the predictions on the opposite halves using the exact H69
+permutation. Require all 16 tasks, at least 1% geometric reduction
+against unscaled validation logloss, more wins than losses (1e-8
+tolerance) and no degradation over 2%. Compare to unguarded H69 as a
+secondary check. This exploratory reuse of validation records provides
+no independent confirmation. Read only internal probabilities and
+metadata after manifest verification. No external arrays, new model
+training or temperature optimization. One worker per host, eight-thread
+limit, 60 s per extraction and 30 s local summary. Two synthetic tests
+passed including held-half isolation. Script SHA256
+928eb53ccab34f7957a3c795613f0d540f9fbb73442a4c62db35a559d84dfa36.
