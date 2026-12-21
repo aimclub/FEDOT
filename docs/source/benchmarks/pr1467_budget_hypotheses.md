@@ -4198,3 +4198,59 @@ raised logloss on Shuttle to 0.003371 and still increased geometric
 mean logloss by 3.01% when Shuttle was excluded. All tasks remain in
 the reported comparisons. No default changes, feature changes, or
 adaptive use of external scores.
+
+## H63 and H64 · size-dependent LightGBM complexity · prospective 2026-12-21
+
+After verifying all three H61 manifests, inspect native TRAIN trees only.
+Of 38 successful tasks, 14 had at most 5000 TRAIN rows. In five of these
+(Australian, blood-transfusion, cnae-9, credit-g, vehicle) no tree in the
+saved first five iterations reached 31 leaves. All 24 larger tasks had
+at least one such tree. That establishes applicability for a size rule
+and suggests a second constraint on small tasks. No external scores
+inform these choices.
+
+**H63.** Transfer the classification num_leaves schedule from
+[LightAutoML BoostLGBM](https://github.com/sb-ai-lab/LightAutoML/blob/2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a/lightautoml/ml_algo/boost_lgbm.py).
+Use total outer TRAIN size before the internal validation split, following
+the upstream use of iterator.train. Preserve the nonmonotone middle step.
+Compare to native LightGBM (31 leaves) within each job.
+
+| TRAIN rows | ≤5000 | 5001–10000 | 10001–20000 | 20001–50000 | 50001–100000 | 100001–300000 | >300000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leaves | 16 | 32 | 64 | 32 | 64 | 128 | 244 |
+
+**H64.** For at most 5000 TRAIN rows also run the two matched variants
+with min_data_in_leaf=3 from [AutoGluon GBM Large](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/tabular/src/autogluon/tabular/configs/hyperparameter_configs.py).
+Only this parameter changes from 20. Compare the minimum at 31 and
+16 leaves, and the leaf limit at minimum 3. Report changes in realized
+maximum leaves and quality separately. LightGBM approximates this
+minimum through Hessians, so individual leaves may contain fewer rows.
+This small-sample analysis is descriptive.
+
+[Plan](h63-leaf-schedule-plan.json) on the same 39 AMLB tasks, fold 3,
+seed 104732. One job per task. Fit separate single nodes in order
+native, schedule, then minimum and joint if small. Always export
+schedule. No optimizer, tuning, stacking, calibration, refit, extra
+proposals or default changes. Keep native learning rate 0.1, 100 rounds,
+patience 30, bagging_freq=0, extra_trees off and native Hessian rules.
+Each host runs one worker at a time with eight threads. Per-fit cap 324 s
+bounded by remaining 3240 s computation, AMLB training and duration
+limits 3600 s. H43 queue guard 3900 s plus five seconds termination grace.
+No retries or extensions. The fold has been explored historically.
+
+Verify manifests, actual split fingerprints and canonical parameters,
+all retained trees in compressed LightGBM text, per-tree row counts,
+class order, internal validation curves, normalized probabilities,
+AMLB exports, scores and budgets. Require at least 32 complete tasks.
+At least eight small tasks must reduce median leaves and at least eight
+tasks assigned 64 or more must actually exceed 31 leaves. H63 quality
+requires mean AUC gain ≥0.001 and geometric multiclass logloss ratio
+≤0.99, with more wins than losses in both cohorts (1e-8 tolerance).
+All valid pairs count, including tasks whose realized complexity
+barely changes. Report strata by scheduled leaf limit separately.
+
+Local preflight passed 9 with 3 host-only skips. All three hosts passed
+11 tests each, including actual binary, multiclass, categorical and
+10002-row fixtures, corruption rejection and all interval boundaries.
+Each also passed synthetic AMLB transport and separate read-only audit.
+Retain all preflight evidence. No H63 or H64 main task has run yet.
