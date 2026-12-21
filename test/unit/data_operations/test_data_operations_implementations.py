@@ -9,7 +9,6 @@ from examples.simple.regression.regression_with_tuning import get_regression_dat
 from examples.simple.time_series_forecasting.gapfilling import generate_synthetic_data
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.input_data.data import InputData
-from fedot.core.data.split.data_split import train_test_data_setup
 from fedot.core.data.multimodal.supplementary_data import SupplementaryData
 from fedot.core.operations.implementations.data_operations.resampling import ResampleImplementation
 from fedot.core.operations.implementations.data_operations.legacy_imputation import ImputationImplementation
@@ -26,7 +25,6 @@ from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
 from fedot.preprocessing.data_types import TYPE_TO_ID
-from test.unit.preprocessing.test_preprocessing_through_api import data_with_only_categorical_features
 
 
 def get_small_regression_dataset():

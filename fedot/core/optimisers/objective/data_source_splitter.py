@@ -14,7 +14,7 @@ from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.optimisers.objective.data_objective_eval import DataSource, TensorDataSource
 from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.remote.remote_evaluator import RemoteEvaluator, init_data_for_remote_execution
-from fedot.core.data.split.cv_folds import TensorDataFoldSource, cv_generator, tensor_cv_indices
+from fedot.core.data.split.cv_folds import TensorDataFoldSource, tensor_cv_indices
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.caching.evaluation_context import tensor_data_identity
 from fedot.core.caching.normalization import stable_hash

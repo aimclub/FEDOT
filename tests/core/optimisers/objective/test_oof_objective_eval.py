@@ -12,9 +12,7 @@ from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.oof import PipelineOOFExecutor, build_oof_splits
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
-from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.metrics_repository import ClassificationMetricsEnum
-from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 
 def _iris_tensor_data():

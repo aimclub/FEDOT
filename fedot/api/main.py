@@ -23,9 +23,7 @@ from fedot.api.api_utils.api_run_planner import (
     plan_sampling_stage,
 )
 from fedot.api.api_utils.api_service_rules import (
-    build_explain_plan,
     build_forecast_plan,
-    build_metrics_plan,
     build_metrics_validation_plan,
     build_predict_plan,
     build_predict_proba_plan,
@@ -610,37 +608,6 @@ class Fedot:
         if self.params.task.task_type != TaskTypesEnum.ts_forecasting:
             raise ValueError(
                 'Forecasting can be used only for the time series')
-
-    def get_metrics(self,
-                    tensor_data,
-                    target: Union[np.ndarray, pd.Series] = None,
-                    metric_names: Union[str, List[str]] = None,
-                    rounding_order: int = 3) -> dict:
-        if self.current_pipeline is None:
-            raise ValueError(NOT_FITTED_ERR_MSG)
-
-        metrics_plan = build_metrics_plan()
-        self.test_data = self.data_processor.to_input_data(tensor_data)
-        self.prediction = self.current_pipeline.predict(
-            tensor_data,
-            output_mode=metrics_plan.output_mode,
-        )
-        self._is_in_sample_prediction = False
-        return self.get_metrics(target=target, metric_names=metric_names, rounding_order=rounding_order)
-
-    # TODO @romankuklo: refactor for TensorData
-    def explain(self, tensor_data,
-                method: str = 'surrogate_dt', visualization: bool = True, **kwargs) -> Explainer:
-        explain_plan = build_explain_plan(
-            method=method, visualization=visualization)
-        data = self.data_processor.to_input_data(tensor_data)
-        return explain_pipeline(
-            pipeline=self.current_pipeline,
-            data=data,
-            method=explain_plan.method,
-            visualization=explain_plan.visualization,
-            **kwargs,
-        )
 
     def load(self, path):
         """Loads saved graph from disk
