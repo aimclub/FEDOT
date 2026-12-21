@@ -1,7 +1,9 @@
 """Row selection and alignment without moving tensor labels to host memory."""
-from typing import Sequence
+import functools
+from typing import Optional, Sequence
 
 import numpy as np
+import pandas as pd
 import torch
 
 from fedot.core.backend.array_conversions import as_numpy, as_torch
@@ -19,14 +21,87 @@ def take_rows(value, positions: torch.Tensor):
     return [value[int(position)] for position in positions]
 
 
-def common_row_indices(indices: Sequence[torch.Tensor]) -> torch.Tensor:
-    """Intersect tensor row labels; preserve one branch's order, sort intersections."""
-    common = indices[0]
-    if len(indices) > 1:
-        common = torch.unique(common, sorted=True)
-        for labels in indices[1:]:
-            common = common[torch.isin(common, labels.to(common.device))]
-    return common
+def align_row_labels(labels: Sequence[torch.Tensor], main: int) -> Optional[tuple[torch.Tensor, ...]]:
+    """Positions of the rows shared by all branches, in the order of the ``main`` branch.
+
+    ``None`` means every branch already carries the main branch's labels in the
+    same order, so no rows are selected (duplicates stay as they are). Otherwise
+    rows are matched by label; a repeated label is paired by order of appearance:
+    its k-th occurrence in the main branch matches its k-th occurrence in every
+    other branch, and unmatched occurrences are dropped.
+    Labels must be codes on one device (see ``row_label_codes``).
+    """
+    reference = labels[main]
+    if all(branch.shape == reference.shape and torch.equal(branch, reference) for branch in labels):
+        return None
+    keys = _occurrence_keys(labels)
+    reference = keys[main]
+    keep = torch.ones_like(reference, dtype=torch.bool)
+    for branch in keys:
+        keep &= torch.isin(reference, branch)
+    common = reference[keep]
+    return tuple(row_positions(branch, common) for branch in keys)
+
+
+def _occurrence_keys(labels: Sequence[torch.Tensor]) -> list[torch.Tensor]:
+    """Unique keys ``(label, occurrence number)`` of every row, comparable across branches."""
+    sizes = [len(branch) for branch in labels]
+    _, codes = torch.unique(torch.cat(labels), return_inverse=True)
+    keys = []
+    for branch in torch.split(codes, sizes):
+        order = torch.argsort(branch, stable=True)
+        _, counts = torch.unique_consecutive(branch[order], return_counts=True)
+        starts = torch.repeat_interleave(torch.cumsum(counts, 0) - counts, counts)
+        occurrence = torch.empty_like(branch)
+        occurrence[order] = torch.arange(len(branch), device=branch.device) - starts
+        keys.append(branch * sum(sizes) + occurrence)
+    return keys
+
+
+def align_sampled_row_labels(labels: Sequence[torch.Tensor], origins: Sequence[Optional[torch.Tensor]],
+                             reference: int) -> tuple[torch.Tensor, ...]:
+    """Expand every branch to the sampled row layout of branch ``reference``.
+
+    ``origins`` holds the original row label of every copy of a sampled branch
+    and ``None`` for an ordinary branch. Sampled branches are matched by their
+    individual copy labels, ordinary branches by the original label of each copy,
+    so their rows repeat or drop as in the sample. Rows absent from any branch are
+    dropped and the reference order is kept; matching requires unique labels.
+    Labels and origins must be codes on one device (see ``row_label_codes``).
+    """
+    _require_unique_labels(labels)
+    copies, copy_origins = labels[reference], origins[reference]
+    keys = [copies if origin is not None else copy_origins for origin in origins]
+    keep = torch.ones_like(copies, dtype=torch.bool)
+    for branch, key in zip(labels, keys):
+        keep &= torch.isin(key, branch)
+    kept = torch.nonzero(keep, as_tuple=True)[0]
+    positions = tuple(row_positions(branch, key[kept]) for branch, key in zip(labels, keys))
+    for branch_positions, origin in zip(positions, origins):
+        if origin is not None and not torch.equal(origin[branch_positions], copy_origins[kept]):
+            raise ValueError('Sampled branches have incompatible row origins')
+    return positions
+
+
+def _require_unique_labels(labels: Sequence[torch.Tensor]):
+    if any(torch.unique(branch).numel() != branch.numel() for branch in labels):
+        raise ValueError('Branches with different rows cannot be aligned by duplicated row labels')
+
+
+def row_label_codes(labels: Sequence, device) -> list[torch.Tensor]:
+    """Comparable tensor codes for row labels of several branches.
+
+    Numeric labels stay on ``device``; other host labels (e.g. strings) are
+    factorized jointly, so equal labels in different branches get equal codes.
+    """
+    if all(isinstance(label, torch.Tensor) or np.asarray(label).dtype.kind in 'biuf' for label in labels):
+        codes = [as_torch(label, device=device) for label in labels]
+        dtype = functools.reduce(torch.promote_types, (code.dtype for code in codes))
+        return [code.to(dtype) for code in codes]
+    host = [np.asarray(as_numpy(label), dtype=object).reshape(-1) for label in labels]
+    codes, _ = pd.factorize(np.concatenate(host))
+    codes = torch.as_tensor(codes, device=device)
+    return list(torch.split(codes, [len(label) for label in host]))
 
 
 def _numeric_rows(first, second):

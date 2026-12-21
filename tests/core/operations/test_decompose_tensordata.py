@@ -125,11 +125,13 @@ def test_preparation_aligns_prediction_and_preserves_feature_parent_schema(rever
         parents.reverse()
         outputs.reverse()
     prepared = prepare_tensor_input('decompose', parents, outputs)
-    torch.testing.assert_close(prepared.idx, torch.tensor([0, 2]))
-    torch.testing.assert_close(prepared.predict, torch.tensor([90., 50.]))
+    # Common rows follow the target-source (first) parent's row order.
+    order = [1, 0] if reverse else [0, 1]
+    torch.testing.assert_close(prepared.idx, torch.tensor([0, 2])[order])
+    torch.testing.assert_close(prepared.predict, torch.tensor([90., 50.])[order])
     assert prepared.idx_mapping == source.idx_mapping
     assert prepared.features_names == source.features_names
-    assert prepared.categorical_features[:, 0].tolist() == ['red', 'green']
+    assert prepared.categorical_features[order, 0].tolist() == ['red', 'green']
     result = DecomposerRegImplementation().fit(prepared).transform_for_fit(prepared)
     torch.testing.assert_close(result.target[:, 0], torch.tensor([10., 10.]))
     assert not hasattr(result, 'target_role') and not hasattr(result, 'flow_depth')

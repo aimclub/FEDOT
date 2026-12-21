@@ -246,12 +246,12 @@ def test_merger_aligns_categories_with_reordered_rows_and_keeps_branch_specific_
     right = _split_tensor_data_by_indexes(data, torch.tensor([7, 0, 1]))
     right.categorical_features[-3, 0] = 'filled'
     merged = TensorDataMerger([left, right], [False, False]).merge()
-    assert list(merged.idx) == [2, 6, 9]
+    assert list(merged.idx) == [9, 2, 6]
     assert merged.categorical_source_idx == [1, 3]
-    assert merged.categorical_features[1, 1] == 'filled'
-    assert pd.isna(merged.categorical_features[1, 0])
+    assert merged.categorical_features[2, 1] == 'filled'
+    assert pd.isna(merged.categorical_features[2, 0])
     assert merged.get_not_encoded_data().categorical_features.shape == (3, 2)
-    torch.testing.assert_close(merged.features[:, 0], torch.tensor([1., 7., 0.]))
+    torch.testing.assert_close(merged.features[:, 0], torch.tensor([0., 1., 7.]))
     predicted = replace(left, predict=torch.arange(3, dtype=left.features.dtype))
     model_input = TensorDataMerger([predicted], [True]).merge()
     assert model_input.categorical_features is None
@@ -307,3 +307,14 @@ def test_merged_encoding_metadata_supports_unseen_constants_and_retains_target_d
     assert result.categorical_features[-1].tolist() == [0., 0.]
     assert not torch.isnan(result.features[-1]).any()
     assert PreparationRuntime.inverse_target(torch.tensor([0, 1]), result.preparation_state).tolist() == ['no', 'yes']
+
+
+def test_columns_without_mapping_entries_are_their_own_source():
+    mapped = categorical_data(EncodingMethodEnum.label)
+    assert mapped.idx_mapping == {0: 0, 1: 1}
+    unmapped = replace(mapped, idx_mapping={})
+    assert unmapped.source_column(1) == 1
+    assert pd.DataFrame(unmapped.get_not_encoded_data().categorical_features).equals(
+        pd.DataFrame(mapped.get_not_encoded_data().categorical_features))
+    service = OptionalTabularService(use_cache=False).fit(unmapped, {PreprocessingStepEnum.imputation: None})
+    assert service.predict(deepcopy(unmapped)).categorical_features[-1, 0] == 'red'

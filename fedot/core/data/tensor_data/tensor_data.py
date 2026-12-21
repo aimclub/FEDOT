@@ -169,7 +169,7 @@ class TensorData:
         """
         indices = torch.as_tensor(feature_ids, dtype=torch.long)
         columns = indices.tolist()
-        mapping = {pos: self.idx_mapping.get(column, column) for pos, column in enumerate(columns)}
+        mapping = {pos: self.source_column(column) for pos, column in enumerate(columns)}
         categorical = [pos for pos, column in enumerate(columns) if column in self.categorical_idx]
         sources = {mapping[pos] for pos in categorical}
         raw_columns = [pos for pos, source in enumerate(self.categorical_source_idx) if source in sources]
@@ -187,13 +187,17 @@ class TensorData:
             fingerprint=None,
         )
 
+    def source_column(self, column: int) -> int:
+        """Source feature of a current column; a column absent from ``idx_mapping`` is its own source."""
+        return self.idx_mapping.get(column, column)
+
     def get_not_encoded_data(self) -> CategoricalData:
         """Keep current numerical features and restore active categorical sources.
 
         Dropped/projected categories are not resurrected. Numerical values stay
         on their device; a model adapter chooses its library's input format.
         """
-        active = {self.idx_mapping[pos] for pos in self.categorical_idx}
+        active = {self.source_column(pos) for pos in self.categorical_idx}
         if active - set(self.categorical_source_idx):
             raise TensorDataContractError(
                 'missing_categories', 'categorical_features', 'active categorical sources require original values')

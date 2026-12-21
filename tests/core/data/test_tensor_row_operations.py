@@ -12,7 +12,8 @@ from fedot.core.data.split.data_split import train_test_tensor_data_setup
 from fedot.core.data.split.tensor_split import stratified_split_indices
 from fedot.core.data.tensor_data.contracts import TensorDataContractError, select_rows
 from fedot.core.data.tensor_data.row_operations import (
-    common_row_indices, row_labels_equal, row_membership, row_positions, take_rows,
+    align_row_labels, align_sampled_row_labels, row_label_codes, row_labels_equal, row_membership, row_positions,
+    take_rows,
 )
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tools import td_values_equal
@@ -82,20 +83,76 @@ def test_unsupported_strata_keep_sequential_fallback(target, train_size, device,
 
 
 def test_tensor_selection_alignment_and_comparison_do_not_use_host_arrays(device, monkeypatch):
-    labels = torch.tensor([9, 2, 7, 2], device=device)
-    selected = torch.tensor([2, 9], device=device)
-    values = torch.tensor([[90.], [20.], [70.], [21.]], device=device)
+    labels = torch.tensor([9, 2, 7, 4], device=device)
+    selected = torch.tensor([4, 9], device=device)
+    values = torch.tensor([[90.], [20.], [70.], [40.]], device=device)
     with no_host_arrays(monkeypatch):
         positions = row_positions(labels, selected)
         result = take_rows(values, positions)
-        common = common_row_indices([labels, torch.tensor([7, 9], device=device)])
+        aligned = align_row_labels([labels, torch.tensor([7, 9], device=device)], main=0)
         masked = select_rows(values, torch.tensor([True, False, True, False], device=device))
         equal = td_values_equal(values, values.clone())
     assert torch.equal(positions, torch.tensor([3, 0], device=device))
-    assert torch.equal(result, torch.tensor([[21.], [90.]], device=device))
-    assert torch.equal(common, torch.tensor([7, 9], device=device))
+    assert torch.equal(result, torch.tensor([[40.], [90.]], device=device))
+    assert torch.equal(aligned[0], torch.tensor([0, 2], device=device))
+    assert torch.equal(aligned[1], torch.tensor([1, 0], device=device))
     assert torch.equal(masked, values[[0, 2]])
     assert equal
+
+
+def test_identical_branch_labels_keep_all_rows_including_duplicates(device):
+    labels = torch.tensor([5, 5, 3, 7], device=device)
+    assert align_row_labels([labels], main=0) is None
+    assert align_row_labels([labels, labels.clone()], main=1) is None
+
+
+def test_alignment_follows_main_branch_order(device):
+    main = torch.tensor([30, 10, 20], device=device)
+    other = torch.tensor([20, 40, 30, 10], device=device)
+    main_positions, other_positions = align_row_labels([main, other], main=0)
+    assert torch.equal(main_positions, torch.tensor([0, 1, 2], device=device))
+    assert torch.equal(other[other_positions], main)
+    other_first = align_row_labels([main, other], main=1)
+    assert torch.equal(main[other_first[0]], torch.tensor([20, 30, 10], device=device))
+
+
+def test_duplicated_labels_are_paired_by_order_of_appearance(device):
+    main = torch.tensor([5, 7, 5, 5], device=device)
+    other = torch.tensor([5, 9, 5, 7], device=device)
+    main_positions, other_positions = align_row_labels([main, other], main=0)
+    assert main_positions.tolist() == [0, 1, 2]
+    assert other_positions.tolist() == [0, 3, 2]
+
+
+def test_sampled_alignment_expands_ordinary_branches_in_sample_order(device):
+    copies = torch.tensor([0, 1, 2, 3], device=device)
+    origins = torch.tensor([30, 30, 10, 20], device=device)
+    ordinary = torch.tensor([20, 30, 10], device=device)
+    sampled_positions, ordinary_positions = align_sampled_row_labels([copies, ordinary], [origins, None], 0)
+    assert torch.equal(sampled_positions, copies)
+    assert torch.equal(ordinary[ordinary_positions], origins)
+    reordered = copies.flip(0)
+    _, reordered_positions = align_sampled_row_labels([copies, reordered], [origins, origins.flip(0)], 0)
+    assert torch.equal(reordered[reordered_positions], copies)
+
+
+def test_sampled_alignment_drops_missing_originals_and_rejects_duplicated_labels(device):
+    copies = torch.tensor([0, 1, 2], device=device)
+    origins = torch.tensor([30, 30, 10], device=device)
+    positions = align_sampled_row_labels([copies, torch.tensor([10, 20], device=device)], [origins, None], 0)
+    assert torch.equal(positions[0], torch.tensor([2], device=device))
+    assert torch.equal(positions[1], torch.tensor([0], device=device))
+    with pytest.raises(ValueError, match='duplicated row labels'):
+        align_sampled_row_labels([copies, torch.tensor([30, 30, 10], device=device)], [origins, None], 0)
+
+
+def test_host_labels_are_factorized_jointly(device):
+    codes = row_label_codes([np.array(['c', 'a', 'b']), ['b', 'c']], device)
+    assert all(code.device == torch.device(device) for code in codes)
+    assert codes[0][2] == codes[1][0] and codes[0][0] == codes[1][1]
+    assert len(set(codes[0].tolist())) == 3
+    numeric = row_label_codes([np.array([1, 2]), torch.tensor([2, 1], dtype=torch.int32, device=device)], device)
+    assert numeric[0].dtype == numeric[1].dtype == torch.int64
 
 
 def test_host_category_selection_and_mask_validation(device):
@@ -176,8 +233,8 @@ def test_split_and_merge_align_tensor_rows_without_host_roundtrip(device, monkey
                        idx=np.array([7, 9, 3]) if host_labels else torch.tensor([7, 9, 3], device=device))
     with no_host_arrays(monkeypatch):
         merged = TensorDataMerger([left, right], [False, False]).merge()
-    assert torch.equal(merged.idx, torch.tensor([7, 9], device=device))
-    assert torch.equal(merged.features, torch.tensor([[70., 700.], [90., 900.]], device=device))
+    assert torch.equal(merged.idx, torch.tensor([9, 7], device=device))
+    assert torch.equal(merged.features, torch.tensor([[90., 900.], [70., 700.]], device=device))
     assert torch.equal(merged.target, torch.tensor([1, 1], device=device))
 
 

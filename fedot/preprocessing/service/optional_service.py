@@ -112,7 +112,7 @@ class OptionalService:
             prepared_data = handler.fit_transform(
                 prepared_data, step.features_idx)
             if step.step != PreprocessingStepEnum.imputation:
-                changed_sources.update(data.idx_mapping[parent] for pos, parent in actual_mapping.items()
+                changed_sources.update(data.source_column(parent) for pos, parent in actual_mapping.items()
                                        if parent in data.categorical_idx and pos in step.features_idx)
 
             prepared_data.idx_mapping = self._update_mapping(
@@ -230,7 +230,7 @@ class OptionalService:
         groups = []
         for col, source in enumerate(data.categorical_source_idx):
             positions = [pos for pos, parent in prepared.idx_mapping.items()
-                         if parent in data.categorical_idx and data.idx_mapping[parent] == source]
+                         if parent in data.categorical_idx and data.source_column(parent) == source]
             if not selected.intersection(positions):
                 continue
             if not set(positions).issubset(selected):

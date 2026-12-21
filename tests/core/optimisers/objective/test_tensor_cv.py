@@ -10,10 +10,11 @@ from fedot.core.optimisers.objective.data_objective_eval import PipelineObjectiv
 from fedot.core.optimisers.objective.data_source_splitter import DataSourceSplitter
 from fedot.core.optimisers.objective.evaluation_contracts import EvaluationComplete, EvaluationReused
 from fedot.core.optimisers.objective.metrics_objective import MetricsObjective
+from fedot.core.optimisers.objective.oof_objective_eval import PipelineOOFObjectiveEvaluate
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.tuning.tuner_builder import TunerBuilder
-from fedot.core.repository.metrics_repository import ClassificationMetricsEnum
+from fedot.core.repository.metrics_repository import ClassificationMetricsEnum, RegressionMetricsEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
 
 
@@ -110,3 +111,27 @@ def test_time_series_keeps_existing_holdout_until_temporal_cv_is_migrated():
     splits = tuple(producer())
     assert len(splits) == 1
     assert len(splits[0][0].features) + len(splits[0][1].features) == len(source.features)
+
+
+@pytest.mark.parametrize('idx', [torch.arange(60), torch.randperm(60, generator=torch.Generator().manual_seed(3))],
+                         ids=['sorted', 'shuffled'])
+def test_multi_parent_pipeline_scores_rows_in_reference_order(idx):
+    features = torch.randn(60, 3, generator=torch.Generator().manual_seed(0), dtype=torch.float64)
+    target = features @ torch.tensor([1., 2., 3.], dtype=torch.float64)
+    source = TensorData(Task(TaskTypesEnum.regression), 'tabular', features, target=target, idx=idx)
+
+    def build():
+        scaling = PipelineNode('scaling')
+        return Pipeline(PipelineNode('ridge', nodes_from=[PipelineNode('ridge', nodes_from=[scaling]),
+                                                          PipelineNode('linear', nodes_from=[scaling])]))
+
+    pipeline = build()
+    pipeline.fit(source)
+    output = pipeline.predict(source)
+    assert torch.equal(output.idx, idx)
+    assert torch.sqrt(torch.mean((output.predict.reshape(-1) - target) ** 2)) < 0.1
+    objective = MetricsObjective(RegressionMetricsEnum.RMSE)
+    folds = DataSourceSplitter(cv_folds=3, shuffle=True).build(source)
+    assert PipelineObjectiveEvaluateWithTensorData(objective, folds).evaluate(build()).values[0] < 0.1
+    oof = PipelineOOFObjectiveEvaluate(objective, source, cv_folds=3)
+    assert oof.evaluate(build()).values[0] < 0.1

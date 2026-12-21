@@ -26,7 +26,9 @@ def deterministic_positions(
     if total_rows <= 0 or n_samples <= 0:
         return []
 
-    n_samples = min(n_samples, total_rows)
+    if n_samples >= total_rows:
+        # Every row is selected; avoid drawing them one by one through the hash loop.
+        return list(range(total_rows))
 
     if n_samples == 1:
         return [0]

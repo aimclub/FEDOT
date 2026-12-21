@@ -6,6 +6,7 @@ import torch
 
 from fedot.core.data.merge.data_merger import TensorDataMerger
 from fedot.core.data.merge import data_merger as merger_module
+from fedot.core.data.tensor_data import row_operations
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.operations.implementations.data_operations.resampling import ResampleImplementation
@@ -71,6 +72,15 @@ def test_repeated_merges_keep_individual_copies_and_intersect_filtered_rows():
     torch.testing.assert_close(reduced.row_origin_idx, source.idx[:3])
 
 
+def test_merger_rejects_ambiguous_duplicated_labels_next_to_sampled_rows():
+    source = TensorData(Task(TaskTypesEnum.classification), DataTypesEnum.tabular,
+                        torch.arange(4.).reshape(-1, 1), idx=torch.tensor([10, 10, 30, 40]),
+                        target=torch.tensor([0, 0, 0, 1]))
+    sampled = ResampleImplementation().transform_for_fit(source)
+    with pytest.raises(ValueError, match='duplicated row labels'):
+        TensorDataMerger([replace(source, predict=source.features[:, 0]), sampled], [True, False]).merge()
+
+
 def test_merger_rejects_conflicting_sampling_layouts():
     source = TensorData(Task(TaskTypesEnum.regression), DataTypesEnum.tabular,
                         torch.arange(3.).reshape(-1, 1), idx=torch.arange(3), row_origin_idx=torch.tensor([8, 8, 9]))
@@ -118,7 +128,7 @@ def test_aligned_merger_does_not_reindex_fields(base_tensor_data, monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError('Aligned fields must not be reindexed')
 
-    monkeypatch.setattr(merger_module, 'row_positions', forbidden)
+    monkeypatch.setattr(row_operations, 'row_positions', forbidden)
     monkeypatch.setattr(merger_module, 'take_rows', forbidden)
     merged = TensorDataMerger([base_tensor_data, base_tensor_data], [False, False]).merge()
     assert merged.target is base_tensor_data.target
@@ -128,13 +138,13 @@ def test_aligned_merger_does_not_reindex_fields(base_tensor_data, monkeypatch):
 def test_merger_computes_one_alignment_for_all_fields(base_tensor_data, monkeypatch):
     reordered = base_tensor_data.subset_rows(torch.tensor([2, 0, 3, 1]))
     calls = []
-    original = merger_module.row_positions
+    original = merger_module.align_row_labels
 
     def record(*args):
         calls.append(args)
         return original(*args)
 
-    monkeypatch.setattr(merger_module, 'row_positions', record)
+    monkeypatch.setattr(merger_module, 'align_row_labels', record)
     merger = TensorDataMerger([base_tensor_data, reordered], [False, False])
     merged = merger.merge()
     aligned = merger.aligned_output(1)
@@ -346,3 +356,77 @@ def test_tensordata_from_parents_merges_stub_parent_outputs(base_tensor_data):
         merged.features[:, 0], base_tensor_data.features[:, 1] + 100)
     assert torch.allclose(
         merged.features[:, 1], base_tensor_data.features[:, 0] * 10)
+
+
+@pytest.mark.unit
+def test_tensor_data_merger_keeps_duplicated_labels_of_one_parent(base_tensor_data):
+    branch = replace(base_tensor_data, idx=torch.tensor([5, 5, 7, 7]))
+
+    merged = TensorDataMerger([branch], [False]).merge()
+
+    assert merged.idx.tolist() == [5, 5, 7, 7]
+    assert torch.equal(merged.features, branch.features)
+    assert torch.equal(merged.target, branch.target)
+
+
+@pytest.mark.unit
+def test_tensor_data_merger_keeps_duplicated_labels_of_parents_with_same_rows(base_tensor_data):
+    labels = np.array(['a', 'a', 'b', 'b'], dtype=object)
+    branch_a = replace(base_tensor_data, idx=labels, features=base_tensor_data.features[:, :1])
+    branch_b = replace(base_tensor_data, idx=labels.copy(), features=base_tensor_data.features[:, 1:])
+
+    merged = TensorDataMerger([branch_a, branch_b], [False, False]).merge()
+
+    assert list(merged.idx) == list(labels)
+    assert torch.equal(merged.features, base_tensor_data.features)
+
+
+@pytest.mark.unit
+def test_tensor_data_merger_pairs_duplicated_labels_of_parents_with_different_rows(base_tensor_data):
+    branch_a = replace(base_tensor_data, idx=np.array([5, 7, 5, 8]), features=base_tensor_data.features[:, :1])
+    branch_b = replace(base_tensor_data, idx=np.array([9, 5, 5, 7]), features=base_tensor_data.features[:, 1:])
+
+    merged = TensorDataMerger([branch_a, branch_b], [False, False]).merge()
+
+    assert merged.idx.tolist() == [5, 7, 5]
+    assert torch.equal(merged.features[:, 0], branch_a.features[[0, 1, 2], 0])
+    assert torch.equal(merged.features[:, 1], branch_b.features[[1, 3, 2], 0])
+
+
+@pytest.mark.unit
+def test_tensor_data_merger_preserves_main_row_order(base_tensor_data):
+    branch_a = replace(base_tensor_data, idx=torch.tensor([3, 0, 2, 1]))
+    branch_b = replace(base_tensor_data, target=None, idx=torch.tensor([1, 2, 3, 0]),
+                       features=torch.tensor([[10.], [20.], [30.], [0.]]))
+
+    merged = TensorDataMerger([branch_b, branch_a], [False, False]).merge()
+
+    assert merged.idx.tolist() == [3, 0, 2, 1]
+    assert torch.equal(merged.target, base_tensor_data.target)
+    assert merged.features[:, 0].tolist() == [30., 0., 20., 10.]
+    assert torch.equal(merged.features[:, 1:], base_tensor_data.features)
+
+
+@pytest.mark.unit
+def test_tensor_data_merger_casts_branches_to_main_dtype(base_tensor_data):
+    branch_a = replace(base_tensor_data, features=base_tensor_data.features[:, :1].float())
+    branch_b = replace(base_tensor_data, target=None, features=base_tensor_data.features[:, 1:].double())
+
+    merged = TensorDataMerger([branch_b, branch_a], [False, False]).merge()
+
+    assert merged.features.dtype == torch.float32
+    assert torch.equal(merged.features, base_tensor_data.features[:, [1, 0]].float())
+
+
+@pytest.mark.unit
+@pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA is not available')
+def test_tensor_data_merger_moves_branches_to_main_device(base_tensor_data):
+    main = replace(base_tensor_data, idx=torch.arange(4, device='cuda'),
+                   features=base_tensor_data.features.cuda(), target=base_tensor_data.target.cuda())
+    other = replace(base_tensor_data, target=None, idx=torch.tensor([3, 2, 1, 0]),
+                    features=base_tensor_data.features[[3, 2, 1, 0], :1])
+
+    merged = TensorDataMerger([main, other], [False, False]).merge()
+
+    assert merged.features.device == main.device
+    assert torch.equal(merged.features[:, 2].cpu(), base_tensor_data.features[:, 0])
