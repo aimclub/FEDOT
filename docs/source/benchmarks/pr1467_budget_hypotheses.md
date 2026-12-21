@@ -4087,3 +4087,29 @@ Three synthetic tests passed, including target exclusion and external
 score isolation. OOF minima quantify attainable TRAIN evidence only.
 Selection on these same scores is optimistic. The task collection has
 been explored. No claim about deployment quality, timing or generalization.
+
+### H62 TRAIN audit and frozen reporting choices · 2026-12-21
+
+Pushed acc58aeebdf54fb64b65f0510a71a0da638a5ba0 before the replay.
+Verified code against that commit. The replay took 0.078 s locally and
+made no fits. [Frozen choices](h62-transfer-train.json) SHA256
+a85db99d1d18711eb0459842aa5dc47df5e9c8e56a5f17c6b6cd7156080d361a.
+An independent calculation with sorted per-task ranks and a second
+enumeration verified every menu, selected arm, TRAIN metric and count.
+
+The TRAIN criterion passed in both cohorts. In binary classification
+the transferred menu improved mean OOF AUC by 0.003971 (18 wins, 2 ties,
+2 losses), matching the six-way optimum on 18/22 tasks versus 2/22 for
+defaults. Twenty menus took all three L2 variants. Two kept standard
+LightGBM with the L2 variants of CatBoost and XGBoost. For multiclass
+all 14 menus contained native CatBoost, native XGBoost and CatBoost
+with L2 = 3. Geometric OOF logloss change was −1.26% (3 wins, 11 ties,
+0 losses). The median change was zero. Coverage was 13/14 versus 10/14.
+
+Before looking up historical external scores, freeze all 36 choices.
+Report transfer vs the three defaults and vs the six-way selector on
+the same H60 fold 1 using only those recorded choices. H60 external
+results have already been explored. This lookup is descriptive only,
+with no gate, model fitting, reranking or downstream adaptive use.
+One local process, 30 s bound. The synthetic reporting test confirms
+that a worse frozen choice remains selected and missing tasks fail.

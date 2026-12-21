@@ -1,0 +1,675 @@
+{
+  "passed": true,
+  "train_oof": {
+    "1-auc": {
+      "n": 22,
+      "wins": 18,
+      "losses": 2,
+      "ties": 2,
+      "auc_gain": 0.0039708738599307436,
+      "passed": true,
+      "transfer_hits": 18,
+      "base_hits": 2
+    },
+    "logloss": {
+      "n": 14,
+      "wins": 3,
+      "losses": 0,
+      "ties": 11,
+      "loss_ratio": 0.9873924437071793,
+      "passed": true,
+      "transfer_hits": 13,
+      "base_hits": 10
+    }
+  },
+  "tasks": {
+    "Australian": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.06756458727158166,
+        "transfer": 0.0586536441923966,
+        "six": 0.0586536441923966
+      }
+    },
+    "christine": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.1988297472140924,
+        "transfer": 0.1921502313990744,
+        "six": 0.1921502313990744
+      }
+    },
+    "dilbert": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.043415639054310104,
+        "transfer": 0.043415639054310104,
+        "six": 0.043415639054310104
+      }
+    },
+    "kc1": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.20279021833172173,
+        "transfer": 0.18821250445315285,
+        "six": 0.18821250445315285
+      }
+    },
+    "phoneme": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.055809994020197595,
+        "transfer": 0.05444393955586302,
+        "six": 0.05444393955586302
+      }
+    },
+    "vehicle": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.4822911143083633,
+        "transfer": 0.4822911143083633,
+        "six": 0.4822911143083633
+      }
+    },
+    "APSFailure": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.010588700751477997,
+        "transfer": 0.008293247888703892,
+        "six": 0.008293247888703892
+      }
+    },
+    "higgs": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost_l2",
+        "six": "xgboost_l2"
+      },
+      "scores": {
+        "base": 0.20552483905645746,
+        "transfer": 0.20304911818605342,
+        "six": 0.20304911818605342
+      }
+    },
+    "KDDCup09_appetency": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.2018076569427697,
+        "transfer": 0.17064550779432208,
+        "six": 0.17064550779432208
+      }
+    },
+    "numerai28.6": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.47426386447487867,
+        "transfer": 0.4721887010600504,
+        "six": 0.4721887010600504
+      }
+    },
+    "Shuttle": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.0011101169624533524,
+        "transfer": 0.0009600442130474762,
+        "six": 0.0009600442130474762
+      }
+    },
+    "Albert": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.2466066397107083,
+        "transfer": 0.24657352165848645,
+        "six": 0.24657352165848645
+      }
+    },
+    "blood-transfusion": {
+      "metric": "1-auc",
+      "menu": [
+        "lgbm",
+        "catboost_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "lgbm",
+        "six": "lgbm_l2"
+      },
+      "scores": {
+        "base": 0.28066520467836253,
+        "transfer": 0.28066520467836253,
+        "six": 0.2748294346978557
+      }
+    },
+    "cnae-9": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.26176075348769945,
+        "transfer": 0.26176075348769945,
+        "six": 0.26176075348769945
+      }
+    },
+    "fabert": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost",
+        "six": "xgboost"
+      },
+      "scores": {
+        "base": 0.9368172578369511,
+        "transfer": 0.9368172578369511,
+        "six": 0.9368172578369511
+      }
+    },
+    "kr-vs-kp": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "xgboost_l2",
+        "six": "lgbm"
+      },
+      "scores": {
+        "base": 0.000767777848845963,
+        "transfer": 0.0008092073257006671,
+        "six": 0.000767777848845963
+      }
+    },
+    "segment": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.08855483443090455,
+        "transfer": 0.08686253367578262,
+        "six": 0.08686253367578262
+      }
+    },
+    "adult": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost_l2",
+        "six": "xgboost_l2"
+      },
+      "scores": {
+        "base": 0.07267470106072937,
+        "transfer": 0.07266288739766247,
+        "six": 0.07266288739766247
+      }
+    },
+    "bank-marketing": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "xgboost_l2",
+        "six": "xgboost_l2"
+      },
+      "scores": {
+        "base": 0.06724732011754453,
+        "transfer": 0.06720673446087733,
+        "six": 0.06720673446087733
+      }
+    },
+    "guillermo": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.11212860108366396,
+        "transfer": 0.10966905299960228,
+        "six": 0.10966905299960228
+      }
+    },
+    "Jannis": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.6925777257560668,
+        "transfer": 0.6925777257560668,
+        "six": 0.6925777257560668
+      }
+    },
+    "MiniBooNE": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.014599658932566872,
+        "transfer": 0.014474361252969192,
+        "six": 0.014474361252969192
+      }
+    },
+    "riccardo": {
+      "metric": "1-auc",
+      "menu": [
+        "lgbm",
+        "catboost_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "lgbm",
+        "six": "lgbm_l2"
+      },
+      "scores": {
+        "base": 0.00026227160493819124,
+        "transfer": 0.00026227160493819124,
+        "six": 0.00025547325102892593
+      }
+    },
+    "Volkert": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.8859739692100892,
+        "transfer": 0.8859739692100892,
+        "six": 0.8859739692100892
+      }
+    },
+    "Covertype": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost",
+        "six": "xgboost"
+      },
+      "scores": {
+        "base": 0.3335310502851353,
+        "transfer": 0.3335310502851353,
+        "six": 0.3335310502851353
+      }
+    },
+    "car": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost",
+        "six": "xgboost_l2"
+      },
+      "scores": {
+        "base": 0.22340865024855797,
+        "transfer": 0.22340865024855797,
+        "six": 0.21720926704063567
+      }
+    },
+    "credit-g": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.24008230452674895,
+        "transfer": 0.23689006466784246,
+        "six": 0.23689006466784246
+      }
+    },
+    "jasmine": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.14490269687833246,
+        "transfer": 0.1357655137362913,
+        "six": 0.1357655137362913
+      }
+    },
+    "mfeat-factors": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.11013050628808316,
+        "transfer": 0.11013050628808316,
+        "six": 0.11013050628808316
+      }
+    },
+    "sylvine": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.01960499159976903,
+        "transfer": 0.01750822620608683,
+        "six": 0.01750822620608683
+      }
+    },
+    "Amazon_employee_access": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "lgbm",
+        "transfer": "xgboost_l2",
+        "six": "xgboost_l2"
+      },
+      "scores": {
+        "base": 0.18983584094024775,
+        "transfer": 0.18941560135026236,
+        "six": 0.18941560135026236
+      }
+    },
+    "connect-4": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost",
+        "six": "xgboost"
+      },
+      "scores": {
+        "base": 0.4446900800457329,
+        "transfer": 0.4446900800457329,
+        "six": 0.4446900800457329
+      }
+    },
+    "Helena": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 2.6508139969400224,
+        "transfer": 2.616337299529408,
+        "six": 2.616337299529408
+      }
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "metric": "logloss",
+      "menu": [
+        "catboost",
+        "xgboost",
+        "catboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "xgboost",
+        "six": "xgboost"
+      },
+      "scores": {
+        "base": 0.28164858029233647,
+        "transfer": 0.28164858029233647,
+        "six": 0.28164858029233647
+      }
+    },
+    "nomao": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "xgboost",
+        "transfer": "catboost_l2",
+        "six": "catboost_l2"
+      },
+      "scores": {
+        "base": 0.005374307853693416,
+        "transfer": 0.00502790072025161,
+        "six": 0.00502790072025161
+      }
+    },
+    "Airlines": {
+      "metric": "1-auc",
+      "menu": [
+        "catboost_l2",
+        "lgbm_l2",
+        "xgboost_l2"
+      ],
+      "choices": {
+        "base": "catboost",
+        "transfer": "catboost_l2",
+        "six": "catboost"
+      },
+      "scores": {
+        "base": 0.2829923319546628,
+        "transfer": 0.2829975893465646,
+        "six": 0.2829923319546628
+      }
+    }
+  }
+}
