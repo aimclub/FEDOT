@@ -268,7 +268,7 @@ def test_preprocessing_plan_delete_raw_imputation():
     """Test row deletion imputation strategy.
 
     Checks that rows containing NaN in selected column are removed from both features
-    and target, leaving two aligned samples."""
+    and target of the training sample, leaving two aligned samples; prediction keeps every row."""
     X = np.array([
         [1, 2, 3],
         [4, np.nan, 6],
@@ -281,10 +281,11 @@ def test_preprocessing_plan_delete_raw_imputation():
         PreprocessingStepEnum.imputation: [{"method": ImputationMethodEnum.delete_raw,
                                            "features_idx": [1],
                                             "step_args": None}]})
-    preprocessed_data = service.predict(td)
+    preprocessed_data = service.predict(td, for_fit=True)
     assert isinstance(preprocessed_data, TensorData)
     assert preprocessed_data.features.shape[0] == 2
     assert preprocessed_data.target.shape[0] == 2
+    assert service.predict(td).features.shape[0] == 3
 
 
 @pytest.mark.unit

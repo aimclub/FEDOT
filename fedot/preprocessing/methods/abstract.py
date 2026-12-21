@@ -32,8 +32,22 @@ class AbstractPreprocessingHandler(ABC):
         """
         raise NotImplementedError
 
+    def transform_for_fit(self, data: PreparedData) -> PreparedData:
+        """Apply fitted transformation to the training sample.
+
+        Handlers that may remove training rows override this hook; prediction
+        batches always go through `transform`, which preserves every sample.
+
+        Args:
+            data: Training prepared data to transform.
+
+        Returns:
+            Transformed prepared data.
+        """
+        return self.transform(data)
+
     def fit_transform(self, data: PreparedData, features_idx: Sequence[int]) -> PreparedData:
-        """Fit the handler and transform input data in one call.
+        """Fit the handler and transform the training data in one call.
 
         Args:
             data: Input prepared data to fit and transform.
@@ -42,4 +56,4 @@ class AbstractPreprocessingHandler(ABC):
         Returns:
             Transformed prepared data.
         """
-        return self.fit(data, features_idx).transform(data)
+        return self.fit(data, features_idx).transform_for_fit(data)

@@ -369,3 +369,21 @@ def test_xgboost_cuda_output_matches_sklearn_without_numpy_roundtrip(case):
                 torch.testing.assert_close(actual, probabilities, rtol=1e-6, atol=1e-7)
                 strategy.output_mode = 'full_probs'
                 assert strategy.predict(fitted, data).predict.device == data.device
+
+
+@pytest.mark.parametrize('operation', ['catboost', 'lgbm'])
+def test_native_categories_keep_numeric_block_of_directly_constructed_data(operation):
+    """A container built without numerical_idx still exposes every non-categorical column to the library."""
+    data = numeric_data()
+    rng = np.random.RandomState(3)
+    colors = rng.choice(['red', 'blue'], len(data.features)).astype(object).reshape(-1, 1)
+    data = TensorData(data.task, data.data_type, torch.cat((data.features, torch.zeros((90, 1))), dim=1),
+                      target=data.target, idx=data.idx, categorical_idx=[5], categorical_features=colors,
+                      categorical_source_idx=[5], idx_mapping=dict(enumerate(range(6))))
+    assert data.numerical_idx == [0, 1, 2, 3, 4]
+    view = data.get_not_encoded_data()
+    assert view.numerical_features.shape == (90, 5)
+    strategy = BoostingClassificationStrategy(operation, parameters(operation, enable_categorical=True))
+    fitted = strategy.fit(data)
+    strategy.output_mode = 'probs'
+    assert strategy.predict(fitted, data).predict.shape == (90,)

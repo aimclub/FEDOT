@@ -147,6 +147,15 @@ def column_indices(value, width: int, names=None, field='target_idx') -> list[in
     return resolved
 
 
+def numerical_positions(categorical, width: int) -> list[int]:
+    """Numerical positions are the complement of categorical ones, so together they partition range(width)."""
+    categorical = set(as_list(categorical))
+    if not categorical <= set(range(width)):
+        raise TensorDataContractError(
+            'index_bounds', 'categorical_idx', f'positions must be in [0, {width})')
+    return [pos for pos in range(width) if pos not in categorical]
+
+
 def validate_shape(shape, *, time_series=False):
     allowed = (1, 2, 3) if time_series else (1, 2)
     if len(shape) not in allowed or any(size == 0 for size in shape):
@@ -163,12 +172,12 @@ def validate_sample_index(idx, count: int, field: str = 'idx'):
             'row_alignment', field, f'expected {count} one-dimensional row labels')
 
 
-def sample_index(idx, count: int):
+def sample_index(idx, count: int, device=None):
     """Own row labels without interpreting numeric labels as positions."""
     if idx is None:
-        return torch.arange(count, dtype=torch.int64)
+        return torch.arange(count, dtype=torch.int64, device=device)
     if isinstance(idx, torch.Tensor):
-        result = idx.detach().clone()
+        result = idx.detach().to(device=device, copy=True)
     else:
         result = np.array(idx, copy=True)
     validate_sample_index(result, count)

@@ -17,6 +17,7 @@ from fedot.core.data.split.data_split import _split_tensor_data_by_indexes
 from fedot.core.data.tensor_data.contracts import TensorDataContractError
 from fedot.core.data.tensor_data.preparation import PreparationRuntime
 from fedot.core.operations.implementations.data_operations.tools import replace_projected_features
+from fedot.core.pipelines.pipeline_builder import PipelineBuilder
 from fedot.preprocessing.service.tabular_optional_service import OptionalTabularService
 from fedot.preprocessing.tools.preprocessor_types import (
     EncodingMethodEnum, FilteringMethodEnum, ImputationMethodEnum, PreprocessingStepEnum, ScalingMethodEnum,
@@ -74,6 +75,46 @@ def test_target_extraction_and_missing_targets_preserve_category_source_ids_and_
     assert data.categorical_features[:, 0].tolist() == ['red', 'green']
     assert list(data.idx) == [9, 7]
     assert data.get_not_encoded_data().features_names == ['value', 'color']
+
+
+def test_categorical_imputation_predict_does_not_write_into_input_categories():
+    data = categorical_data()
+    service = OptionalTabularService(use_cache=False).fit(data, {PreprocessingStepEnum.imputation: None})
+    result = service.predict(data)
+    assert result.categorical_features[-1, 0] == 'red'
+    assert np.isnan(data.categorical_features[-1, 0])
+
+
+def test_user_categorical_codes_keep_original_values_on_fit_and_predict():
+    """Declared categories that need no encoding still own original values (no missing_categories)."""
+    features = np.array([[0, 1.5], [2, 0.5], [1, 2.5], [2, 3.5]], dtype=float)
+    train = create_data(features, target=np.array([0, 1, 0, 1]), categorical_idx=[0], use_cache=False)
+    test = create_data(np.array([[3, 9.5]], dtype=float), from_data=train, use_cache=False)
+    assert train.categorical_idx == [0] and train.numerical_idx == [1]
+    assert train.categorical_source_idx == test.categorical_source_idx == [0]
+    assert train.categorical_features[:, 0].tolist() == [0., 2., 1., 2.]
+    view = test.get_not_encoded_data()
+    assert view.categorical_features.tolist() == [[3.]]
+    assert view.numerical_features.tolist() == [[9.5]]
+
+
+def test_user_categorical_string_column_is_stored_once():
+    frame = pd.DataFrame({'value': [1., 2., 3.], 'color': ['red', 'blue', 'red']})
+    data = create_data(frame, target=np.array([0, 1, 0]), categorical_idx=['color'], use_cache=False)
+    assert data.categorical_source_idx == [1]
+    assert data.categorical_features[:, 0].tolist() == ['red', 'blue', 'red']
+
+
+@pytest.mark.parametrize('model', ['catboost', 'lgbm'])
+def test_native_categorical_boosting_accepts_user_categorical_codes(model):
+    rng = np.random.default_rng(0)
+    features = np.column_stack([rng.integers(0, 4, 60), rng.normal(size=60)])
+    target = (features[:, 0] > 1).astype(int)
+    train = create_data(features, target=target, categorical_idx=[0], use_cache=False)
+    test = create_data(features[:5], from_data=train, use_cache=False)
+    pipeline = PipelineBuilder().add_node(model, params={'n_jobs': 1}).build()
+    pipeline.fit(train)
+    assert pipeline.predict(test).predict.shape[0] == 5
 
 
 @pytest.mark.parametrize('method', [EncodingMethodEnum.ohe, EncodingMethodEnum.label])
@@ -140,18 +181,31 @@ def test_unseen_constant_after_explicit_category_scaling_is_not_encoded_as_unsca
         })
 
 
-def test_row_deletion_uses_predict_rows_and_slices_categories_target_and_idx():
+def test_row_deletion_uses_training_rows_and_slices_categories_target_and_idx():
+    train = categorical_data(idx=[9, 2, 7, 8, 1, 4, 5, 6])
+    service = OptionalTabularService(use_cache=False).fit(train, {
+        PreprocessingStepEnum.imputation: ImputationMethodEnum.delete_raw})
+    sample = create_data(pd.DataFrame({'value': [10., 11., 12.], 'color': ['blue', np.nan, 'green']}),
+                         target=np.array([1, 0, 1]), idx=[20, 30, 40], from_data=train, use_cache=False)
+    result = service.predict(sample, for_fit=True)
+    assert list(result.idx) == [20, 40]
+    assert result.categorical_features[:, 0].tolist() == ['blue', 'green']
+    assert result.target.flatten().tolist() == [1., 1.]
+    assert result.features.shape[0] == 2
+    result.validate()
+
+
+def test_row_deletion_keeps_every_prediction_row():
     train = categorical_data(idx=[9, 2, 7, 8, 1, 4, 5, 6])
     service = OptionalTabularService(use_cache=False).fit(train, {
         PreprocessingStepEnum.imputation: ImputationMethodEnum.delete_raw})
     test = create_data(pd.DataFrame({'value': [10., 11., 12.], 'color': ['blue', np.nan, 'green']}),
                        target=np.array([1, 0, 1]), idx=[20, 30, 40], from_data=train, use_cache=False)
     result = service.predict(test)
-    assert list(result.idx) == [20, 40]
-    assert result.categorical_features[:, 0].tolist() == ['blue', 'green']
-    assert result.target.flatten().tolist() == [1., 1.]
-    assert result.features.shape[0] == 2
-    result.validate()
+    assert list(result.idx) == [20, 30, 40]
+    assert result.categorical_features[:, 0].tolist()[::2] == ['blue', 'green']
+    assert result.features.shape[0] == 3
+    torch.testing.assert_close(result.features, test.features, equal_nan=True)
 
 
 def test_split_and_cache_preserve_original_categories():

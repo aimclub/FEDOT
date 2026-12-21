@@ -51,6 +51,28 @@ def _updated_mapping(mapping, indices, width, new_cols):
     return dict(enumerate(sources))
 
 
+def _keep_original_categories(data, indices):
+    """Retain raw values of categorical sources before any handler rewrites them."""
+    indices = [pos for pos in indices if data.idx_mapping[pos] not in data.categorical_source_idx]
+    if not indices:
+        return
+    categories = data.features[:, indices]
+    categories = categories.get() if hasattr(categories, 'get') else categories
+    categories = np.array(categories, dtype=object, copy=True)
+    data.categorical_features = (categories if data.categorical_features is None else
+                                 np.hstack((data.categorical_features, categories)))
+    data.categorical_source_idx.extend(data.idx_mapping[pos] for pos in indices)
+
+
+def _source_data(features, target, schema, idx_mapping):
+    """Prepared input owning raw values of user-declared categorical sources."""
+    data = PreparedData(features=features, target=target, idx_mapping=dict(idx_mapping), ts_shape=features.shape)
+    categorical = set(schema.categorical)
+    _keep_original_categories(data, [pos for pos, source in sorted(data.idx_mapping.items())
+                                     if source in categorical])
+    return data
+
+
 def _apply_handler(data, handler, indices, step, *, fit):
     count = data.features.shape[0]
     if (step.value if hasattr(step, 'value') else step) == PreprocessingStepEnum.target_encoding.value:
@@ -61,12 +83,7 @@ def _apply_handler(data, handler, indices, step, *, fit):
             data.target = result.features
         return data
     if (step.value if hasattr(step, 'value') else step) == PreprocessingStepEnum.encoding.value:
-        categories = data.features[:, indices]
-        categories = categories.get() if hasattr(categories, 'get') else categories
-        categories = np.array(categories, dtype=object, copy=True)
-        data.categorical_features = (categories if data.categorical_features is None else
-                                     np.hstack((data.categorical_features, categories)))
-        data.categorical_source_idx.extend(data.idx_mapping[pos] for pos in indices)
+        _keep_original_categories(data, indices)
     previous_mapping = dict(data.idx_mapping)
     data.new_cols_dict = None
     result = handler.fit_transform(
@@ -106,7 +123,7 @@ class PreparationRuntime:
         data_type = params['data_type']
         data_type_name = data_type.value if hasattr(data_type, 'value') else str(data_type)
         plan_hash = stable_hash(
-            {'plan_hash': Hasher.hash(plan), 'data_type': data_type_name, 'categorical_storage': 1},
+            {'plan_hash': Hasher.hash(plan), 'data_type': data_type_name, 'categorical_storage': 2},
             digest_size=16,
         )
         cacher = Cacher(use_cache=use_cache)
@@ -124,8 +141,7 @@ class PreparationRuntime:
         cacher.cache_preprocessing_plan(plan=plan, plan_hash=plan_hash)
         service = ObligatoryTabularService(use_cache=use_cache)
         mapping = update_handler_mapping(plan, service.handler_mapping)
-        prepared = PreparedData(features=features, target=target,
-                                idx_mapping=dict(schema.mapping), ts_shape=features.shape)
+        prepared = _source_data(features, target, schema, schema.mapping)
         fitted_steps = []
         for order, step in enumerate(plan.steps):
             is_target = step.step == PreprocessingStepEnum.target_encoding
@@ -149,10 +165,8 @@ class PreparationRuntime:
         return prepared, state, raw_hash
 
     def transform(self, features, target, state, idx_mapping=None):
-        prepared = PreparedData(features=features, target=target,
-                                idx_mapping=dict(
-                                    state.schema.mapping) if idx_mapping is None else dict(idx_mapping),
-                                ts_shape=features.shape)
+        prepared = _source_data(features, target, state.schema,
+                                state.schema.mapping if idx_mapping is None else idx_mapping)
         for fitted in state.steps:
             prepared = _apply_handler(prepared, cloudpickle.loads(fitted.handler_state), list(fitted.indices),
                                       fitted.step, fit=False)

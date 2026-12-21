@@ -13,7 +13,7 @@ from fedot.core.data.tensor_data.tools import get_device_from_str, tensor_memory
 from fedot.core.data.tensor_data.row_operations import take_rows
 from fedot.core.data.common.types import TensorLike
 from fedot.core.data.tensor_data.contracts import (
-    CategoricalData, PreparationState, TensorDataContractError, validate_runtime_data,
+    CategoricalData, PreparationState, TensorDataContractError, numerical_positions, validate_runtime_data,
 )
 
 logger = logging.getLogger(__name__)
@@ -63,7 +63,8 @@ class TensorData:
             obligatory tabular preprocessing. User-provided categorical indices are
             merged with indices used by preprocessing plans.
         numerical_idx: Indices of final feature columns not listed in
-            `categorical_idx`.
+            `categorical_idx`. Always derived from `categorical_idx` and the
+            feature width; a passed value is ignored.
         features_names: Names of prepared columns in output order. Source names
             are retained in `preparation_state.schema` for selector resolution.
         idx_mapping: Mapping from current feature column to source feature column.
@@ -121,14 +122,18 @@ class TensorData:
         default=None, repr=False, compare=False)
 
     def __post_init__(self):
-        # Direct construction borrows tensor storage; create_data owns its output
-        # tensors. Mutable metadata is always private to the new container.
-        for name in ('task', 'idx', 'row_origin_idx', 'target_idx', 'categorical_idx', 'categorical_features',
-                     'categorical_source_idx', 'numerical_idx', 'features_names', 'idx_mapping',
+        # Direct construction borrows tensor storage and the original-categories
+        # array, like features; in-place writers copy them first. Mutable metadata
+        # is always private to the new container.
+        for name in ('task', 'idx', 'row_origin_idx', 'target_idx', 'categorical_idx',
+                     'categorical_source_idx', 'features_names', 'idx_mapping',
                      'dataloader_kwargs', 'ts_terms_idx'):
             value = getattr(self, name)
             setattr(self, name, value.clone() if isinstance(
                 value, torch.Tensor) else deepcopy(value))
+        width = self.features.shape[1] if self.features.ndim > 1 else 1
+        # Derived from categorical_idx: a stale or partial value would hide features from models.
+        self.numerical_idx = numerical_positions(self.categorical_idx, width)
         self.validate()
 
     def validate(self):

@@ -184,10 +184,12 @@ class ConstantImputation(AbstractPreprocessingHandler):
 
 
 class DeleteRawImputation(AbstractPreprocessingHandler):
-    """Row-wise missing-value strategy that removes rows containing NaNs.
+    """Row-wise missing-value strategy that removes training rows containing NaNs.
 
-    Each transform computes its own mask and filters all sample-wise fields.
-    Training row positions must never be reused for a different prediction batch.
+    Only the training sample loses rows (`transform_for_fit`); each call computes
+    its own mask and filters all sample-wise fields. Prediction batches keep every
+    row (`transform` is the identity), because predictions must align with the
+    requested samples. The handler keeps no row state between calls.
 
     Use this strategy when dropping corrupted rows is preferable to value
     imputation.
@@ -196,29 +198,28 @@ class DeleteRawImputation(AbstractPreprocessingHandler):
     def __init__(self):
         """Initialize `DeleteRawImputation`."""
         self.features_idx: Optional[Sequence[int]] = None
-        self.valid_rows_mask: Optional[torch.Tensor] = None
 
     def fit(self, data: PreparedData, features_idx: Sequence[int]):
-        """Fit the handler on input data."""
+        """Remember the columns whose missing values disqualify a training row."""
         self.features_idx = features_idx
-
-        nan_mask = torch.isnan(data.features[:, self.features_idx])
-        rows_with_nan = nan_mask.any(dim=1)
-        self.valid_rows_mask = ~rows_with_nan
-
         return self
 
-    def transform(self, data: PreparedData) -> PreparedData:
-        """Transform input data with fitted state."""
-        if self.valid_rows_mask is None:
+    def transform_for_fit(self, data: PreparedData) -> PreparedData:
+        """Remove training rows with missing values in the selected columns."""
+        if self.features_idx is None:
             raise RuntimeError("DeleteRawImputation is not fitted yet.")
-
-        self.valid_rows_mask = ~torch.isnan(data.features[:, self.features_idx]).any(dim=1)
-        data.features = data.features[self.valid_rows_mask]
+        valid_rows = ~torch.isnan(data.features[:, self.features_idx]).any(dim=1)
+        data.features = data.features[valid_rows]
         if data.target is not None:
-            data.target = data.target[self.valid_rows_mask]
-        data.categorical_features = select_rows(data.categorical_features, self.valid_rows_mask)
-        data.row_idx = select_rows(data.row_idx, self.valid_rows_mask)
+            data.target = data.target[valid_rows]
+        data.categorical_features = select_rows(data.categorical_features, valid_rows)
+        data.row_idx = select_rows(data.row_idx, valid_rows)
+        return data
+
+    def transform(self, data: PreparedData) -> PreparedData:
+        """Keep prediction rows unchanged."""
+        if self.features_idx is None:
+            raise RuntimeError("DeleteRawImputation is not fitted yet.")
         return data
 
 

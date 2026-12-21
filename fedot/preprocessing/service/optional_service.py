@@ -146,7 +146,8 @@ class OptionalService:
 
         return self
 
-    def predict(self, data: TensorData) -> TensorData:
+    def predict(self, data: TensorData, *, for_fit: bool = False) -> TensorData:
+        """Apply fitted handlers; `for_fit` marks the training sample, where row-removing steps apply."""
         validate_optional_service_predict_ready(
             plan=self.plan,
             fitted_handlers=self.fitted_handlers,
@@ -159,7 +160,9 @@ class OptionalService:
         # Intermediate transforms deliberately invalidate fingerprints. Establish
         # input identity before applying handlers, as for a directly created TensorData.
         init_fingerprint = data.fingerprint if data.fingerprint is not None else Hasher.hash(data)
-        data = replace(data, features=data.features.clone(), predict=None)
+        # Categorical imputation writes both representations in place.
+        categories = None if data.categorical_features is None else data.categorical_features.copy()
+        data = replace(data, features=data.features.clone(), categorical_features=categories, predict=None)
         source_mapping = dict(data.idx_mapping)
         prepared_data = self._create_prepared_data(data)
         handlers = self._resolve_handlers()
@@ -168,7 +171,7 @@ class OptionalService:
             actual_mapping = prepared_data.idx_mapping
             prepared_data.new_cols_dict = None
             prepared_data.retained_idx = None
-            prepared_data = handler.transform(prepared_data)
+            prepared_data = handler.transform_for_fit(prepared_data) if for_fit else handler.transform(prepared_data)
 
             prepared_data.idx_mapping = self._update_mapping(
                 prepared_data,
