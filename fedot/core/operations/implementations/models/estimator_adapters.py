@@ -167,11 +167,22 @@ class QDAImplementation(DiscriminantAnalysisImplementation):
 
 
 class ExplainableBoostingClassifierAdapter:
-    """Keep numeric class labels intact at the InterpretML boundary."""
+    """Keep numeric class labels intact at the InterpretML boundary.
+
+    Estimator parameters are delegated to the wrapped classifier, so the adapter can be
+    cloned by sklearn meta-estimators such as ``MultiOutputClassifier``.
+    """
 
     def __init__(self, **params):
         from interpret.glassbox import ExplainableBoostingClassifier
         self.implementation = ExplainableBoostingClassifier(**params)
+
+    def get_params(self, deep: bool = True) -> dict:
+        return self.implementation.get_params(deep=deep)
+
+    def set_params(self, **params) -> 'ExplainableBoostingClassifierAdapter':
+        self.implementation.set_params(**params)
+        return self
 
     @property
     def random_state(self):

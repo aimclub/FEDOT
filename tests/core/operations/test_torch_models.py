@@ -92,6 +92,43 @@ def test_torch_regressors_fit_and_restore_target_scale(model_cls):
     assert rmse < 0.25
 
 
+def _devices():
+    return ['cpu', 'cuda'] if torch.cuda.is_available() else ['cpu']
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('device', _devices())
+@pytest.mark.parametrize('degenerate_column', ['constant', 'duplicate'])
+def test_torch_linear_regressor_matches_least_squares_on_rank_deficient_design(device, degenerate_column):
+    data = _regression_data()
+    features = data.features.clone()
+    if degenerate_column == 'constant':
+        features[:, 2] = 7.0
+    else:
+        features[:, 2] = features[:, 0]
+    target = 2.5 * features[:, 0] - 1.2 * features[:, 1] + 0.3
+    data = replace(data, features=features, target=target[:, None]).to(device)
+
+    model = TorchLinearRegressor(OperationParameters(device='auto')).fit(data)
+    prediction = model.predict(data).predict
+
+    assert prediction.device.type == device
+    assert torch.isfinite(model.module.weight).all()
+    torch.testing.assert_close(prediction.cpu(), target, atol=1e-3, rtol=1e-4)
+    if degenerate_column == 'constant':
+        assert model.module.weight[0, 2].abs() < 1e-5
+
+
+@pytest.mark.unit
+def test_torch_linear_regressor_uses_all_rows_without_iterative_parameters():
+    data = _regression_data()
+
+    model = TorchLinearRegressor(OperationParameters(device='cpu', validation_fraction=0.5)).fit(data)
+
+    assert model.validation_fraction == 0.0
+    torch.testing.assert_close(model.feature_mean_, data.features.mean(dim=0))
+
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
     ('operation', 'data'),

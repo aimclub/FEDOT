@@ -593,6 +593,7 @@
       "presets": ["*tree"],
       "tags": [
         "tree",
+        "non_multi",
         "non_linear",
         "boosting",
         "non-default"
@@ -630,6 +631,7 @@
       "tags": [
         "interpretable",
         "boosting",
+        "non_multi",
         "non_linear",
         "non-default"
       ]

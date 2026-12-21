@@ -3,9 +3,11 @@ from __future__ import annotations
 from abc import abstractmethod
 import copy
 from dataclasses import replace
+import functools
 import random
 from typing import Any, Optional, Sequence
 
+from golem.utilities.utilities import determine_n_jobs
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
@@ -74,6 +76,16 @@ class TorchTabularModel(ModelImplementation):
         self.batch_size = min(len(input_data.features), int(requested_batch_size))
         if self.batch_size <= 0:
             raise ValueError('batch_size must be positive')
+        self.device = torch.device(resolve_torch_device(
+            requested_device=str(params.get('device', 'auto')),
+            input_device=str(input_data.device),
+            cuda_available=torch.cuda.is_available(),
+        ))
+        self.random_state = int(params.get('random_state', 42))
+        self._configure_optimization(params)
+
+    def _configure_optimization(self, params: dict):
+        """Read the iterative-training parameters; closed-form models override this."""
         self.validation_fraction = float(params.get('validation_fraction', 0.1))
         self.epochs = int(params.get('epochs', 200))
         self.patience = int(params.get('patience', 20))
@@ -84,14 +96,8 @@ class TorchTabularModel(ModelImplementation):
             raise ValueError('patience must be positive')
         if self.learning_rate <= 0:
             raise ValueError('learning_rate must be positive')
-        self.device = torch.device(resolve_torch_device(
-            requested_device=str(params.get('device', 'auto')),
-            input_device=str(input_data.device),
-            cuda_available=torch.cuda.is_available(),
-        ))
         self.hidden_layer_sizes = normalize_hidden_layer_sizes(params.get('hidden_layer_sizes'))
         self.weight_decay = float(params.get('weight_decay', 0.0001))
-        self.random_state = int(params.get('random_state', 42))
 
     def _fit_tensors(self, input_data: TensorData) -> tuple[torch.Tensor, torch.Tensor]:
         if input_data.target is None:
@@ -281,15 +287,20 @@ class TorchMLPClassifier(TorchClassificationModel):
 
 
 class TorchLinearRegressor(TorchRegressionModel):
-    """Linear regressor trained natively on Torch tensors."""
+    """Ordinary least-squares regressor solved in closed form on Torch tensors.
+
+    The minimum-norm solution is computed through the pseudo-inverse on every device, so
+    constant or collinear columns (e.g. a one-hot level absent from a fold) receive zero or
+    shared weights. ``torch.linalg.lstsq`` is not used: on CUDA it supports only the
+    full-rank ``gels`` driver and silently returns NaN for rank-deficient designs.
+    All rows are used for the fit; no iterative-training parameters apply.
+    """
+
+    def _configure_optimization(self, params: dict):
+        self.validation_fraction = 0.0
 
     def _build_module(self, n_features: int, output_width: int) -> nn.Module:
         return nn.Linear(n_features, output_width)
-
-    def _train_validation_indices(self, target: torch.Tensor, *,
-                                  stratify: bool = False, row_origin_idx=None) -> tuple[torch.Tensor, torch.Tensor]:
-        indices = torch.arange(len(target), device=self.device)
-        return indices, indices.new_empty(0)
 
     def _fit_module(
         self,
@@ -304,8 +315,7 @@ class TorchLinearRegressor(TorchRegressionModel):
                 (len(train_features), 1), device=self.device)],
             dim=1,
         )
-        coefficients = torch.linalg.lstsq(
-            design, target[train_idx, None]).solution[:, 0]
+        coefficients = torch.linalg.pinv(design) @ target[train_idx]
         with torch.no_grad():
             self.module.weight.copy_(coefficients[:-1][None, :])
             self.module.bias.copy_(coefficients[-1:])
@@ -343,6 +353,21 @@ def normalize_hidden_layer_sizes(value: Any) -> tuple[int, ...]:
     return sizes
 
 
+def scoped_torch_threads(method):
+    """Run a model method with ``n_jobs`` intra-op Torch threads and restore the process setting after it."""
+
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        previous = torch.get_num_threads()
+        torch.set_num_threads(determine_n_jobs(self.params.get('n_jobs', 1)))
+        try:
+            return method(self, *args, **kwargs)
+        finally:
+            torch.set_num_threads(previous)
+
+    return wrapper
+
+
 class NeuralTabularModelImplementation(ModelImplementation):
     """Base implementation for experimental TensorData-only tabular models."""
 
@@ -353,6 +378,7 @@ class NeuralTabularModelImplementation(ModelImplementation):
         self.cat_col_names = []
         self.feature_names = None
 
+    @scoped_torch_threads
     def fit(self, input_data: TensorData):
         if len(input_data.features) < 2:
             raise ValueError('At least two samples are required to fit a neural tabular model.')
@@ -387,7 +413,6 @@ class NeuralTabularModelImplementation(ModelImplementation):
         torch.manual_seed(seed)
         np.random.seed(seed)
         random.seed(seed)
-        torch.set_num_threads(self.params.get('n_jobs', 1))
         self.device_ = torch.device(self._device(input_data))
 
     def _batch_size(self, n_train: int) -> int:
@@ -485,6 +510,7 @@ class NeuralTabularModelImplementation(ModelImplementation):
         return total_loss / total_size
 
     @torch.inference_mode()
+    @scoped_torch_threads
     def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
         X = as_numpy(input_data.features)
         if X.ndim == 1:
@@ -795,12 +821,6 @@ class TabMImplementation(NeuralTabularModelImplementation):
             return F.cross_entropy(prediction.flatten(0, 1), target)
         return F.mse_loss(prediction.squeeze(-1).flatten(0, 1), target)
 
-    @torch.inference_mode()
-    def _validation_loss(self, tensors: dict[str, torch.Tensor]) -> float:
-        self.model.eval()
-        prediction = self.model(tensors['x_num'], tensors['x_cat'])
-        return float(self._loss(prediction, tensors['y']).detach().cpu())
-
     def _problem_type(self, y) -> str:
         return 'regression'
 
@@ -911,6 +931,7 @@ class ResNetRegressor(ResNetImplementation):
 class RealMLPImplementation(NeuralTabularModelImplementation):
     _excluded_params = {'device', 'n_jobs'}
 
+    @scoped_torch_threads
     def fit(self, input_data: TensorData):
         X = self._to_frame(input_data)
         y = self._encode_target(as_numpy(model_fit_target(input_data)))
@@ -926,7 +947,7 @@ class RealMLPImplementation(NeuralTabularModelImplementation):
 
         self.model = model_cls(
             device=self._device(input_data),
-            n_threads=self.params.get('n_jobs', 1),
+            n_threads=determine_n_jobs(self.params.get('n_jobs', 1)),
             random_state=params.pop('random_state', 42),
             **params,
         )
@@ -937,11 +958,13 @@ class RealMLPImplementation(NeuralTabularModelImplementation):
         from pytabkit import RealMLP_TD_Regressor
         return RealMLP_TD_Regressor
 
+    @scoped_torch_threads
     def predict(self, input_data: TensorData):
         prediction = self._decode_prediction(
             self.model.predict(self._to_frame(input_data)))
         return self._output(input_data, prediction)
 
+    @scoped_torch_threads
     def predict_proba(self, input_data: TensorData):
         prediction = self.model.predict_proba(self._to_frame(input_data))
         return self._output(input_data, prediction)

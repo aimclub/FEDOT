@@ -7,7 +7,6 @@ import torch
 from sklearn.datasets import make_classification, make_regression
 
 from fedot.api.main import Fedot
-from fedot.core.data.input_data.data import InputData
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
 from fedot.core.operations.strategies.models.sklearn import SklearnModelStrategy
@@ -17,6 +16,7 @@ from fedot.core.operations.strategies.models.sklearn import (
     SklearnRegressionStrategy,
 )
 from fedot.core.operations.operation_parameters import OperationParameters
+from fedot.core.operations.strategies.models.neural import NeuralTabularClassificationStrategy
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -188,6 +188,32 @@ def test_experimental_sklearn_classifiers_preserve_output_modes_and_metadata(ope
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize('operation', ['extra_trees', 'hist_gb', 'ebm'])
+def test_experimental_sklearn_classifiers_support_declared_multi_output(operation):
+    if operation == 'ebm':
+        pytest.importorskip('interpret')
+        params = {'max_rounds': 2, 'outer_bags': 1, 'interactions': 0, 'n_jobs': 1}
+    elif operation == 'hist_gb':
+        params = {'max_iter': 2}
+    else:
+        params = {'n_estimators': 2}
+    features = np.random.default_rng(0).normal(size=(60, 4)).astype(np.float32)
+    target = np.stack([features[:, 0] > 0, features[:, 1] > 0], axis=1).astype(np.float32)
+    data = _make_tensor_data(features, target, 'classification')
+    strategy = SklearnClassificationStrategy(operation, OperationParameters(**params))
+    fitted = strategy.fit(data)
+
+    strategy.output_mode = 'labels'
+    labels = strategy.predict(fitted, data).predict
+    strategy.output_mode = 'probs'
+    probabilities = strategy.predict(fitted, data).predict
+
+    assert labels.shape == target.shape
+    assert probabilities.shape == target.shape
+    assert torch.isfinite(probabilities).all()
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize('class_labels', [[2.5, 10.5], [2.5, 10.5, 40.5]])
 def test_ebm_preserves_numeric_class_labels_when_predicting_without_target(class_labels):
     pytest.importorskip('interpret')
@@ -328,3 +354,45 @@ def test_tensor_tabular_regressors_fit_tensordata(operation):
     assert np.asarray(prediction).shape == (len(target),)
     assert isinstance(prediction, torch.Tensor)
     assert torch.isfinite(prediction).all()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('operation', ['tabm', 'ft_transformer', 'realmlp'])
+@pytest.mark.parametrize('n_jobs', [1, -1])
+def test_tensor_tabular_models_restore_process_thread_count(operation, n_jobs):
+    pytest.importorskip({'tabm': 'tabm', 'ft_transformer': 'rtdl_revisiting_models'}.get(operation, 'pytabkit'))
+    features, target = make_classification(n_samples=40, n_features=4, n_redundant=0, random_state=42)
+    data = _make_tensor_data(features, target, 'classification')
+    previous = torch.get_num_threads()
+    torch.set_num_threads(max(previous - 1, 1) if previous > 1 else previous)
+    expected = torch.get_num_threads()
+    try:
+        fitted = NeuralTabularClassificationStrategy(
+            operation, OperationParameters(**_fast_tensor_params(operation), n_jobs=n_jobs)).fit(data)
+        fitted.predict_proba(data)
+
+        assert torch.get_num_threads() == expected
+    finally:
+        torch.set_num_threads(previous)
+
+
+@pytest.mark.unit
+def test_tabm_validation_loss_is_batched_and_matches_full_batch():
+    pytest.importorskip('tabm')
+    features, target = make_classification(n_samples=60, n_features=4, n_redundant=0, random_state=42)
+    data = _make_tensor_data(features, target, 'classification')
+    fitted = NeuralTabularClassificationStrategy('tabm', OperationParameters(**_fast_tensor_params('tabm'))).fit(data)
+    x_num, x_cat = fitted.preprocessor.transform(features)
+    tensors = fitted._to_torch_tensors(x_num, x_cat, torch.as_tensor(target))
+    calls = []
+    forward = fitted._forward
+    fitted._forward = lambda x_num, x_cat: calls.append(len(x_num)) or forward(x_num, x_cat)
+
+    fitted.params.update(eval_batch_size=7)
+    batched = fitted._validation_loss(tensors)
+    batch_sizes = calls.copy()
+    fitted.params.update(eval_batch_size=len(target))
+    full = fitted._validation_loss(tensors)
+
+    assert max(batch_sizes) == 7
+    assert batched == pytest.approx(full, rel=1e-5)
