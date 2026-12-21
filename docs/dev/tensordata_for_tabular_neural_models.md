@@ -40,10 +40,27 @@ The native pool contains:
 - the experimental `tabm`, `ft_transformer`, `tab_resnet` and `realmlp`
   classification/regression variants.
 
-The lightweight Torch models consume `TensorData` directly. Their immutable
-fit plan resolves the exact device, batching, hidden sizes, validation split,
-early stopping and random state before training. `device='auto'` follows the
-actual input tensor device, including a CUDA ordinal such as `cuda:1`.
+The experimental families, like `hist_gb`, `ebm` and `extra_trees`, are tagged
+`non-default`: they are used when requested explicitly (`predefined_model` or
+`available_operations`). They need the `extra` dependencies (`tabm`,
+`rtdl-revisiting-models`, `pytabkit`; `interpret-core` for `ebm`).
+
+- The lightweight Torch models consume the prepared `TensorData` tensors
+  directly. `fit` reads batching, hidden sizes, validation split, early stopping
+  and random state from the operation parameters and keeps the fitted scaling
+  statistics. `torch_linear_reg` is solved in closed form (minimum-norm least
+  squares) and ignores the iterative-training parameters.
+- TabM, FT-Transformer and ResNet share one fit/predict lifecycle
+  (`NeuralTabularModelImplementation`). The internal validation split is the
+  shared Torch splitter with `row_origin_idx` groups; when no validation is
+  possible, all rows are used for training without early stopping. Feature
+  preprocessing runs on CPU with sklearn; targets, softmax, TabM member
+  averaging and inverse target scaling stay in Torch on the model device.
+  RealMLP is trained by `pytabkit`.
+- `device='auto'` follows the actual input tensor device for every family,
+  including a CUDA ordinal such as `cuda:1`; inside a pipeline the execution
+  device is set explicitly. `n_jobs` limits Torch threads only during the
+  model's own fit/predict.
 Predictions are returned on the input device and attached by creating a new
 `TensorData`; model strategies do not mutate the caller's container.
 
