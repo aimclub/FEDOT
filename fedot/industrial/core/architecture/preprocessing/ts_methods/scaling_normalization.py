@@ -263,7 +263,8 @@ class PerChannelNormalization(AbstractPreprocessingHandler):
         """
         if data.ts_shape is None or len(data.ts_shape) != 3:
             raise ValueError(
-                f"Data must be in 3D tensor with shape (n_samples, n_features, n_channels), got shape={tuple(data.ts_shape)}"
+                "Data must be in 3D tensor with shape (n_samples, n_features, n_channels), "
+                f"got shape={tuple(data.ts_shape)}"
                 "It is not possible to apply PerChannelNormalization")
         selected = data.features[:, :, self.channels_idx]
 

@@ -87,4 +87,4 @@ class DataCacher:
             np.save(cache_file, data)
 
         except Exception as ex:
-            print(f'Data was not cached due to error { ex }')
+            print(f'Data was not cached due to error {ex}')

@@ -40,9 +40,9 @@ def evaluate_metric(target, prediction):
 
 def compare_forecast_with_sota(dataset_name, horizon):
     autogluon = PROJECT_PATH + f'/benchmark/results/benchmark_results/autogluon/' \
-                               f'{dataset_name}_{horizon}_forecast_vs_actual.csv'
+        f'{dataset_name}_{horizon}_forecast_vs_actual.csv'
     n_beats = PROJECT_PATH + f'/benchmark/results/benchmark_results/nbeats/' \
-                             f'{dataset_name}_{horizon}_forecast_vs_actual.csv'
+        f'{dataset_name}_{horizon}_forecast_vs_actual.csv'
     n_beats = pd.read_csv(n_beats)
     autogluon = pd.read_csv(autogluon)
 
