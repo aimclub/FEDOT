@@ -61,6 +61,9 @@ class ApiParamsRepository:
         composer_requirements_params = {k: v for k, v in params.items()
                                         if k in ApiParamsRepository.COMPOSER_REQUIREMENTS_KEYS}
 
+        if params.get('seed') is not None:
+            composer_requirements_params['random_seed'] = params['seed']
+
         max_pipeline_fit_time = params.get('max_pipeline_fit_time')
         if max_pipeline_fit_time:
             composer_requirements_params['max_graph_fit_time'] = datetime.timedelta(

@@ -13,9 +13,12 @@ from fedot.core.caching.predictions_cache import PredictionsCache
 from fedot.core.composer.composer import Composer
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.pipeline_composer_requirements import PipelineComposerRequirements
+from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
 from fedot.core.composer.schemas import validate_parallelization_mode
 from fedot.core.utils import default_fedot_data_dir
-from fedot.core.optimisers.objective.data_source_context import ComposerTensorDataSourceContext
+from fedot.core.optimisers.objective.data_source_context import (
+    ComposerDataSourceMode, ComposerTensorDataSourceContext,
+)
 from fedot.core.optimisers.objective.data_source_context import build_internal_composer_tensor_data_source_context
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.optimisers.evaluation_hooks import EvaluationRequest, EvolutionHooks, configure_golem_evaluation
@@ -54,7 +57,7 @@ class GPComposer(Composer):
         if isinstance(data, TensorData):
             train_data = data
             data_source_context = data_source_context or build_internal_composer_tensor_data_source_context(
-                data, self.composer_requirements.cv_folds)
+                data, self.composer_requirements.cv_folds, self.composer_requirements.random_seed)
         else:
             train_data = None
             data_source_context = data
@@ -74,6 +77,11 @@ class GPComposer(Composer):
         else:
             n_jobs_for_evaluation = self.composer_requirements.n_jobs
 
+        if (self.composer_requirements.evaluation_mode is PipelineEvaluationMode.oof
+                and data_source_context.mode is ComposerDataSourceMode.external_holdout):
+            raise ValueError("evaluation_mode='oof' cross-fits the training data and cannot use "
+                             'external validation data')
+
         # Define objective function
         hooks = self.evolution_hooks
         configure_golem_evaluation(self.optimizer, hooks)
@@ -88,7 +96,8 @@ class GPComposer(Composer):
             retry_policy=hooks.retry_policy, validator=hooks.validator,
             expected_folds=hooks.expected_folds, cache_namespace=hooks.cache_namespace,
             evaluation_mode=self.composer_requirements.evaluation_mode,
-            tensor_data=train_data, cv_folds=self.composer_requirements.cv_folds))
+            tensor_data=train_data, cv_folds=self.composer_requirements.cv_folds,
+            random_seed=self.composer_requirements.random_seed))
         objective_function = objective_evaluator.evaluate
 
         # Define callback for computing intermediate metrics if needed

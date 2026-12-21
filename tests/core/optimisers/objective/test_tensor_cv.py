@@ -92,7 +92,7 @@ def test_split_producer_preserves_original_row_labels_and_target():
 
 def test_tuning_uses_the_same_cv_producer(monkeypatch):
     builder = TunerBuilder(Task(TaskTypesEnum.classification)).with_cv_folds(3)
-    monkeypatch.setattr(builder, '_build_tuner', lambda producer, blocks: producer)
+    monkeypatch.setattr(builder, '_build_tuner', lambda producer, blocks, data: producer)
     producer = builder.build(data())
     assert len(tuple(producer())) == 3
 

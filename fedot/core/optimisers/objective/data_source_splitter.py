@@ -20,6 +20,9 @@ from fedot.core.caching.evaluation_context import tensor_data_identity
 from fedot.core.caching.normalization import stable_hash
 
 
+DEFAULT_SPLIT_SEED = 42
+
+
 class DataSourceSplitter:
     """
     Splitter of data that provides generator of test-train splits.
@@ -45,7 +48,7 @@ class DataSourceSplitter:
                  split_ratio: Optional[float] = None,
                  shuffle: bool = False,
                  stratify: bool = True,
-                 random_seed: int = 42):
+                 random_seed: int = DEFAULT_SPLIT_SEED):
         self.cv_folds = cv_folds
         self.validation_blocks = validation_blocks
         self.split_ratio = split_ratio
@@ -69,7 +72,8 @@ class DataSourceSplitter:
         if self.cv_folds is not None:
             self.log.info('TensorData time-series CV is not implemented; keeping hold-out validation.')
         train_data, test_data = train_test_tensor_data_setup(
-            tensor_data, split_ratio=self.split_ratio)
+            tensor_data, split_ratio=self.split_ratio, stratify=self.stratify, random_seed=self.random_seed,
+            shuffle=self.shuffle and tensor_data.task.task_type is not TaskTypesEnum.ts_forecasting)
         producer = partial(DataSourceSplitter._data_producer, train_data, test_data)
         producer.evaluation_data_version = stable_hash(
             (tensor_data_identity(train_data), tensor_data_identity(test_data)),

@@ -143,6 +143,10 @@ class Pipeline(GraphDelegate, Serializable):
         The optional result consumer runs inside the same time limit, so an evaluator
         can include scoring in its total budget. No fitted fold models are published.
         Final training still uses ``fit``.
+
+        ``computation_time`` is the cross-fitting time per fold, i.e. the cost of
+        one pipeline fit as in hold-out/CV evaluation. Metrics see the same value
+        that is published; scoring time is not included.
         """
         def cross_fit_owned_graph(graph, _cache):
             with Timer() as timer:
@@ -150,12 +154,13 @@ class Pipeline(GraphDelegate, Serializable):
                 outputs = executor.predict_oof_modes(output_modes) if output_modes else {}
                 result = CrossFitResult(tensor_data, outputs)
             # Like ordinary fit, expose training time before consumers calculate metrics.
-            graph.computation_time = round(timer.minutes_from_start, 3)
-            return result if on_result is None else on_result(graph, result)
+            graph.computation_time = round(timer.minutes_from_start / cv_folds, 3)
+            output = result if on_result is None else on_result(graph, result)
+            return output, graph.computation_time
 
-        executed = self._run_execution(cross_fit_owned_graph, time_constraint=time_constraint)
-        self.computation_time = executed.computation_time
-        return executed.output
+        output, self.computation_time = self._run_execution(
+            cross_fit_owned_graph, time_constraint=time_constraint).output
+        return output
 
     def _run_execution(self, execute: Callable, time_constraint: Optional[timedelta] = None,
                        predictions_cache: Optional[PredictionsCache] = None) -> _PipelineExecutionResult:
@@ -404,9 +409,10 @@ class Pipeline(GraphDelegate, Serializable):
         :param n_jobs: required number of the jobs to assign to the nodes
         """
         for node in self.nodes:
-            for param in ['n_jobs', 'num_threads']:
-                if param in node.content['params']:
-                    node.content['params'][param] = n_jobs
+            replaced = {param: n_jobs for param in ('n_jobs', 'num_threads') if param in node.parameters}
+            if replaced:
+                # The setter keeps the parameters read by fit consistent with the node content.
+                node.parameters = {**node.parameters, **replaced}
 
     @copy_doc(Graph.show)
     def show(self, save_path: Optional[Union[PathLike, str]] = None, engine: Optional[str] = None,

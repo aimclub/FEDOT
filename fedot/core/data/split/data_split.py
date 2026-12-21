@@ -71,9 +71,14 @@ def _split_tensor_data_by_indexes(origin_tensor_data: TensorData, index: torch.T
 
 
 def train_test_tensor_data_setup(tensor_data: TensorData,
-                                 split_ratio: float = 0.8, *, stratify: bool = False,
+                                 split_ratio: float = 0.8, *, stratify: bool = False, shuffle: bool = False,
                                  random_seed: int = 42) -> Tuple[TensorData, TensorData]:
-    """Device-local hold-out, optionally stratified; the default is sequential."""
+    """Device-local hold-out; the default is sequential.
+
+    Stratification applies to classification when every class fits both parts
+    and is always random. Otherwise ``shuffle`` permutes the rows with a local
+    seeded generator; time-series callers must keep it disabled.
+    """
     samples_count = len(tensor_data.features)
     train_size = int(samples_count * split_ratio)
     if not 0 < train_size < samples_count:
@@ -84,7 +89,10 @@ def train_test_tensor_data_setup(tensor_data: TensorData,
     if stratify and tensor_data.task.task_type == TaskTypesEnum.classification:
         indices = stratified_split_indices(tensor_data.target, train_size, random_seed)
     if indices is None:
-        index = torch.arange(samples_count, device=tensor_data.device)
+        device = tensor_data.device
+        index = (torch.randperm(samples_count, device=device,
+                                generator=torch.Generator(device=device).manual_seed(random_seed))
+                 if shuffle else torch.arange(samples_count, device=device))
         indices = index[:train_size], index[train_size:]
     train_index, test_index = indices
     train_data = _split_tensor_data_by_indexes(tensor_data, train_index)

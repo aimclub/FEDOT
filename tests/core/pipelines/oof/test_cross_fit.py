@@ -330,3 +330,29 @@ def test_native_oof_stays_in_torch_and_preserves_input_order(device, monkeypatch
         torch.testing.assert_close(output.idx, data.idx)
         torch.testing.assert_close(output.target, data.target)
         assert output.predict.shape == ((24,) if mode == 'labels' else (24, 2))
+
+
+@pytest.mark.parametrize('time_constraint', [None, timedelta(seconds=10)])
+def test_cross_fit_publishes_the_per_fold_time_seen_by_metrics(time_constraint, monkeypatch):
+    data = TensorData(Task(TaskTypesEnum.regression), DataTypesEnum.table, torch.randn(12, 2),
+                      target=torch.randn(12), idx=np.arange(12))
+    minutes = iter([100.0, 6.0])  # execution wrapper (incl. scoring), then cross-fitting
+
+    class FakeTimer:
+        def __enter__(self):
+            self.minutes_from_start = next(minutes)
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr('fedot.core.pipelines.pipeline.Timer', FakeTimer)
+    seen = []
+    pipeline = Pipeline(PipelineNode('ridge'))
+
+    pipeline.cross_fit(data, cv_folds=3, time_constraint=time_constraint,
+                       on_result=lambda graph, result: seen.append(graph.computation_time))
+
+    # 6 minutes of cross-fitting over 3 folds: one fold fit, as in CV; scoring time is excluded.
+    assert seen == [2.0]
+    assert pipeline.computation_time == 2.0

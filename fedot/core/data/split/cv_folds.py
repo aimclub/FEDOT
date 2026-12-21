@@ -16,6 +16,12 @@ from fedot.core.data.common.compatibility_rules import to_tensor_canonical_data_
 from fedot.core.repository.dataset_types import DataTypesEnum
 
 
+def supports_tensor_cv(data: TensorData) -> bool:
+    """TensorData K-fold (CV and OOF) covers tabular classification and regression."""
+    return (to_tensor_canonical_data_type(data.data_type) is DataTypesEnum.tabular
+            and data.task.task_type in (TaskTypesEnum.classification, TaskTypesEnum.regression))
+
+
 def tensor_cv_indices(data: TensorData, cv_folds: int, *, shuffle: bool = False,
                       stratify: bool = True, random_seed: int = 42) -> tuple[tuple[torch.Tensor, torch.Tensor], ...]:
     """Device-local tabular K-fold indices, shared by ordinary CV and OOF.
@@ -25,8 +31,7 @@ def tensor_cv_indices(data: TensorData, cv_folds: int, *, shuffle: bool = False,
     OOF pass cannot retain their class in every training subset. Explicitly
     non-stratified classification splits must also retain all classes in train.
     """
-    if to_tensor_canonical_data_type(data.data_type) is not DataTypesEnum.tabular or data.task.task_type not in (
-            TaskTypesEnum.classification, TaskTypesEnum.regression):
+    if not supports_tensor_cv(data):
         raise ValueError('TensorData CV supports tabular classification and regression.')
     if data.target is None:
         raise ValueError('TensorData CV requires target.')
