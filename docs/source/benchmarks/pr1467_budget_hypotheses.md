@@ -4254,3 +4254,51 @@ Local preflight passed 9 with 3 host-only skips. All three hosts passed
 10002-row fixtures, corruption rejection and all interval boundaries.
 Each also passed synthetic AMLB transport and separate read-only audit.
 Retain all preflight evidence. No H63 or H64 main task has run yet.
+
+### H63/H64 launch · 2026-12-21
+
+Pushed 5be73906843f0c1118e1735db5cb821f3821dbc2 before launch.
+New isolated leaf-schedule-20261221 copies on all three hosts. Checked
+each previous 1513-entry manifest before copying and each new 1516-entry
+manifest before launch. The old diagnostic child is retained separately
+under preflight. Protocol SHA256
+7d1b58b6afb57e5cba3f0d0906571cc29541ca2da89d3cf6548c63581c50b547.
+
+| Host | Start UTC | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | --- |
+| Ruthenium | 16:00:05 | 86514 | 94e761a225c976af6d4b3fd5eb21994cd71bde174e254160f9340cc18e6d7f4a |
+| Copper | 16:00:07 | 1990214 | b1ffbd2efbd33409757a055159ab8fb9467d39b453e664daef0c3309a64e98a0 |
+| Dysprosium | 16:00:04 | 69811 | 1df724e1f82a533b0d60eeaa0cb6b9bebaa6bcd12719b5d45ebfb4beac9f2fc9 |
+
+Confirmed isolated parents and actual framework children without defaults
+overlays. Seven completed jobs and zero failures at 16:02:17 UTC.
+Independent audits for Australian, blood-transfusion, car and credit-g
+verified all four configurations. Their native median leaves were 20,
+19.5, 27 and 28 respectively. The size rule produced 16 in each case,
+minimum alone 31 and joint 16. No partial score interpretation.
+
+## H65 · early choice of tree complexity · prospective 2026-12-21
+
+The first TRAIN tree checks confirm that the candidate and control can
+realize different structures. Test whether a short validation prefix can
+identify the appropriate leaf limit before paying for both full curves.
+AutoGluon's LightGBM wrapper records learning curves and supports adaptive
+patience. The two-arm choice and 25-round cutoff here are our diagnostic.
+
+Use only H63 native and schedule validation logs on completed jobs after
+all queues finish. Exclude failed jobs explicitly. For each task take
+the lower minimum internal logloss through round 25, breaking exact ties
+toward native. Compare the selected arm's full recorded validation
+minimum to the better of the two full recorded minima. Check at least
+32 pairs, at least 80% within 1% of the better minimum, geometric ratio
+≤1.01, and at least 20% aggregate rounds saved versus paying for both.
+Charge all evaluated rounds including patience on the selected arm,
+plus the other arm's first 25. Reject short or invalid curves. Report
+exact agreement and round counts. No fitting, warm start or new outer
+prediction. Same-validation minima are optimistic and binary logloss
+does not measure AUC. This is a feasibility test, with no speed or
+generalization claim. Rounds have unequal costs across settings.
+
+Read-only extraction from verified artifacts, one local replay with a
+30 s bound. No changes to started stages. Five local synthetic tests
+passed, including a late reversal invisible to the prefix selector.
