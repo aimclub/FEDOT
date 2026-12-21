@@ -18,6 +18,7 @@ from fedot.core.data.tensor_data.contracts import TensorDataContractError
 from fedot.core.data.tensor_data.preparation import PreparationRuntime
 from fedot.core.operations.implementations.data_operations.tools import replace_projected_features
 from fedot.core.pipelines.pipeline_builder import PipelineBuilder
+from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.preprocessing.service.tabular_optional_service import OptionalTabularService
 from fedot.preprocessing.tools.preprocessor_types import (
     EncodingMethodEnum, FilteringMethodEnum, ImputationMethodEnum, PreprocessingStepEnum, ScalingMethodEnum,
@@ -28,10 +29,42 @@ pytestmark = pytest.mark.unit
 
 
 def categorical_data(method=EncodingMethodEnum.ohe, colors=None, **kwargs):
+    """Declared categories keep the short numeric `value` column numerical."""
     colors = ['red', 'red', 'red', 'blue', 'blue', 'green', 'green', np.nan] if colors is None else colors
     frame = pd.DataFrame({'value': np.arange(len(colors), dtype=float), 'color': colors})
-    return create_data(frame, target=np.arange(len(colors)) % 2, use_cache=False,
+    return create_data(frame, target=np.arange(len(colors)) % 2, use_cache=False, categorical_idx=['color'],
                        encoding_strategy=[{'method': method, 'features_idx': ['color']}], **kwargs)
+
+
+@pytest.mark.parametrize('with_strings', [False, True])
+def test_low_cardinality_numeric_column_is_categorical_in_every_table(with_strings):
+    rng = np.random.default_rng(0)
+    frame = pd.DataFrame({'rooms': rng.integers(1, 6, 60).astype(float), 'area': rng.normal(50, 10, 60)})
+    if with_strings:
+        frame['city'] = rng.choice(['a', 'b'], 60)
+    task = Task(TaskTypesEnum.regression)
+    train = create_data(frame, target=rng.normal(size=60), task=task, use_cache=False)
+    assert {train.source_column(pos) for pos in train.categorical_idx} == ({0, 2} if with_strings else {0})
+    assert train.get_not_encoded_data().categorical_features[:, 0].tolist() == frame['rooms'].tolist()
+
+    # Predict reuses the training decision: a short batch with an unseen code keeps the fitted layout.
+    test = create_data(frame.iloc[:3].assign(rooms=[6., 1., 2.]), from_data=train, use_cache=False)
+    rooms = [pos for pos in train.categorical_idx if train.source_column(pos) == 0]
+    assert test.features.shape[1] == train.features.shape[1]
+    assert test.features[0, rooms].tolist() == [0.] * len(rooms)
+
+
+@pytest.mark.parametrize('declared', [{'categorical_idx': ['city']}, {'categorical_idx': []}])
+def test_declared_column_types_disable_numeric_code_detection(declared):
+    rng = np.random.default_rng(0)
+    rooms = rng.integers(1, 6, 60).astype(float)
+    frame = pd.DataFrame({'rooms': rooms, 'area': rng.normal(50, 10, 60), 'city': rng.choice(['a', 'b'], 60)})
+    data = create_data(frame, target=rng.normal(size=60), task=Task(TaskTypesEnum.regression),
+                       use_cache=False, **declared)
+    assert {data.source_column(pos) for pos in data.categorical_idx} == {2}
+    rooms_position = data.features_names.index('rooms')
+    assert rooms_position in data.numerical_idx
+    torch.testing.assert_close(data.features[:, rooms_position].double().cpu(), torch.as_tensor(rooms))
 
 
 @pytest.mark.parametrize('method', [EncodingMethodEnum.ohe, EncodingMethodEnum.label])
@@ -280,10 +313,9 @@ def test_all_missing_category_remains_addressable_without_inventing_a_mode():
 def test_two_encoders_keep_each_source_and_imputation_pattern_separate():
     frame = pd.DataFrame({'first': ['a', 'a', 'b', np.nan], 'value': [0., 1., 2., 3.],
                           'second': ['x', 'y', 'y', np.nan]})
-    data = create_data(frame, target=np.array([0, 1, 0, 1]), use_cache=False, encoding_strategy=[
-        {'method': EncodingMethodEnum.ohe, 'features_idx': ['first']},
-        {'method': EncodingMethodEnum.label, 'features_idx': ['second']},
-    ])
+    data = create_data(frame, target=np.array([0, 1, 0, 1]), use_cache=False, categorical_idx=['first', 'second'],
+                       encoding_strategy=[{'method': EncodingMethodEnum.ohe, 'features_idx': ['first']},
+                                          {'method': EncodingMethodEnum.label, 'features_idx': ['second']}])
     assert data.categorical_source_idx == [0, 2]
     service = OptionalTabularService(use_cache=False).fit(data, {PreprocessingStepEnum.imputation: None})
     result = service.predict(deepcopy(data))
@@ -296,7 +328,7 @@ def test_two_encoders_keep_each_source_and_imputation_pattern_separate():
 def test_merged_encoding_metadata_supports_unseen_constants_and_retains_target_decoder():
     frame = pd.DataFrame({'value': np.arange(8, dtype=float),
                           'color': ['red', 'red', 'red', 'blue', 'blue', 'green', 'green', np.nan]})
-    data = create_data(frame, target=np.array(['yes', 'no'] * 4), use_cache=False)
+    data = create_data(frame, target=np.array(['yes', 'no'] * 4), categorical_idx=['color'], use_cache=False)
     merged = TensorDataMerger([deepcopy(data), deepcopy(data)], [False, False]).merge()
     state = merged.preparation_state
     assert preparation_identity(merged) != preparation_identity(data)

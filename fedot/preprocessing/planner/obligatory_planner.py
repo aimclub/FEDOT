@@ -74,19 +74,24 @@ def get_embedding_steps(parameters: Optional[Sequence[Dict]],
     return steps
 
 
-def force_categorical_determination(table: ArrayType) -> IndexType:
+def force_categorical_determination(table: ArrayType, detect_numeric_codes: bool = True) -> IndexType:
     """
-    Detect categorical feature columns.
+    Detect categorical feature columns of a training table.
 
-    A column is treated as categorical if it either contains non-numeric strings
-    or has object/string dtype with between 3 and 12 unique non-missing numeric
-    values. The latter recovers categorical codes after mixed tabular data has
-    been represented by a common object array.
+    A column is treated as categorical if:
+    1. it contains non-numeric strings, or
+    2. ``detect_numeric_codes`` is set and all its non-missing values are numbers
+       with ``2 < n_unique < CATEGORICAL_MAX_UNIQUE_TH``.
+
+    The numeric rule ignores the storage dtype, so a column is classified the
+    same way in a numeric matrix and in an object matrix of a mixed table.
 
     Missing values (None, np.nan, pd.NA, etc.) do not make a column categorical.
 
     Args:
         table: Feature matrix where columns are inspected independently.
+        detect_numeric_codes: Whether low-cardinality numeric columns are
+            categorical. Disabled when the user declares categorical columns.
 
     Returns:
         List of detected categorical column indices.
@@ -98,22 +103,14 @@ def force_categorical_determination(table: ArrayType) -> IndexType:
     for column_id, column in enumerate(table.T):
         series = pd_backend.Series(column)
 
-        if pd_backend.api.types.is_numeric_dtype(series):
-            continue
-
         numeric_series = pd_backend.to_numeric(series, errors="coerce")
 
-        original_notna = ~pd_backend.isna(series)
-        converted_notna = ~pd_backend.isna(numeric_series)
-        non_missing = series[original_notna]
-        non_missing_unique_count = non_missing.nunique()
-
-        is_fully_numeric = converted_notna[original_notna].all()
+        # Conversion keeps missing values missing, so equal counts mean every value is a number.
+        is_fully_numeric = numeric_series.notna().sum() == series.notna().sum()
 
         if is_fully_numeric:
-            has_repeated_values = non_missing_unique_count < len(non_missing)
-            is_low_cardinality = 2 < non_missing_unique_count < CATEGORICAL_MAX_UNIQUE_TH
-            if is_low_cardinality and has_repeated_values:
+            unique_count = numeric_series.nunique(dropna=True)
+            if detect_numeric_codes and 2 < unique_count < CATEGORICAL_MAX_UNIQUE_TH:
                 categorical_ids.append(column_id)
             continue
 
@@ -186,7 +183,8 @@ def get_encoding_steps(features: ArrayType,
                        parameters: Optional[Sequence[Optional[Dict]]] = None,
                        features_names: Optional[Sequence[str]] = None,
                        feature_type: Optional[DataTypesEnum] = None,
-                       used_idx: Optional[Sequence[int]] = None) -> List[PreprocessingStep]:
+                       used_idx: Optional[Sequence[int]] = None,
+                       detect_numeric_codes: bool = True) -> List[PreprocessingStep]:
     """Build encoding steps for all categorical columns not used by prior steps.
 
     Args:
@@ -196,6 +194,8 @@ def get_encoding_steps(features: ArrayType,
         feature_type: Input data type; encoding is skipped for time series.
         used_idx: Feature indices already consumed by previous preprocessing
             stages (e.g., embedding/custom handlers).
+        detect_numeric_codes: Whether low-cardinality numeric columns are
+            detected as categorical.
 
     Returns:
         List of encoding steps (possibly containing `None` placeholders), or
@@ -217,7 +217,7 @@ def get_encoding_steps(features: ArrayType,
             raise ValueError(
                 "More than one encoding step should have features_idx parameter")
 
-    cat_idx = force_categorical_determination(features)
+    cat_idx = force_categorical_determination(features, detect_numeric_codes)
     steps = []
     for param in encoding_parameters:
         remainder_idx = tuple(idx for idx in cat_idx if idx not in consumed_idx)
@@ -438,7 +438,9 @@ def build_obligatory_plan(features: ArrayType,
         target: Target array/tensor.
         params: Unified preprocessing config with strategy sections and metadata
             (`custom_strategy`, `embedding_strategy`, `encoding_strategy`,
-            `features_names`, `data_type`).
+            `features_names`, `data_type`, `categorical_idx`). A declared
+            `categorical_idx` (including `[]`) disables detection of
+            low-cardinality numeric columns as categorical.
 
     Returns:
         Fully assembled obligatory preprocessing plan.
@@ -463,7 +465,8 @@ def build_obligatory_plan(features: ArrayType,
         params['encoding_strategy'],
         params['features_names'],
         params['data_type'],
-        used_idx
+        used_idx,
+        detect_numeric_codes=params['categorical_idx'] is None,
     )
     steps = add_steps(steps, encoding_steps)
 

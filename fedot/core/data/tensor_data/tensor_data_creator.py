@@ -40,7 +40,7 @@ class TensorDataCreator:
         if self.spec.state == StateEnum.FIT:
             params = {name: getattr(self.spec, name) for name in (
                 'encoding_strategy', 'embedding_strategy', 'custom_strategy',
-                'features_names', 'idx_mapping', 'data_type')}
+                'features_names', 'idx_mapping', 'data_type', 'categorical_idx')}
             prepared, state, raw_hash = runtime.fit(
                 self.spec.features, self.spec.target, schema, params, self.spec.use_cache)
         else:

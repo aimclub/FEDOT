@@ -29,7 +29,8 @@ def test_cuda_creator_places_tensor_idx_on_feature_device_before_validation(expl
     pytest.importorskip('cudf')
     idx = torch.arange(8) + 100 if explicit_idx else None
     data = create_data(np.arange(24, dtype=np.float32).reshape(8, 3), target=np.arange(8) % 2,
-                       idx=idx, task=Task(TaskTypesEnum.classification), backend='cuda:0', use_cache=False)
+                       categorical_idx=[], idx=idx, task=Task(TaskTypesEnum.classification), backend='cuda:0',
+                       use_cache=False)
     assert data.idx.device == data.features.device == torch.device('cuda:0')
     torch.testing.assert_close(data.idx.cpu(), idx if explicit_idx else torch.arange(8))
     if explicit_idx:

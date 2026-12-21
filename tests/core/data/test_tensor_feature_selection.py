@@ -71,8 +71,8 @@ def test_subset_without_explicit_source_mapping_keeps_direct_tensor_columns():
 def test_optional_preprocessing_after_selection_uses_original_names_and_source_indices():
     frame = pd.DataFrame({'label': [0, 1, 0, 1], 'color': ['red', 'green', 'blue', 'red'],
                           'value': [10., 20., 30., 40.], 'unused': ['a', 'b', 'a', 'b']})
-    source = create_data(frame, target='label', use_cache=False, encoding_strategy=[{
-        'method': EncodingMethodEnum.ohe, 'features_idx': ['color', 'unused']}])
+    source = create_data(frame, target='label', categorical_idx=['color', 'unused'], use_cache=False,
+                         encoding_strategy=[{'method': EncodingMethodEnum.ohe, 'features_idx': ['color', 'unused']}])
     color_column = next(pos for pos, original in source.idx_mapping.items() if original == 1)
     value_column = next(pos for pos, original in source.idx_mapping.items() if original == 2)
     selected = source.subset_features([color_column, value_column])

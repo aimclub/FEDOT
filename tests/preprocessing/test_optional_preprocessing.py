@@ -131,7 +131,7 @@ def test_optional_imputation_predicts_nans_absent_in_train():
         dtype=np.float32,
     )
 
-    train_td = TensorDataCreator.create(train, backend_name='cpu', without_target=True)
+    train_td = TensorDataCreator.create(train, backend_name='cpu', without_target=True, categorical_idx=[])
     service = OptionalTabularService(use_cache=False)
     service.fit(
         train_td,
@@ -300,7 +300,7 @@ def test_preprocessing_minmax_scaling():
         [7, 8, 9]
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -344,7 +344,7 @@ def test_preprocessing_standard_scaling():
         [7, 8, 9]
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -392,7 +392,7 @@ def test_preprocessing_robust_scaling():
         [5, 40, 15],
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -442,7 +442,7 @@ def test_imputation_scaling():
         [7, 8, 9]
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     strategy = {
@@ -644,7 +644,7 @@ def test_preprocessing_clipping():
         [6, 1000, 600],
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -696,7 +696,7 @@ def test_custom_preprocessing():
     ], dtype=np.float32)
     y = np.array([1, 2, 3, 4, 5, 6], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, target=y, backend_name="cpu")
+    td = TensorDataCreator.create(X, target=y, backend_name="cpu", categorical_idx=[])
 
     from typing import Optional, Sequence
 
