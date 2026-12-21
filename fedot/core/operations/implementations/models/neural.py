@@ -477,7 +477,7 @@ class NeuralTabularModelImplementation(ModelImplementation):
                 best_state = copy.deepcopy(self.model.state_dict())
             else:
                 remaining_patience -= 1
-                if remaining_patience < 0:
+                if remaining_patience == 0:
                     break
 
         if best_state is not None:

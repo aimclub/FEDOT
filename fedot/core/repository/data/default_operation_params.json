@@ -357,15 +357,14 @@
     "share_training_batches": false,
     "num_emb_n_bins": 0,
     "weight_decay": 0.0003,
-    "val_fraction": 0.2,
-    "verbosity": 0
+    "val_fraction": 0.2
   },
   "tabmreg": {
     "device": "auto",
     "n_jobs": 1,
     "random_state": 42,
     "n_epochs": 300,
-    "patience": 300,
+    "patience": 20,
     "batch_size": "auto",
     "lr": 0.002,
     "d_block": 256,
@@ -375,14 +374,13 @@
     "share_training_batches": false,
     "num_emb_n_bins": 16,
     "weight_decay": 0.0003,
-    "val_fraction": 0.2,
-    "verbosity": 0
+    "val_fraction": 0.2
   },
   "realmlp": {
     "device": "auto",
     "n_jobs": 1,
     "random_state": 42,
-    "n_epochs": 30,
+    "n_epochs": 256,
     "val_fraction": 0.2,
     "use_early_stopping": false,
     "enable_categorical": true,
@@ -393,7 +391,7 @@
     "device": "auto",
     "n_jobs": 1,
     "random_state": 42,
-    "n_epochs": 30,
+    "n_epochs": 256,
     "val_fraction": 0.2,
     "use_early_stopping": false,
     "enable_categorical": true,
@@ -417,8 +415,7 @@
     "ffn_dropout": 0.1,
     "residual_dropout": 0.0,
     "num_emb_n_bins": 0,
-    "val_fraction": 0.2,
-    "verbosity": 0
+    "val_fraction": 0.2
   },
   "ft_transformerreg": {
     "device": "auto",
@@ -437,8 +434,7 @@
     "ffn_dropout": 0.1,
     "residual_dropout": 0.0,
     "num_emb_n_bins": 0,
-    "val_fraction": 0.2,
-    "verbosity": 0
+    "val_fraction": 0.2
   },
   "tab_resnet": {
     "device": "auto",
@@ -455,8 +451,7 @@
     "dropout1": 0.1,
     "dropout2": 0.1,
     "num_emb_n_bins": 0,
-    "val_fraction": 0.2,
-    "verbosity": 0
+    "val_fraction": 0.2
   },
   "tab_resnetreg": {
     "device": "auto",
@@ -473,8 +468,7 @@
     "dropout1": 0.1,
     "dropout2": 0.1,
     "num_emb_n_bins": 0,
-    "val_fraction": 0.2,
-    "verbosity": 0
+    "val_fraction": 0.2
   },
   "tabpfnreg": {
     "n_jobs": 1,

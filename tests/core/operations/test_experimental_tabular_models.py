@@ -12,6 +12,7 @@ from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
 from fedot.core.operations.strategies.models.sklearn import SklearnModelStrategy
 from fedot.core.operations.implementations.models.estimator_adapters import ExplainableBoostingClassifierAdapter
+from fedot.core.operations.implementations.models.neural import TabMRegressor
 from fedot.core.operations.strategies.models.sklearn import (
     SklearnClassificationStrategy,
     SklearnRegressionStrategy,
@@ -21,6 +22,7 @@ from fedot.core.operations.strategies.models.neural import NeuralTabularClassifi
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
+from fedot.core.repository.default_params_repository import DefaultOperationParamsRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.preprocessing.service.tabular_optional_service import OptionalTabularService
 from fedot.preprocessing.tools.preprocessor_types import ImputationMethodEnum, PreprocessingStepEnum
@@ -357,6 +359,43 @@ def test_tensor_tabular_regressors_fit_tensordata(operation):
     assert np.asarray(prediction).shape == (len(target),)
     assert isinstance(prediction, torch.Tensor)
     assert torch.isfinite(prediction).all()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('operation', ['realmlp', 'realmlpreg'])
+def test_realmlp_defaults_keep_library_training_schedule(operation):
+    # RealMLP-TD ties its learning-rate schedule to n_epochs; the library default is 256.
+    assert DefaultOperationParamsRepository().get_default_params_for_operation(operation)['n_epochs'] == 256
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('operation', ['tabm', 'tabmreg', 'ft_transformer', 'ft_transformerreg', 'tab_resnet',
+                                       'tab_resnetreg'])
+def test_tabular_network_defaults_enable_early_stopping(operation):
+    params = DefaultOperationParamsRepository().get_default_params_for_operation(operation)
+
+    assert params['patience'] < params['n_epochs']
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('patience', [1, 3])
+def test_tabular_network_stops_after_patience_epochs_without_improvement(patience, monkeypatch):
+    pytest.importorskip('tabm')
+    features, target = make_regression(n_samples=60, n_features=4, random_state=42)
+    data = _make_tensor_data(features, target, 'regression')
+    losses = iter([1.0] + [2.0] * 50)
+    calls = []
+
+    def validation_loss(self, tensors):
+        calls.append(True)
+        return next(losses)
+
+    monkeypatch.setattr(TabMRegressor, '_validation_loss', validation_loss)
+    params = {**_fast_tensor_params('tabmreg'), 'n_epochs': 50, 'patience': patience}
+    TabMRegressor(OperationParameters(**params)).fit(data)
+
+    # The same rule as the native Torch models: stop after `patience` epochs without improvement.
+    assert len(calls) == 1 + patience
 
 
 @pytest.mark.unit
