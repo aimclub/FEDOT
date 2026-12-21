@@ -1,4 +1,4 @@
-from fedot.core.data.input_data.data import InputData
+from fedot.core.data.tensor_data import TensorData
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.explainability.surrogate_explainer import SurrogateExplainer
@@ -20,7 +20,7 @@ def pick_pipeline_explainer(pipeline: 'Pipeline', method: str, task_type: TaskTy
     return explainer
 
 
-def explain_pipeline(pipeline: 'Pipeline', data: 'InputData', method: str = 'surrogate_dt',
+def explain_pipeline(pipeline: 'Pipeline', data: TensorData, method: str = 'surrogate_dt',
                      visualization: bool = False, **kwargs) -> SurrogateExplainer:
     """Create explanation for the `pipeline` according to the selected `method`.
     An `Explainer` instance is returned.
