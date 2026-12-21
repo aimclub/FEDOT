@@ -4428,3 +4428,56 @@ Count losses over 2%. No new cutoff search, fits or external scores.
 Same-validation evidence is exploratory. One local read-only evaluation
 bounded at 30 s. Two synthetic tests passed. Script SHA256
 e92322ab678f8988b095e55bb4e5acd4af33a34002b83da38ff091f7aeedd696.
+
+## H66 and H67 · audited results · 2026-12-21
+
+**H66 changed tree structure but failed the validation gate.**
+All five new jobs finished successfully. Queues ended at 16:22:03 UTC
+on [Ruthenium](h66-ruthenium.json), 16:25:07 on [Copper](h66-copper.json)
+and 16:24:23 on [Dysprosium](h66-dysprosium.json). No workers remained.
+Each separate audit verified 1520 new and 1516 control files. Verified
+the same fit and validation fingerprints, labels, class order, parameters
+except the threshold, retained trees, predictions and resource bounds.
+AMLB duration ranged from 16.4 to 37.1 s. The [summary](h66-summary.json)
+was checked against H63 native scores and H65 internal curves.
+
+Median leaves over matching rounds rose on all five tasks. On
+mfeat-factors the full native median was two over 99 rounds. Restricting
+both to the first 48 rounds gave 10 versus 31. Among nonconstant
+trees below the cap across all retained rounds, 308/558 native and
+7/207 candidate trees lacked aggregate weight for another leaf.
+The two denominators differ because the models stopped at different
+rounds. For car, vehicle and cnae-9 the same mass check found zero
+such trees in either model. Local split constraints can still bind.
+
+| Task | Matched rounds | Median leaves 1.0 → 0.1 | Internal Δ logloss | Descriptive outer Δ logloss |
+| --- | ---: | ---: | ---: | ---: |
+| vehicle | 41 | 23 → 25 | −2.48% | −7.52% |
+| cnae-9 | 35 | 14 → 20 | −6.97% | −9.74% |
+| segment | 38 | 25 → 31 | +5.03% | −17.79% |
+| car | 97 | 27 → 29 | −0.17% | −0.06% |
+| mfeat-factors | 48 | 10 → 31 | +2.50% | −4.37% |
+
+Internal validation showed 3 wins and 2 losses with a geometric change
+of −0.50%, short of the required 1% reduction. Both losses exceeded
+the 2% harm threshold. Outer logloss decreased on all five tasks
+on the exploratory fold, with a geometric change of −8.09%.
+This descriptive result does not override the decision.
+
+**H67 failed the incremental value gate.** Committed 2638bb24 before
+the [retained-round analysis](h67-summary.json). Verified its script
+hash before execution. Independently reconstructed choices, rounds,
+geometric ratios and counts from the frozen validation curves.
+Against using the size rule directly, paying for the second prefix
+won 6, tied 27 and lost 5 with one degradation over 2%. Geometric
+validation logloss fell just 0.08% for 4224 versus 3264 evaluated
+rounds (+29.41%). Against native, it won 25, tied 11 and lost 2,
+reducing validation loss by 4.57% for 28.94% more rounds. The H65
+finding concerns savings against completing both curves. H67 shows
+little incremental benefit over committing to the size rule immediately.
+
+The [comparison](h63-leaf-outcomes.html) separates the exploratory outer
+fold from internal round accounting. The simplest supported candidate
+is the size rule alone. These single-node experiments leave the search
+algorithm, shared installation and FEDOT defaults unchanged. They
+provide no estimate of full-optimizer gains or ten-fold stability.

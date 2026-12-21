@@ -1,0 +1,74 @@
+<section id="leaf63" lang="ru" aria-label="LightGBM в FEDOT. Адаптация числа листьев по размеру обучающей выборки">
+<style>
+#leaf63{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#leaf63 h3,#leaf63 h4{font-weight:500;margin:0 0 6px}
+#leaf63 h4{margin-top:16px}
+#leaf63 .key{display:flex;flex-wrap:wrap;gap:4px 14px}
+#leaf63 .key i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#leaf63 .win{background:var(--viz-series-1)}
+#leaf63 .lose{background:var(--viz-series-2)}
+#leaf63 .row{display:grid;grid-template-columns:104px minmax(0,1fr) 60px 85px;gap:10px;align-items:center;min-height:29px}
+#leaf63 .row strong{font-weight:500;text-align:right}
+#leaf63 .row span{text-align:center}
+#leaf63 .strip{display:flex;height:13px;gap:2px}
+#leaf63 .strip i{flex:1}
+#leaf63 .faint{color:var(--muted-foreground)}
+#leaf63 .rounds{display:grid;grid-template-columns:156px minmax(0,1fr) 50px;align-items:center;gap:10px;margin-top:8px}
+#leaf63 .rounds div{height:12px;background:var(--viz-series-1)}
+#leaf63 .rounds span{text-align:right}
+#leaf63 .total{margin-top:5px;border-top:1px solid var(--border);padding-top:4px}
+@media(max-width:480px){
+#leaf63 .row{grid-template-columns:59px minmax(0,1fr) 46px 79px;gap:5px}
+#leaf63 .rounds{grid-template-columns:122px minmax(0,1fr) 43px;gap:6px}
+#leaf63 .strip{gap:1px}
+}
+</style>
+<h3>Число листьев по размеру выборки против 31 листа</h3>
+<div class="key text-small"><span>AMLB · внешний фолд 3</span><span><i class="win"></i>Лучше</span><span><i class="lose"></i>Хуже</span></div>
+<div class="panels"></div>
+<h4>Внутренняя проверка · 38 задач</h4>
+<div class="faint text-small">Число раундов с учётом ранней остановки</div>
+<div class="rounds">По размеру<div style="width:49.908%"></div><span>3 264</span></div>
+<div class="rounds">Проба по 25<div style="width:64.587%"></div><span>4 224</span></div>
+<div class="rounds">Оба целиком<div style="width:100%"></div><span>6 540</span></div>
+<script>
+(() => {
+  const root = document.getElementById('leaf63');
+  const host = root.querySelector('.panels');
+  const add = (parent, tag, cls, label = '') => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = label;
+    parent.append(el);
+    return el;
+  };
+  const groups = [
+    ['Бинарные задачи · средний AUC ↑', [
+      [16,3,6,'−0,00006'],[32,4,1,'+0,00181'],[64,4,1,'+0,00189'],
+      [128,1,0,'+0,00187'],[244,2,0,'+0,00365'],['Все',14,8,'+0,00123']
+    ]],
+    ['Многоклассовые · среднее геометрическое logloss ↓', [
+      [16,3,2,'−1,85%'],[32,2,2,'−0,28%'],[64,4,2,'−1,69%'],
+      [244,1,0,'−57,22%'],['Все',10,6,'−6,38%']
+    ]]
+  ];
+  for (const [heading, rows] of groups) {
+    add(host,'h4','',heading);
+    const header = add(host,'div','row faint text-small');
+    for (const label of ['Листья','Задачи','+ / −','Сдвиг']) add(header,'span','',label);
+    for (const [cap,win,lose,delta] of rows) {
+      const row = add(host,'div',cap === 'Все' ? 'row total' : 'row');
+      add(row,'span','',cap);
+      const strip = add(row,'div','strip');
+      strip.setAttribute('role','img');
+      strip.setAttribute('aria-label','Лучше на ' + win + ', хуже на ' + lose);
+      for (let i=0;i<rows.at(-1)[1]+rows.at(-1)[2];i++) {
+        add(strip,'i',i<win ? 'win' : i<win+lose ? 'lose' : '');
+      }
+      add(row,'span','text-small',win+' / '+lose);
+      add(row,'strong','',delta);
+    }
+  }
+})();
+</script>
+</section>

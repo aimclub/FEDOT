@@ -1,0 +1,484 @@
+{
+  "passed": false,
+  "valid": 38,
+  "contrasts": {
+    "native": {
+      "wins": 25,
+      "losses": 2,
+      "ties": 11,
+      "ratio": 0.954331750421047,
+      "probe_rounds": 4224,
+      "baseline_rounds": 3276,
+      "overhead": 0.28937728937728946,
+      "more_than_two_percent_worse": 0
+    },
+    "schedule": {
+      "wins": 6,
+      "losses": 5,
+      "ties": 27,
+      "ratio": 0.9991958325126452,
+      "probe_rounds": 4224,
+      "baseline_rounds": 3264,
+      "overhead": 0.2941176470588236,
+      "more_than_two_percent_worse": 1
+    }
+  },
+  "tasks": {
+    "Australian": {
+      "loss": {
+        "native": 0.3275076279468634,
+        "schedule": 0.3213218254380291,
+        "probe": 0.3213218254380291
+      },
+      "rounds": {
+        "native": 61,
+        "schedule": 67,
+        "probe": 92
+      }
+    },
+    "christine": {
+      "loss": {
+        "native": 0.5563957362637144,
+        "schedule": 0.5456859078695395,
+        "probe": 0.5456859078695395
+      },
+      "rounds": {
+        "native": 73,
+        "schedule": 75,
+        "probe": 100
+      }
+    },
+    "dilbert": {
+      "loss": {
+        "native": 0.05531039893662243,
+        "schedule": 0.05551891537740017,
+        "probe": 0.05551891537740017
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "kc1": {
+      "loss": {
+        "native": 0.3412347847030348,
+        "schedule": 0.33071003627782103,
+        "probe": 0.33071003627782103
+      },
+      "rounds": {
+        "native": 55,
+        "schedule": 62,
+        "probe": 87
+      }
+    },
+    "phoneme": {
+      "loss": {
+        "native": 0.2766511387367534,
+        "schedule": 0.2905164910859669,
+        "probe": 0.2766511387367534
+      },
+      "rounds": {
+        "native": 97,
+        "schedule": 100,
+        "probe": 122
+      }
+    },
+    "vehicle": {
+      "loss": {
+        "native": 0.47323511146674163,
+        "schedule": 0.45376934048732376,
+        "probe": 0.45376934048732376
+      },
+      "rounds": {
+        "native": 71,
+        "schedule": 72,
+        "probe": 97
+      }
+    },
+    "APSFailure": {
+      "loss": {
+        "native": 0.020311654496148832,
+        "schedule": 0.021681867621765914,
+        "probe": 0.020311654496148832
+      },
+      "rounds": {
+        "native": 96,
+        "schedule": 73,
+        "probe": 121
+      }
+    },
+    "Fashion-MNIST": {
+      "loss": {
+        "native": 0.27563954652605693,
+        "schedule": 0.2744620228507305,
+        "probe": 0.2744620228507305
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "higgs": {
+      "loss": {
+        "native": 0.5484152447061712,
+        "schedule": 0.5450280874288412,
+        "probe": 0.5450280874288412
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "KDDCup09_appetency": {
+      "loss": {
+        "native": 0.08280847342993093,
+        "schedule": 0.08314015207692584,
+        "probe": 0.08280847342993093
+      },
+      "rounds": {
+        "native": 37,
+        "schedule": 36,
+        "probe": 62
+      }
+    },
+    "numerai28.6": {
+      "loss": {
+        "native": 0.6918977659675879,
+        "schedule": 0.6917029214542368,
+        "probe": 0.6917029214542368
+      },
+      "rounds": {
+        "native": 41,
+        "schedule": 49,
+        "probe": 74
+      }
+    },
+    "Shuttle": {
+      "loss": {
+        "native": 0.0007259620361655142,
+        "schedule": 0.0007181376855555458,
+        "probe": 0.0007259620361655142
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Albert": {
+      "loss": {
+        "native": 0.5901514113536376,
+        "schedule": 0.584321584479246,
+        "probe": 0.584321584479246
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "blood-transfusion": {
+      "loss": {
+        "native": 0.4985343195612412,
+        "schedule": 0.49773061472150026,
+        "probe": 0.49773061472150026
+      },
+      "rounds": {
+        "native": 38,
+        "schedule": 38,
+        "probe": 63
+      }
+    },
+    "cnae-9": {
+      "loss": {
+        "native": 0.42399636271715513,
+        "schedule": 0.4230778694084704,
+        "probe": 0.4230778694084704
+      },
+      "rounds": {
+        "native": 65,
+        "schedule": 65,
+        "probe": 90
+      }
+    },
+    "fabert": {
+      "loss": {
+        "native": 0.8586326991869169,
+        "schedule": 0.8522280751502067,
+        "probe": 0.8522280751502067
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "kr-vs-kp": {
+      "loss": {
+        "native": 0.03512346632200715,
+        "schedule": 0.03245262435831596,
+        "probe": 0.03512346632200715
+      },
+      "rounds": {
+        "native": 99,
+        "schedule": 100,
+        "probe": 124
+      }
+    },
+    "segment": {
+      "loss": {
+        "native": 0.1413562650538211,
+        "schedule": 0.14551957038193597,
+        "probe": 0.1413562650538211
+      },
+      "rounds": {
+        "native": 70,
+        "schedule": 73,
+        "probe": 95
+      }
+    },
+    "adult": {
+      "loss": {
+        "native": 0.29283918284552196,
+        "schedule": 0.29262306196837357,
+        "probe": 0.29262306196837357
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "bank-marketing": {
+      "loss": {
+        "native": 0.19716024671878446,
+        "schedule": 0.196657025624842,
+        "probe": 0.196657025624842
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "guillermo": {
+      "loss": {
+        "native": 0.40517352454696265,
+        "schedule": 0.39097466688806404,
+        "probe": 0.39097466688806404
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Jannis": {
+      "loss": {
+        "native": 0.7020979503609874,
+        "schedule": 0.6950339984418671,
+        "probe": 0.6950339984418671
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "MiniBooNE": {
+      "loss": {
+        "native": 0.14381476620651382,
+        "schedule": 0.1354883646637752,
+        "probe": 0.1354883646637752
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "riccardo": {
+      "loss": {
+        "native": 0.022222858257934214,
+        "schedule": 0.013479959422192189,
+        "probe": 0.013479959422192189
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Volkert": {
+      "loss": {
+        "native": 0.8872550877171301,
+        "schedule": 0.8645669385861574,
+        "probe": 0.8645669385861574
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Covertype": {
+      "loss": {
+        "native": 0.352665719148182,
+        "schedule": 0.1527070219582268,
+        "probe": 0.1527070219582268
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "car": {
+      "loss": {
+        "native": 0.3973054453751952,
+        "schedule": 0.3955813379986921,
+        "probe": 0.3973054453751952
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "credit-g": {
+      "loss": {
+        "native": 0.5298256128537925,
+        "schedule": 0.5200766449712805,
+        "probe": 0.5200766449712805
+      },
+      "rounds": {
+        "native": 52,
+        "schedule": 49,
+        "probe": 74
+      }
+    },
+    "jasmine": {
+      "loss": {
+        "native": 0.3984552075336109,
+        "schedule": 0.38841460891669227,
+        "probe": 0.38841460891669227
+      },
+      "rounds": {
+        "native": 73,
+        "schedule": 70,
+        "probe": 95
+      }
+    },
+    "mfeat-factors": {
+      "loss": {
+        "native": 0.14251179857974516,
+        "schedule": 0.14291845732549138,
+        "probe": 0.14251179857974516
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "sylvine": {
+      "loss": {
+        "native": 0.15247080224549678,
+        "schedule": 0.15029685290213435,
+        "probe": 0.15247080224549678
+      },
+      "rounds": {
+        "native": 86,
+        "schedule": 100,
+        "probe": 111
+      }
+    },
+    "Amazon_employee_access": {
+      "loss": {
+        "native": 0.1636970086639585,
+        "schedule": 0.16428759255852599,
+        "probe": 0.16428759255852599
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "connect-4": {
+      "loss": {
+        "native": 0.4836374915268722,
+        "schedule": 0.43333836820842214,
+        "probe": 0.43333836820842214
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Helena": {
+      "loss": {
+        "native": 2.775974094286173,
+        "schedule": 2.8002704990794705,
+        "probe": 2.775974094286173
+      },
+      "rounds": {
+        "native": 62,
+        "schedule": 55,
+        "probe": 87
+      }
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "loss": {
+        "native": 0.2792581486059238,
+        "schedule": 0.27384676430042393,
+        "probe": 0.2792581486059238
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "nomao": {
+      "loss": {
+        "native": 0.07449900272155457,
+        "schedule": 0.07449885069058544,
+        "probe": 0.07449885069058544
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Robert": {
+      "loss": {
+        "native": 1.37681350510548,
+        "schedule": 1.3622305345082508,
+        "probe": 1.3622305345082508
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 100,
+        "probe": 125
+      }
+    },
+    "Airlines": {
+      "loss": {
+        "native": 0.6078897244985387,
+        "schedule": 0.6056195794872739,
+        "probe": 0.6056195794872739
+      },
+      "rounds": {
+        "native": 100,
+        "schedule": 80,
+        "probe": 105
+      }
+    }
+  }
+}

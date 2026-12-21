@@ -1,0 +1,33 @@
+{
+  "verified": 1520,
+  "host": "ruthenium",
+  "results": {
+    "vehicle": {
+      "status": "valid",
+      "seconds": 23.2,
+      "models": {
+        "native": {
+          "rounds": 41,
+          "internal": 0.47323511146674163,
+          "outer": 0.5125251592813324,
+          "threshold": 1.0,
+          "shallow": 164,
+          "insufficient_mass": 0,
+          "prefix_median": 23.0
+        },
+        "candidate": {
+          "rounds": 45,
+          "internal": 0.46149634102449744,
+          "outer": 0.4739826509959486,
+          "threshold": 0.1,
+          "shallow": 179,
+          "insufficient_mass": 0,
+          "prefix_median": 25.0
+        }
+      },
+      "matched_rounds": 41,
+      "train_rows": 761,
+      "label_digest": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "failed": [],
+  "expanded": [
+    "vehicle",
+    "cnae-9",
+    "segment",
+    "car",
+    "mfeat-factors"
+  ],
+  "degraded": [
+    "segment",
+    "mfeat-factors"
+  ],
+  "internal": {
+    "n": 5,
+    "wins": 3,
+    "losses": 2,
+    "ties": 0,
+    "loss_ratio": 0.9949625649503495,
+    "passed": false
+  },
+  "outer": {
+    "n": 5,
+    "wins": 5,
+    "losses": 0,
+    "ties": 0,
+    "loss_ratio": 0.9190977032719266
+  }
+}
