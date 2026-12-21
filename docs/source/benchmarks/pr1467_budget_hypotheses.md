@@ -4040,3 +4040,50 @@ corrected command audited the retained data without rerunning training.
 All three hosts showed 72 fit and 18 validation rows, full root counts
 in native and XT, and 62 or 63 rows in observed sampled roots. All
 preflight files retained. No H61 benchmark task has run yet.
+
+### H61 launch · 2026-12-21
+
+Pushed 0021d357728e61e53bf636ac4c3dbd24aef1244b before launch.
+Each isolated split-sampling-20261221 copy inherited verified H60
+files, keeping the previous child in preflight/h60-exec.py. Checked
+1513 manifest entries per host including the new diagnostic child.
+Protocol SHA256 af8eb3e33cec0b94c45d00e638e17da75a1a97d64bd223214a417292400e34ba.
+
+| Host | Start UTC | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | --- |
+| Ruthenium | 12:27:54 | 80913 | 0ed2fa5fedb116afac606d6734626a3f84e6c6f2d9f4f432b635c3424e68d961 |
+| Copper | 12:27:56 | 1932339 | deb08a9a6b0cde08606bbb1eed5b39e2c18df01949dd5f7088cf56e811b913fb |
+| Dysprosium | 12:27:53 | 63709 | 1e1be44a3a6a6e1ee67b65ebd666a9c34e7c83f2ae794b2aebb3e09ada522107 |
+
+Confirmed real parents and framework children with isolated imports and
+no operation defaults overlay. Ten terminal successes, zero failures at
+12:31:16 UTC. Separate manifest-first audits checked Australian,
+blood-transfusion, car, credit-g and jasmine. Native and XT roots used
+all fit rows. For example, on Australian the first three sampled roots
+used 425, 420 and 415 of 496 fit rows. No partial score interpretation.
+
+## H62 · cross-dataset transfer of single-model configurations · prospective
+
+The pinned [AutoGluon zero-shot portfolio](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/tabular/src/autogluon/tabular/configs/zeroshot/zeroshot_portfolio_2023.py)
+includes TabRepo-derived configurations alongside defaults, e.g. CatBoost
+r177 with depth 6, L2 ≈2.154 and rate ≈0.06864. Adapt the cross-dataset
+principle to a fixed FEDOT menu. The exact ranking rule below is ours.
+H60 TRAIN OOF choices of L2 differed between binary and multiclass tasks.
+Test whether experience on other tasks improves coverage at three slots.
+
+Use only metric type and choice.scores for 36 valid tasks from the pinned
+H60 audits. Leave each task out entirely when forming its menu. Within
+its metric cohort enumerate the 20 triples of the existing six settings.
+Minimize the sum across other tasks of the number of configurations
+strictly better than each triple's best. Resolve ties by H60 order.
+On the excluded task compare the best OOF error within this triple
+against the best among the three native families. Count matches to the
+six-way minimum within 1e-8 as descriptive coverage. Require mean binary
+AUC gain ≥0.001 and geometric multiclass logloss ratio ≤0.99 with more
+wins than losses in each cohort. Verify menus and scores independently.
+
+One local process, 30 s bound, no fitting, no remote work or H61 data.
+Three synthetic tests passed, including target exclusion and external
+score isolation. OOF minima quantify attainable TRAIN evidence only.
+Selection on these same scores is optimistic. The task collection has
+been explored. No claim about deployment quality, timing or generalization.
