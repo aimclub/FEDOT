@@ -3973,3 +3973,70 @@ fixed menu on one previously explored fold. It cannot establish a global
 single-model ceiling or isolate optimizer effects. H59 used fold 0.
 External scores were used only for reporting. No changes to the runtime,
 defaults or search policy followed this audit.
+
+## H61 · LightGBM row sampling and split thresholds · prospective 2026-12-21
+
+Review of the pinned upstream implementations identified two distinct
+sources of randomness in one booster. The H59 TRAIN gaps motivate testing
+regularization inside trees. The H60 TRAIN logs show the same native
+bagging fraction of 0.85 and no frequency in the graph. The FEDOT
+LightGBM implementation forwards the parameters. Its tuning space varies
+the fraction and subsample, with neither frequency alias in the space.
+LightGBM needs a positive frequency to activate row sampling.
+
+- [LightAutoML BoostLGBM](https://github.com/sb-ai-lab/LightAutoML/blob/2757cfd4143d18a4afcf9ddc1125bd42e3db6b6a/lightautoml/ml_algo/boost_lgbm.py)
+  sets bagging_freq=1 with fraction 0.7. Its classification initialization
+  adjusts leaves, learning rate and patience with row count. Transfer
+  only the frequency to isolate the effect of FEDOT's existing fraction.
+- [AutoGluon default GBM portfolio](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/tabular/src/autogluon/tabular/configs/hyperparameter_configs.py)
+  includes XT alongside standard GBM and Large. XT randomizes the
+  threshold considered per feature. Transfer only extra_trees=True.
+  Large also changes leaves, minimum leaf size, feature fraction and rate.
+- The inspected AutoGluon baseline parameters use rates 0.05 for GBM
+  and CatBoost and 0.1 for XGBoost. LightAutoML's CatBoost base parameters
+  already share depth 5, max_bin 32, rate 0.03 and L2 0.01 with FEDOT.
+  Its XGBoost base uses 3000 rounds and patience 100. No foreign training
+  budgets, feature pipelines or model ensembles are imported.
+
+[Fixed plan](h61-split-sampling-plan.json) on all 39 tasks, OpenML fold 2,
+seed 104731. Four separate one-node FEDOT fits per job in fixed order.
+The native control uses the standard graph. Rows adds bagging_freq=1.
+XT adds extra_trees=True. Both applies these two settings together.
+Return the rows arm to AMLB unconditionally. No optimizer, candidate
+selection, calibration or refit. This previously explored fold permits
+paired measurements only. No H59/H60 cross-fold comparison or external
+label feedback. No claim about the full upstream frameworks.
+
+Keep native 100 rounds, internal validation and patience 30. One job at
+a time per host, 8 threads, 324 s fit allowance bounded by remaining
+3240 s computation, 3600 s AMLB training and duration limits. H43 queue
+guard 3900 s plus 5 s termination grace. Preserve partial evidence and
+failures. No retries, extra proposals, changed limits or default changes.
+
+Audit each host manifest before independent scoring. Compare ordered
+feature/label fingerprints for actual train and validation inputs of
+all four arms. Parse canonical parameters and internal root counts
+from the serialized first five retained boosting iterations or fewer.
+Require identical remaining native parameters, 8 threads and full
+root counts for observed splits in native and XT. Count a task as
+informative if all four arms show splits and both sampled arms have at
+least one reduced root. Require at least 32 informative tasks and
+median across tasks of within-task median root fractions in [0.80, 0.90]
+for each sampled arm. Keep all valid jobs for quality even if sampling
+is inconclusive. Check row order, normalized probabilities, classes,
+AMLB exports, scores, budgets and status. Reuse H59 paired statistics.
+
+The primary test compares rows against native. Require the mechanism
+check above, binary mean AUC gain ≥0.001, multiclass geometric logloss
+ratio ≤0.99 and more wins than losses in each cohort (tie tolerance
+1e-8). XT vs native and both vs each other arm are descriptive.
+Use no partial scores to select configurations.
+
+Local tests passed 4 with 2 host-only skips. Each host passed 5 tests
+including actual binary and multiclass fits and rejecting corrupt row
+indices. Each passed real synthetic AMLB transport. Shell quoting broke
+the first independent audit command before reading the evidence. The
+corrected command audited the retained data without rerunning training.
+All three hosts showed 72 fit and 18 validation rows, full root counts
+in native and XT, and 62 or 63 rows in observed sampled roots. All
+preflight files retained. No H61 benchmark task has run yet.
