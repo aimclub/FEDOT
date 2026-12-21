@@ -363,7 +363,6 @@
         "ml",
         "neural",
         "non_linear",
-        "non-default",
         "tensor-only",
         "cpu"
       ],
@@ -385,7 +384,6 @@
         "ml",
         "neural",
         "non_linear",
-        "non-default",
         "tensor-only",
         "cpu"
       ],
@@ -590,13 +588,12 @@
           "supports_multi_output": true
         }
       },
-      "presets": ["*tree"],
+      "presets": ["fast_train", "*tree"],
       "tags": [
         "tree",
         "non_multi",
         "non_linear",
-        "boosting",
-        "non-default"
+        "boosting"
       ]
     },
     "hist_gbreg": {
@@ -608,13 +605,12 @@
           "supports_multi_output": true
         }
       },
-      "presets": ["*tree"],
+      "presets": ["fast_train", "*tree"],
       "tags": [
         "tree",
         "non_multi",
         "non_linear",
-        "boosting",
-        "non-default"
+        "boosting"
       ]
     },
     "ebm": {
@@ -632,8 +628,7 @@
         "interpretable",
         "boosting",
         "non_multi",
-        "non_linear",
-        "non-default"
+        "non_linear"
       ]
     },
     "ebmreg": {
@@ -651,8 +646,7 @@
         "interpretable",
         "boosting",
         "non_multi",
-        "non_linear",
-        "non-default"
+        "non_linear"
       ]
     },
     "kmeans": {
@@ -858,6 +852,7 @@
           "requires": ["torch"]
         }
       },
+      "presets": ["fast_train"],
       "tags": [
         "neural",
         "non_linear",
@@ -874,6 +869,7 @@
           "requires": ["torch"]
         }
       },
+      "presets": ["fast_train"],
       "tags": [
         "neural",
         "non_linear",
@@ -977,7 +973,7 @@
         }
       },
       "presets": ["fast_train", "*tree"],
-      "tags": ["tree", "non_linear", "non-default"]
+      "tags": ["tree", "non_linear"]
     },
     "rfr": {
       "meta": "sklearn_regr",
@@ -1249,7 +1245,7 @@
           "requires": ["torch", "rtdl_revisiting_models"]
         }
       },
-      "tags": ["ft-transformer", "tensor-only"]
+      "tags": ["ft-transformer", "tensor-only", "non-default"]
     },
     "ft_transformerreg": {
       "meta": "tensor_tabular_regr",
@@ -1260,7 +1256,7 @@
           "requires": ["torch", "rtdl_revisiting_models"]
         }
       },
-      "tags": ["ft-transformer", "tensor-only"]
+      "tags": ["ft-transformer", "tensor-only", "non-default"]
     },
     "tab_resnet": {
       "meta": "tensor_tabular_class",

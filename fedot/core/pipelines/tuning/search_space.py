@@ -1132,15 +1132,51 @@ class PipelineSearchSpace(SearchSpace):
                     'type': 'categorical'
                 },
             },
-            'tabm': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [10, 100],
-                    'type': 'discrete'
+            # Neural networks are slow to fit: the spaces keep a few important parameters and
+            # never tune the number of epochs (early stopping or the library schedule owns it).
+            'torch_mlp': {
+                'learning_rate': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-4, 1e-2],
+                    'type': 'continuous'
                 },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
+                    'type': 'continuous'
+                },
+                'hidden_layer_sizes': {
+                    'hyperopt-dist': hp.choice,
+                    'sampling-scope': [[(128,), (256, 128), (512, 256)]],
+                    'type': 'categorical'
+                },
+            },
+            'torch_mlp_reg': {
+                'learning_rate': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-4, 1e-2],
+                    'type': 'continuous'
+                },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
+                    'type': 'continuous'
+                },
+                'hidden_layer_sizes': {
+                    'hyperopt-dist': hp.choice,
+                    'sampling-scope': [[(128,), (256, 128), (512, 256)]],
+                    'type': 'categorical'
+                },
+            },
+            'tabm': {
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-2],
+                    'type': 'continuous'
+                },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
                     'type': 'continuous'
                 },
                 'd_block': {
@@ -1148,71 +1184,26 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[128, 256, 512]],
                     'type': 'categorical'
                 },
-                'n_blocks': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[1, 2, 3]],
-                    'type': 'categorical'
-                },
-                'arch_type': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [['tabm-mini', 'tabm']],
-                    'type': 'categorical'
-                },
-                'share_training_batches': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[True, False]],
-                    'type': 'categorical'
-                },
                 'dropout': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2, 0.3]],
-                    'type': 'categorical'
-                },
-                'tabm_k': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[4, 8, 16, 32]],
-                    'type': 'categorical'
-                },
-                'weight_decay': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-6, 1e-2],
-                    'type': 'continuous'
-                },
-                'num_emb_n_bins': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[0, 8, 16, 32]],
                     'type': 'categorical'
                 },
             },
             'tabmreg': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [50, 400],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-2],
                     'type': 'continuous'
                 },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
+                    'type': 'continuous'
+                },
                 'd_block': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[128, 256, 512]],
-                    'type': 'categorical'
-                },
-                'n_blocks': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[1, 2, 3]],
-                    'type': 'categorical'
-                },
-                'arch_type': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [['tabm-mini', 'tabm']],
-                    'type': 'categorical'
-                },
-                'share_training_batches': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[True, False]],
                     'type': 'categorical'
                 },
                 'dropout': {
@@ -1220,63 +1211,33 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[0.0, 0.1, 0.2, 0.3]],
                     'type': 'categorical'
                 },
-                'tabm_k': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[4, 8, 16, 32]],
-                    'type': 'categorical'
-                },
-                'weight_decay': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-6, 1e-2],
-                    'type': 'continuous'
-                },
-                'num_emb_n_bins': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[0, 8, 16, 32]],
-                    'type': 'categorical'
-                },
             },
             'realmlp': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [10, 100],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-2],
+                    'type': 'continuous'
+                },
+                'wd': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-8, 1e-2],
                     'type': 'continuous'
                 },
                 'p_drop': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2, 0.3]],
                     'type': 'categorical'
-                },
-                'n_hidden_layers': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[2, 3, 4]],
-                    'type': 'categorical'
-                },
-                'hidden_width': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[128, 256, 512]],
-                    'type': 'categorical'
-                },
-                'wd': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-8, 1e-2],
-                    'type': 'continuous'
                 },
             },
             'realmlpreg': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [10, 100],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-2],
+                    'type': 'continuous'
+                },
+                'wd': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-8, 1e-2],
                     'type': 'continuous'
                 },
                 'p_drop': {
@@ -1284,31 +1245,16 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[0.0, 0.1, 0.2, 0.3]],
                     'type': 'categorical'
                 },
-                'n_hidden_layers': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[2, 3, 4]],
-                    'type': 'categorical'
-                },
-                'hidden_width': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[128, 256, 512]],
-                    'type': 'categorical'
-                },
-                'wd': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-8, 1e-2],
-                    'type': 'continuous'
-                },
             },
             'ft_transformer': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [10, 80],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-3],
+                    'type': 'continuous'
+                },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
                     'type': 'continuous'
                 },
                 'd_block': {
@@ -1316,41 +1262,21 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[32, 64, 128]],
                     'type': 'categorical'
                 },
-                'n_blocks': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[2, 3, 4]],
-                    'type': 'categorical'
-                },
-                'attention_n_heads': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[4, 8]],
-                    'type': 'categorical'
-                },
-                'attention_dropout': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[0.0, 0.1, 0.2]],
-                    'type': 'categorical'
-                },
                 'ffn_dropout': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2]],
                     'type': 'categorical'
-                },
-                'weight_decay': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-6, 1e-2],
-                    'type': 'continuous'
                 },
             },
             'ft_transformerreg': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [20, 120],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-3],
+                    'type': 'continuous'
+                },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
                     'type': 'continuous'
                 },
                 'd_block': {
@@ -1358,41 +1284,21 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[32, 64, 128]],
                     'type': 'categorical'
                 },
-                'n_blocks': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[2, 3, 4]],
-                    'type': 'categorical'
-                },
-                'attention_n_heads': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[4, 8]],
-                    'type': 'categorical'
-                },
-                'attention_dropout': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[0.0, 0.1, 0.2]],
-                    'type': 'categorical'
-                },
                 'ffn_dropout': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2]],
                     'type': 'categorical'
                 },
-                'weight_decay': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-6, 1e-2],
-                    'type': 'continuous'
-                },
             },
             'tab_resnet': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [10, 80],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-3],
+                    'type': 'continuous'
+                },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
                     'type': 'continuous'
                 },
                 'd_block': {
@@ -1400,41 +1306,21 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[64, 128, 256]],
                     'type': 'categorical'
                 },
-                'n_blocks': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[2, 3, 4]],
-                    'type': 'categorical'
-                },
-                'd_hidden_multiplier': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[1.5, 2.0, 3.0]],
-                    'type': 'categorical'
-                },
                 'dropout1': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2]],
                     'type': 'categorical'
-                },
-                'dropout2': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[0.0, 0.1, 0.2]],
-                    'type': 'categorical'
-                },
-                'weight_decay': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-6, 1e-2],
-                    'type': 'continuous'
                 },
             },
             'tab_resnetreg': {
-                'n_epochs': {
-                    'hyperopt-dist': hp.uniformint,
-                    'sampling-scope': [20, 120],
-                    'type': 'discrete'
-                },
                 'lr': {
                     'hyperopt-dist': hp.loguniform,
                     'sampling-scope': [1e-4, 3e-3],
+                    'type': 'continuous'
+                },
+                'weight_decay': {
+                    'hyperopt-dist': hp.loguniform,
+                    'sampling-scope': [1e-6, 1e-2],
                     'type': 'continuous'
                 },
                 'd_block': {
@@ -1442,30 +1328,10 @@ class PipelineSearchSpace(SearchSpace):
                     'sampling-scope': [[64, 128, 256]],
                     'type': 'categorical'
                 },
-                'n_blocks': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[2, 3, 4]],
-                    'type': 'categorical'
-                },
-                'd_hidden_multiplier': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[1.5, 2.0, 3.0]],
-                    'type': 'categorical'
-                },
                 'dropout1': {
                     'hyperopt-dist': hp.choice,
                     'sampling-scope': [[0.0, 0.1, 0.2]],
                     'type': 'categorical'
-                },
-                'dropout2': {
-                    'hyperopt-dist': hp.choice,
-                    'sampling-scope': [[0.0, 0.1, 0.2]],
-                    'type': 'categorical'
-                },
-                'weight_decay': {
-                    'hyperopt-dist': hp.loguniform,
-                    'sampling-scope': [1e-6, 1e-2],
-                    'type': 'continuous'
                 },
             },
             'tabicl': {
