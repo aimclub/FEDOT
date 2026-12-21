@@ -6,6 +6,7 @@ import pytest
 import torch
 
 from fedot.api.help import _get_implementation_info
+from fedot.core.operations.implementations.models.boosting import FedotXGBoostImplementation
 from fedot.core.operations.model import Model
 from fedot.core.operations.operation_execution import prepare_device_params
 from fedot.core.operations.operation_execution_rules import (
@@ -114,6 +115,24 @@ def test_device_conflict_is_reported_and_generic_cuda_keeps_the_selected_ordinal
         prepare_device_params(OperationParameters(device='cuda:0'), torch.device('cpu'))
     params = prepare_device_params(OperationParameters(device='cuda'), torch.device('cuda:2'))
     assert params.get('device') == 'cuda:2'
+
+
+@pytest.mark.parametrize('requested,device,expected', [
+    ('gpu', 'cuda:2', 'cuda:2'),
+    ('gpu:2', 'cuda:2', 'cuda:2'),
+    ('cuda', 'cuda:2', 'cuda:2'),
+])
+def test_xgboost_gpu_device_alias_binds_to_the_selected_execution(requested, device, expected):
+    params = FedotXGBoostImplementation.prepare_execution_params(OperationParameters(device=requested),
+                                                                 torch.device(device))
+    assert params.get('device') == expected
+
+
+@pytest.mark.parametrize('requested,device', [('gpu', 'cpu'), ('gpu:1', 'cuda:2')])
+def test_xgboost_gpu_device_alias_conflict_is_reported(requested, device):
+    with pytest.raises(ValueError, match='conflicts with selected execution'):
+        FedotXGBoostImplementation.prepare_execution_params(OperationParameters(device=requested),
+                                                            torch.device(device))
 
 
 def test_foundation_explicit_limits_override_device_defaults(catalogue):

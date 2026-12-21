@@ -109,6 +109,10 @@ class FedotXGBoostImplementation(BoostingImplementation):
 
     @staticmethod
     def prepare_execution_params(params, device):
+        requested = params.get('device')
+        if isinstance(requested, str) and requested.startswith('gpu'):
+            # XGBoost accepts ``gpu[:ordinal]`` as an alias of ``cuda[:ordinal]``.
+            params.update(device='cuda' + requested[len('gpu'):])
         params = prepare_device_params(params, device)
         if device.type == 'cuda' and params.get('tree_method', 'auto') == 'auto':
             params.update(tree_method='hist')

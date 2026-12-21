@@ -6,8 +6,9 @@ from fedot.api.api_utils.presets import OperationsPreset
 from fedot.core.constants import FAST_TRAIN_PRESET_NAME
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
-from fedot.core.repository.operation_types_repository import OperationTypesRepository, get_operations_for_task
+from fedot.core.repository.operation_types_repository import get_operations_for_task
 from fedot.core.repository.tasks import Task, TaskTypesEnum
+from fedot.validation.errors import FedotValidationError
 from test.data.datasets import data_with_binary_features_and_categorical_target
 
 
@@ -72,11 +73,7 @@ def test_auto_preset_converted_correctly():
     assert fedot_model.params.get('preset') == FAST_TRAIN_PRESET_NAME
 
 
-def test_gpu_preset():
-    task = Task(TaskTypesEnum.classification)
-    preset_gpu = OperationsPreset(task=task, preset_name='gpu')
-    operations_for_gpu = preset_gpu.filter_operations_by_preset()
-    assert len(operations_for_gpu) > 0
-
-    # return repository state after test
-    OperationTypesRepository.assign_repo('model', 'model_repository.json')
+@pytest.mark.parametrize('preset', ['gpu', 'best_quality*gpu'])
+def test_removed_gpu_preset_is_rejected_when_api_is_created(preset):
+    with pytest.raises(FedotValidationError, match='gpu preset has been removed'):
+        Fedot(problem='classification', preset=preset)

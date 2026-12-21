@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Iterable, Optional, Sequence, Tuple
 
+from fedot.api.api_utils.schemas import REMOVED_GPU_PRESET_MESSAGE
 from fedot.core.constants import AUTO_PRESET_NAME, BEST_QUALITY_PRESET_NAME
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_query import RepositoryKind
@@ -81,7 +82,7 @@ def parse_preset_spec(preset_name: Optional[str]) -> PresetSpec:
     use_auto = AUTO_PRESET_NAME in requested_preset
     use_stable = 'stable' in requested_preset
     if 'gpu' in requested_preset:
-        raise ValueError('The gpu preset has been removed. Use a regular preset and create TensorData on CUDA.')
+        raise ValueError(REMOVED_GPU_PRESET_MESSAGE)
 
     if '*' in base_preset:
         base_name, suffix = base_preset.split('*', 1)

@@ -30,6 +30,18 @@ class ProblemSchema(Schema):
             )
 
 
+REMOVED_GPU_PRESET_MESSAGE = 'The gpu preset has been removed. Use a regular preset and create TensorData on CUDA.'
+
+
+class PresetSchema(Schema):
+    preset = fields.Str(required=True, allow_none=True)
+
+    @validates('preset')
+    def validate_preset(self, value: Optional[str]) -> None:
+        if value is not None and 'gpu' in value:
+            raise ValidationError(REMOVED_GPU_PRESET_MESSAGE)
+
+
 class TimeoutGenerationsSchema(Schema):
     timeout = fields.Raw(allow_none=True, load_default=None)
     num_of_generations = fields.Int(allow_none=True, load_default=None)
@@ -112,6 +124,10 @@ def validate_api_param_keys(
 
 def validate_problem(problem: str, context: ValidationContext = None) -> None:
     load_validated(ProblemSchema(), {'problem': problem}, context)
+
+
+def validate_preset(preset: Optional[str], context: ValidationContext = None) -> None:
+    load_validated(PresetSchema(), {'preset': preset}, context)
 
 
 def validate_timeout_generations(

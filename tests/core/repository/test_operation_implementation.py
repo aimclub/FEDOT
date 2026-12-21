@@ -125,3 +125,31 @@ def test_malformed_strategy_definition_fails_at_catalog_boundary():
     with pytest.raises(TypeError, match='Implementation strategies'):
         parse_operation_implementations({'implementations': {'invalid': {'devices': ['cpu'], 'strategies': 42}}},
                                         {}, (TaskTypesEnum.classification,))
+
+
+def test_single_strategy_serves_only_the_variant_tasks_within_operation_tasks():
+    metadata = {'regression_only': {'devices': ['cuda'], 'strategies': ['fake.module', 'Regressor'],
+                                    'tasks': '[TaskTypesEnum.regression, TaskTypesEnum.clustering]'}}
+    source = {'implementations': {'narrow': {'meta': 'regression_only'},
+                                  'inherited': {'devices': ['cpu'], 'strategies': ['fake.module', 'Any']}}}
+
+    narrow, inherited = parse_operation_implementations(
+        source, metadata, (TaskTypesEnum.regression, TaskTypesEnum.ts_forecasting))
+
+    assert [task for task, _ in narrow.strategies] == [TaskTypesEnum.regression]
+    assert [task for task, _ in inherited.strategies] == [TaskTypesEnum.regression, TaskTypesEnum.ts_forecasting]
+
+
+@pytest.mark.parametrize('name', ['ridge', 'linear', 'lasso', 'rfr'])
+def test_regression_only_cuml_variant_is_not_selected_for_forecasting(model_operations, name):
+    environment = ExecutionEnvironment(ExecutionPlatform.linux, frozenset((DeviceType.cpu, DeviceType.cuda)),
+                                       frozenset(('sklearn', 'cuml', 'cupy')))
+    operation = model_operations[name]
+
+    forecasting = resolve_operation_execution(operation, TaskTypesEnum.ts_forecasting, torch.device('cuda:0'),
+                                              environment)
+    regression = resolve_operation_execution(operation, TaskTypesEnum.regression, torch.device('cuda:0'),
+                                             environment)
+
+    assert (forecasting.implementation_id, forecasting.device) == ('sklearn', torch.device('cpu'))
+    assert regression.implementation_id == 'cuml'

@@ -54,6 +54,8 @@ def parse_operation_implementations(properties: Mapping, metadata: Mapping,
 
     Only explicit variants participate. Operations awaiting migration retain an empty
     tuple, rather than acquiring guessed CPU capabilities from their old strategy.
+    A single strategy reference serves the variant's own ``tasks`` (from its meta or
+    local override) within the operation's tasks; without them, all operation tasks.
     """
     implementations = []
     for implementation_id, definition in properties.get('implementations', {}).items():
@@ -62,7 +64,8 @@ def parse_operation_implementations(properties: Mapping, metadata: Mapping,
         strategies = description['strategies']
         if isinstance(strategies, list):
             reference = StrategyReference(*strategies)
-            references = tuple((task, reference) for task in task_types)
+            variant_tasks = import_enums_from_str(description['tasks']) if 'tasks' in description else task_types
+            references = tuple((task, reference) for task in task_types if task in variant_tasks)
         elif isinstance(strategies, dict):
             references = tuple((task, StrategyReference(*reference))
                                for tasks, reference in strategies.items()

@@ -57,7 +57,7 @@ class KnnClassificationAdapter(KNeighborsImplementation):
         self.classes = None
 
     def fit(self, train_data: TensorData):
-        self.classes = torch.unique(train_data.target)
+        self.classes = torch.unique(train_data.target).cpu()
         self.check_and_correct_k_value(train_data, KNeighborsClassifier)
         return super().fit(train_data)
 
@@ -105,7 +105,7 @@ class FedotSVCImplementation(SklearnModelAdapter):
         self.classes = None
 
     def fit(self, train_data: TensorData):
-        self.classes = torch.unique(train_data.target)
+        self.classes = torch.unique(train_data.target).cpu()
         return super().fit(train_data)
 
     def predict_proba(self, input_data: TensorData) -> torch.Tensor:

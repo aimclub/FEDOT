@@ -142,6 +142,17 @@ def adapt_cuml_parameters(operation_type: str, parameters: Mapping[str, Any]) ->
 class CuMLClassificationStrategy(CuMLModelStrategy):
     """Classification strategy for TensorData."""
 
+    def fit(self, train_data: TensorData):
+        operation_implementation = super().fit(train_data)
+        # cuML is fitted on floating labels and its label dtype differs between estimators;
+        # labels are returned in the training target dtype, as sklearn does.
+        operation_implementation.fedot_label_dtype_ = train_data.target.dtype
+        return operation_implementation
+
+    @staticmethod
+    def _labels(trained_operation, features) -> torch.Tensor:
+        return as_torch(trained_operation.predict(features), dtype=trained_operation.fedot_label_dtype_)
+
     def predict(
         self,
         trained_operation,
@@ -150,11 +161,11 @@ class CuMLClassificationStrategy(CuMLModelStrategy):
         features, _ = self._features_to_cuml(predict_data.features, self.dtype)
         if hasattr(trained_operation, 'predict_proba'):
             prediction = self._classification_output(
-                lambda: trained_operation.predict(features),
+                lambda: self._labels(trained_operation, features),
                 lambda: trained_operation.predict_proba(features),
                 len(trained_operation.classes_))
         elif validate_classification_output_mode(self.output_mode) in ('labels', 'default', False):
-            prediction = trained_operation.predict(features)
+            prediction = self._labels(trained_operation, features)
         else:
             raise ValueError(f'cuML {self.operation_type!r} does not provide class probabilities')
         return self._convert_cuml_output(prediction, predict_data)

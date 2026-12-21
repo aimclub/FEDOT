@@ -14,6 +14,11 @@ def test_api_params_raises_validation_error_for_unknown_problem():
         ApiParams({}, problem='clustering')
 
 
+def test_api_params_rejects_removed_gpu_preset_on_creation():
+    with pytest.raises(FedotValidationError, match='gpu preset has been removed'):
+        ApiParams({'preset': 'gpu'}, 'classification')
+
+
 def test_api_params_normalizes_timeout_and_generations():
     params = ApiParams({'num_of_generations': 5},
                        problem='classification', timeout=-1)

@@ -69,6 +69,23 @@ def test_cuml_classifiers_keep_tensordata_predictions_on_cuda(operation, output_
     assert len(prediction.predict) == len(data.features)
 
 
+@pytest.mark.parametrize('operation', ['logit', 'rf', 'svc', 'knn', 'multinb', 'bernb', 'minibatchsgd'])
+@pytest.mark.parametrize('target_dtype', [torch.int64, torch.float32])
+def test_cuml_classifier_labels_keep_the_training_target_dtype(operation, target_dtype):
+    from fedot.core.operations.strategies.models.cuml import CuMLClassificationStrategy
+
+    data = _tensor_data(TaskTypesEnum.classification, non_negative=operation == 'multinb')
+    data.target = data.target.to(target_dtype)
+    strategy = CuMLClassificationStrategy(operation, OperationParameters.from_operation_type(operation))
+    fitted = strategy.fit(data)
+    strategy.output_mode = 'labels'
+
+    prediction = strategy.predict(fitted, data).predict
+
+    assert prediction.dtype == target_dtype
+    assert set(prediction.reshape(-1).tolist()) <= {0, 1}
+
+
 @pytest.mark.parametrize(
     'operation',
     ['linear', 'ridge', 'lasso', 'elasticnet', 'rfr', 'knnreg', 'mbsgdcregr', 'cd'],
