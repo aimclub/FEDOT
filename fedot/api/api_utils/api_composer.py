@@ -9,6 +9,7 @@ from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 from golem.core.tuning.simultaneous import SimultaneousTuner
 
 from fedot.api.api_utils.api_composer_rules import build_cache_init_plan, build_tuner_plan
+from fedot.api.api_utils.api_params_rules import resolve_operations_execution_scope
 from fedot.api.api_utils.api_run_planner import FinalFitAction, build_composer_execution_plan, plan_final_fit
 from fedot.api.api_utils.assumptions.assumptions_handler import AssumptionsHandler
 from fedot.api.api_utils.params import ApiParams
@@ -122,7 +123,8 @@ class ApiComposer:
                 train_data)
 
             multi_objective = len(self.metrics) > 1
-            self.params.init_params_for_composing(self.timer.timedelta_composing, multi_objective)
+            self.params.init_params_for_composing(self.timer.timedelta_composing, multi_objective,
+                                                  resolve_operations_execution_scope(train_data))
             data_source_context = context_builder(train_data, self.params.get('cv_folds'))
 
             self.log.message(f"AutoML configured."

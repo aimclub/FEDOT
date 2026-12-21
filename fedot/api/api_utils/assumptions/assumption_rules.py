@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Iterable, Optional, Sequence, Tuple
 
+from fedot.api.api_utils.schemas import REMOVED_GPU_PRESET_MESSAGE
 from fedot.core.constants import AUTO_PRESET_NAME, BEST_QUALITY_PRESET_NAME
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_query import RepositoryKind
@@ -20,7 +21,6 @@ class PresetSpec:
     modification: Optional[str]
     use_auto: bool
     use_stable: bool
-    use_gpu: bool
 
 
 _REQUIRED_SOURCE_OPERATIONS = {
@@ -81,7 +81,8 @@ def parse_preset_spec(preset_name: Optional[str]) -> PresetSpec:
     modification = None
     use_auto = AUTO_PRESET_NAME in requested_preset
     use_stable = 'stable' in requested_preset
-    use_gpu = 'gpu' in requested_preset
+    if 'gpu' in requested_preset:
+        raise ValueError(REMOVED_GPU_PRESET_MESSAGE)
 
     if '*' in base_preset:
         base_name, suffix = base_preset.split('*', 1)
@@ -97,7 +98,6 @@ def parse_preset_spec(preset_name: Optional[str]) -> PresetSpec:
         modification=modification,
         use_auto=use_auto,
         use_stable=use_stable,
-        use_gpu=use_gpu,
     )
 
 

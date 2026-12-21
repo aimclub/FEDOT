@@ -1,11 +1,29 @@
 from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
+import torch
+
 from fedot.core.constants import AUTO_PRESET_NAME, DEFAULT_FORECAST_LENGTH
+from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.repository.tasks import Task, TaskParams, TaskTypesEnum, TsForecastingParams
 from fedot.validation.context import ValidationContext
 from fedot.validation.errors import FedotValidationError
+from fedot.core.utils import is_multi_output_target
 from fedot.api.api_utils.schemas import validate_problem, validate_timeout_generations
+
+
+@dataclass(frozen=True)
+class OperationsExecutionScope:
+    """Where candidate operations will execute; filters the operation pool by available implementations."""
+    device: torch.device = torch.device('cpu')
+    multi_output: bool = False
+
+
+def resolve_operations_execution_scope(data: Any) -> OperationsExecutionScope:
+    """TensorData executes on its own device; legacy containers execute on CPU with single-output filtering."""
+    if isinstance(data, TensorData):
+        return OperationsExecutionScope(data.device, is_multi_output_target(data))
+    return OperationsExecutionScope()
 
 
 @dataclass(frozen=True)

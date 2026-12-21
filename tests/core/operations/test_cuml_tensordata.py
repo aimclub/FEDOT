@@ -10,7 +10,6 @@ from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
-from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 
@@ -69,6 +68,23 @@ def test_cuml_classifiers_keep_tensordata_predictions_on_cuda(operation, output_
     assert len(prediction.predict) == len(data.features)
 
 
+@pytest.mark.parametrize('operation', ['logit', 'rf', 'svc', 'knn', 'multinb', 'bernb', 'minibatchsgd'])
+@pytest.mark.parametrize('target_dtype', [torch.int64, torch.float32])
+def test_cuml_classifier_labels_keep_the_training_target_dtype(operation, target_dtype):
+    from fedot.core.operations.strategies.models.cuml import CuMLClassificationStrategy
+
+    data = _tensor_data(TaskTypesEnum.classification, non_negative=operation == 'multinb')
+    data.target = data.target.to(target_dtype)
+    strategy = CuMLClassificationStrategy(operation, OperationParameters.from_operation_type(operation))
+    fitted = strategy.fit(data)
+    strategy.output_mode = 'labels'
+
+    prediction = strategy.predict(fitted, data).predict
+
+    assert prediction.dtype == target_dtype
+    assert set(prediction.reshape(-1).tolist()) <= {0, 1}
+
+
 @pytest.mark.parametrize(
     'operation',
     ['linear', 'ridge', 'lasso', 'elasticnet', 'rfr', 'knnreg', 'mbsgdcregr', 'cd'],
@@ -117,10 +133,9 @@ def test_cuml_cpu_tensordata_predictions_return_to_cpu():
     assert prediction.predict.shape == (len(data.features), 2)
 
 
-@pytest.mark.parametrize('task_type',
-                         [TaskTypesEnum.classification,
-                          TaskTypesEnum.regression,
-                          TaskTypesEnum.clustering])
+@pytest.mark.parametrize('task_type', [
+    TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering,
+])
 def test_cuml_strategies_have_no_inputdata_runtime(task_type):
     from fedot.core.operations.strategies.models.cuml import CuMLClassificationStrategy
     from fedot.core.operations.strategies.models.cuml import CuMLClusteringStrategy
@@ -143,13 +158,9 @@ def test_cuml_strategies_have_no_inputdata_runtime(task_type):
 
 def test_cuml_model_runs_in_tensordata_pipeline():
     data = _tensor_data(TaskTypesEnum.classification)
-    OperationTypesRepository.assign_repo('model', 'gpu_models_repository.json')
-    try:
-        pipeline = Pipeline(PipelineNode('logit'))
-        pipeline.fit(data)
-        prediction = pipeline.predict(data, output_mode='full_probs')
-    finally:
-        OperationTypesRepository.assign_repo('model', 'model_repository.json')
+    pipeline = Pipeline(PipelineNode('logit'))
+    pipeline.fit(data)
+    prediction = pipeline.predict(data, output_mode='full_probs')
 
     assert isinstance(prediction, TensorData)
     assert prediction.predict.device.type == 'cuda'
@@ -158,14 +169,10 @@ def test_cuml_model_runs_in_tensordata_pipeline():
 
 def test_tensor_data_operation_feeds_cuml_model_without_leaving_cuda():
     data = _tensor_data(TaskTypesEnum.classification)
-    OperationTypesRepository.assign_repo('model', 'gpu_models_repository.json')
-    try:
-        model_node = PipelineNode('logit', nodes_from=[PipelineNode('pca')])
-        pipeline = Pipeline(model_node)
-        pipeline.fit(data)
-        prediction = pipeline.predict(data, output_mode='full_probs')
-    finally:
-        OperationTypesRepository.assign_repo('model', 'model_repository.json')
+    model_node = PipelineNode('logit', nodes_from=[PipelineNode('pca')])
+    pipeline = Pipeline(model_node)
+    pipeline.fit(data)
+    prediction = pipeline.predict(data, output_mode='full_probs')
 
     assert isinstance(prediction, TensorData)
     assert prediction.predict.device.type == 'cuda'
