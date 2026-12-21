@@ -4544,3 +4544,46 @@ server passed all seven tests including matched binary, multiclass
 and categorical fixtures, a 10002-row fixture, corrupted fingerprint
 rejection and both calibration directions. Each passed the synthetic
 AMLB parent/child run and separate read-only audit. No main task yet.
+
+### H68 and H69 launch · 2026-12-21
+
+Pushed 10c409b9fe6ec7cbc78dee83c962051f75c56fea before main runs.
+Each isolated stage inherited verified H63 files, retained the earlier
+child separately under preflight and installed a new diagnostic child
+within that stage. Verified all 1520 entries before each launch.
+Confirmed parent and framework child paths and absence of overlays.
+
+| Host | Tasks | UTC start | Queue PID | Manifest SHA256 |
+| --- | ---: | --- | ---: | --- |
+| Ruthenium | 13 | 20:58:44 | 94810 | fdb05a539f8cc0cac21d90f1445275fb2dd2e2e3579726ed085394c21191b900 |
+| Copper | 13 | 20:58:53 | 2073468 | 5441f2815ad88d3d8b4dc881adc48a7550b9f36e6ec85f1c02ea74a1c5da84b3 |
+| Dysprosium | 12 | 20:58:41 | 78414 | b6c7850f2b9af743584a5579225902e0009209dc45d2a9c413cd3b9235eb2538 |
+
+The 38 tasks include 22 binary and 16 multiclass problems. All scores
+remain pending until the independent audits.
+
+## H70 · adaptive stopping replay · prospective 2026-12-21 UTC
+
+The H65 schedule logs contained 564 evaluated rounds beyond the
+retained iterations out of 3264 total. H67 showed the cost of a
+second exploratory fit. Test a different source of economy inside a
+single model. Emulate the [AutoGluon AdaptiveES class](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/core/src/autogluon/core/utils/early_stopping.py)
+with its default slope 0.3 and intercept 10, capping patience at the
+existing 30. The upstream [LightGBM configuration](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/core/src/autogluon/core/models/_utils.py)
+also imposes a size-dependent minimum of up to 300. We omit that
+minimum to test the class in the existing 100-round envelope.
+
+Use only H68 combined validation curves after terminal audits.
+Use the same tasks from H65 schedule as a secondary check. Best
+indices start at zero. Update only on a strict logloss improvement.
+Stop at the first gap of min(30, round(10 + 0.3 × best index)).
+Charge all rounds through the trigger. Reconstruct the baseline
+retained round and stopping length. Require ≥32 tasks, ≥5% fewer
+aggregate rounds, geometric internal loss ratio ≤1.002 and no task
+above 1.02 for the combined arm. Separately count rounds weighted
+by trees per iteration. No elapsed-time, AUC or generalization claims.
+No external scores, new fits, policy search or changed live limits.
+Six synthetic tests passed including tie, late recovery and cap cases.
+Read-only extraction with pinned manifests and one local replay with
+a 30 s bound. Script SHA256
+1c166c8fa95dfdc742d8df696c6bb8554ac049b2fa7133df6b0cac8b80f52b21.
