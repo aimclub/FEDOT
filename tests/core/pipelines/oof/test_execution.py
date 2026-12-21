@@ -4,9 +4,10 @@ from datetime import timedelta
 import func_timeout
 import numpy as np
 import pytest
+import torch
 
 from fedot import create_data
-from fedot.core.data.input_data.data import InputData
+from fedot.core.data.tensor_data import TensorData
 from fedot.core.operations.data_operation import DataOperation
 from fedot.core.operations.model import Model
 from fedot.core.optimisers.objective.evaluation_contracts import EvaluationIncomplete, FailureKind
@@ -26,8 +27,13 @@ def data():
     features = generator.normal(size=(60, 4))
     target = np.tile(np.arange(3), 20)
     features[:, 0] += target
-    return InputData(idx=generator.permutation(60) + 100, features=features, target=target,
-                     task=Task(TaskTypesEnum.classification), data_type=DataTypesEnum.table)
+    return TensorData(
+        idx=generator.permutation(60) + 100,
+        features=torch.as_tensor(features),
+        target=torch.as_tensor(target),
+        task=Task(
+            TaskTypesEnum.classification),
+        data_type=DataTypesEnum.table)
 
 
 @pytest.mark.parametrize('depth', [1, 2, 3])
@@ -132,7 +138,7 @@ def test_scaling_between_models_uses_the_current_fold_without_refitting_parent(d
 
     def record_transform_fit(self, **kwargs):
         fitted, output = original_transform_fit(self, **kwargs)
-        transformed_train[frozenset(kwargs['data'].idx)] = output.predict
+        transformed_train[frozenset(kwargs['data'].idx)] = output.features
         return fitted, output
 
     def assert_model_input(self, **kwargs):
@@ -276,7 +282,7 @@ def test_oof_uses_node_fit_and_predict_with_prepared_input_for_each_fold(data, m
 
     def record_fit(self, tensor_data, **kwargs):
         assert kwargs['input_is_prepared'] is True
-        assert isinstance(tensor_data, InputData)
+        assert isinstance(tensor_data, TensorData)
         assert self.fitted_operation is None
         result = original_fit(self, tensor_data, **kwargs)
         assert self.fitted_operation is not None

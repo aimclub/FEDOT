@@ -14,10 +14,13 @@ from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.optimisers.objective.data_objective_eval import DataSource, TensorDataSource
 from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.remote.remote_evaluator import RemoteEvaluator, init_data_for_remote_execution
-from fedot.core.data.split.cv_folds import cv_generator
+from fedot.core.data.split.cv_folds import TensorDataFoldSource, tensor_cv_indices
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.caching.evaluation_context import tensor_data_identity
 from fedot.core.caching.normalization import stable_hash
+
+
+DEFAULT_SPLIT_SEED = 42
 
 
 class DataSourceSplitter:
@@ -45,7 +48,7 @@ class DataSourceSplitter:
                  split_ratio: Optional[float] = None,
                  shuffle: bool = False,
                  stratify: bool = True,
-                 random_seed: int = 42):
+                 random_seed: int = DEFAULT_SPLIT_SEED):
         self.cv_folds = cv_folds
         self.validation_blocks = validation_blocks
         self.split_ratio = split_ratio
@@ -55,17 +58,22 @@ class DataSourceSplitter:
         self.log = default_log(self)
 
     def build(self, tensor_data: TensorData) -> TensorDataSource:
-        # TODO @artemlunev: add native TensorData CV/stratification later.
+        if self.cv_folds is not None and tensor_data.task.task_type in (
+                TaskTypesEnum.classification, TaskTypesEnum.regression):
+            indices = tensor_cv_indices(tensor_data, self.cv_folds, shuffle=self.shuffle,
+                                        stratify=self.stratify, random_seed=self.random_seed)
+            version = stable_hash((tensor_data_identity(tensor_data), indices), digest_size=32)
+            return TensorDataFoldSource(tensor_data, indices, version)
         self.split_ratio = self.split_ratio or default_data_split_ratio_by_task[
             tensor_data.task.task_type]
         if not 0 < self.split_ratio < 1:
             raise ValueError(
                 f'split_ratio is {self.split_ratio} but should be between 0 and 1')
         if self.cv_folds is not None:
-            self.log.info('TensorData splitter currently uses hold-out validation; cv_folds is ignored.')
-
+            self.log.info('TensorData time-series CV is not implemented; keeping hold-out validation.')
         train_data, test_data = train_test_tensor_data_setup(
-            tensor_data, split_ratio=self.split_ratio)
+            tensor_data, split_ratio=self.split_ratio, stratify=self.stratify, random_seed=self.random_seed,
+            shuffle=self.shuffle and tensor_data.task.task_type is not TaskTypesEnum.ts_forecasting)
         producer = partial(DataSourceSplitter._data_producer, train_data, test_data)
         producer.evaluation_data_version = stable_hash(
             (tensor_data_identity(train_data), tensor_data_identity(test_data)),

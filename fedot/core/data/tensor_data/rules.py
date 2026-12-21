@@ -247,7 +247,7 @@ def build_load_data_spec_normalization(
         embedding_strategy=normalize_embedding_strategy(embedding_strategy),
         dataloader_kwargs=normalize_dataloader_kwargs(dataloader_kwargs),
         target_idx=target_idx,
-        categorical_idx=normalize_idx_collection(categorical_idx),
+        categorical_idx=convert_idx_to_list(categorical_idx),
         numerical_idx=normalize_idx_collection(numerical_idx),
         ts_terms_idx=normalize_optional_idx(ts_terms_idx),
         features_names=normalize_optional_idx(features_names)

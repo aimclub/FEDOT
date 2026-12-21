@@ -3,21 +3,15 @@ from __future__ import annotations
 from abc import abstractmethod
 import copy
 from dataclasses import replace
-import random
 from typing import Any, Optional, Sequence
 
-import numpy as np
-import pandas as pd
-from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import KBinsDiscretizer, QuantileTransformer
 import torch
 from torch import nn
-from torch.nn import functional as F
 
 from fedot.core.data.split.validation_split import train_validation_indices
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.base import ModelImplementation
+from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.tasks import TaskTypesEnum
 
@@ -51,7 +45,8 @@ class TorchTabularModel(ModelImplementation):
         features = features.to(self.device, dtype=torch.float32)
         target = target.to(self.device)
         train_idx, validation_idx = self._train_validation_indices(
-            target, stratify=input_data.task.task_type is TaskTypesEnum.classification)
+            target, stratify=input_data.task.task_type is TaskTypesEnum.classification,
+            row_origin_idx=input_data.row_origin_idx)
         self._fit_scaler(features[train_idx])
         features = self._scale(features)
         target = self._prepare_target(target, train_idx)
@@ -99,16 +94,17 @@ class TorchTabularModel(ModelImplementation):
         if features.ndim != 2:
             raise ValueError(
                 f'Torch tabular models require 2D features, got shape {tuple(features.shape)}')
-        target = input_data.target.reshape(len(features), -1)
-        if target.shape[1] != 1:
+        target = model_fit_target(input_data)
+        if target.ndim != 1:
             raise ValueError(
                 'Torch tabular models currently support a single target column')
-        return features, target[:, 0]
+        return features, target
 
     def _train_validation_indices(self, target: torch.Tensor, *,
-                                  stratify: bool = False) -> tuple[torch.Tensor, torch.Tensor]:
+                                  stratify: bool = False, row_origin_idx=None) -> tuple[torch.Tensor, torch.Tensor]:
         return train_validation_indices(target, self.validation_fraction,
-                                        stratify=stratify, random_seed=self.random_state)
+                                        stratify=stratify, random_seed=self.random_state,
+                                        row_origin_idx=row_origin_idx)
 
     def _fit_scaler(self, features: torch.Tensor):
         self.feature_mean_ = features.mean(dim=0)

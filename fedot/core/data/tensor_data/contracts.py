@@ -6,6 +6,8 @@ from typing import Any, Optional
 import numpy as np
 import torch
 
+from fedot.core.backend.array_conversions import as_numpy, as_torch
+
 
 class TensorDataContractError(ValueError):
     """Invalid data with a stable category and the offending public field."""
@@ -14,6 +16,19 @@ class TensorDataContractError(ValueError):
         self.code = code
         self.field = field
         super().__init__(f'{field}: {message}')
+
+
+@dataclass(frozen=True)
+class CategoricalData:
+    """Original categories beside current numerical tensors, without a device transfer.
+
+    Model adapters choose how to combine these blocks for their library.
+    Missing category values are normalized to np.nan by source preparation.
+    """
+
+    numerical_features: torch.Tensor
+    categorical_features: np.ndarray
+    features_names: Optional[list] = None
 
 
 @dataclass(frozen=True)
@@ -48,6 +63,7 @@ class FittedPreparationStep:
     step: str
     indices: tuple[int, ...]
     handler_state: bytes = field(repr=False)
+    source_indices: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,12 +80,21 @@ class PreparationState:
     plan_hash: str
     backend_name: str
     input_hash: str
+    # A merger can rename branch-local categorical sources without changing
+    # original/target preparation. None means the original encoding steps.
+    categorical_steps: Optional[tuple[FittedPreparationStep, ...]] = None
 
     @property
     def plan(self):
         """Return a private plan restored from the trusted fitted snapshot."""
         import cloudpickle
         return cloudpickle.loads(self.plan_state)
+
+    @property
+    def encoding_steps(self):
+        if self.categorical_steps is not None:
+            return self.categorical_steps
+        return tuple(step for step in self.steps if step.step == 'encoding')
 
 
 def as_list(value):
@@ -122,6 +147,15 @@ def column_indices(value, width: int, names=None, field='target_idx') -> list[in
     return resolved
 
 
+def numerical_positions(categorical, width: int) -> list[int]:
+    """Numerical positions are the complement of categorical ones, so together they partition range(width)."""
+    categorical = set(as_list(categorical))
+    if not categorical <= set(range(width)):
+        raise TensorDataContractError(
+            'index_bounds', 'categorical_idx', f'positions must be in [0, {width})')
+    return [pos for pos in range(width) if pos not in categorical]
+
+
 def validate_shape(shape, *, time_series=False):
     allowed = (1, 2, 3) if time_series else (1, 2)
     if len(shape) not in allowed or any(size == 0 for size in shape):
@@ -130,20 +164,20 @@ def validate_shape(shape, *, time_series=False):
             'invalid_axes', 'features', f'expected nonempty {layout}; got {tuple(shape)}')
 
 
-def validate_sample_index(idx, count: int):
+def validate_sample_index(idx, count: int, field: str = 'idx'):
     """Inspect row-label shape without allocating a tensor copy."""
     ndim = idx.ndim if hasattr(idx, 'ndim') else np.ndim(idx)
     if ndim != 1 or len(idx) != count:
         raise TensorDataContractError(
-            'row_alignment', 'idx', f'expected {count} one-dimensional row labels')
+            'row_alignment', field, f'expected {count} one-dimensional row labels')
 
 
-def sample_index(idx, count: int):
+def sample_index(idx, count: int, device=None):
     """Own row labels without interpreting numeric labels as positions."""
     if idx is None:
-        return torch.arange(count, dtype=torch.int64)
+        return torch.arange(count, dtype=torch.int64, device=device)
     if isinstance(idx, torch.Tensor):
-        result = idx.detach().clone()
+        result = idx.detach().to(device=device, copy=True)
     else:
         result = np.array(idx, copy=True)
     validate_sample_index(result, count)
@@ -154,16 +188,16 @@ def select_rows(value, mask):
     """Apply a strict boolean row mask, never flattening a higher-rank mask."""
     if value is None:
         return None
-    if hasattr(mask, 'get'):
-        mask = mask.get()
-    if isinstance(mask, torch.Tensor):
-        mask = mask.detach().cpu().numpy()
-    mask = np.asarray(mask)
+    if isinstance(value, torch.Tensor):
+        mask = as_torch(mask, device=value.device)
+        if mask.dtype != torch.bool or mask.ndim != 1 or len(mask) != len(value):
+            raise TensorDataContractError(
+                'invalid_mask', 'mask', 'expected one boolean per sample')
+        return value[mask]
+    mask = as_numpy(mask)
     if mask.dtype != np.bool_ or mask.ndim != 1 or len(mask) != len(value):
         raise TensorDataContractError(
             'invalid_mask', 'mask', 'expected one boolean per sample')
-    if isinstance(value, torch.Tensor):
-        return value[torch.as_tensor(mask, device=value.device)]
     return value[mask]
 
 
@@ -181,12 +215,25 @@ def validate_runtime_data(data):
             'invalid_axes', 'features', f'invalid prepared shape {tuple(shape)}')
     if data.idx is not None:
         validate_sample_index(data.idx, shape[0])
+    if data.row_origin_idx is not None:
+        validate_sample_index(data.row_origin_idx, shape[0], field='row_origin_idx')
+        if data.idx is None:
+            raise TensorDataContractError('missing_index', 'idx', 'sampled rows require individual row labels')
     validate_target_rows(data.target, shape[0])
+    if data.categorical_features is None:
+        if data.categorical_source_idx:
+            raise TensorDataContractError('missing_categories', 'categorical_features', 'source IDs require values')
+    elif (data.categorical_features.ndim != 2
+          or data.categorical_features.shape != (shape[0], len(data.categorical_source_idx))):
+        raise TensorDataContractError(
+            'row_alignment', 'categorical_features', 'expected one row per sample and one column per source ID')
+    if len(set(data.categorical_source_idx)) != len(data.categorical_source_idx):
+        raise TensorDataContractError('duplicate_selector', 'categorical_source_idx', 'source IDs must be unique')
     if data.predict is not None and (data.predict.ndim == 0 or data.predict.shape[0] != shape[0]):
         raise TensorDataContractError(
             'row_alignment', 'predict', 'predictions must align with samples')
     if isinstance(data.features, torch.Tensor):
-        for name in ('target', 'predict', 'idx'):
+        for name in ('target', 'predict', 'idx', 'row_origin_idx'):
             tensor = getattr(data, name)
             if isinstance(tensor, torch.Tensor) and tensor.device != data.features.device:
                 raise TensorDataContractError(

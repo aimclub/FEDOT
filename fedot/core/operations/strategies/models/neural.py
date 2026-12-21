@@ -3,9 +3,7 @@ from typing import Optional
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.models.neural import TorchLinearClassifier
 from fedot.core.operations.operation_parameters import OperationParameters
-from fedot.core.operations.schemas import validate_classification_output_mode
 from fedot.core.operations.strategies.base import EvaluationStrategy
-from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.utilities.random import ImplementationRandomStateHandler
 
 
@@ -30,26 +28,9 @@ class NeuralTabularClassificationStrategy(NeuralTabularStrategy):
         'torch_linear': TorchLinearClassifier,
     }
 
-    def predict(self, trained_operation, predict_data: TensorData):
-        output_mode = validate_classification_output_mode(self.output_mode)
-        if output_mode == 'labels':
-            return trained_operation.predict(predict_data)
-        prediction = trained_operation.predict_proba(predict_data)
-        proba = prediction.predict
-        n_classes = proba.shape[1]
-        if n_classes < 2:
-            raise ValueError('Data set contains only 1 target class. Please reformat your data.')
-        if n_classes == 2 and output_mode != 'full_probs':
-            proba = proba[:, 1]
-        return self._replace_predict_in_tensor_data(proba, prediction)
-
-
-class NeuralTabularRegressionStrategy(NeuralTabularStrategy):
-    _operations_by_types = {
-    }
-
-    def predict(self, trained_operation, predict_data: TensorData):
-        if predict_data.task.task_type is not TaskTypesEnum.regression:
-            raise ValueError(
-                'Neural tabular regression models support only regression task')
-        return trained_operation.predict(predict_data)
+    def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
+        prediction = self._classification_output(
+            lambda: trained_operation.predict(predict_data).predict,
+            lambda: trained_operation.predict_proba(predict_data).predict,
+            len(trained_operation.classes_))
+        return self._replace_predict_in_tensor_data(prediction, predict_data)

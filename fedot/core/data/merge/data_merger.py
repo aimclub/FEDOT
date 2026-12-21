@@ -1,3 +1,4 @@
+import functools
 from dataclasses import replace
 from typing import List, Iterable, Union, Optional
 
@@ -12,6 +13,9 @@ from fedot.core.data.input_data.data import OutputData, InputData
 from fedot.core.data.merge.rules import TensorMergeInputPlan, plan_tensor_merge_input
 from fedot.core.data.merge.supplementary_data_merger import SupplementaryDataMerger
 from fedot.core.data.schemas import validate_tensor_data_merge_data_type
+from fedot.core.data.tensor_data.row_operations import (
+    align_row_labels, align_sampled_row_labels, row_label_codes, take_rows,
+)
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 
@@ -176,7 +180,8 @@ class TensorDataMerger:
     ``predict`` is cleared.
     """
 
-    def __init__(self, outputs: List[TensorData], parent_is_models: Optional[List[bool]] = None):
+    def __init__(self, outputs: List[TensorData], parent_is_models: Optional[List[bool]] = None,
+                 main_output_index: Optional[int] = None):
         if not outputs:
             raise ValueError('No TensorData outputs to merge')
         if parent_is_models is not None and len(parent_is_models) != len(outputs):
@@ -189,43 +194,128 @@ class TensorDataMerger:
                 output.predict is not None, parent_is_model)
             for output, parent_is_model in zip(outputs, roles)
         ]
-        self.main_output = self._find_main_output(outputs)
+        self.main_index = self._find_main_index(outputs) if main_output_index is None else main_output_index
+        self.main_output = outputs[self.main_index]
         self.data_type = DataMerger.get_datatype_for_merge(
             output.data_type for output in outputs)
         validate_tensor_data_merge_data_type(self.data_type)
-        self.common_indices = self._find_common_indices()
+        # A sampled branch owns the row layout, independently of the branch that owns the objective.
+        self.layout_index = next((index for index, output in enumerate(outputs) if output.row_origin_idx is not None),
+                                 self.main_index)
+        self._positions = self._align_rows()
+        layout = outputs[self.layout_index]
+        self.common_indices = self._select_rows(self.layout_index, layout.idx)
+        self.common_row_origin_idx = self._select_rows(self.layout_index, layout.row_origin_idx)
 
     def merge(self) -> TensorData:
         merged_features = self.merge_features(self.find_common_features())
-
+        metadata = self._categorical_metadata(merged_features)
         return replace(
             self.main_output,
             idx=self.common_indices,
+            row_origin_idx=self.common_row_origin_idx,
             features=merged_features,
             target=self.merge_target(),
             predict=None,
+            fingerprint=None,
+            **metadata,
         )
 
-    def _find_common_indices(self):
-        idx_list = [output.idx for output in self.outputs]
-        if any(idx is None for idx in idx_list):
-            self._check_equal_rows(
-                [output.features for output in self.outputs])
-            return self.main_output.idx
+    def aligned_output(self, index: int) -> TensorData:
+        """Return one parent's row-aligned data with its own feature metadata."""
+        output = self.outputs[index]
+        return replace(output, idx=self.common_indices,
+                       row_origin_idx=self.common_row_origin_idx,
+                       features=self._select_rows(index, output.features),
+                       predict=self._select_rows(index, output.predict),
+                       target=self._select_rows(index, output.target),
+                       categorical_features=self._select_rows(index, output.categorical_features),
+                       fingerprint=None)
 
-        common_indices = find_common_elements(
-            *[np.asarray(idx) for idx in idx_list])
-        if len(common_indices) == 0:
-            raise ValueError(
-                'There are no common indices for TensorData outputs')
-        return common_indices
+    def _categorical_metadata(self, merged_features):
+        # Current feature-column metadata describes tabular matrices. Preserve
+        # the existing layout for deferred multidimensional TS/image runtime.
+        if merged_features.ndim != 2 and not any(output.categorical_features is not None for output in self.outputs):
+            return {}
+        if len(self.outputs) == 1 and not self.input_plans[0].use_predict:
+            return {'categorical_features': self._select_rows(
+                self.main_index, self.main_output.categorical_features)}
+
+        # Branches may represent the same original source differently (for
+        # example with/without imputation). Give each branch its own source IDs.
+        mapping, categorical, values, source_ids = {}, [], [], []
+        encoding_steps = []
+        offset, next_source = 0, 0
+        for index, (output, plan) in enumerate(zip(self.outputs, self.input_plans)):
+            tensor = self._merge_input(output, plan)
+            width = tensor.reshape(tensor.shape[0], -1).shape[1]
+            if plan.use_predict:
+                sources = dict(enumerate(range(width)))
+                cats = []
+            else:
+                sources = output.idx_mapping or dict(enumerate(range(width)))
+                cats = list(output.categorical_idx)
+            identifiers = {source: next_source + i for i, source in enumerate(dict.fromkeys(sources.values()))}
+            next_source += len(identifiers)
+            mapping.update({offset + pos: identifiers[source] for pos, source in sources.items()})
+            categorical.extend(offset + pos for pos in cats)
+            active = {sources[pos] for pos in cats}
+            for col, source in enumerate(output.categorical_source_idx):
+                if not plan.use_predict and source in active:
+                    values.append(self._select_rows(index, output.categorical_features[:, col:col + 1]))
+                    source_ids.append(identifiers[source])
+            if not plan.use_predict and output.preparation_state is not None:
+                for fitted in output.preparation_state.encoding_steps:
+                    selected = [(index, identifiers[source]) for index, source in
+                                zip(fitted.indices, fitted.source_indices) if source in active]
+                    if selected:
+                        encoding_steps.append(replace(fitted, indices=tuple(index for index, _ in selected),
+                                                      source_indices=tuple(source for _, source in selected)))
+            offset += width
+        state = self.main_output.preparation_state
+        if state is not None:
+            state = replace(state, categorical_steps=tuple(encoding_steps))
+        return dict(idx_mapping=mapping, categorical_idx=categorical,
+                    numerical_idx=[pos for pos in range(merged_features.shape[1]) if pos not in categorical],
+                    categorical_features=np.hstack(values) if values else None,
+                    categorical_source_idx=source_ids, features_names=None, preparation_state=state)
+
+    def _align_rows(self) -> Optional[tuple[torch.Tensor, ...]]:
+        """Row positions per branch in the layout branch's row order; ``None`` keeps all rows as is.
+
+        Without sampling the main branch's order is kept. With sampling, copies keep
+        their individual idx and ordinary branches are expanded by original labels.
+        """
+        sampled = [output.row_origin_idx is not None for output in self.outputs]
+        if not any(sampled) and any(output.idx is None for output in self.outputs):
+            self._check_equal_rows([output.features for output in self.outputs])
+            return None
+        labels = [output.idx if output.idx is not None else torch.arange(len(output.features), device=output.device)
+                  for output in self.outputs]
+        origins = [output.row_origin_idx for output, is_sampled in zip(self.outputs, sampled) if is_sampled]
+        codes = row_label_codes(labels + origins, self.outputs[self.layout_index].device)
+        if any(sampled):
+            origin_codes = iter(codes[len(labels):])
+            positions = align_sampled_row_labels(
+                codes[:len(labels)], [next(origin_codes) if is_sampled else None for is_sampled in sampled],
+                self.layout_index)
+        else:
+            positions = align_row_labels(codes, self.layout_index)
+        if positions is not None and len(positions[self.layout_index]) == 0:
+            raise DataMergeError('There are no common indices for TensorData outputs')
+        return positions
 
     def find_common_features(self) -> List[torch.Tensor]:
+        """Branch inputs on common rows, on the main output's device and floating dtype."""
         features = [
-            self._select_common(output, self._merge_input(output, plan))
-            for output, plan in zip(self.outputs, self.input_plans)
+            self._select_rows(index, self._merge_input(output, plan))
+            for index, (output, plan) in enumerate(zip(self.outputs, self.input_plans))
         ]
         self._check_equal_rows(features)
+        main = features[self.main_index]
+        dtype = main.dtype if main.is_floating_point() else functools.reduce(
+            torch.promote_types, (feature.dtype for feature in features))
+        features = [feature.to(device=main.device, dtype=dtype) for feature in features]
         return self._normalize_feature_shapes(features)
 
     @staticmethod
@@ -238,19 +328,17 @@ class TensorDataMerger:
             return None
         if self.main_output.idx is None or len(self.main_output.idx) != len(target):
             return target
-        return self._select_common(self.main_output, target)
+        return self._select_rows(self.main_index, target)
 
     @staticmethod
     def merge_features(features: List[torch.Tensor]) -> torch.Tensor:
         return torch.cat(features, dim=-1)
 
-    def _select_common(self, output: TensorData, tensor: torch.Tensor) -> torch.Tensor:
-        if self.common_indices is None or output.idx is None:
-            return tensor
-        index_mask = np.isin(np.asarray(output.idx), self.common_indices)
-        tensor_mask = torch.as_tensor(
-            index_mask, dtype=torch.bool, device=tensor.device)
-        return tensor[tensor_mask]
+    def _select_rows(self, index: int, value):
+        """Rows of branch ``index`` that take part in the merge, in the merged order."""
+        if value is None or self._positions is None:
+            return value
+        return take_rows(value, self._positions[index])
 
     @staticmethod
     def _check_equal_rows(tensors: List[torch.Tensor]):
@@ -289,14 +377,14 @@ class TensorDataMerger:
         return all(tensor.shape[:-1] == base_shape for tensor in features[1:])
 
     @staticmethod
-    def _find_main_output(outputs: List[TensorData]) -> TensorData:
+    def _find_main_index(outputs: List[TensorData]) -> int:
         """Choose branch metadata holder for merged TensorData.
 
         TensorData runtime has no SupplementaryData, so main output selection
         falls back to the first branch with available target. If all targets are
         absent, the first branch is used.
         """
-        return next((output for output in outputs if output.target is not None), outputs[0])
+        return next((index for index, output in enumerate(outputs) if output.target is not None), 0)
 
 
 class ImageDataMerger(DataMerger):

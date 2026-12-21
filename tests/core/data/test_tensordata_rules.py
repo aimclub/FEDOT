@@ -298,5 +298,5 @@ def test_build_load_data_spec_normalization_normalizes_index_fields_by_default_s
 
     assert normalization.target_idx is None
     assert normalization.ts_terms_idx is None
-    assert normalization.categorical_idx == []
+    assert normalization.categorical_idx is None  # Not declared: fit detects categorical columns.
     assert normalization.numerical_idx == []

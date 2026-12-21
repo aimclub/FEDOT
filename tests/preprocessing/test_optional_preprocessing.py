@@ -131,7 +131,7 @@ def test_optional_imputation_predicts_nans_absent_in_train():
         dtype=np.float32,
     )
 
-    train_td = TensorDataCreator.create(train, backend_name='cpu', without_target=True)
+    train_td = TensorDataCreator.create(train, backend_name='cpu', without_target=True, categorical_idx=[])
     service = OptionalTabularService(use_cache=False)
     service.fit(
         train_td,
@@ -268,7 +268,7 @@ def test_preprocessing_plan_delete_raw_imputation():
     """Test row deletion imputation strategy.
 
     Checks that rows containing NaN in selected column are removed from both features
-    and target, leaving two aligned samples."""
+    and target of the training sample, leaving two aligned samples; prediction keeps every row."""
     X = np.array([
         [1, 2, 3],
         [4, np.nan, 6],
@@ -281,10 +281,11 @@ def test_preprocessing_plan_delete_raw_imputation():
         PreprocessingStepEnum.imputation: [{"method": ImputationMethodEnum.delete_raw,
                                            "features_idx": [1],
                                             "step_args": None}]})
-    preprocessed_data = service.predict(td)
+    preprocessed_data = service.predict(td, for_fit=True)
     assert isinstance(preprocessed_data, TensorData)
     assert preprocessed_data.features.shape[0] == 2
     assert preprocessed_data.target.shape[0] == 2
+    assert service.predict(td).features.shape[0] == 3
 
 
 @pytest.mark.unit
@@ -299,7 +300,7 @@ def test_preprocessing_minmax_scaling():
         [7, 8, 9]
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -343,7 +344,7 @@ def test_preprocessing_standard_scaling():
         [7, 8, 9]
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -391,7 +392,7 @@ def test_preprocessing_robust_scaling():
         [5, 40, 15],
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -441,7 +442,7 @@ def test_imputation_scaling():
         [7, 8, 9]
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     strategy = {
@@ -539,8 +540,8 @@ def test_ohe_encoding_imputation_uses_original_indices():
     """
     X = np.array([
         [1, "A", 2, 3],
-        [4, "B", np.nan, 6],
-        [7, "C", 8, 9]
+        [1, "B", np.nan, 6],
+        [4, "C", 8, 9]
     ], dtype=object)
 
     encoding_strategy = [{
@@ -573,8 +574,8 @@ def test_ohe_encoding_imputation_uses_original_indices():
 
     reference_result = np.array([
         [1, 2, 1, 0, 0],
-        [4, 3, 0, 1, 0],
-        [7, 8, 0, 0, 1],
+        [1, 3, 0, 1, 0],
+        [4, 8, 0, 0, 1],
     ], dtype=np.float32)
 
     assert np.allclose(result, reference_result, atol=1e-6)
@@ -585,8 +586,8 @@ def test_ohe_encoding_imputation_uses_original_feature_names():
     """Test optional preprocessing name mapping after one-hot encoding."""
     X = np.array([
         [1, "A", 2, 3],
-        [4, "B", np.nan, 6],
-        [7, "C", 8, 9]
+        [1, "B", np.nan, 6],
+        [4, "C", 8, 9]
     ], dtype=object)
     columns = ["id", "category", "value", "target"]
 
@@ -621,8 +622,8 @@ def test_ohe_encoding_imputation_uses_original_feature_names():
 
     reference_result = np.array([
         [1, 2, 1, 0, 0],
-        [4, 3, 0, 1, 0],
-        [7, 8, 0, 0, 1],
+        [1, 3, 0, 1, 0],
+        [4, 8, 0, 0, 1],
     ], dtype=np.float32)
 
     assert np.allclose(result, reference_result, atol=1e-6)
@@ -643,7 +644,7 @@ def test_preprocessing_clipping():
         [6, 1000, 600],
     ], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, backend_name="cpu")
+    td = TensorDataCreator.create(X, backend_name="cpu", categorical_idx=[])
 
     service = OptionalTabularService()
     service.fit(
@@ -695,7 +696,7 @@ def test_custom_preprocessing():
     ], dtype=np.float32)
     y = np.array([1, 2, 3, 4, 5, 6], dtype=np.float32)
 
-    td = TensorDataCreator.create(X, target=y, backend_name="cpu")
+    td = TensorDataCreator.create(X, target=y, backend_name="cpu", categorical_idx=[])
 
     from typing import Optional, Sequence
 

@@ -32,11 +32,9 @@ class OptionalPreprocessingStrategy(EvaluationStrategy):
     All entry paths are normalized into a validated :class:`OptionalStrategySpec`.
 
     Invariant:
-        ``predict_for_fit`` is intentionally identical to ``predict`` for the
-        current optional steps: fitted statistics are applied the same way on
-        train and inference batches. If leakage-prone steps (e.g. target-aware
-        encoding) are added later, override ``predict_for_fit`` instead of
-        inheriting this equivalence.
+        ``predict_for_fit`` applies the same fitted statistics as ``predict``;
+        the only difference is that row-deleting imputation removes incomplete
+        rows from the training sample, while inference batches keep every row.
     """
 
     def __init__(self, operation_type: str, params: Optional[OperationParameters] = None):
@@ -54,5 +52,5 @@ class OptionalPreprocessingStrategy(EvaluationStrategy):
         return trained_operation.predict(predict_data)
 
     def predict_for_fit(self, trained_operation: OptionalService, predict_data: TensorData) -> TensorData:
-        # Documented class invariant: same path as ``predict`` for impute/scale.
-        return self.predict(trained_operation, predict_data)
+        # Same handlers as ``predict``; only training rows may be removed (row-deleting imputation).
+        return trained_operation.predict(predict_data, for_fit=True)

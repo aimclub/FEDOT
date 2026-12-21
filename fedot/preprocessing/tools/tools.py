@@ -4,6 +4,7 @@ from fedot.preprocessing.planner.planner import PreprocessingPlan
 from fedot.preprocessing.tools.preprocessor_types import PreprocessingStepEnum, step_method_handlers
 from fedot.preprocessing.tools.index_mapping_tools import update_indices
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.data.tensor_data.row_operations import row_positions, take_rows
 from fedot.core.data.prepared_data.prepared_data import PreparedData
 
 
@@ -83,7 +84,12 @@ def get_useful_idx(features_width: int,
 def update_tensor_data(data: TensorData, prepared_data: PreparedData) -> TensorData:
     """Update tensor data with prepared data.
     """
+    if data.row_origin_idx is not None:
+        data.row_origin_idx = take_rows(data.row_origin_idx, row_positions(data.idx, prepared_data.row_idx))
     data.features = prepared_data.features
     data.target = prepared_data.target
     data.idx_mapping = prepared_data.idx_mapping
+    data.categorical_features = prepared_data.categorical_features
+    data.categorical_source_idx = prepared_data.categorical_source_idx
+    data.idx = prepared_data.row_idx
     return data

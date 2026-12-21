@@ -108,3 +108,11 @@ def test_params_for_composer_requirements_excludes_runtime_cv_folds():
 
     assert result['max_depth'] == 3
     assert 'cv_folds' not in result
+
+
+def test_params_for_composer_requirements_use_user_seed_for_validation_split():
+    seeded = ApiParamsRepository.get_params_for_composer_requirements({'seed': 7})
+    unseeded = ApiParamsRepository.get_params_for_composer_requirements({'seed': None})
+
+    assert seeded['random_seed'] == 7
+    assert 'random_seed' not in unseeded

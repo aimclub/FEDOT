@@ -122,3 +122,16 @@ def test_pipeline_predict_auto_classification_passes_labels_to_node():
 
     assert captured['output_mode'] == 'labels'
     assert result[2] is OutputModeEnum.AUTO
+
+
+def test_replace_n_jobs_updates_parameters_used_by_fit():
+    node = PipelineNode('rfr')
+    node.parameters = {'n_jobs': -1, 'max_depth': 3}
+    untouched = PipelineNode('ridge', nodes_from=[node])
+    untouched_params = dict(untouched.parameters)
+
+    Pipeline(untouched).replace_n_jobs_in_nodes(1)
+
+    assert node.parameters['n_jobs'] == 1 and node.parameters['max_depth'] == 3
+    assert node._parameters.get('n_jobs') == 1
+    assert untouched.parameters == untouched_params

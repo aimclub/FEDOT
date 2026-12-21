@@ -32,15 +32,6 @@
 			],
 			"description": "Implementations of the preprocessing from scikit-learn framework upg"
 		},
-		"sklearn_categorical": {
-			"tasks": "[TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering]",
-			"input_type": "[DataTypesEnum.table]",
-			"output_type": "[DataTypesEnum.table]",
-			"accepted_node_types": ["primary"],
-			"forbidden_node_types": "[]",
-			"strategies": ["fedot.core.operations.strategies.data_operations.common_preprocessing", "PreprocessingDataOperationStrategy"],
-			"tags": ["sklearn"],
-			"description": "Implementations of OneHot encoding (etc.) from scikit-learn framework"},
 		"dimension_transformation": {
 			"tasks": "[TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering, TaskTypesEnum.ts_forecasting]",
 			"input_type": "[DataTypesEnum.table]",
@@ -381,15 +372,6 @@
 		"poly_features": {
 			"meta": "dimension_transformation",
 			"tags": ["non_linear", "dimensionality_transforming", "non_applicable_for_ts", "feature_engineering"]
-		},
-		"one_hot_encoding": {
-			"meta": "sklearn_categorical",
-			"tags": ["encoding", "categorical", "dimensionality_transforming", "non_applicable_for_ts", "non-default"]
-		},
-		"label_encoding": {
-			"meta": "sklearn_categorical",
-			"presets": ["fast_train", "*tree"],
-			"tags": ["encoding", "categorical", "non-default", "non_applicable_for_ts"]
 		},
 		"ransac_lin_reg": {
 			"meta": "regression_preprocessing",

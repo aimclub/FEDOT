@@ -19,10 +19,21 @@ class ComposerTensorDataSourceContext:
     validation_blocks: Optional[int]
 
 
+def build_evaluation_data_splitter(cv_folds: Optional[int], validation_blocks: Optional[int] = None,
+                                   random_seed: int = 42) -> DataSourceSplitter:
+    """Candidate validation split shared by the composer and the tuner.
+
+    Both must score pipelines on the same kind of folds: shuffled (time series
+    stay ordered), stratified for classification.
+    """
+    return DataSourceSplitter(cv_folds, validation_blocks=validation_blocks, shuffle=True, random_seed=random_seed)
+
+
 def build_internal_composer_tensor_data_source_context(
         train_data: TensorData,
-        cv_folds: Optional[int]) -> ComposerTensorDataSourceContext:
-    data_splitter = DataSourceSplitter(cv_folds, shuffle=True)
+        cv_folds: Optional[int],
+        random_seed: int = 42) -> ComposerTensorDataSourceContext:
+    data_splitter = build_evaluation_data_splitter(cv_folds, random_seed=random_seed)
     data_producer = data_splitter.build(train_data)
     return ComposerTensorDataSourceContext(
         mode=ComposerDataSourceMode.internal_split,

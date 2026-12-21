@@ -5,8 +5,6 @@ import pytest
 from sklearn.datasets import load_iris
 
 from fedot import Fedot, create_data
-from fedot.core.data.input_data.data import InputData
-from fedot.core.data.multimodal.supplementary_data import SupplementaryData
 from fedot.core.optimisers.objective.metrics_objective import MetricsObjective
 from fedot.core.optimisers.objective.evaluation_contracts import EvaluationComplete, EvaluationReused
 from fedot.core.optimisers.objective.oof_objective_eval import PipelineOOFObjectiveEvaluate
@@ -14,21 +12,7 @@ from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.oof import PipelineOOFExecutor, build_oof_splits
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
-from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.metrics_repository import ClassificationMetricsEnum
-from fedot.core.repository.tasks import Task, TaskTypesEnum
-
-
-def _iris_input_data() -> InputData:
-    dataset = load_iris()
-    return InputData(
-        idx=np.arange(len(dataset.target)),
-        features=dataset.data,
-        target=dataset.target,
-        task=Task(TaskTypesEnum.classification),
-        data_type=DataTypesEnum.table,
-        supplementary_data=SupplementaryData(),
-    )
 
 
 def _iris_tensor_data():
@@ -38,7 +22,7 @@ def _iris_tensor_data():
 
 @pytest.mark.unit
 def test_oof_splits_cover_each_row_once():
-    data = _iris_input_data()
+    data = _iris_tensor_data()
 
     splits = build_oof_splits(data, cv_folds=3, random_seed=42)
     test_ids = np.concatenate([split.test_ids for split in splits])
@@ -103,7 +87,7 @@ def test_oof_evaluator_exposes_complete_and_reused_outcomes():
 
 @pytest.mark.unit
 def test_each_oof_prediction_uses_a_model_without_its_rows(monkeypatch):
-    data = _iris_input_data()
+    data = _iris_tensor_data()
     pipeline = Pipeline(PipelineNode('logit', nodes_from=[PipelineNode('scaling')]))
     fitted_rows = {}
 
@@ -112,12 +96,12 @@ def test_each_oof_prediction_uses_a_model_without_its_rows(monkeypatch):
         original_predict = node.operation.predict
 
         def record_fit(*args, _node=node, _fit=original_fit, **kwargs):
-            fitted_rows[(_node.descriptive_id, kwargs['fold_id'])] = set(kwargs['data'].idx)
+            fitted_rows[(_node.descriptive_id, kwargs['fold_id'])] = set(kwargs['data'].idx.tolist())
             return _fit(*args, **kwargs)
 
         def assert_predict_is_oof(*args, _node=node, _predict=original_predict, **kwargs):
             train_rows = fitted_rows[(_node.descriptive_id, kwargs['fold_id'])]
-            assert train_rows.isdisjoint(set(kwargs['data'].idx))
+            assert train_rows.isdisjoint(set(kwargs['data'].idx.tolist()))
             return _predict(*args, **kwargs)
 
         monkeypatch.setattr(node.operation, 'fit', record_fit)
@@ -131,7 +115,7 @@ def test_each_oof_prediction_uses_a_model_without_its_rows(monkeypatch):
 
 @pytest.mark.unit
 def test_data_operation_uses_same_fold_fit_for_secondary_train_input(monkeypatch):
-    data = _iris_input_data()
+    data = _iris_tensor_data()
     scaling_node = PipelineNode('scaling')
     model_node = PipelineNode('logit', nodes_from=[scaling_node])
     pipeline = Pipeline(model_node)
@@ -142,11 +126,11 @@ def test_data_operation_uses_same_fold_fit_for_secondary_train_input(monkeypatch
 
     def record_scaling_fit(*args, **kwargs):
         fitted_operation, transformed = original_scaling_fit(*args, **kwargs)
-        transformed_by_train_rows[frozenset(kwargs['data'].idx)] = np.asarray(transformed.predict)
+        transformed_by_train_rows[frozenset(kwargs['data'].idx.tolist())] = np.asarray(transformed.features)
         return fitted_operation, transformed
 
     def assert_fold_consistent_input(*args, **kwargs):
-        expected = transformed_by_train_rows[frozenset(kwargs['data'].idx)]
+        expected = transformed_by_train_rows[frozenset(kwargs['data'].idx.tolist())]
         assert np.allclose(kwargs['data'].features, expected)
         return original_model_fit(*args, **kwargs)
 
@@ -157,8 +141,9 @@ def test_data_operation_uses_same_fold_fit_for_secondary_train_input(monkeypatch
 
 
 @pytest.mark.unit
-def test_oof_evaluation_mode_available_from_api():
-    data = _iris_input_data()
+@pytest.mark.parametrize('evaluation_mode', [PipelineEvaluationMode.default, PipelineEvaluationMode.oof])
+def test_evaluation_modes_available_from_api(evaluation_mode):
+    data = _iris_tensor_data()
     initial_assumption = Pipeline(PipelineNode('logit'))
     model = Fedot(
         problem='classification',
@@ -169,7 +154,7 @@ def test_oof_evaluation_mode_available_from_api():
         pop_size=2,
         num_of_generations=1,
         cv_folds=3,
-        evaluation_mode='oof',
+        evaluation_mode=evaluation_mode.value,
         available_operations=['logit'],
         initial_assumption=initial_assumption,
         with_tuning=False,
@@ -181,4 +166,4 @@ def test_oof_evaluation_mode_available_from_api():
     pipeline = model.fit(train_data)
 
     assert isinstance(pipeline, Pipeline)
-    assert model.params.composer_requirements.evaluation_mode is PipelineEvaluationMode.oof
+    assert model.params.composer_requirements.evaluation_mode is evaluation_mode

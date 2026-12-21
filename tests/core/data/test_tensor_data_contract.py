@@ -1,4 +1,6 @@
 """Focused row, mask, ownership and transfer contract regressions."""
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -9,7 +11,9 @@ from fedot.core.backend.backend import Backend
 from fedot.core.data.bridges.input_to_tensor import input_data_to_tensordata
 from fedot.core.data.bridges.tensor_to_input import tensordata_to_input_data
 from fedot.core.data.input_data.data import InputData
-from fedot.core.data.tensor_data.contracts import TensorDataContractError, column_indices, select_rows
+from fedot.core.data.tensor_data.contracts import (
+    TensorDataContractError, column_indices, numerical_positions, select_rows,
+)
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tools import drop_rows_with_nan, target_row_mask
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -17,6 +21,20 @@ from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA is unavailable')
+@pytest.mark.parametrize('explicit_idx', [False, True])
+def test_cuda_creator_places_tensor_idx_on_feature_device_before_validation(explicit_idx):
+    pytest.importorskip('cudf')
+    idx = torch.arange(8) + 100 if explicit_idx else None
+    data = create_data(np.arange(24, dtype=np.float32).reshape(8, 3), target=np.arange(8) % 2,
+                       categorical_idx=[], idx=idx, task=Task(TaskTypesEnum.classification), backend='cuda:0',
+                       use_cache=False)
+    assert data.idx.device == data.features.device == torch.device('cuda:0')
+    torch.testing.assert_close(data.idx.cpu(), idx if explicit_idx else torch.arange(8))
+    if explicit_idx:
+        assert idx.device == torch.device('cpu')
 
 
 def test_boolean_sample_mask_reduces_all_non_sample_axes():
@@ -37,6 +55,19 @@ def test_sample_mask_rejects_wrong_dtype_rank_or_length(mask):
     with pytest.raises(TensorDataContractError) as error:
         select_rows(np.arange(3), mask)
     assert error.value.code == 'invalid_mask'
+
+
+@pytest.mark.parametrize('categorical,width,expected', [
+    ([], 3, [0, 1, 2]), ([2, 0], 3, [1]), ([0], 1, []), (np.array([1]), 2, [0]),
+])
+def test_numerical_positions_complete_categorical_positions(categorical, width, expected):
+    assert numerical_positions(categorical, width) == expected
+
+
+@pytest.mark.parametrize('categorical', [[3], [-1]])
+def test_numerical_positions_reject_out_of_range_categorical_positions(categorical):
+    with pytest.raises(TensorDataContractError, match='categorical_idx'):
+        numerical_positions(categorical, 3)
 
 
 def test_column_positions_are_canonical_and_never_mutated():
@@ -61,6 +92,37 @@ def test_direct_container_copies_metadata_but_explicitly_borrows_tensors():
     assert labels[0] == 8
     assert mapping[0] == 1
     assert options['nested']['value'] == 1
+
+
+def test_direct_container_borrows_original_categories_like_tensors():
+    categories = np.array([['a'], ['b'], ['a']], dtype=object)
+    data = TensorData('classification', 'tabular', torch.ones((3, 2)), categorical_idx=[1],
+                      categorical_features=categories, categorical_source_idx=[1], idx_mapping={0: 0, 1: 1})
+    assert data.categorical_features is categories
+
+
+@pytest.mark.parametrize('categorical,numerical,expected', [
+    ([], [], [0, 1, 2]),
+    ([1], [], [0, 2]),
+    ([0, 1, 2], [], []),
+    ([2], [0], [0, 1]),
+    ([], [0, 1, 2, 3], [0, 1, 2]),
+])
+def test_direct_container_derives_numerical_positions_from_categorical(categorical, numerical, expected):
+    data = TensorData('classification', 'tabular', torch.ones((4, 3)),
+                      categorical_idx=categorical, numerical_idx=numerical)
+    assert data.numerical_idx == expected
+
+
+def test_replace_with_new_width_recomputes_numerical_positions():
+    data = TensorData('classification', 'tabular', torch.ones((4, 3)))
+    narrowed = replace(data, features=torch.ones((4, 1)))
+    assert narrowed.numerical_idx == [0]
+
+
+def test_direct_container_rejects_categorical_positions_outside_features():
+    with pytest.raises(TensorDataContractError, match='categorical_idx'):
+        TensorData('classification', 'tabular', torch.ones((4, 2)), categorical_idx=[2])
 
 
 @pytest.mark.parametrize('field,value', [('idx', [0]), ('target', torch.ones(2)), ('predict', torch.ones(2))])
