@@ -2,13 +2,16 @@ from dataclasses import dataclass, field, fields, replace
 from copy import deepcopy
 import sys
 from typing import Optional, Union, Dict, Any, Tuple
-from fedot.core.data.common.types import IndexType
+from pathlib import Path
+from fedot.core.data.common.types import IndexType, PathType
 from fedot.core.data.common.enums import StateEnum, TSOrientationEnum
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task
 import numpy as np
+import pandas as pd
 import torch
 import logging
+from fedot.core.backend.array_conversions import as_numpy
 from fedot.core.data.tensor_data.tools import get_device_from_str, tensor_memory_usage, td_values_equal
 from fedot.core.data.tensor_data.row_operations import take_rows
 from fedot.core.data.common.types import TensorLike
@@ -302,3 +305,13 @@ class TensorData:
         for name, value in moved.items():
             setattr(self, name, value)
         return self
+
+    def save_predict(self, path_to_save: PathType) -> Path:
+        """Write ``idx`` and ``predict`` to CSV; multi-column predictions are stored as row lists."""
+        prediction = as_numpy(self.predict)
+        prediction_df = pd.DataFrame({
+            'Index': as_numpy(self.idx),
+            'Prediction': prediction.tolist() if prediction.ndim >= 2 else prediction,
+        })
+        prediction_df.to_csv(path_to_save, index=False)
+        return Path(path_to_save).resolve()

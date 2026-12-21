@@ -6,6 +6,7 @@ from typing import Any, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
+import torch
 from golem.core.dag.graph_utils import graph_structure
 from golem.core.log import Log, default_log
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
@@ -23,16 +24,16 @@ from fedot.api.api_utils.api_run_planner import (
     plan_sampling_stage,
 )
 from fedot.api.api_utils.api_service_rules import (
+    build_explain_plan,
     build_forecast_plan,
     build_metrics_validation_plan,
     build_predict_plan,
     build_predict_proba_plan,
     build_tune_execution_plan,
     resolve_forecast_horizon,
-    resolve_predict_proba_mode,
 )
 from fedot.api.api_utils.api_data import ApiDataProcessor
-from fedot.api.api_utils.data_definition import FeaturesType, TargetType
+from fedot.api.api_utils.data_definition import TargetType
 from fedot.api.api_utils.input_analyser import InputAnalyser
 from fedot.api.api_utils.params import ApiParams
 from fedot.api.api_utils.predefined_model import PredefinedModel
@@ -486,9 +487,6 @@ class Fedot:
                 seed=self.params.get('seed'),
             )
 
-            if tensor_data is None:
-                raise ValueError('Tensor data is required for tuning')
-
             pipeline_tuner = (TunerBuilder(self.params.task)
                               .with_tuner(SimultaneousTuner)
                               .with_cv_folds(tune_plan.cv_folds)
@@ -544,39 +542,33 @@ class Fedot:
             self.save_predict(self.prediction, path_to_save)
         return self.prediction
 
-    # TODO @romankuklo: refactor for TensorData
     def predict_proba(self,
-                      features: FeaturesType,
+                      tensor_data: TensorData,
                       probs_for_all_classes: bool = False,
-                      path_to_save: Optional[PathType] = None) -> np.ndarray:
-        """Predicts the probability of new target using already fitted classification model
+                      path_to_save: Optional[PathType] = None) -> torch.Tensor:
+        """Predicts class probabilities using already fitted classification model
 
         Args:
-            features: an array with features of test data.
+            tensor_data: test data from :meth:`create_data` (typically with ``from_data=train``).
             probs_for_all_classes: if ``True`` - return probability for each class even for binary classification.
             path_to_save: if specified, path to save prediction to.
 
         Returns:
-            An array with prediction values.
+            A tensor with probabilities.
         """
 
         if self.current_pipeline is None:
             raise ValueError(NOT_FITTED_ERR_MSG)
+        if self.params.task.task_type is not TaskTypesEnum.classification:
+            raise ValueError('Probabilities of predictions are available only for classification')
 
         with fedot_composer_timer.launch_predicting():
-            if self.params.task.task_type == TaskTypesEnum.classification:
-                self.test_data = self.data_processor.define_data(target=self.target,
-                                                                 features=features, is_predict=True)
+            self.test_data = tensor_data
+            predict_proba_plan = build_predict_proba_plan(probs_for_all_classes)
+            self.prediction = self.current_pipeline.predict(tensor_data, output_mode=predict_proba_plan.output_mode)
 
-                mode = resolve_predict_proba_mode(probs_for_all_classes)
-
-                self.prediction = self.current_pipeline.predict(self.test_data, output_mode=mode)
-
-                if path_to_save is not None:
-                    self.save_predict(self.prediction, path_to_save)
-            else:
-                raise ValueError('Probabilities of predictions are available only for classification')
-
+        if path_to_save is not None:
+            self.save_predict(self.prediction, path_to_save)
         return self.prediction.predict
 
     # TODO @romankuklo: refactor for TensorData
@@ -608,6 +600,26 @@ class Fedot:
         if self.params.task.task_type != TaskTypesEnum.ts_forecasting:
             raise ValueError(
                 'Forecasting can be used only for the time series')
+
+    def explain(self, tensor_data: Optional[TensorData] = None,
+                method: str = 'surrogate_dt', visualization: bool = True, **kwargs) -> Explainer:
+        """Creates explanation for :attr:`~Fedot.current_pipeline` according to the selected ``method``.
+
+        Args:
+            tensor_data: samples to be explained. If ``None``, ``train_data`` from last fit will be used.
+            method: explanation method, defaults to ``surrogate_dt``
+            visualization: print and plot the explanation simultaneously, defaults to ``True``.
+        Notes:
+            An explanation can be retrieved later by executing :meth:`Explainer.visualize`.
+        """
+        explain_plan = build_explain_plan(method=method, visualization=visualization)
+        return explain_pipeline(
+            pipeline=self.current_pipeline,
+            data=self.train_data if tensor_data is None else tensor_data,
+            method=explain_plan.method,
+            visualization=explain_plan.visualization,
+            **kwargs,
+        )
 
     def load(self, path):
         """Loads saved graph from disk
@@ -665,8 +677,7 @@ class Fedot:
         """Gets quality metrics for a fitted graph
 
         Args:
-            tensor_data: test data already converted to ``TensorData``.
-                If it has ``target``, that target is used for metric evaluation.
+            tensor_data: test data with ``target``; the fitted pipeline is evaluated on it.
             metric_names: names of required metrics.
             in_sample: used for time series forecasting.
                 If True prediction will be obtained as ``.predict(..., in_sample=True)``.
@@ -686,17 +697,11 @@ class Fedot:
             rounding_order=rounding_order,
         )
 
-        if tensor_data.target is not None:
-            if self.test_data is None:
-                self.test_data = tensor_data
-                self.test_data.target = tensor_data.target[:len(self.prediction.predict)]
-            else:
-                self.test_data.target = tensor_data.target[:len(self.prediction.predict)]
-
+        self.test_data = tensor_data
         objective = MetricsObjective(metrics_plan.metrics)
         obj_eval = PipelineObjectiveEvaluateWithTensorData(objective=objective,
                                                            data_producer=lambda: (
-                                                               yield self.train_data, self.test_data),
+                                                               yield self.train_data, tensor_data),
                                                            validation_blocks=metrics_plan.validation_blocks,
                                                            eval_n_jobs=self.params.n_jobs,
                                                            do_unfit=False)
@@ -708,7 +713,7 @@ class Fedot:
 
         return metrics
 
-    def save_predict(self, predicted_data: OutputData, path_to_save: PathType):
+    def save_predict(self, predicted_data: Union[TensorData, OutputData], path_to_save: PathType):
         """ Saves pipeline forecasts in csv file """
         saved_to_path = predicted_data.save_predict(path_to_save)
         self.log.message(f'Predictions saved to {saved_to_path}')
@@ -727,30 +732,6 @@ class Fedot:
         self.test_data = self.data_processor.define_data(
             features=self.test_data, is_predict=True)
         self.predict(self.test_data)
-
-    def explain(self, features: FeaturesType = None,
-                method: str = 'surrogate_dt', visualization: bool = True, **kwargs) -> Explainer:
-        """Creates explanation for :attr:`~Fedot.current_pipeline` according to the selected ``method``.
-
-        An :class:`Explainer` instance will return.
-
-        Args:
-            features: samples to be explained. If ``None``, ``train_data`` from last fit will be used.
-            method: explanation method, defaults to ``surrogate_dt``
-            visualization: print and plot the explanation simultaneously, defaults to ``True``.
-        Notes:
-            An explanation can be retrieved later by executing :meth:`Explainer.visualize`.
-        """
-        pipeline = self.current_pipeline
-        if features is None:
-            data = self.train_data
-        else:
-            data = self.data_processor.define_data(features=features,
-                                                   is_predict=False)
-        explainer = explain_pipeline(pipeline=pipeline, data=data, method=method,
-                                     visualization=visualization, **kwargs)
-
-        return explainer
 
     def return_report(self) -> pd.DataFrame:
         """ Function returns a report on time consumption.

@@ -435,3 +435,21 @@ def test_create_predict_label_encoding_maps_unseen_category():
     assert test_td.target is None
     assert test_td.features.shape == (2, 3)
     assert np.allclose(test_td.features.numpy(), expected, atol=1e-6)
+
+
+@pytest.mark.unit
+def test_tensor_data_save_predict_writes_row_ids_and_labels(tmp_path):
+    data = TensorData(
+        task=Task(TaskTypesEnum.classification),
+        data_type=DataTypesEnum.tabular,
+        state=StateEnum.PREDICT,
+        features=torch.zeros(3, 2),
+        idx=torch.tensor([10, 11, 12]),
+        predict=torch.tensor([1, 0, 1]),
+    )
+
+    saved_to = data.save_predict(tmp_path / 'pred.csv')
+
+    saved = pd.read_csv(saved_to)
+    assert saved['Index'].tolist() == [10, 11, 12]
+    assert saved['Prediction'].tolist() == [1, 0, 1]
