@@ -1,0 +1,68 @@
+<section id="h68-combined" lang="ru" aria-label="Эффект сочетания адаптивного числа листьев и отбора строк в LightGBM">
+<style>
+#h68-combined{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h68-combined h3,#h68-combined h4{margin:0 0 6px;font-weight:500}
+#h68-combined h4{margin-top:19px}
+#h68-combined .sub{color:var(--muted-foreground)}
+#h68-combined .r{display:grid;grid-template-columns:154px minmax(0,1fr) 88px 82px;align-items:center;gap:12px;min-height:36px}
+#h68-combined .end{text-align:right}
+#h68-combined .track{height:14px;position:relative;background:var(--muted)}
+#h68-combined .value{height:14px;background:var(--viz-series-1)}
+#h68-combined .reference{position:absolute;height:24px;top:-5px;width:2px;background:var(--foreground)}
+#h68-combined .column{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+#h68-combined .tick{display:inline-block;height:12px;width:2px;background:var(--foreground);vertical-align:middle;margin-right:6px}
+#h68-combined .multi .value{background:var(--viz-series-2)}
+#h68-combined .r span{white-space:nowrap}
+@media(max-width:535px){
+#h68-combined .r{grid-template-columns:minmax(0,1fr) 86px;gap:6px 12px;margin:12px 0}
+#h68-combined .r .track{grid-area:2/1}
+#h68-combined .r .gain{grid-area:1/2}
+}
+</style>
+<h3>LightGBM · адаптивные листья и отбор 85% строк</h3>
+<div class="sub text-small">AMLB · внешний фолд 3 · 38 задач</div>
+<div class="graphs"></div>
+<div class="sub text-small" style="margin-top:12px">Снижение logloss рассчитано по геометрическому среднему отношений.</div>
+<script>
+(() => {
+  const root = document.getElementById('h68-combined');
+  const graph = root.querySelector('.graphs');
+  const add = (parent, tag, cls, value = '') => {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  };
+  const controls = ['Только адаптация','Только отбор строк','Стандартная модель'];
+  const groups = [
+    ['Бинарные задачи · прирост среднего AUC', '0,001', 0.001,
+      [[.000678589,'+0,00068','12 / 0 / 10'],[.00130436,'+0,00130','13 / 1 / 8'],[.001909817,'+0,00191','13 / 1 / 8']]],
+    ['Многоклассовые задачи · снижение logloss', '1%', 1,
+      [[2.6459,'2,65%','10 / 0 / 6'],[6.83141,'6,83%','14 / 0 / 2'],[8.86042,'8,86%','10 / 0 / 6']]]
+  ];
+  groups.forEach(([heading, label, reference, rows], index) => {
+    const section = add(graph,'div',index ? 'multi' : 'binary');
+    add(section,'h4','',heading);
+    const header = add(section,'div','column text-small sub');
+    add(header,'span','','С чем сравнили');
+    const legend = add(header,'span','');
+    add(legend,'i','tick');
+    legend.append('Порог ' + label);
+    add(header,'span','','Исходы');
+    const max = Math.max(reference,...rows.map(row => row[0]))*1.05;
+    rows.forEach(([amount, display, counts], i) => {
+      const row = add(section,'div','r');
+      add(row,'span','',controls[i]);
+      const track = add(row,'div','track');
+      track.setAttribute('aria-hidden','true');
+      add(track,'div','value').style.width = (100*amount/max)+'%';
+      add(track,'div','reference').style.left = (100*reference/max)+'%';
+      add(row,'span','gain end',display);
+      add(row,'span','end text-small',counts);
+    });
+  });
+})();
+</script>
+<div class="text-small sub">Исходы для комбинации — лучше / наравне / хуже.</div>
+</section>

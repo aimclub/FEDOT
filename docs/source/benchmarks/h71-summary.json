@@ -1,0 +1,18 @@
+{
+  "raw": {
+    "wins": 8,
+    "losses": 2,
+    "ties": 6,
+    "ratio": 0.9836100417982854,
+    "worst": 1.1280428598954144
+  },
+  "unguarded": {
+    "wins": 6,
+    "losses": 2,
+    "ties": 8,
+    "ratio": 0.9978783296544406,
+    "worst": 1.0177320953302509
+  },
+  "passed": false,
+  "active_halves": 18
+}

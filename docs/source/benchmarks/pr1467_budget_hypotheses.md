@@ -4674,3 +4674,30 @@ training or temperature optimization. One worker per host, eight-thread
 limit, 60 s per extraction and 30 s local summary. Two synthetic tests
 passed including held-half isolation. Script SHA256
 928eb53ccab34f7957a3c795613f0d540f9fbb73442a4c62db35a559d84dfa36.
+
+### H71 · audited results · 2026-12-21 UTC
+
+Pushed b60bfe34 before execution. Checked each pinned H68 manifest
+and the H71 script hash before reading the validation arrays on
+[Ruthenium](h71-ruthenium.json), [Copper](h71-copper.json) and
+[Dysprosium](h71-dysprosium.json). A second calculation using KFold,
+log-softmax and a sign test on the temperature direction reproduced
+every guarded loss to within 1.2e-16. The first local comparison
+helper expected a loss_ratio field. Corrected the readout for the
+H71 ratio field and confirmed counts and geometric means separately.
+
+The [rule](h71-summary.json) applied temperature scaling on 18 of 32
+halves. Against unscaled validation probabilities, it won 8, tied 6
+and lost 2. Geometric loss fell 1.64%. Both degradations exceeded the
+2% limit, at +3.23% on Shuttle and +12.80% on mfeat-factors.
+Against unguarded H69 the change was −0.21% (6 wins, 8 ties, 2 losses).
+**H71 failed the harm limit.** No additional temperature thresholds
+were tested. The check used only internal predictions.
+
+[Paired outer comparisons](h68-leaf-sampling-outcomes.html) support
+further study of the combined single model on multiclass tasks.
+For binary tasks the incremental value of sampling remains uncertain.
+The calibration and stopping variants failed their prospective gates.
+No changes to model defaults, shared installations or evolutionary
+search. The four local test modules passed 14 tests with three
+host-only skips. Each server had already passed those three tests.
