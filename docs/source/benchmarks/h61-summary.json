@@ -1,0 +1,108 @@
+{
+  "valid": 38,
+  "failed": [
+    "Dionis"
+  ],
+  "sampled": 38,
+  "root_fraction": {
+    "native": 1.0,
+    "rows": 0.8497910284342454,
+    "xt": 1.0,
+    "both": 0.8497910284342454
+  },
+  "inconclusive_sampling": [],
+  "mechanism_passed": true,
+  "primary_passed": true,
+  "pairs": {
+    "rows vs native": {
+      "1-auc": {
+        "n": 22,
+        "wins": 12,
+        "losses": 10,
+        "ties": 0,
+        "auc_gain": 0.0021247378468251684,
+        "passed": true
+      },
+      "logloss": {
+        "n": 16,
+        "wins": 10,
+        "losses": 6,
+        "ties": 0,
+        "loss_ratio": 0.9617611567646156,
+        "passed": true
+      }
+    },
+    "xt vs native": {
+      "1-auc": {
+        "n": 22,
+        "wins": 8,
+        "losses": 14,
+        "ties": 0,
+        "auc_gain": 0.003125110470238007,
+        "passed": false
+      },
+      "logloss": {
+        "n": 16,
+        "wins": 8,
+        "losses": 8,
+        "ties": 0,
+        "loss_ratio": 1.2149411351035064,
+        "passed": false
+      }
+    },
+    "both vs native": {
+      "1-auc": {
+        "n": 22,
+        "wins": 8,
+        "losses": 14,
+        "ties": 0,
+        "auc_gain": 0.0016063776926018368,
+        "passed": false
+      },
+      "logloss": {
+        "n": 16,
+        "wins": 7,
+        "losses": 9,
+        "ties": 0,
+        "loss_ratio": 1.2513604143414176,
+        "passed": false
+      }
+    },
+    "both vs xt": {
+      "1-auc": {
+        "n": 22,
+        "wins": 8,
+        "losses": 14,
+        "ties": 0,
+        "auc_gain": -0.00151873277763617,
+        "passed": false
+      },
+      "logloss": {
+        "n": 16,
+        "wins": 3,
+        "losses": 13,
+        "ties": 0,
+        "loss_ratio": 1.029976167721746,
+        "passed": false
+      }
+    },
+    "both vs rows": {
+      "1-auc": {
+        "n": 22,
+        "wins": 7,
+        "losses": 15,
+        "ties": 0,
+        "auc_gain": -0.0005183601542233316,
+        "passed": false
+      },
+      "logloss": {
+        "n": 16,
+        "wins": 5,
+        "losses": 11,
+        "ties": 0,
+        "loss_ratio": 1.3011134890818632,
+        "passed": false
+      }
+    }
+  }
+}

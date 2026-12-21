@@ -1,0 +1,65 @@
+<section id="h61-sampling" lang="ru" aria-label="Сравнение трёх изменений со стандартным LightGBM в FEDOT на внешнем фолде 2">
+<style>
+#h61-sampling{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h61-sampling h3{margin:0 0 6px;font-weight:500}
+#h61-sampling .key{display:flex;flex-wrap:wrap;gap:4px 16px}
+#h61-sampling i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#h61-sampling .win{background:var(--viz-series-1)}
+#h61-sampling .loss{background:var(--viz-series-2)}
+#h61-sampling .heading{margin:17px 0 5px;font-weight:500}
+#h61-sampling .line{display:grid;grid-template-columns:154px minmax(0,1fr) 64px 78px;gap:10px;align-items:center;min-height:34px}
+#h61-sampling .stack{display:flex;height:14px}
+#h61-sampling .values{display:flex;justify-content:space-between}
+#h61-sampling .delta{text-align:right}
+#h61-sampling .note{color:var(--muted-foreground);margin-top:9px}
+@media(max-width:500px){
+#h61-sampling .line{grid-template-columns:1fr 78px;gap:4px 12px;margin:9px 0}
+#h61-sampling .delta{grid-area:1/2}
+}
+</style>
+<h3>LightGBM в FEDOT · изменения относительно стандартной модели</h3>
+<div class="key"><span><i class="win"></i>Лучше</span><span><i class="loss"></i>Хуже</span><span>Число задач и изменение метрики</span></div>
+<div class="rows"></div>
+<div class="note text-small">AMLB · внешний фолд 2 · для logloss — геометрическое среднее отношений</div>
+<script>
+(() => {
+  const root = document.getElementById('h61-sampling');
+  const rows = root.querySelector('.rows');
+  const add = (parent, cls, label = '') => {
+    const node = document.createElement('div');
+    node.className = cls;
+    node.textContent = label;
+    parent.append(node);
+    return node;
+  };
+  const groups = [
+    ['22 бинарные задачи · средний AUC ↑', [
+      ['Выборка 85% строк',12,10,'+0,00212'],
+      ['Случайные пороги',8,14,'+0,00313'],
+      ['Оба изменения',8,14,'+0,00161']
+    ]],
+    ['16 многоклассовых задач · logloss ↓', [
+      ['Выборка 85% строк',10,6,'−3,82%'],
+      ['Случайные пороги',8,8,'+21,49%'],
+      ['Оба изменения',7,9,'+25,14%']
+    ]]
+  ];
+  for (const [heading, data] of groups) {
+    add(rows,'heading',heading);
+    for (const [label,w,l,delta] of data) {
+      const line = add(rows,'line');
+      line.setAttribute('role','img');
+      line.setAttribute('aria-label',label + '. Лучше ' + w + ', хуже ' + l + '. Изменение ' + delta);
+      add(line,'name',label);
+      const bar = add(line,'stack');
+      const values = add(line,'values');
+      for (const [cls,n] of [['win',w],['loss',l]]) {
+        add(bar,cls).style.flex = String(n);
+        add(values,'',n);
+      }
+      add(line,'delta',delta);
+    }
+  }
+})();
+</script>
+</section>
