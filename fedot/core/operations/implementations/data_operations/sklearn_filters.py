@@ -1,3 +1,4 @@
+import hashlib
 from dataclasses import replace
 from typing import Optional
 
@@ -28,20 +29,36 @@ class FilterImplementation(TensorDataOperationImplementation):
     def transform(self, data: TensorData) -> TensorData:
         return replace(data, predict=None)
 
+    def _get_inlier_mask(self, data: TensorData) -> torch.Tensor:
+        raise NotImplementedError()
+
     def transform_for_fit(self, data: TensorData) -> TensorData:
-        mask = self.operation.inlier_mask_
-        if mask is None:
-            self.log.info("Filtering Algorithm: didn't fit correctly. Return all objects")
-            return self.transform(data)
-        mask = as_torch(mask, device=data.device)
+        mask = self._get_inlier_mask(data)
         return self.transform(data.subset_rows(torch.nonzero(mask, as_tuple=True)[0]))
 
 
+def _rows_fingerprint(features: np.ndarray, target: np.ndarray) -> str:
+    digest = hashlib.blake2b(digest_size=16)
+    for array in (features, target):
+        digest.update(str((array.shape, array.dtype.str)).encode())
+        digest.update(np.ascontiguousarray(array).tobytes())
+    return digest.hexdigest()
+
+
 class RegRANSACImplementation(FilterImplementation):
+    """RANSAC filtering for regression.
+
+    ``transform_for_fit`` keeps sklearn's consensus set for the rows RANSAC was
+    fitted on. A fitted node can also receive other training rows (repeated
+    ``PipelineNode.fit`` or a cached fitted node); their inliers are recomputed
+    with the fitted estimator and threshold, as IsolationForest does.
+    """
+
     def __init__(self, params: Optional[OperationParameters] = None):
         super().__init__(params)
         self.max_iter = 10
         self.min_inliers_ratio = 0.4
+        self._fit_rows_fingerprint = None
 
     def fit(self, data: TensorData):
         target = data.target if data.target.is_floating_point() else data.target.to(torch.float64)
@@ -54,6 +71,7 @@ class RegRANSACImplementation(FilterImplementation):
             residual_threshold = (target - median).abs().flatten().quantile(0.5).item()
         features = as_numpy(data.features)
         target_array = as_numpy(data.target.squeeze())
+        self._fit_rows_fingerprint = _rows_fingerprint(features, target_array)
         for _ in range(self.max_iter):
             try:
                 self.operation.inlier_mask_ = None
@@ -71,6 +89,20 @@ class RegRANSACImplementation(FilterImplementation):
             residual_threshold += threshold_step
         self.operation.inlier_mask_ = None
         return self
+
+    def _get_inlier_mask(self, data: TensorData) -> torch.Tensor:
+        if self.operation.inlier_mask_ is None:
+            self.log.info("Filtering Algorithm: didn't fit correctly. Return all objects")
+            return torch.ones(data.features.shape[0], dtype=torch.bool, device=data.device)
+        features = as_numpy(data.features)
+        target = as_numpy(data.target.squeeze())
+        if _rows_fingerprint(features, target) == self._fit_rows_fingerprint:
+            mask = self.operation.inlier_mask_
+        else:
+            # sklearn's default absolute-error residual, summed over targets for multi-output data.
+            residuals = np.abs(self.operation.predict(features) - target).reshape(len(target), -1).sum(axis=1)
+            mask = residuals <= self.operation.residual_threshold
+        return as_torch(mask, device=data.device)
 
 
 class LinearRegRANSACImplementation(RegRANSACImplementation):
@@ -113,10 +145,6 @@ class IsolationForestRegImplementation(FilterImplementation):
     def _get_inlier_mask(self, data: TensorData) -> torch.Tensor:
         prediction = self.operation.predict(as_numpy(data.features))
         return as_torch(prediction, device=data.device) == 1
-
-    def transform_for_fit(self, data: TensorData) -> TensorData:
-        mask = self._get_inlier_mask(data)
-        return self.transform(data.subset_rows(torch.nonzero(mask, as_tuple=True)[0]))
 
 
 class IsolationForestClassImplementation(IsolationForestRegImplementation):

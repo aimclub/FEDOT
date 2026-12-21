@@ -13,6 +13,11 @@ class DecomposerImplementation(TensorDataOperationImplementation):
     Graph input preparation supplies the feature parent's schema in features
     and the model parent's prediction in predict. No parent masks or graph
     metadata are stored in TensorData or retained by the fitted operation.
+
+    ``transform`` replaces ``target`` by the residual objective whenever labels
+    are supplied, at inference too (OOF outputs train the next model), so the
+    baseline prediction must match the target layout on every labelled batch:
+    a mismatch raises ``ValueError``. Unlabelled inference batches skip the check.
     """
 
     def fit(self, data: TensorData):

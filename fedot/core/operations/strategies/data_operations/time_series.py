@@ -11,7 +11,7 @@ from fedot.core.operations.implementations.data_operations.ts_transformations im
     CutImplementation,
     NumericalDerivativeFilterImplementation,
 )
-from fedot.core.operations.implementations.data_operations.tabular import ImputationImplementation
+from fedot.core.operations.implementations.data_operations.legacy_imputation import ImputationImplementation
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.utilities.random import ImplementationRandomStateHandler
 

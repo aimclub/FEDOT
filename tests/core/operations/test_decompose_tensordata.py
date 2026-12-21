@@ -14,7 +14,7 @@ from fedot.core.operations.implementations.data_operations.decompose import (
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.tensor_input import prepare_tensor_input
-from fedot.core.pipelines.verification_rules import has_no_conflicts_in_decompose
+from fedot.core.pipelines.verification_rules import ERROR_PREFIX, has_no_conflicts_in_decompose
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
@@ -229,3 +229,12 @@ def test_preparation_and_residual_math_stay_on_cuda(classification, method, monk
         implementation = DecomposerClassImplementation() if classification else DecomposerRegImplementation()
         result = getattr(implementation.fit(prepared), method)(prepared)
     assert result.features.is_cuda and result.target.is_cuda and result.idx.is_cuda
+
+
+def test_decompose_verification_errors_use_pipeline_error_prefix():
+    decompose = PipelineNode('decompose', nodes_from=[PipelineNode('scaling')])
+    pipeline = Pipeline(PipelineNode('ridge', nodes_from=[decompose]))
+
+    with pytest.raises(ValueError, match='exactly two') as error:
+        has_no_conflicts_in_decompose(pipeline)
+    assert str(error.value).startswith(ERROR_PREFIX)

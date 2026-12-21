@@ -12,10 +12,8 @@ from fedot.core.data.input_data.data import InputData
 from fedot.core.data.split.data_split import train_test_data_setup
 from fedot.core.data.multimodal.supplementary_data import SupplementaryData
 from fedot.core.operations.implementations.data_operations.resampling import ResampleImplementation
-from fedot.core.operations.implementations.data_operations.tabular import (
-    ImputationImplementation,
-    PolyFeaturesImplementation,
-)
+from fedot.core.operations.implementations.data_operations.legacy_imputation import ImputationImplementation
+from fedot.core.operations.implementations.data_operations.tabular import PolyFeaturesImplementation
 from fedot.core.operations.implementations.data_operations.features_reducing import PCAImplementation
 from fedot.core.operations.implementations.data_operations.ts_transformations import (
     CutImplementation,
@@ -209,34 +207,6 @@ def get_mixed_data(task=None, extended=False):
     return train_input
 
 
-def get_nan_binary_data(task=None):
-    """ Generate table with two numerical and one categorical features.
-    Both them contain nans, which need to be filled in.
-
-    Binary int columns must be processed as "almost categorical". Current dataset
-    For example, nan object in [1, nan, 0, 0] must be filled as 0, not as 0.33
-    """
-    feature_type_ids = np.array(
-        [TYPE_TO_ID[int], TYPE_TO_ID[str], TYPE_TO_ID[int]])
-    supp_data = SupplementaryData(col_type_ids={'features': feature_type_ids})
-    features = np.array([[1, '0', 0],
-                         [np.nan, np.nan, np.nan],
-                         [0, '2', 1],
-                         [1, '1', 1],
-                         [5, '1', 1]], dtype=object)
-
-    input_data = InputData(
-        idx=np.array([0, 1, 2, 3]),
-        features=features,
-        target=np.array([[0], [0], [1], [1]]),
-        categorical_idx=np.array([1]),
-        task=task, data_type=DataTypesEnum.table,
-        supplementary_data=supp_data
-    )
-
-    return input_data
-
-
 def get_unbalanced_dataset(size=10, disbalance=0.4, target_dim=None):
     """ Generate table with one numerical and one categorical features by selected size and class disbalance
         Target is binary and unbalanced: majority "1" class is more than minority "0" class.
@@ -255,37 +225,6 @@ def get_unbalanced_dataset(size=10, disbalance=0.4, target_dim=None):
         categorical_idx=[1], numerical_idx=[0], idx_mapping={0: 0, 1: 1},
         categorical_features=categories, categorical_source_idx=[1],
     )
-
-
-def data_with_binary_int_features_and_equal_categories():
-    """
-    Generate table with binary integer features and nans there. Such a columns
-    must be processed as "almost categorical". Current dataset
-    For example, nan object in [1, nan, 0, 0] must be filled as 0, not as 0.33
-    """
-    supp_data = SupplementaryData(
-        col_type_ids={'features': np.array([TYPE_TO_ID[int], TYPE_TO_ID[int]])})
-    task = Task(TaskTypesEnum.classification)
-    features = np.array([[1, 10],
-                         [np.nan, np.nan],
-                         [np.nan, np.nan],
-                         [0, 0]])
-    target = np.array([['not-nan'], ['nan'], ['nan'], ['not-nan']])
-    train_input = InputData(
-        idx=np.array([0, 1, 2, 3]),
-        features=features,
-        target=target,
-        numerical_idx=np.array([0, 1]),
-        categorical_idx=np.array([]),
-        encoded_idx=np.array([]),
-        categorical_features=None,
-        features_names=None,
-        task=task,
-        data_type=DataTypesEnum.table,
-        supplementary_data=supp_data
-    )
-
-    return train_input
 
 
 def test_regression_data_operations():
@@ -443,75 +382,6 @@ def test_knn_with_float_neighbors():
 
     pipeline.fit(input_data)
     pipeline.predict(input_data)
-
-
-def test_imputation_with_binary_correct():
-    """
-    Check if SimpleImputer can process mixed data with both numerical and categorical
-    features correctly. Moreover, check if the imputer swaps the columns (it shouldn't)
-    """
-    nan_data = get_nan_binary_data(task=Task(TaskTypesEnum.classification))
-
-    # Create node with imputation operation
-    imputation_node = PipelineNode('simple_imputation')
-    imputation_node.fit(nan_data)
-    predicted = imputation_node.predict(nan_data)
-
-    assert np.isclose(predicted.predict[1, 0], 1.75)
-    assert predicted.predict[1, 1] == '1'
-    assert np.isclose(predicted.predict[1, 2], 1)
-
-
-def test_imputation_binary_features_with_equal_categories_correct():
-    """
-    The correctness of the gap-filling algorithm is checked on data with binary
-    features. The number of known categories in each column is equal. Consequently,
-    there is no possibility to insert the majority class label into the gaps.
-    Instead of that the mean value is inserted.
-    """
-    nan_data = data_with_binary_int_features_and_equal_categories()
-
-    imputation_node = PipelineNode('simple_imputation')
-    imputation_node.fit(nan_data)
-    predicted = imputation_node.predict(nan_data)
-
-    assert np.isclose(predicted.predict[1, 0], 0.5)
-    assert np.isclose(predicted.predict[1, 1], 5.0)
-
-
-def test_imputation_binary_features_with_non_zero_categories_correct():
-    """
-    Check filling gaps in binary integer columns whose two categories do not
-    include zero (e.g. {1, 2}). The imputed value must be discretized to the
-    nearest category and the original values must stay unchanged.
-    """
-    supp_data = SupplementaryData(col_type_ids={'features': np.array([TYPE_TO_ID[int]])})
-    task = Task(TaskTypesEnum.classification)
-    features = np.array([[1],
-                         [2],
-                         [1],
-                         [np.nan],
-                         [1]])
-    target = np.array([['no'], ['yes'], ['no'], ['no'], ['no']])
-    nan_data = InputData(
-        idx=np.arange(len(features)),
-        features=features,
-        target=target,
-        numerical_idx=np.array([0]),
-        categorical_idx=np.array([]),
-        task=task,
-        data_type=DataTypesEnum.table,
-        supplementary_data=supp_data
-    )
-
-    imputation_node = PipelineNode('simple_imputation')
-    imputation_node.fit(nan_data)
-    predicted = imputation_node.predict(nan_data)
-
-    # Mean of known values is 1.25 -> the gap must be filled with category 1
-    assert np.isclose(predicted.predict[3, 0], 1)
-    # Original values must not be changed by the discretization
-    assert np.allclose(predicted.predict[[0, 1, 2, 4], 0], [1, 2, 1, 1])
 
 
 def test_lagged_with_multivariate_time_series():

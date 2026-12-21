@@ -248,7 +248,10 @@ def has_no_conflicts_in_decompose(pipeline: Pipeline):
         if len(decompose_nodes) != 0:
             # Launch check decomposers
             for node in decompose_nodes:
-                resolve_decompose_parents(node.nodes_from)
+                try:
+                    resolve_decompose_parents(node.nodes_from)
+                except ValueError as error:
+                    raise ValueError(f'{ERROR_PREFIX} {error}') from error
 
     return True
 

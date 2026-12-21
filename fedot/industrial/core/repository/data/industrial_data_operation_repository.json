@@ -32,15 +32,6 @@
 			],
 			"description": "Implementations of the preprocessing from scikit-learn framework upg"
 		},
-		"sklearn_categorical": {
-			"tasks": "[TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering]",
-			"input_type": "[DataTypesEnum.table]",
-			"output_type": "[DataTypesEnum.table]",
-			"accepted_node_types": ["primary"],
-			"forbidden_node_types": "[]",
-			"strategies": ["fedot.core.operations.strategies.data_operations.common_preprocessing", "PreprocessingDataOperationStrategy"],
-			"tags": ["sklearn"],
-			"description": "Implementations of OneHot encoding (etc.) from scikit-learn framework"},
 		"dimension_transformation": {
 			"tasks": "[TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering, TaskTypesEnum.ts_forecasting]",
 			"input_type": "[DataTypesEnum.table]",
