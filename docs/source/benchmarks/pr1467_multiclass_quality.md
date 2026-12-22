@@ -4410,3 +4410,14 @@ support-transfer-20261222 copies only after H86 finishes on that
 host and passes process checks. The December 23 08:55 UTC start
 cutoff and 10:25 deadline remain. Two local tests passed with three
 host-only skips. Require host preflight and synthetic transport.
+
+### H90 preflight correction · 2026-12-22 UTC
+
+The first Ruthenium preflight passed two tests and failed three
+synthetic cases before training. The class-support comparison used
+a NumPy scalar and returned a NumPy boolean that JSON could not
+serialize. Kept the scripts, log and test directories. Converted
+the decision to a Python boolean in unstarted copies and added
+serialization checks for both sides of the boundary. Four local
+tests including summary guards passed, with three host-only skips.
+No rule, data, budget or gate changed.

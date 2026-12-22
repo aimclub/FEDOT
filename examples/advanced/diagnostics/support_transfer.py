@@ -31,7 +31,7 @@ def settings(n, k):
 
 def skip_pilot(counts):
     assert len(counts) >= 2 and min(counts) > 0
-    return min(counts) >= 1000
+    return bool(min(counts) >= 1000)
 
 
 def experiment(x, y, test, folder):

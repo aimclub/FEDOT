@@ -24,6 +24,8 @@ def test_jobs(tmp_path):
 
 
 def test_support():
+    assert json.dumps(skip_pilot(np.array([1000, 1000]))) == 'true'
+    assert json.dumps(skip_pilot(np.array([1000, 999]))) == 'false'
     assert not skip_pilot([999, 30000]) and skip_pilot([1000, 1000, 1000])
     assert not skip_pilot([30000, 50, 3000])
     train, assess = partition(np.arange(2500) % 2, 0)
