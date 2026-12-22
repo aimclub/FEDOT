@@ -4886,3 +4886,59 @@ the repository root to reproduce the [summary](h72-summary.json) from
 the host exports and history. Seven publication tests passed, including
 duplicate, truncation, guard, loss and rollback corruption checks.
 [Selected iterations](h72-rate-outcomes.html) show the retained gain.
+
+## H73 and H74 · prospective 2026-12-22 UTC
+
+Test the [frozen H72 winner](h72-best.json) on all nine remaining
+OpenML folds of the same 38 tasks. [Protocol](h73-rate-transfer-plan.json)
+SHA256 8dc21c94182ef333ec6e67c476b3a7d9a86f528e04e8a109b43bc8b40a63e7bf.
+Run 342 isolated AMLB single-node diagnostics, 117 on Ruthenium, 117
+on Copper and 108 on Dysprosium. Keep the model seed 104732 constant
+across folds to vary only the partition. No fold 3, Dionis, full
+evolutionary search, failed-job retries or default changes.
+
+**H73.** Compare H68 combined (0.1) to trial 48 at the actual TRAIN
+size and H68 leaf cap, with unchanged sampling, preprocessing, patience
+30 and maximum 100 rounds. Share one model when rates coincide.
+Export trial 48 unconditionally. The primary metric is the geometric
+mean of paired internal validation logloss ratios, first across folds
+within each task, then equally across tasks. Require all 342 pairs and
+a ratio ≤0.99. Report per-fold and per-task variation, binary and
+multiclass results and sensitivity excluding the three largest H72
+gains (Shuttle, jungle_chess_2pcs_raw_endgame_complete and Covertype).
+These are new partitions of explored tasks. TRAIN rows overlap across
+folds. The folds provide no independent sample of new tasks.
+
+After all queues finish, separately describe paired outer binary AUC
+differences, multiclass logloss ratios and all-task logloss ratios.
+Only H68 and frozen H72 receive the outer features. Keep the results
+out of adaptive choices, follow-up rules and promotion decisions.
+
+**H74.** A constant 0.15 improved the H72 aggregate over 0.1 while
+0.2 hurt. Test whether faster initial progress followed by smaller
+corrections can help without increasing the sum of steps at 100 rounds.
+Use one fresh model per job at 0.15 through round 50 and 0.05 from
+round 51. Allow early stopping as usual. Observe the actual booster
+rate before every update and verify trace length against the validation
+curve. No restart at the switch. Compare validation
+logloss to H68 with the same aggregation, requiring complete coverage,
+ratio ≤0.99 and no task with a fold-aggregated ratio above 1.02.
+Report the comparison to trial 48 separately. No outer H74 inference.
+Keep any H74 error and preserve a successful primary pair.
+
+Check predictions of the retained models on their internal validation
+rows directly, including ordered labels and split fingerprints. Verify
+the curve match, serialized trees, parameters, sampling and process
+budgets. One worker per host, eight threads, 324 s per pipeline fit,
+3240 s computation, 3600 s AMLB training and duration, 3900 s parent
+guard plus five seconds termination grace. No new job starts after
+08:55 UTC on December 23, within the 24-hour window ending 10:25 UTC.
+
+The local preflight passed two tests with three host-only skips.
+All five passed on each host, including real binary, multiclass and
+categorical cases, an identical-rate pair and corrupted rate rejection.
+The first synthetic AMLB transport exposed a missing rate_evidence
+import in the isolated child. Copied the verified H72 module into
+the new child directory and retained the original failure logs.
+All three hosts then passed synthetic parent/child transport and
+independent probability, export and curve checks before the main run.
