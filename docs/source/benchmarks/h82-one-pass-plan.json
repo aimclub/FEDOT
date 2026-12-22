@@ -1,0 +1,930 @@
+{
+  "hypothesis": "H82",
+  "tasks": [
+    {
+      "name": "Australian",
+      "suite": "small",
+      "openml_task_id": 146818,
+      "host": "ruthenium"
+    },
+    {
+      "name": "blood-transfusion",
+      "suite": "small",
+      "openml_task_id": 10101,
+      "host": "copper"
+    },
+    {
+      "name": "car",
+      "suite": "small",
+      "openml_task_id": 146821,
+      "host": "dysprosium"
+    },
+    {
+      "name": "christine",
+      "suite": "small",
+      "openml_task_id": 168908,
+      "host": "ruthenium"
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981,
+      "host": "copper"
+    },
+    {
+      "name": "credit-g",
+      "suite": "small",
+      "openml_task_id": 31,
+      "host": "dysprosium"
+    },
+    {
+      "name": "dilbert",
+      "suite": "small",
+      "openml_task_id": 168909,
+      "host": "ruthenium"
+    },
+    {
+      "name": "fabert",
+      "suite": "small",
+      "openml_task_id": 168910,
+      "host": "copper"
+    },
+    {
+      "name": "jasmine",
+      "suite": "small",
+      "openml_task_id": 168911,
+      "host": "dysprosium"
+    },
+    {
+      "name": "kc1",
+      "suite": "small",
+      "openml_task_id": 3917,
+      "host": "ruthenium"
+    },
+    {
+      "name": "kr-vs-kp",
+      "suite": "small",
+      "openml_task_id": 3,
+      "host": "copper"
+    },
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium"
+    },
+    {
+      "name": "phoneme",
+      "suite": "small",
+      "openml_task_id": 9952,
+      "host": "ruthenium"
+    },
+    {
+      "name": "segment",
+      "suite": "small",
+      "openml_task_id": 146822,
+      "host": "copper"
+    },
+    {
+      "name": "sylvine",
+      "suite": "small",
+      "openml_task_id": 168912,
+      "host": "dysprosium"
+    },
+    {
+      "name": "vehicle",
+      "suite": "small",
+      "openml_task_id": 53,
+      "host": "ruthenium"
+    },
+    {
+      "name": "adult",
+      "suite": "medium",
+      "openml_task_id": 7592,
+      "host": "copper"
+    },
+    {
+      "name": "Amazon_employee_access",
+      "suite": "medium",
+      "openml_task_id": 34539,
+      "host": "dysprosium"
+    },
+    {
+      "name": "APSFailure",
+      "suite": "medium",
+      "openml_task_id": 168868,
+      "host": "ruthenium"
+    },
+    {
+      "name": "bank-marketing",
+      "suite": "medium",
+      "openml_task_id": 14965,
+      "host": "copper"
+    },
+    {
+      "name": "connect-4",
+      "suite": "medium",
+      "openml_task_id": 146195,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium"
+    },
+    {
+      "name": "guillermo",
+      "suite": "medium",
+      "openml_task_id": 168337,
+      "host": "copper"
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium"
+    },
+    {
+      "name": "higgs",
+      "suite": "medium",
+      "openml_task_id": 146606,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Jannis",
+      "suite": "medium",
+      "openml_task_id": 168330,
+      "host": "copper"
+    },
+    {
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "suite": "medium",
+      "openml_task_id": 167119,
+      "host": "dysprosium"
+    },
+    {
+      "name": "KDDCup09_appetency",
+      "suite": "medium",
+      "openml_task_id": 3945,
+      "host": "ruthenium"
+    },
+    {
+      "name": "MiniBooNE",
+      "suite": "medium",
+      "openml_task_id": 168335,
+      "host": "copper"
+    },
+    {
+      "name": "nomao",
+      "suite": "medium",
+      "openml_task_id": 9977,
+      "host": "dysprosium"
+    },
+    {
+      "name": "numerai28.6",
+      "suite": "medium",
+      "openml_task_id": 167120,
+      "host": "ruthenium"
+    },
+    {
+      "name": "riccardo",
+      "suite": "medium",
+      "openml_task_id": 168338,
+      "host": "copper"
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Shuttle",
+      "suite": "medium",
+      "openml_task_id": 146212,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331,
+      "host": "copper"
+    },
+    {
+      "name": "Airlines",
+      "suite": "large",
+      "openml_task_id": 189354,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Albert",
+      "suite": "large",
+      "openml_task_id": 189356,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593,
+      "host": "copper"
+    }
+  ],
+  "folds": [
+    3
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 114,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "bagging_freq": 1,
+  "bagging_fraction": 0.85,
+  "target": 1.01,
+  "metric": "pooled OOF logloss per task, geometric ratio across tasks",
+  "cap": 100,
+  "secondary": "H83",
+  "deadline_utc": "2026-12-23T10:25:00Z",
+  "latest_start_utc": "2026-12-23T08:55:00Z",
+  "inner_folds": 3,
+  "split_seed": 104878,
+  "minimum_savings": 0.2,
+  "maximum_harm": 1.05,
+  "h78_manifests": [
+    "220b6d68ef76bd950d3996deccb08765fe1e289a6c4f406cc0ea814e40f5e3e5",
+    "5ffa6df8c69ffc114dd059f748bcdc307c5077a4897c09f084059a11f2606938",
+    "a7d091b57dd60806afde025f7ec03d30a731b35636ac658f1264ea278ee9d4b1"
+  ],
+  "horizons": {
+    "Australian": {
+      "0": {
+        "paid": 28,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "1": {
+        "paid": 25,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "2": {
+        "paid": 25,
+        "fixed": 100,
+        "transfer": 38
+      }
+    },
+    "christine": {
+      "0": {
+        "paid": 40,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "1": {
+        "paid": 65,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "2": {
+        "paid": 75,
+        "fixed": 100,
+        "transfer": 32
+      }
+    },
+    "dilbert": {
+      "0": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "kc1": {
+      "0": {
+        "paid": 18,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "1": {
+        "paid": 11,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "2": {
+        "paid": 36,
+        "fixed": 100,
+        "transfer": 38
+      }
+    },
+    "phoneme": {
+      "0": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "1": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "2": {
+        "paid": 80,
+        "fixed": 100,
+        "transfer": 32
+      }
+    },
+    "vehicle": {
+      "0": {
+        "paid": 55,
+        "fixed": 100,
+        "transfer": 85
+      },
+      "1": {
+        "paid": 33,
+        "fixed": 100,
+        "transfer": 85
+      },
+      "2": {
+        "paid": 41,
+        "fixed": 100,
+        "transfer": 85
+      }
+    },
+    "APSFailure": {
+      "0": {
+        "paid": 87,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 36,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 60,
+        "fixed": 100,
+        "transfer": 86
+      }
+    },
+    "Fashion-MNIST": {
+      "0": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 95,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "higgs": {
+      "0": {
+        "paid": 86,
+        "fixed": 100,
+        "transfer": 84
+      },
+      "1": {
+        "paid": 75,
+        "fixed": 100,
+        "transfer": 84
+      },
+      "2": {
+        "paid": 97,
+        "fixed": 100,
+        "transfer": 84
+      }
+    },
+    "KDDCup09_appetency": {
+      "0": {
+        "paid": 3,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 9,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 8,
+        "fixed": 100,
+        "transfer": 86
+      }
+    },
+    "numerai28.6": {
+      "0": {
+        "paid": 12,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 2,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 8,
+        "fixed": 100,
+        "transfer": 86
+      }
+    },
+    "Shuttle": {
+      "0": {
+        "paid": 91,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 95,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 85,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "Albert": {
+      "0": {
+        "paid": 91,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "2": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 82
+      }
+    },
+    "blood-transfusion": {
+      "0": {
+        "paid": 13,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "1": {
+        "paid": 8,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "2": {
+        "paid": 24,
+        "fixed": 100,
+        "transfer": 38
+      }
+    },
+    "cnae-9": {
+      "0": {
+        "paid": 43,
+        "fixed": 100,
+        "transfer": 85
+      },
+      "1": {
+        "paid": 57,
+        "fixed": 100,
+        "transfer": 85
+      },
+      "2": {
+        "paid": 38,
+        "fixed": 100,
+        "transfer": 85
+      }
+    },
+    "fabert": {
+      "0": {
+        "paid": 93,
+        "fixed": 100,
+        "transfer": 57
+      },
+      "1": {
+        "paid": 97,
+        "fixed": 100,
+        "transfer": 57
+      },
+      "2": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 57
+      }
+    },
+    "kr-vs-kp": {
+      "0": {
+        "paid": 96,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "1": {
+        "paid": 83,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "2": {
+        "paid": 93,
+        "fixed": 100,
+        "transfer": 32
+      }
+    },
+    "segment": {
+      "0": {
+        "paid": 50,
+        "fixed": 100,
+        "transfer": 61
+      },
+      "1": {
+        "paid": 51,
+        "fixed": 100,
+        "transfer": 61
+      },
+      "2": {
+        "paid": 85,
+        "fixed": 100,
+        "transfer": 61
+      }
+    },
+    "adult": {
+      "0": {
+        "paid": 57,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 90,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 79,
+        "fixed": 100,
+        "transfer": 86
+      }
+    },
+    "bank-marketing": {
+      "0": {
+        "paid": 96,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "1": {
+        "paid": 84,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "2": {
+        "paid": 97,
+        "fixed": 100,
+        "transfer": 82
+      }
+    },
+    "guillermo": {
+      "0": {
+        "paid": 80,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 78,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 92,
+        "fixed": 100,
+        "transfer": 86
+      }
+    },
+    "Jannis": {
+      "0": {
+        "paid": 61,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 58,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 67,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "MiniBooNE": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      }
+    },
+    "riccardo": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      }
+    },
+    "Volkert": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "Covertype": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "car": {
+      "0": {
+        "paid": 61,
+        "fixed": 100,
+        "transfer": 57
+      },
+      "1": {
+        "paid": 60,
+        "fixed": 100,
+        "transfer": 57
+      },
+      "2": {
+        "paid": 97,
+        "fixed": 100,
+        "transfer": 57
+      }
+    },
+    "credit-g": {
+      "0": {
+        "paid": 29,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "1": {
+        "paid": 29,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "2": {
+        "paid": 32,
+        "fixed": 100,
+        "transfer": 38
+      }
+    },
+    "jasmine": {
+      "0": {
+        "paid": 27,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "1": {
+        "paid": 35,
+        "fixed": 100,
+        "transfer": 38
+      },
+      "2": {
+        "paid": 32,
+        "fixed": 100,
+        "transfer": 38
+      }
+    },
+    "mfeat-factors": {
+      "0": {
+        "paid": 93,
+        "fixed": 100,
+        "transfer": 57
+      },
+      "1": {
+        "paid": 98,
+        "fixed": 100,
+        "transfer": 57
+      },
+      "2": {
+        "paid": 99,
+        "fixed": 100,
+        "transfer": 57
+      }
+    },
+    "sylvine": {
+      "0": {
+        "paid": 69,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "1": {
+        "paid": 53,
+        "fixed": 100,
+        "transfer": 32
+      },
+      "2": {
+        "paid": 76,
+        "fixed": 100,
+        "transfer": 32
+      }
+    },
+    "Amazon_employee_access": {
+      "0": {
+        "paid": 57,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 85,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 56,
+        "fixed": 100,
+        "transfer": 86
+      }
+    },
+    "connect-4": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "Helena": {
+      "0": {
+        "paid": 29,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 33,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 30,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "nomao": {
+      "0": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "1": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      },
+      "2": {
+        "paid": 100,
+        "fixed": 100,
+        "transfer": 82
+      }
+    },
+    "Robert": {
+      "0": {
+        "paid": 85,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "1": {
+        "paid": 83,
+        "fixed": 100,
+        "transfer": 99
+      },
+      "2": {
+        "paid": 76,
+        "fixed": 100,
+        "transfer": 99
+      }
+    },
+    "Airlines": {
+      "0": {
+        "paid": 52,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "1": {
+        "paid": 45,
+        "fixed": 100,
+        "transfer": 86
+      },
+      "2": {
+        "paid": 48,
+        "fixed": 100,
+        "transfer": 86
+      }
+    }
+  }
+}

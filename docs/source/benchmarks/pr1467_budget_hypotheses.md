@@ -5265,3 +5265,39 @@ Confirmed isolated parent and framework child paths without overlays.
 | Ruthenium | 15:37:16 | 12 | 141862 | 9a3f9f2c0fb8b3e56eda5c67bf7ae582bec0015dd795e68b3dd13244ded68b64 |
 | Copper | 15:54:55 | 18 | 2395346 | aa8f0feb7757f1ec1853edccb7dba011d5daeac2a1549ee0b201da22dabb821b |
 | Dysprosium | 15:31:44 | 18 | 127982 | ef2676f3c303d7f83cbbbcd5ed4144400d2fe68b19a6259fe2f3a0a29df50792 |
+
+## H82 and H83 · prospective 2026-12-22 UTC
+
+The H78 constant-rate comparison favored refit on every task, but
+its pilot plus refit consumed 17,690 nominal rounds across 114 parts.
+Can a single full-development fit recover most of this quality?
+[Plan](h82-one-pass-plan.json) SHA256
+9d7fed9cfb976b487da4a8b8d1d5c2b15eb2375d650fb3eaee1da597663d3ff2.
+
+* H82 trains once at rate 0.1 for 100 rounds on all development rows.
+* H83 uses the median pilot horizon observed on the other tasks of
+  the same type (binary or multiclass) and size band (up to 5,000
+  development rows or larger). Use all three parts of each eligible
+  donor, exclude every part of the target task, round to nearest with
+  ties to even. This is a fixed cross-task prior. The H78 pilot horizon
+  on the target only determines reuse of an identical saved fit.
+
+Use all 38 tasks and the three frozen H78 partitions within fold 3
+TRAIN. Preserve H68 settings, match all-development fingerprints and
+verify the disabled evaluation set, requested budget, actual trees and
+ordered assessment predictions. Each job only trains missing horizons.
+Reuse the H78 refit at 100 in 23 cases and at the transferred length
+in four. There are 201 new fits. Supply the last new model as the
+mandatory AMLB export. Ignore external estimates.
+
+For each one-pass strategy require 38 complete tasks, pooled assessment
+logloss ratio ≤1.01 to H78 control refit, no task above 1.05 and at
+least 20% fewer total nominal rounds. Sum the actual pilot validation
+curve lengths and requested refit horizons for the control. Charge
+each policy its full assigned budget, including reused fits. Report
+arm timings separately as descriptive observations. Different data
+sizes per round preclude translating round counts into wall savings.
+Keep H78 deadlines, fit and job caps, 8 threads and one worker per
+server. Use new one-pass-20261222 copies after H80/H81 finish on the
+host. Require host preflight. Two local tests passed, two host-only
+tests skipped.
