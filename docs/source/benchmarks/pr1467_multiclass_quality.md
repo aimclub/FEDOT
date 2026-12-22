@@ -4184,3 +4184,45 @@ Use fresh full-train-transfer-20261222 copies, start after H82 on
 each host and retain the same 08:55 UTC start cutoff on December 23.
 Two local tests passed with two host-only skips. Require host tests
 and independent synthetic transport checks before admission.
+
+### H80 and H81 results and H82 launch · 2026-12-22 UTC
+
+All 48 jobs passed the process and training checks with 192 new
+fits. [Ruthenium](h80-ruthenium.json), [Copper](h80-copper.json) and
+[Dysprosium](h80-dysprosium.json) finished at 16:06:36, 16:30:34 and
+16:23:45 UTC. No workers remained. Separate audits checked all 1,549
+pinned files per stage, the H78 controls, splits, model parameters,
+trees and ordered TRAIN assessment predictions. Median AMLB time was
+45.85 s, maximum 793.7 s. Independently recomputed all pooled task
+ratios using differences of logs.
+
+[Results](h80-summary.json) compare each intervention with H75 on
+the same development and assessment rows. Lower logloss is better.
+Every row covers three assessment parts per task. The gate applies
+to the refitted models.
+
+| Arm and group | Stopped ratio | Refit ratio | Refit W/T/L | Worst refit | Gate |
+| --- | ---: | ---: | ---: | ---: | --- |
+| H80 bounded, ≥10 classes | 0.979150 | 0.985675 | 4/0/1 | 1.00122 | Pass |
+| H81 smooth, ≥10 classes | 0.990504 | 0.983110 | 5/0/0 | 0.99987 | Pass |
+| H80 bounded, 3–9 classes | 0.988911 | 0.921686 | 3/0/8 | 1.09378 | Fail |
+| H81 smooth, 3–9 classes | 0.975982 | 0.948404 | 6/0/5 | 1.04079 | Fail |
+
+The high-class-count group contains five tasks. H80 reduced loss most
+on Helena (4.31%) and H81 on mfeat-factors (4.81%). Among the other
+11 tasks, Shuttle alone had ratios of 0.34703 and 0.54107. Omitting
+it raised the two aggregate ratios to 1.01626 and 1.00315. Both
+interventions exceeded the harm limit on Covertype. Keep the two
+cohorts separate. These results use repeated development data.
+
+H82/H83 started after a80cd4eedb771f4bd0e35f5687a8970c5c0b716f.
+Each host first completed its H80 audit, then passed four tests,
+the synthetic AMLB transport and independent one-pass checks. Verified
+all 1,549 entries per new copy and the active parent and child paths.
+No defaults overlay was active.
+
+| Host | Start UTC | Jobs | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | ---: | --- |
+| Ruthenium | 16:09:04 | 39 | 146070 | 17e7afb4c59084e6bb0d2f104d9aa59e34d32bfea7678a575afcae2d70871b3b |
+| Copper | 16:36:57 | 39 | 2410186 | 84bcb4e6f0b0957a5b9d7015a246564d539c57d0674aec2dd5906de8b272e76c |
+| Dysprosium | 16:29:24 | 36 | 134500 | 3370ae3be35d0b6280bac4f32ff13d01870d431f78a2b0e29f31c10b9aa534ec |
