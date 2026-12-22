@@ -1,0 +1,51 @@
+<section id="h84-refit" lang="ru" aria-label="Внешняя оценка вклада повторного обучения и шага">
+<style>
+#h84-refit{--viz-series-1:var(--chart-1);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h84-refit h3{margin:0 0 6px;font-weight:500}
+#h84-refit .group{margin:16px 0 4px;font-weight:500}
+#h84-refit .arm{display:grid;grid-template-columns:145px minmax(0,1fr) 64px;gap:8px;align-items:center;min-height:31px}
+#h84-refit .track{height:13px;background:var(--muted)}
+#h84-refit .track i{display:block;height:100%;background:var(--viz-series-1)}
+#h84-refit .arm span:last-child{text-align:right}
+#h84-refit .note{color:var(--muted-foreground)}
+@media(max-width:480px){#h84-refit .arm{grid-template-columns:110px minmax(0,1fr) 57px;gap:5px}}
+</style>
+<h3>Снижение logloss на внешнем тесте</h3>
+<div class="text-small note">9 фолдов AMLB · больше лучше</div>
+<div class="bars"></div>
+<script>
+(() => {
+  const root = document.getElementById('h84-refit');
+  const groups = [
+    ['Все задачи',38,3.69237,0.63944,4.30821],
+    ['Бинарные',22,2.10193,0.92377,3.00628],
+    ['Многоклассовые',16,5.83713,0.24716,6.06986]
+  ];
+  const names = ['Весь TRAIN','Шаг №48','Оба изменения'];
+  const scale = Math.max(...groups.flatMap(g => g.slice(2)));
+  const out = root.querySelector('.bars');
+  for (const [label,count,...values] of groups) {
+    const heading = document.createElement('div');
+    heading.className = 'group';
+    heading.textContent = label + ' · ' + count;
+    out.append(heading);
+    for (const [index,value] of values.entries()) {
+      const row = document.createElement('div');
+      row.className = 'arm text-small';
+      const name = document.createElement('span');
+      name.textContent = names[index];
+      const track = document.createElement('div');
+      track.className = 'track';
+      const bar = document.createElement('i');
+      bar.style.width = (value/scale*100)+'%';
+      track.append(bar);
+      const mark = document.createElement('span');
+      mark.textContent = value.toFixed(2).replace('.',',')+'%';
+      row.append(name,track,mark);
+      out.append(row);
+    }
+  }
+})();
+</script>
+<div class="text-small note">Весь TRAIN — повторное обучение при шаге 0,1. Шаг №48 — дополнительный эффект после повторного обучения.</div>
+</section>

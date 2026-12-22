@@ -1,0 +1,168 @@
+{
+  "incomplete": [],
+  "new_fits_in_complete_tasks": 54,
+  "joint_vs_smooth": {
+    "refit": {
+      "pairs": 5,
+      "n": 5,
+      "value": 0.9810060229566236,
+      "median": 0.9816032931734151,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "Fashion-MNIST": 0.9853605394696626,
+        "Helena": 0.9644428924343115,
+        "Robert": 0.9816032931734151,
+        "Volkert": 0.9964428313055834,
+        "mfeat-factors": 0.977458419888786
+      },
+      "folds": {
+        "3": 0.9810060229566236
+      },
+      "passed": true
+    },
+    "stopped": {
+      "pairs": 5,
+      "n": 5,
+      "value": 0.9808109171888933,
+      "median": 0.9816683202325696,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "Fashion-MNIST": 0.9903979872032254,
+        "Helena": 0.9661470782264356,
+        "Robert": 0.9816683202325696,
+        "Volkert": 0.9961812717259397,
+        "mfeat-factors": 0.9699968270027816
+      },
+      "folds": {
+        "3": 0.9808109171888933
+      }
+    }
+  },
+  "joint_vs_bounded": {
+    "refit": {
+      "pairs": 5,
+      "n": 5,
+      "value": 0.9784530388200487,
+      "median": 0.9843172423985721,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "Fashion-MNIST": 0.9785033589441667,
+        "Helena": 0.9984559414156192,
+        "Robert": 0.9843172423985721,
+        "Volkert": 0.9985510790776092,
+        "mfeat-factors": 0.933906347930447
+      },
+      "folds": {
+        "3": 0.9784530388200487
+      },
+      "passed": true
+    },
+    "stopped": {
+      "pairs": 5,
+      "n": 5,
+      "value": 0.9921844232538389,
+      "median": 0.9909783395818765,
+      "wins": 4,
+      "ties": 0,
+      "losses": 1,
+      "tasks": {
+        "Fashion-MNIST": 0.9909783395818765,
+        "Helena": 0.9970916734197017,
+        "Robert": 0.989769275744599,
+        "Volkert": 1.000337172472234,
+        "mfeat-factors": 0.9828390320113704
+      },
+      "folds": {
+        "3": 0.9921844232538389
+      }
+    }
+  },
+  "joint_vs_baseline": {
+    "refit": {
+      "pairs": 5,
+      "n": 5,
+      "value": 0.9644367442372729,
+      "median": 0.9616617684386969,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "Fashion-MNIST": 0.9796925029607046,
+        "Helena": 0.955400086055519,
+        "Robert": 0.9616617684386969,
+        "Volkert": 0.9963120909304176,
+        "mfeat-factors": 0.930413341322288
+      },
+      "folds": {
+        "3": 0.9644367442372729
+      },
+      "passed": true
+    },
+    "stopped": {
+      "pairs": 5,
+      "n": 5,
+      "value": 0.9714974968913619,
+      "median": 0.9718584926793149,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "Fashion-MNIST": 0.9878839533075218,
+        "Helena": 0.9553445218948264,
+        "Robert": 0.9718584926793149,
+        "Volkert": 0.9922712144587922,
+        "mfeat-factors": 0.9508435267933867
+      },
+      "folds": {
+        "3": 0.9714974968913619
+      }
+    }
+  },
+  "uncapped_vs_joint": {
+    "refit": {
+      "pairs": 4,
+      "n": 4,
+      "value": 1.0214512515511731,
+      "median": 1.0185845680347778,
+      "wins": 0,
+      "ties": 0,
+      "losses": 4,
+      "tasks": {
+        "Fashion-MNIST": 1.0189088928745462,
+        "Helena": 1.0182602431950094,
+        "Robert": 1.0366791397026152,
+        "Volkert": 1.0121201697031965
+      },
+      "folds": {
+        "3": 1.0214512515511731
+      },
+      "passed": false
+    },
+    "stopped": {
+      "pairs": 4,
+      "n": 4,
+      "value": 1.0191767163954029,
+      "median": 1.0177008054407026,
+      "wins": 0,
+      "ties": 0,
+      "losses": 4,
+      "tasks": {
+        "Fashion-MNIST": 1.01193170342251,
+        "Helena": 1.0183878191377271,
+        "Robert": 1.029453495915308,
+        "Volkert": 1.0170137917436783
+      },
+      "folds": {
+        "3": 1.0191767163954029
+      }
+    }
+  },
+  "h86_passed": true,
+  "h87_passed": false
+}

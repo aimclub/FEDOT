@@ -1,0 +1,336 @@
+{
+ "verified": 1551,
+ "host": "ruthenium",
+ "complete": [
+  "Fashion-MNIST"
+ ],
+ "results": [
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 3,
+    "side": "joint0",
+    "seed": 104732,
+    "part": 0
+   },
+   "status": "valid",
+   "seconds": 386.7,
+   "n": 42000,
+   "k": 10,
+   "assess": 21000,
+   "cells": {
+    "joint": {
+     "loss": 0.28299013944809515,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 84.8875962550519,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.27267152929256694,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 88.7436811150983,
+     "rate": 0.1
+    },
+    "uncapped": {
+     "loss": 0.28758897797457555,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 93.81098968896549,
+     "rate": 0.075
+    },
+    "uncapped_refit": {
+     "loss": 0.2787646777408584,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 95.59923333197366,
+     "rate": 0.075
+    },
+    "smooth": {
+     "loss": 0.28709366054683033,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 90.45349190803245,
+     "rate": 0.075
+    },
+    "smooth_refit": {
+     "loss": 0.27781827519106145,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 87.88865321897902,
+     "rate": 0.075
+    },
+    "bounded": {
+     "loss": 0.2876015547444124,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 88.22828272997867,
+     "rate": 0.075
+    },
+    "bounded_refit": {
+     "loss": 0.2789276212902342,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 88.7161222359864,
+     "rate": 0.075
+    },
+    "baseline": {
+     "loss": 0.28628669489634595,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 85.84981218201574,
+     "rate": 0.075
+    },
+    "baseline_refit": {
+     "loss": 0.28009279335676207,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 87.49680313805584,
+     "rate": 0.075
+    }
+   },
+   "splits": {
+    "": [
+     [
+      33600,
+      "43c835b6edaf0f4885bc4760a5a5b1205b44645860250269793b2c9eef5c642c"
+     ],
+     [
+      8400,
+      "8e4ceadaec92e3e3a3c30cda1afcccffce85018e31c7fe9f67fe0e745839851c"
+     ]
+    ],
+    "_refit": [
+     [
+      42000,
+      "df216c76cb340d9c7dcb72279d51f4b24d76ec503fb5b0026ccf9b8ec296f414"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 3,
+    "side": "joint1",
+    "seed": 104732,
+    "part": 1
+   },
+   "status": "valid",
+   "seconds": 382.8,
+   "n": 42000,
+   "k": 10,
+   "assess": 21000,
+   "cells": {
+    "joint": {
+     "loss": 0.2873612481079936,
+     "rounds": 98,
+     "budget": 100,
+     "seconds": 85.6229747440666,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.27611664546500353,
+     "rounds": 98,
+     "budget": 98,
+     "seconds": 88.80600730003789,
+     "rate": 0.1
+    },
+    "uncapped": {
+     "loss": 0.2917850172723021,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 91.8618999250466,
+     "rate": 0.075
+    },
+    "uncapped_refit": {
+     "loss": 0.2817369774481304,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 91.73762450390495,
+     "rate": 0.075
+    },
+    "smooth": {
+     "loss": 0.29126359748199376,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 84.08531384496018,
+     "rate": 0.075
+    },
+    "smooth_refit": {
+     "loss": 0.2819507548850681,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 92.15980915399268,
+     "rate": 0.075
+    },
+    "bounded": {
+     "loss": 0.2898898442359683,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 87.67847431101836,
+     "rate": 0.075
+    },
+    "bounded_refit": {
+     "loss": 0.28432376108338836,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 94.30244555801619,
+     "rate": 0.075
+    },
+    "baseline": {
+     "loss": 0.2929089064388855,
+     "rounds": 99,
+     "budget": 100,
+     "seconds": 83.43781942990609,
+     "rate": 0.075
+    },
+    "baseline_refit": {
+     "loss": 0.2835727594284533,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 89.38241042895243,
+     "rate": 0.075
+    }
+   },
+   "splits": {
+    "": [
+     [
+      33600,
+      "c20b801d08a81677541662b8560d4dae4ecdb636cb87bcbdf226b231eceb8992"
+     ],
+     [
+      8400,
+      "191f422cd3e39ccfa492205eccdd18366c683d0a4e255157a38beca34d3cd70f"
+     ]
+    ],
+    "_refit": [
+     [
+      42000,
+      "1f4b1c45de28ab8aea28bb1d7c6054cc74e1b8381ba08b8aa67b3267a62f45b9"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 3,
+    "side": "joint2",
+    "seed": 104732,
+    "part": 2
+   },
+   "status": "valid",
+   "seconds": 381.3,
+   "n": 42000,
+   "k": 10,
+   "assess": 21000,
+   "cells": {
+    "joint": {
+     "loss": 0.28471983703096565,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 85.8760675570229,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.2741530350497317,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 87.9879975829972,
+     "rate": 0.1
+    },
+    "uncapped": {
+     "loss": 0.2858996855970721,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 87.87685084808618,
+     "rate": 0.075
+    },
+    "uncapped_refit": {
+     "loss": 0.27800046179660914,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 94.56238190608565,
+     "rate": 0.075
+    },
+    "smooth": {
+     "loss": 0.28500397213853645,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 83.28479955799412,
+     "rate": 0.075
+    },
+    "smooth_refit": {
+     "loss": 0.27539858303959636,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 89.76404901803471,
+     "rate": 0.075
+    },
+    "bounded": {
+     "loss": 0.28536421595448713,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 86.92390626994893,
+     "rate": 0.075
+    },
+    "bounded_refit": {
+     "loss": 0.27776893941176145,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 90.9488626680104,
+     "rate": 0.075
+    },
+    "baseline": {
+     "loss": 0.2863627688804212,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 81.47600040608086,
+     "rate": 0.075
+    },
+    "baseline_refit": {
+     "loss": 0.27633394432261366,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 86.41731709404849,
+     "rate": 0.075
+    }
+   },
+   "splits": {
+    "": [
+     [
+      33600,
+      "bd12fb8dac13769a6d6cd3aa66ad7f17bdec9dbc4d92ee3efbbb04c4681d4a80"
+     ],
+     [
+      8400,
+      "1b3bb287ef88ea1a9c7423c8732117a75b45d2eafd20877a30a4161b6c5fc29a"
+     ]
+    ],
+    "_refit": [
+     [
+      42000,
+      "a6ec84aa17cca2b876dcfe691c5a2edacbfe469998a578f925cc3ad4406b5f58"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,6149 @@
+[
+ {
+  "host": "ruthenium",
+  "fold": 0,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 21.6,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.924448,
+     "paired": {
+      "combined": {
+       "logloss": 0.33184955086829115,
+       "competition": 0.06706281833616312
+      },
+      "frozen": {
+       "logloss": 0.3801911426015696,
+       "competition": 0.07555178268251284
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "5157199f0c15aa6d8c90b5fa42f627251d4faf2bd487459b16adae0faabf7890"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 47,
+      "retained": 47,
+      "rate": 0.1,
+      "seconds": 2.0540887870592996
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 0.38936059398110956
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.33184955086829115
+     },
+     "frozen": {
+      "logloss": 0.3801911426015696
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 42.3,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.835759,
+     "paired": {
+      "combined": {
+       "logloss": 0.5077737138635185,
+       "competition": 0.16424068299723582
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "c11fed023a2a8f3c976b10ba3ea113a2e6c21076de9685587c26a3cb23bdb9b3"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 50,
+      "retained": 50,
+      "rate": 0.1,
+      "seconds": 21.40765059995465
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5077737138635185
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 70.2,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.05971,
+     "paired": {
+      "combined": {
+       "logloss": 0.055217873871615454,
+       "competition": 0.055217873871615454
+      },
+      "frozen": {
+       "logloss": 0.05970998989335027,
+       "competition": 0.05970998989335027
+      }
+     },
+     "label_sha": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "3e371268af6bd7b9dbfb9c1d9a14ee833fd95c63f8c152034e0d495725d661cd"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 24.228490066016093
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.15,
+      "seconds": 20.44848218304105
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.055217873871615454
+     },
+     "frozen": {
+      "logloss": 0.05970998989335027
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 22.3,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.817039,
+     "paired": {
+      "combined": {
+       "logloss": 0.3365587224314741,
+       "competition": 0.18296089385474867
+      }
+     },
+     "label_sha": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "24cace59a9c8a9086b384cd4792b103de114c1168080d340e493211ca4b4faff"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 26,
+      "retained": 26,
+      "rate": 0.1,
+      "seconds": 2.020593127934262
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.3365587224314741
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 17.7,
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.95097,
+     "paired": {
+      "combined": {
+       "logloss": 0.25924831155501216,
+       "competition": 0.0490302611215383
+      }
+     },
+     "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "n": 4863,
+    "classes": 2,
+    "split": [
+     [
+      4863,
+      "55c276a28b1dcc9cd94f515c856e3a4a1afb7d400b52718e4b41b843804add81"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 1.6081850620685145
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.25924831155501216
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 17.6,
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.489542,
+     "paired": {
+      "combined": {
+       "logloss": 0.512035455076491,
+       "competition": 0.512035455076491
+      },
+      "frozen": {
+       "logloss": 0.48954199057225506,
+       "competition": 0.48954199057225506
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "n": 761,
+    "classes": 4,
+    "split": [
+     [
+      761,
+      "885a6db1d90dc7c03f0ec41b1a7f8c2da9d7ad333824493cd4e94254eb97ef77"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 63,
+      "retained": 63,
+      "rate": 0.1,
+      "seconds": 1.3802988020470366
+     },
+     "frozen": {
+      "budget": 64,
+      "retained": 64,
+      "rate": 0.075,
+      "seconds": 0.6701079130871221
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.512035455076491
+     },
+     "frozen": {
+      "logloss": 0.48954199057225506
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 34.6,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.993898,
+     "paired": {
+      "combined": {
+       "logloss": 0.0176871445068954,
+       "competition": 0.006114838067312167
+      },
+      "frozen": {
+       "logloss": 0.0165111135221277,
+       "competition": 0.006102123272866411
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "fcca93f511a28176b7fbb112c65661176adb07a8c2ea2c999207defd6dedc223"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 51,
+      "retained": 51,
+      "rate": 0.1,
+      "seconds": 6.620573327993043
+     },
+     "frozen": {
+      "budget": 64,
+      "retained": 64,
+      "rate": 0.075,
+      "seconds": 4.517772316001356
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0176871445068954
+     },
+     "frozen": {
+      "logloss": 0.0165111135221277
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 217.3,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.280003,
+     "paired": {
+      "combined": {
+       "logloss": 0.2725167425267605,
+       "competition": 0.2725167425267605
+      },
+      "frozen": {
+       "logloss": 0.2800034446083642,
+       "competition": 0.2800034446083642
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "dc8713e3cc894b8900e06a432ea571cf9ab0aa833c45af373077f4ad762803de"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 91,
+      "retained": 91,
+      "rate": 0.1,
+      "seconds": 102.44083179300651
+     },
+     "frozen": {
+      "budget": 63,
+      "retained": 63,
+      "rate": 0.15,
+      "seconds": 95.668216562015
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2725167425267605
+     },
+     "frozen": {
+      "logloss": 0.2800034446083642
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 35.9,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.795922,
+     "paired": {
+      "combined": {
+       "logloss": 0.5439228281526408,
+       "competition": 0.20345109650512394
+      },
+      "frozen": {
+       "logloss": 0.5449813075099491,
+       "competition": 0.20407769352188598
+      }
+     },
+     "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "8bc1004c030c8ed78603c6398053e645502e1f27c20bdc28e0e84341a7e8a6c8"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 7.353722623898648
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.620155935990624
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5439228281526408
+     },
+     "frozen": {
+      "logloss": 0.5449813075099491
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 58.6,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.789437,
+     "paired": {
+      "combined": {
+       "logloss": 0.08169734260471251,
+       "competition": 0.22454521951409245
+      },
+      "frozen": {
+       "logloss": 0.08121296893086485,
+       "competition": 0.21056262140253823
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "aec4fa4ef55a489e12928bd3b05da5d9e8b403fdb14ef7de9557f90b28b873f3"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 7,
+      "retained": 7,
+      "rate": 0.1,
+      "seconds": 21.024963937001303
+     },
+     "frozen": {
+      "budget": 12,
+      "retained": 12,
+      "rate": 0.075,
+      "seconds": 18.345694506075233
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08169734260471251
+     },
+     "frozen": {
+      "logloss": 0.08121296893086485
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 25.7,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.518437,
+     "paired": {
+      "combined": {
+       "logloss": 0.6925606217116776,
+       "competition": 0.48242421616065057
+      },
+      "frozen": {
+       "logloss": 0.6927544490167422,
+       "competition": 0.4815629291047069
+      }
+     },
+     "label_sha": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "347eda1851fb1833ce314a355a9751a506624f37d011219ed1d46936bdd74a98"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 5,
+      "retained": 5,
+      "rate": 0.1,
+      "seconds": 2.2074120440520346
+     },
+     "frozen": {
+      "budget": 23,
+      "retained": 23,
+      "rate": 0.075,
+      "seconds": 0.8683408200740814
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6925606217116776
+     },
+     "frozen": {
+      "logloss": 0.6927544490167422
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 22.2,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00088056,
+     "paired": {
+      "combined": {
+       "logloss": 0.0005715719024203615,
+       "competition": 0.0005715719024203615
+      },
+      "frozen": {
+       "logloss": 0.0008805599904103285,
+       "competition": 0.0008805599904103285
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "89c93015cfa25584e270013ba46637210c50dc1f7874fa71eef2fd2970874385"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 84,
+      "retained": 84,
+      "rate": 0.1,
+      "seconds": 2.7538228419143707
+     },
+     "frozen": {
+      "budget": 78,
+      "retained": 78,
+      "rate": 0.15,
+      "seconds": 1.7027271760161966
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0005715719024203615
+     },
+     "frozen": {
+      "logloss": 0.0008805599904103285
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 213.5,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.758053,
+     "paired": {
+      "combined": {
+       "logloss": 0.5819136977779674,
+       "competition": 0.24047376775136164
+      },
+      "frozen": {
+       "logloss": 0.5833203114667675,
+       "competition": 0.24194731632555944
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "c0b929c38a60b3edc9e1ecafa435eb7f6b20aabbaff4829c6bacd8aead4e7ea3"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.1,
+      "seconds": 93.88509798701853
+     },
+     "frozen": {
+      "budget": 66,
+      "retained": 66,
+      "rate": 0.15,
+      "seconds": 89.18087157502305
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5819136977779674
+     },
+     "frozen": {
+      "logloss": 0.5833203114667675
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 1,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 22.1,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.911715,
+     "paired": {
+      "combined": {
+       "logloss": 0.37014182003544316,
+       "competition": 0.09337860780984719
+      },
+      "frozen": {
+       "logloss": 0.36334814281517547,
+       "competition": 0.08828522920203741
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "b5b2ac4e2bed703d216153c906431bdfd55b36707068c1ae9b64490aefd7253b"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 49,
+      "retained": 49,
+      "rate": 0.1,
+      "seconds": 2.1345687629655004
+     },
+     "frozen": {
+      "budget": 61,
+      "retained": 61,
+      "rate": 0.075,
+      "seconds": 0.3146468480117619
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.37014182003544316
+     },
+     "frozen": {
+      "logloss": 0.36334814281517547
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 40.1,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.822374,
+     "paired": {
+      "combined": {
+       "logloss": 0.518594518322112,
+       "competition": 0.17762557699377735
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "8857aa12af06797e26831519dc48bb75aea72acb968d0924013dc3cc4a9b937e"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 39,
+      "retained": 39,
+      "rate": 0.1,
+      "seconds": 20.886670045088977
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.518594518322112
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 69.4,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0443854,
+     "paired": {
+      "combined": {
+       "logloss": 0.04874083254384594,
+       "competition": 0.04874083254384594
+      },
+      "frozen": {
+       "logloss": 0.04438537733439395,
+       "competition": 0.04438537733439395
+      }
+     },
+     "label_sha": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "8fed7111901d80ae6c64a93cdeb5c7d675e2de8f33043ceea7819993a894b0fd"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 24.244625365012325
+     },
+     "frozen": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.15,
+      "seconds": 20.20574805897195
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.04874083254384594
+     },
+     "frozen": {
+      "logloss": 0.04438537733439395
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 21.8,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.817301,
+     "paired": {
+      "combined": {
+       "logloss": 0.33614996951906617,
+       "competition": 0.1826990223463687
+      }
+     },
+     "label_sha": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "127183ff439913154f7f655283845bdb002c7ccdcf843edf5f0bcdaaf49c6f21"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 37,
+      "retained": 37,
+      "rate": 0.1,
+      "seconds": 2.1884853369556367
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.33614996951906617
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 17.3,
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.956535,
+     "paired": {
+      "combined": {
+       "logloss": 0.2503346518319556,
+       "competition": 0.043465375876716394
+      }
+     },
+     "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "n": 4863,
+    "classes": 2,
+    "split": [
+     [
+      4863,
+      "9764d345ac622645216cde89e9aa89bbf18f8dad728e789e9f673ad592c75783"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.1,
+      "seconds": 1.5471092510269955
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2503346518319556
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 17.2,
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.491943,
+     "paired": {
+      "combined": {
+       "logloss": 0.4819766264351695,
+       "competition": 0.4819766264351695
+      },
+      "frozen": {
+       "logloss": 0.49194331377990297,
+       "competition": 0.49194331377990297
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "n": 761,
+    "classes": 4,
+    "split": [
+     [
+      761,
+      "4f84d5f5c8bb39d48eee87a12d312789660b0abd3f73529c8caf22c6adb6c833"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 70,
+      "retained": 70,
+      "rate": 0.1,
+      "seconds": 1.5783025049604475
+     },
+     "frozen": {
+      "budget": 79,
+      "retained": 79,
+      "rate": 0.075,
+      "seconds": 0.7927412220742553
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.4819766264351695
+     },
+     "frozen": {
+      "logloss": 0.49194331377990297
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 31.7,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.990999,
+     "paired": {
+      "combined": {
+       "logloss": 0.025312176570293932,
+       "competition": 0.009088143845403795
+      },
+      "frozen": {
+       "logloss": 0.024147187311153832,
+       "competition": 0.009000607375950098
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "939fd076e8d3496b4de4660b8543b274c19528c2abb549a830d86006a557647b"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 44,
+      "retained": 44,
+      "rate": 0.1,
+      "seconds": 5.344943891977891
+     },
+     "frozen": {
+      "budget": 63,
+      "retained": 63,
+      "rate": 0.075,
+      "seconds": 4.521830721991137
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.025312176570293932
+     },
+     "frozen": {
+      "logloss": 0.024147187311153832
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 209.7,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.264569,
+     "paired": {
+      "combined": {
+       "logloss": 0.25794164583375023,
+       "competition": 0.25794164583375023
+      },
+      "frozen": {
+       "logloss": 0.2645693396948225,
+       "competition": 0.2645693396948225
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "90af8ec4b222b344699052d8227c17c607cac3ada9b5433053acc03b9a7cb81a"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 88,
+      "retained": 88,
+      "rate": 0.1,
+      "seconds": 98.56848016800359
+     },
+     "frozen": {
+      "budget": 65,
+      "retained": 65,
+      "rate": 0.15,
+      "seconds": 92.45197635004297
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.25794164583375023
+     },
+     "frozen": {
+      "logloss": 0.2645693396948225
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 35.5,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.788959,
+     "paired": {
+      "combined": {
+       "logloss": 0.5505205567114422,
+       "competition": 0.21179254667210656
+      },
+      "frozen": {
+       "logloss": 0.5498400363970941,
+       "competition": 0.2110413899659156
+      }
+     },
+     "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "a453751e343a0884bc9801996bc689cbea8eb1641c57f97e558e30d55e1f9b64"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.1,
+      "seconds": 6.748176913941279
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.261783140012994
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5505205567114422
+     },
+     "frozen": {
+      "logloss": 0.5498400363970941
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 58.3,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.766914,
+     "paired": {
+      "combined": {
+       "logloss": 0.08193389039643359,
+       "competition": 0.22699443350058002
+      },
+      "frozen": {
+       "logloss": 0.08175924297509479,
+       "competition": 0.23308600962297432
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "ff7e2abd4540b9ffebb4e39584b626b633d5dd3c59cc2e733f7acac388873081"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 9,
+      "retained": 9,
+      "rate": 0.1,
+      "seconds": 19.9159468509024
+     },
+     "frozen": {
+      "budget": 9,
+      "retained": 9,
+      "rate": 0.075,
+      "seconds": 18.56601980898995
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08193389039643359
+     },
+     "frozen": {
+      "logloss": 0.08175924297509479
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 25.1,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.521915,
+     "paired": {
+      "combined": {
+       "logloss": 0.6921790241972788,
+       "competition": 0.47321487591011435
+      },
+      "frozen": {
+       "logloss": 0.6921645446636494,
+       "competition": 0.4780850748691706
+      }
+     },
+     "label_sha": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "b68effe23fb6d59697b949bd100e8bdeb435837b58bbbb8072807e053a08ae09"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 4,
+      "retained": 4,
+      "rate": 0.1,
+      "seconds": 2.3351960440631956
+     },
+     "frozen": {
+      "budget": 16,
+      "retained": 16,
+      "rate": 0.075,
+      "seconds": 0.7589731060434133
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6921790241972788
+     },
+     "frozen": {
+      "logloss": 0.6921645446636494
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 19.9,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000604841,
+     "paired": {
+      "combined": {
+       "logloss": 0.0008823165479434488,
+       "competition": 0.0008823165479434488
+      },
+      "frozen": {
+       "logloss": 0.0006048410210566581,
+       "competition": 0.0006048410210566581
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "9f484e6ce43274cb39e8e3756a903629066648d6c5d64a67df5cc18f9114e577"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 56,
+      "retained": 56,
+      "rate": 0.1,
+      "seconds": 2.1545201159315184
+     },
+     "frozen": {
+      "budget": 45,
+      "retained": 45,
+      "rate": 0.15,
+      "seconds": 1.4255136550636962
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0008823165479434488
+     },
+     "frozen": {
+      "logloss": 0.0006048410210566581
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 210.9,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.759545,
+     "paired": {
+      "combined": {
+       "logloss": 0.5815988508731934,
+       "competition": 0.23905728965099693
+      },
+      "frozen": {
+       "logloss": 0.5825690610485355,
+       "competition": 0.24045542777854956
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "03f32cb63daec4b2e5005d10b8ed4b0dc64127e84eb4830ffb6792fc2c2fa5bf"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 88,
+      "retained": 88,
+      "rate": 0.1,
+      "seconds": 91.63468405697495
+     },
+     "frozen": {
+      "budget": 71,
+      "retained": 71,
+      "rate": 0.15,
+      "seconds": 90.33150705799926
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5815988508731934
+     },
+     "frozen": {
+      "logloss": 0.5825690610485355
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 2,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 23,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.925297,
+     "paired": {
+      "combined": {
+       "logloss": 0.3794613693593083,
+       "competition": 0.06876061120543298
+      },
+      "frozen": {
+       "logloss": 0.34972047181038796,
+       "competition": 0.0747028862478778
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "2a323fb5ecb0f9eb6e0e4c31d88b4366e9079b75d509f1e7982f138aa62aa8f7"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 71,
+      "retained": 71,
+      "rate": 0.1,
+      "seconds": 2.1702279850142077
+     },
+     "frozen": {
+      "budget": 58,
+      "retained": 58,
+      "rate": 0.075,
+      "seconds": 0.3540664290776476
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.3794613693593083
+     },
+     "frozen": {
+      "logloss": 0.34972047181038796
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 40.2,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.823191,
+     "paired": {
+      "combined": {
+       "logloss": 0.5207054310358662,
+       "competition": 0.17680859465421228
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "c2356707cdc829a8d4f0a02fb7c100856cbd61fdb986b8d2e70d00e9ee882963"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 40,
+      "retained": 40,
+      "rate": 0.1,
+      "seconds": 21.736610654043034
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5207054310358662
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 76.4,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0529131,
+     "paired": {
+      "combined": {
+       "logloss": 0.0517549251385675,
+       "competition": 0.0517549251385675
+      },
+      "frozen": {
+       "logloss": 0.05291309064538324,
+       "competition": 0.05291309064538324
+      }
+     },
+     "label_sha": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "4c3a835fd8b0ebdc6bb9d35ced0ddcc19ad5f92f4e72db8a168f1bc129c8de9d"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 26.43654193705879
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.15,
+      "seconds": 21.813561007962562
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0517549251385675
+     },
+     "frozen": {
+      "logloss": 0.05291309064538324
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 24.2,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.844099,
+     "paired": {
+      "combined": {
+       "logloss": 0.32214883426462426,
+       "competition": 0.1559008379888268
+      }
+     },
+     "label_sha": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "688aa4c79eb1549f962ca279a99fa9f04ea3282c520ebc1e72e6a7c9c4a9a652"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 43,
+      "retained": 43,
+      "rate": 0.1,
+      "seconds": 2.039451205986552
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.32214883426462426
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 17.6,
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.943149,
+     "paired": {
+      "combined": {
+       "logloss": 0.27732545114004264,
+       "competition": 0.056850735947841624
+      }
+     },
+     "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "n": 4863,
+    "classes": 2,
+    "split": [
+     [
+      4863,
+      "0759721ec669ecf7edca2e9940096ab5333732a8f9789a18f861fc6254b722b9"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 93,
+      "retained": 93,
+      "rate": 0.1,
+      "seconds": 1.54243182297796
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.27732545114004264
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 20.7,
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.515914,
+     "paired": {
+      "combined": {
+       "logloss": 0.5547401972462634,
+       "competition": 0.5547401972462634
+      },
+      "frozen": {
+       "logloss": 0.5159140183382865,
+       "competition": 0.5159140183382865
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "n": 761,
+    "classes": 4,
+    "split": [
+     [
+      761,
+      "39e2a63afec199bac5a9f0c6665a28871734612d4897a245032b5c28a482696f"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 59,
+      "retained": 59,
+      "rate": 0.1,
+      "seconds": 1.7865447029471397
+     },
+     "frozen": {
+      "budget": 81,
+      "retained": 81,
+      "rate": 0.075,
+      "seconds": 0.8834244830068201
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5547401972462634
+     },
+     "frozen": {
+      "logloss": 0.5159140183382865
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 34.1,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.993305,
+     "paired": {
+      "combined": {
+       "logloss": 0.01974383406330593,
+       "competition": 0.006177433978429847
+      },
+      "frozen": {
+       "logloss": 0.019407445377070023,
+       "competition": 0.006694828306262224
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "4db596ec4e8841b4f70beabcfed0c4e040ef8ed0ce10dd0159307e6728d8f065"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 44,
+      "retained": 44,
+      "rate": 0.1,
+      "seconds": 6.408301242045127
+     },
+     "frozen": {
+      "budget": 63,
+      "retained": 63,
+      "rate": 0.075,
+      "seconds": 4.993143880041316
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.01974383406330593
+     },
+     "frozen": {
+      "logloss": 0.019407445377070023
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 214.6,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.272264,
+     "paired": {
+      "combined": {
+       "logloss": 0.2640017518551978,
+       "competition": 0.2640017518551978
+      },
+      "frozen": {
+       "logloss": 0.2722642490224659,
+       "competition": 0.2722642490224659
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "d5a1581d80a77405bf08d965d302e9d3e4f11bc704781cb46e95140e2d113aca"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.1,
+      "seconds": 104.41221510793548
+     },
+     "frozen": {
+      "budget": 51,
+      "retained": 51,
+      "rate": 0.15,
+      "seconds": 87.38505431893282
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2640017518551978
+     },
+     "frozen": {
+      "logloss": 0.2722642490224659
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 34.3,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.799884,
+     "paired": {
+      "combined": {
+       "logloss": 0.5408901940545318,
+       "competition": 0.20042601584395903
+      },
+      "frozen": {
+       "logloss": 0.5415686803363687,
+       "competition": 0.20011553495589873
+      }
+     },
+     "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "cc1cb57c2e47673e92f1c41656e67d229aef030c5c41cec9ff5cfaf6a75c4c51"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 7.517460303031839
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.398201532079838
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5408901940545318
+     },
+     "frozen": {
+      "logloss": 0.5415686803363687
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 57.3,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.788357,
+     "paired": {
+      "combined": {
+       "logloss": 0.08330653560711802,
+       "competition": 0.2287893035355164
+      },
+      "frozen": {
+       "logloss": 0.08106149903636933,
+       "competition": 0.21164251771418896
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "2c0ceb30d6d7ce77cf29ad84945ee5a57e49cebaa330d435bcb50558fb59416d"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 9,
+      "retained": 9,
+      "rate": 0.1,
+      "seconds": 19.992044868995436
+     },
+     "frozen": {
+      "budget": 13,
+      "retained": 13,
+      "rate": 0.075,
+      "seconds": 18.222129220957868
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08330653560711802
+     },
+     "frozen": {
+      "logloss": 0.08106149903636933
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 24.6,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.522126,
+     "paired": {
+      "combined": {
+       "logloss": 0.6921195872928083,
+       "competition": 0.47612948979783676
+      },
+      "frozen": {
+       "logloss": 0.6925837785599371,
+       "competition": 0.4778739759762215
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "42789045cf362a545456f2e1a1fcbc1ae8ab87521a4c1d727230315bb58c17e9"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 9,
+      "retained": 9,
+      "rate": 0.1,
+      "seconds": 2.5795803329674527
+     },
+     "frozen": {
+      "budget": 32,
+      "retained": 32,
+      "rate": 0.075,
+      "seconds": 0.8768307230202481
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6921195872928083
+     },
+     "frozen": {
+      "logloss": 0.6925837785599371
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 20.7,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00171115,
+     "paired": {
+      "combined": {
+       "logloss": 0.00012141450052923396,
+       "competition": 0.00012141450052923396
+      },
+      "frozen": {
+       "logloss": 0.0017111515719743513,
+       "competition": 0.0017111515719743513
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "efd9211d6da15bf12a2cfb6da7f5c34e5d2ae24f20b5dba5d9afa92f852a384c"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 66,
+      "retained": 66,
+      "rate": 0.1,
+      "seconds": 2.358009503921494
+     },
+     "frozen": {
+      "budget": 51,
+      "retained": 51,
+      "rate": 0.15,
+      "seconds": 1.4124235298950225
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.00012141450052923396
+     },
+     "frozen": {
+      "logloss": 0.0017111515719743513
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 218.3,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.759158,
+     "paired": {
+      "combined": {
+       "logloss": 0.5794418734194755,
+       "competition": 0.23719947540112618
+      },
+      "frozen": {
+       "logloss": 0.582226441488099,
+       "competition": 0.2408415670469103
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "5899195c7fc8a64b5d32824dde3ca8ae5ed4e0c5ab2eb678efad494f1eb3c5c4"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 97,
+      "retained": 97,
+      "rate": 0.1,
+      "seconds": 93.39229459105991
+     },
+     "frozen": {
+      "budget": 67,
+      "retained": 67,
+      "rate": 0.15,
+      "seconds": 93.2363851669943
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5794418734194755
+     },
+     "frozen": {
+      "logloss": 0.582226441488099
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 4,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 23,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.955008,
+     "paired": {
+      "combined": {
+       "logloss": 0.27220896696618807,
+       "competition": 0.04923599320882843
+      },
+      "frozen": {
+       "logloss": 0.28250484531436826,
+       "competition": 0.044991511035653575
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "919140f9bf3f9631935456f9f5a4638b0da202ef37e5615ab2b7210e937f7066"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 46,
+      "retained": 46,
+      "rate": 0.1,
+      "seconds": 2.0682151379296556
+     },
+     "frozen": {
+      "budget": 45,
+      "retained": 45,
+      "rate": 0.075,
+      "seconds": 0.27392171905376017
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.27220896696618807
+     },
+     "frozen": {
+      "logloss": 0.28250484531436826
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 40.4,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.812557,
+     "paired": {
+      "combined": {
+       "logloss": 0.5319165445066781,
+       "competition": 0.18744298144088456
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "3e938858e7f81cb94ccdff439da48da786868e27c8948b3943912324b0f4010f"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 78,
+      "retained": 78,
+      "rate": 0.1,
+      "seconds": 22.157489533070475
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5319165445066781
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 70.1,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0536373,
+     "paired": {
+      "combined": {
+       "logloss": 0.05896817614318599,
+       "competition": 0.05896817614318599
+      },
+      "frozen": {
+       "logloss": 0.053637268634737105,
+       "competition": 0.053637268634737105
+      }
+     },
+     "label_sha": "3d8cffb9c22d14718e8c821d3177658c131579d393e94dfe57f4b9e667584ed8"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "0a825b9905cea7a8e1a7bae9c3a75c94b6e446cb22a6f62181ad107205d17ef4"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 25.683432840975
+     },
+     "frozen": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.15,
+      "seconds": 19.979543661000207
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.05896817614318599
+     },
+     "frozen": {
+      "logloss": 0.053637268634737105
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 22.7,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.783793,
+     "paired": {
+      "combined": {
+       "logloss": 0.3743599042369623,
+       "competition": 0.216207013959823
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "b9a5c1cad92e1571d16a0ec18bdc87e6079e26e52cb2c802e56a2a3bbb0333c0"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 66,
+      "retained": 66,
+      "rate": 0.1,
+      "seconds": 2.1664447450311854
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.3743599042369623
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 18.1,
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.930297,
+     "paired": {
+      "combined": {
+       "logloss": 0.30241444350202545,
+       "competition": 0.06970309496984561
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "n": 4864,
+    "classes": 2,
+    "split": [
+     [
+      4864,
+      "3334b4f73f4ade62ff2faa81c8634df5e5b1e717d165066474945fe5e67f4576"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 1.6491119910497218
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.30241444350202545
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 18.3,
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.46188,
+     "paired": {
+      "combined": {
+       "logloss": 0.4720663055135254,
+       "competition": 0.4720663055135254
+      },
+      "frozen": {
+       "logloss": 0.4618798623044654,
+       "competition": 0.4618798623044654
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "n": 761,
+    "classes": 4,
+    "split": [
+     [
+      761,
+      "2b115081aa5af00d688b5b5a886730d2c5fe9d1c7da0a87555abf10423fe48e1"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 66,
+      "retained": 66,
+      "rate": 0.1,
+      "seconds": 1.6066113179549575
+     },
+     "frozen": {
+      "budget": 66,
+      "retained": 66,
+      "rate": 0.075,
+      "seconds": 0.7062031229725108
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.4720663055135254
+     },
+     "frozen": {
+      "logloss": 0.4618798623044654
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 31.6,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.993686,
+     "paired": {
+      "combined": {
+       "logloss": 0.017347001677727195,
+       "competition": 0.012073186356829746
+      },
+      "frozen": {
+       "logloss": 0.015944954699782687,
+       "competition": 0.006313873503444256
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "abdd04d5b4191e8ed7f7f9dced03bc12453f6b081064904da9ced2a07d052536"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 48,
+      "retained": 48,
+      "rate": 0.1,
+      "seconds": 5.454040882061236
+     },
+     "frozen": {
+      "budget": 52,
+      "retained": 52,
+      "rate": 0.075,
+      "seconds": 4.15522602701094
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.017347001677727195
+     },
+     "frozen": {
+      "logloss": 0.015944954699782687
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 213.3,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.264237,
+     "paired": {
+      "combined": {
+       "logloss": 0.2579835269170584,
+       "competition": 0.2579835269170584
+      },
+      "frozen": {
+       "logloss": 0.26423661160339956,
+       "competition": 0.26423661160339956
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "f3e99cd549759560f866251a49c5e61ebc5964dae16e7815a510d968e1c64aa4"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 86,
+      "retained": 86,
+      "rate": 0.1,
+      "seconds": 100.53918195597362
+     },
+     "frozen": {
+      "budget": 59,
+      "retained": 59,
+      "rate": 0.15,
+      "seconds": 93.04448024509475
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2579835269170584
+     },
+     "frozen": {
+      "logloss": 0.26423661160339956
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 36,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.797383,
+     "paired": {
+      "combined": {
+       "logloss": 0.5413640452986952,
+       "competition": 0.2007233647464295
+      },
+      "frozen": {
+       "logloss": 0.5434195971009378,
+       "competition": 0.20261743427256473
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "8f7ecdd2aa76d57e8fcb0c924543da9640d3d804755bf4041133cba91a5a4d8b"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 7.4685671019833535
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.460323806968518
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5413640452986952
+     },
+     "frozen": {
+      "logloss": 0.5434195971009378
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 59.4,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.795831,
+     "paired": {
+      "combined": {
+       "logloss": 0.08021696514168702,
+       "competition": 0.19481947199476524
+      },
+      "frozen": {
+       "logloss": 0.0801160479992739,
+       "competition": 0.20416904037942796
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "0dd0c70ec95d73946c3c993b82b8f362a370deb588cce437776d710e0653b8ca"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 7,
+      "retained": 7,
+      "rate": 0.1,
+      "seconds": 21.01840042695403
+     },
+     "frozen": {
+      "budget": 7,
+      "retained": 7,
+      "rate": 0.075,
+      "seconds": 19.09455648600124
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08021696514168702
+     },
+     "frozen": {
+      "logloss": 0.0801160479992739
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 26.4,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.529134,
+     "paired": {
+      "combined": {
+       "logloss": 0.6921629555432259,
+       "competition": 0.47424255830491324
+      },
+      "frozen": {
+       "logloss": 0.6918598204606176,
+       "competition": 0.47086612787971527
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "4c4086771639f70f473710cdcd87ce9798781f44abeb4890204602c7800448a9"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 9,
+      "retained": 9,
+      "rate": 0.1,
+      "seconds": 2.5633966270834208
+     },
+     "frozen": {
+      "budget": 11,
+      "retained": 11,
+      "rate": 0.075,
+      "seconds": 0.738209420000203
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6921629555432259
+     },
+     "frozen": {
+      "logloss": 0.6918598204606176
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 21.4,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000247854,
+     "paired": {
+      "combined": {
+       "logloss": 0.0005577817429455946,
+       "competition": 0.0005577817429455946
+      },
+      "frozen": {
+       "logloss": 0.00024785359126236445,
+       "competition": 0.00024785359126236445
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "7463da1d964786ce8923f7de9310d3f3776500116cde5c0fd145226e2643a647"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 68,
+      "retained": 68,
+      "rate": 0.1,
+      "seconds": 2.619690189952962
+     },
+     "frozen": {
+      "budget": 41,
+      "retained": 41,
+      "rate": 0.15,
+      "seconds": 1.402260108035989
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0005577817429455946
+     },
+     "frozen": {
+      "logloss": 0.00024785359126236445
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 214,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.759551,
+     "paired": {
+      "combined": {
+       "logloss": 0.5807389180086098,
+       "competition": 0.23835478529862109
+      },
+      "frozen": {
+       "logloss": 0.5822768736418793,
+       "competition": 0.2404487408001622
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "86524f7abc0107b62960dbaad9cd31185a8dee38ca472c5de12019f18ec30a29"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 96.09719926898833
+     },
+     "frozen": {
+      "budget": 66,
+      "retained": 66,
+      "rate": 0.15,
+      "seconds": 88.5002682839986
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5807389180086098
+     },
+     "frozen": {
+      "logloss": 0.5822768736418793
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 5,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 22.3,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.96944,
+     "paired": {
+      "combined": {
+       "logloss": 0.23971443970203102,
+       "competition": 0.034804753820033896
+      },
+      "frozen": {
+       "logloss": 0.24170852602422405,
+       "competition": 0.03056027164685904
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "431b7add54bef9ca3a2fee1c1bea3bfe2ba341a3c4f9e1b105c6cb66985f291f"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 36,
+      "retained": 36,
+      "rate": 0.1,
+      "seconds": 1.9532720050774515
+     },
+     "frozen": {
+      "budget": 43,
+      "retained": 43,
+      "rate": 0.075,
+      "seconds": 0.25665306800510734
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.23971443970203102
+     },
+     "frozen": {
+      "logloss": 0.24170852602422405
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 39,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.812897,
+     "paired": {
+      "combined": {
+       "logloss": 0.5291519498239039,
+       "competition": 0.1871025721327324
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "99c0994ce49fba1387021611ef71987c2aeed38a67e23c27a6690a9438c9f08d"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 55,
+      "retained": 55,
+      "rate": 0.1,
+      "seconds": 21.236432959907688
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5291519498239039
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 72.4,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0312956,
+     "paired": {
+      "combined": {
+       "logloss": 0.03501358628082856,
+       "competition": 0.03501358628082856
+      },
+      "frozen": {
+       "logloss": 0.0312956009701851,
+       "competition": 0.0312956009701851
+      }
+     },
+     "label_sha": "3d8cffb9c22d14718e8c821d3177658c131579d393e94dfe57f4b9e667584ed8"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "52c6ad000f2a8dacfca73bf7a9de5d0cfbf33dcda9e770c90e9ed372d74cd135"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 24.93430586194154
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.15,
+      "seconds": 20.527173519018106
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.03501358628082856
+     },
+     "frozen": {
+      "logloss": 0.0312956009701851
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 25.2,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.771961,
+     "paired": {
+      "combined": {
+       "logloss": 0.37191460943677734,
+       "competition": 0.22803881511746682
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "d43122517937bad792c80b119b26ae1c72d629eebf1968796863ffc65c368e8e"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 24,
+      "retained": 24,
+      "rate": 0.1,
+      "seconds": 2.061099875951186
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.37191460943677734
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 15.7,
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.949102,
+     "paired": {
+      "combined": {
+       "logloss": 0.26472032616910096,
+       "competition": 0.05089800516932874
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "n": 4864,
+    "classes": 2,
+    "split": [
+     [
+      4864,
+      "c01eab4b8bd342eadf06305f6ad027a295c0db7d176ace84b01b70cc991e74de"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 98,
+      "retained": 98,
+      "rate": 0.1,
+      "seconds": 1.4517941519152373
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.26472032616910096
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 18.3,
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.493823,
+     "paired": {
+      "combined": {
+       "logloss": 0.49954033208359616,
+       "competition": 0.49954033208359616
+      },
+      "frozen": {
+       "logloss": 0.4938233865276294,
+       "competition": 0.4938233865276294
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "n": 761,
+    "classes": 4,
+    "split": [
+     [
+      761,
+      "82e6fd7c26ad37b48514e68416f9894129bbb34405423666594f13c9933e3446"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 53,
+      "retained": 53,
+      "rate": 0.1,
+      "seconds": 1.7043565729400143
+     },
+     "frozen": {
+      "budget": 64,
+      "retained": 64,
+      "rate": 0.075,
+      "seconds": 0.682698669959791
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.49954033208359616
+     },
+     "frozen": {
+      "logloss": 0.4938233865276294
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 30,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.992836,
+     "paired": {
+      "combined": {
+       "logloss": 0.020767189267272536,
+       "competition": 0.010193676948714092
+      },
+      "frozen": {
+       "logloss": 0.01928606726983108,
+       "competition": 0.007163832985678131
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "c9de471f5367da610ada96dc9a928da50e6df1a95d76853ef461117f603e1167"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 42,
+      "retained": 42,
+      "rate": 0.1,
+      "seconds": 5.242572008050047
+     },
+     "frozen": {
+      "budget": 64,
+      "retained": 64,
+      "rate": 0.075,
+      "seconds": 4.669860659050755
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.020767189267272536
+     },
+     "frozen": {
+      "logloss": 0.01928606726983108
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 230.5,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.274683,
+     "paired": {
+      "combined": {
+       "logloss": 0.2671485146921127,
+       "competition": 0.2671485146921127
+      },
+      "frozen": {
+       "logloss": 0.27468311605233575,
+       "competition": 0.27468311605233575
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "9cf084ba8bac1ca601309c4c6a4cbb31bc6eb1a89a4a063ef3885dcc3cb1447c"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 95,
+      "retained": 95,
+      "rate": 0.1,
+      "seconds": 107.73293026699685
+     },
+     "frozen": {
+      "budget": 59,
+      "retained": 59,
+      "rate": 0.15,
+      "seconds": 95.00791354302783
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2671485146921127
+     },
+     "frozen": {
+      "logloss": 0.27468311605233575
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 38.5,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.798866,
+     "paired": {
+      "combined": {
+       "logloss": 0.5413674587928533,
+       "competition": 0.20042302027072667
+      },
+      "frozen": {
+       "logloss": 0.5424778454437486,
+       "competition": 0.20113412077713377
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "0cce4fc2185368787b4e2b901120b0d2f9b86eb4c4dd653e5dc91d07c48974f3"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 90,
+      "retained": 90,
+      "rate": 0.1,
+      "seconds": 7.584284830023535
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.759639514028095
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5413674587928533
+     },
+     "frozen": {
+      "logloss": 0.5424778454437486
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 61.9,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.798782,
+     "paired": {
+      "combined": {
+       "logloss": 0.08120450434317232,
+       "competition": 0.22560223666659818
+      },
+      "frozen": {
+       "logloss": 0.07947411270623267,
+       "competition": 0.2012176288497045
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "872d123f0f6ce2dff427018ed7149a3f37a38accfce94c1e2a28f5acc9431abb"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 11,
+      "retained": 11,
+      "rate": 0.1,
+      "seconds": 20.582488397951238
+     },
+     "frozen": {
+      "budget": 15,
+      "retained": 15,
+      "rate": 0.075,
+      "seconds": 19.224839259055443
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08120450434317232
+     },
+     "frozen": {
+      "logloss": 0.07947411270623267
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 24.3,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.521108,
+     "paired": {
+      "combined": {
+       "logloss": 0.6919424959420456,
+       "competition": 0.47301841686186863
+      },
+      "frozen": {
+       "logloss": 0.6922252308698309,
+       "competition": 0.4788917043056904
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "7e51f5f43bb6d5bb026c6f21edb78efc826d8ad475d2c21f7864f68d45c65cde"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 17,
+      "retained": 17,
+      "rate": 0.1,
+      "seconds": 2.564764586975798
+     },
+     "frozen": {
+      "budget": 25,
+      "retained": 25,
+      "rate": 0.075,
+      "seconds": 0.8154278621077538
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6919424959420456
+     },
+     "frozen": {
+      "logloss": 0.6922252308698309
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 21.4,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000493805,
+     "paired": {
+      "combined": {
+       "logloss": 0.00029810235520379553,
+       "competition": 0.00029810235520379553
+      },
+      "frozen": {
+       "logloss": 0.0004938050261613924,
+       "competition": 0.0004938050261613924
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "0ce71d34d83d77f05c5abe9fe8f9bfa16cfec52871062f449e7806809eb122ae"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 78,
+      "retained": 78,
+      "rate": 0.1,
+      "seconds": 2.8030227180570364
+     },
+     "frozen": {
+      "budget": 45,
+      "retained": 45,
+      "rate": 0.15,
+      "seconds": 1.5987616430502385
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.00029810235520379553
+     },
+     "frozen": {
+      "logloss": 0.0004938050261613924
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 210.4,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.75787,
+     "paired": {
+      "combined": {
+       "logloss": 0.5819400751482889,
+       "competition": 0.23987541258966327
+      },
+      "frozen": {
+       "logloss": 0.5840441202348341,
+       "competition": 0.24213028691910865
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "bfa36ae1d19bdb30cdfafeac91c51d237f0a89796416bde3c5ee92d64a974c42"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 92.26971379306633
+     },
+     "frozen": {
+      "budget": 53,
+      "retained": 53,
+      "rate": 0.15,
+      "seconds": 87.2721961629577
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5819400751482889
+     },
+     "frozen": {
+      "logloss": 0.5840441202348341
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 6,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 23.9,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.897284,
+     "paired": {
+      "combined": {
+       "logloss": 0.4006207888877215,
+       "competition": 0.10738539898132438
+      },
+      "frozen": {
+       "logloss": 0.40128187420393363,
+       "competition": 0.10271646859083194
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "99f5317a87470d8da5a7c1910a65a987beb24c795bf4993124dd801306bfe3e5"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 25,
+      "retained": 25,
+      "rate": 0.1,
+      "seconds": 2.158495625015348
+     },
+     "frozen": {
+      "budget": 37,
+      "retained": 37,
+      "rate": 0.075,
+      "seconds": 0.3342356550274417
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.4006207888877215
+     },
+     "frozen": {
+      "logloss": 0.40128187420393363
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 39.4,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.833853,
+     "paired": {
+      "combined": {
+       "logloss": 0.509301090455056,
+       "competition": 0.16614697512288779
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "e873e24b46cb17a4224ac4179410f7be12cc095feef402e49365c4c42a0903e9"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 38,
+      "retained": 38,
+      "rate": 0.1,
+      "seconds": 21.111142794019543
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.509301090455056
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 79.6,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0398855,
+     "paired": {
+      "combined": {
+       "logloss": 0.04437694163096144,
+       "competition": 0.04437694163096144
+      },
+      "frozen": {
+       "logloss": 0.03988554362118485,
+       "competition": 0.03988554362118485
+      }
+     },
+     "label_sha": "3d8cffb9c22d14718e8c821d3177658c131579d393e94dfe57f4b9e667584ed8"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "d7e0d8272a666f3c9750bf49ae10a354041b1d94a32aed1ab03697b643feef23"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 25.32822020200547
+     },
+     "frozen": {
+      "budget": 97,
+      "retained": 97,
+      "rate": 0.15,
+      "seconds": 20.908087510964833
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.04437694163096144
+     },
+     "frozen": {
+      "logloss": 0.03988554362118485
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 23.4,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.823885,
+     "paired": {
+      "combined": {
+       "logloss": 0.33520817292652827,
+       "competition": 0.17611508341845428
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "f6483a881d8ecb0869d0544721cc004c35cbf429f0631cdb106d9a74938f1b42"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 25,
+      "retained": 25,
+      "rate": 0.1,
+      "seconds": 1.9120562300086021
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.33520817292652827
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 18.3,
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.961512,
+     "paired": {
+      "combined": {
+       "logloss": 0.23429681785205972,
+       "competition": 0.03848830273709325
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "n": 4864,
+    "classes": 2,
+    "split": [
+     [
+      4864,
+      "214259c9091c11f3269eea9876ce69eb0372dff52850a1b58bd6691e06e6fe73"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 1.8093678849982098
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.23429681785205972
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 20.5,
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.454884,
+     "paired": {
+      "combined": {
+       "logloss": 0.4412830412622122,
+       "competition": 0.4412830412622122
+      },
+      "frozen": {
+       "logloss": 0.45488351339192146,
+       "competition": 0.45488351339192146
+      }
+     },
+     "label_sha": "4dcc869506c016634773819e82de4196fbcefe4e7aaee41fecfafefe27b4bd63"
+    },
+    "n": 762,
+    "classes": 4,
+    "split": [
+     [
+      762,
+      "66386646034d1c82bda2bc06a3dcba2c7f068f10c702265bea55311bde3fa2c2"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 46,
+      "retained": 46,
+      "rate": 0.1,
+      "seconds": 1.6542764590121806
+     },
+     "frozen": {
+      "budget": 61,
+      "retained": 61,
+      "rate": 0.075,
+      "seconds": 0.6565420810366049
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.4412830412622122
+     },
+     "frozen": {
+      "logloss": 0.45488351339192146
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 32.4,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.994201,
+     "paired": {
+      "combined": {
+       "logloss": 0.01768960052174358,
+       "competition": 0.006456383842385893
+      },
+      "frozen": {
+       "logloss": 0.015750049762722415,
+       "competition": 0.005798946546560546
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "7c8b3be9e695c7479d0bda7bcc1794bd7073a108853bc23debf46c7c685c98b8"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 41,
+      "retained": 41,
+      "rate": 0.1,
+      "seconds": 6.06845237093512
+     },
+     "frozen": {
+      "budget": 52,
+      "retained": 52,
+      "rate": 0.075,
+      "seconds": 4.579784724046476
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.01768960052174358
+     },
+     "frozen": {
+      "logloss": 0.015750049762722415
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 212.9,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.248592,
+     "paired": {
+      "combined": {
+       "logloss": 0.23972925412706103,
+       "competition": 0.23972925412706103
+      },
+      "frozen": {
+       "logloss": 0.24859245058642843,
+       "competition": 0.24859245058642843
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "807bd0caa4c79aa28fc703577dd306909ef8156786fffc2e5f834c7f139d1739"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 85,
+      "retained": 85,
+      "rate": 0.1,
+      "seconds": 103.41817582200747
+     },
+     "frozen": {
+      "budget": 53,
+      "retained": 53,
+      "rate": 0.15,
+      "seconds": 86.73183172894642
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.23972925412706103
+     },
+     "frozen": {
+      "logloss": 0.24859245058642843
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 36.3,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.800894,
+     "paired": {
+      "combined": {
+       "logloss": 0.5400330994004848,
+       "competition": 0.1996316470156363
+      },
+      "frozen": {
+       "logloss": 0.5404484719218334,
+       "competition": 0.19910605461903086
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "1d1e58a1739f858daa96e6cc38dd85254a426240eb4130a22737d1b6f2f2f353"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.1,
+      "seconds": 7.1471312219509855
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.203897207975388
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5400330994004848
+     },
+     "frozen": {
+      "logloss": 0.5404484719218334
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 56.3,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.782842,
+     "paired": {
+      "combined": {
+       "logloss": 0.08160477022844095,
+       "competition": 0.2064786914951302
+      },
+      "frozen": {
+       "logloss": 0.08203026277156274,
+       "competition": 0.21715753902612578
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "68d01b148fa5f8e851f7059a7f3425e1cb64ac71f8838add2bd5568e20474d82"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 8,
+      "retained": 8,
+      "rate": 0.1,
+      "seconds": 19.529436254058965
+     },
+     "frozen": {
+      "budget": 12,
+      "retained": 12,
+      "rate": 0.075,
+      "seconds": 18.09755251905881
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08160477022844095
+     },
+     "frozen": {
+      "logloss": 0.08203026277156274
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 25.3,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.529195,
+     "paired": {
+      "combined": {
+       "logloss": 0.6917542654896586,
+       "competition": 0.47256665371356465
+      },
+      "frozen": {
+       "logloss": 0.6914782562534605,
+       "competition": 0.47080457477346294
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "97fd498237dc1d7e489e477fe1cb1b41a0b46552d824d64bd4c7fbce6219c9ae"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 14,
+      "retained": 14,
+      "rate": 0.1,
+      "seconds": 2.623671441921033
+     },
+     "frozen": {
+      "budget": 13,
+      "retained": 13,
+      "rate": 0.075,
+      "seconds": 0.7022249110741541
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6917542654896586
+     },
+     "frozen": {
+      "logloss": 0.6914782562534605
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 21.6,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00202325,
+     "paired": {
+      "combined": {
+       "logloss": 0.0007036060982413656,
+       "competition": 0.0007036060982413656
+      },
+      "frozen": {
+       "logloss": 0.002023248236615533,
+       "competition": 0.002023248236615533
+      }
+     },
+     "label_sha": "3fdaa648d56df5e93c59a2b2aa1eb54c1b75479bf20448f59819b2f43004bd89"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "e307e2d009c58c9f3672ecf843dcb590595bbe36792fe82d9d202cfd943bad64"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 92,
+      "retained": 92,
+      "rate": 0.1,
+      "seconds": 2.5867470090743154
+     },
+     "frozen": {
+      "budget": 67,
+      "retained": 67,
+      "rate": 0.15,
+      "seconds": 1.4863264779560268
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0007036060982413656
+     },
+     "frozen": {
+      "logloss": 0.002023248236615533
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 212.2,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.757615,
+     "paired": {
+      "combined": {
+       "logloss": 0.5830626025491131,
+       "competition": 0.24126458313190935
+      },
+      "frozen": {
+       "logloss": 0.583868714433614,
+       "competition": 0.24238491192579237
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "8e6b8aaebf26cbe5e5cff8a9bbc3584cdd11a0e3f5ef3d5131d9b6bab0e48154"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 92.0368113159202
+     },
+     "frozen": {
+      "budget": 65,
+      "retained": 65,
+      "rate": 0.15,
+      "seconds": 90.10828114696778
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5830626025491131
+     },
+     "frozen": {
+      "logloss": 0.583868714433614
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 7,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 22.8,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.952991,
+     "paired": {
+      "combined": {
+       "logloss": 0.2654094824972679,
+       "competition": 0.04529914529914525
+      },
+      "frozen": {
+       "logloss": 0.2737026501542903,
+       "competition": 0.047008547008547064
+      }
+     },
+     "label_sha": "6e74631b9d77297662d7aff063ca226784d5134602371f287bdf721955cca4d1"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "933b5de950d733c75828e73136cfd3c260a08fef278986b88064d50d5db8a067"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 28,
+      "retained": 28,
+      "rate": 0.1,
+      "seconds": 2.171044758055359
+     },
+     "frozen": {
+      "budget": 44,
+      "retained": 44,
+      "rate": 0.075,
+      "seconds": 0.31826028297655284
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2654094824972679
+     },
+     "frozen": {
+      "logloss": 0.2737026501542903
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 39.4,
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.814491,
+     "paired": {
+      "combined": {
+       "logloss": 0.5303121457985621,
+       "competition": 0.1855094565705805
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "n": 4876,
+    "classes": 2,
+    "split": [
+     [
+      4876,
+      "150707ef0fb8343418906edd72bd3afc987ede4e71bbe9f325718d60cd6e4c58"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 32,
+      "retained": 32,
+      "rate": 0.1,
+      "seconds": 21.467031243955716
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5303121457985621
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 75.1,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.050641,
+     "paired": {
+      "combined": {
+       "logloss": 0.05307569948130717,
+       "competition": 0.05307569948130717
+      },
+      "frozen": {
+       "logloss": 0.05064103212957684,
+       "competition": 0.05064103212957684
+      }
+     },
+     "label_sha": "a172ceebd1c72071014408815e0e64bd83bad50aacdd7ccc1e279b788bea9358"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "cfb4d694943eb1b0e9a7f975a21949e47103d5bca5fea5bdc76f8efe922d0509"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 26.898093845928088
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.15,
+      "seconds": 20.06350086000748
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.05307569948130717
+     },
+     "frozen": {
+      "logloss": 0.05064103212957684
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 22.8,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.849166,
+     "paired": {
+      "combined": {
+       "logloss": 0.32558077096588756,
+       "competition": 0.15083418454204967
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "4f054e7faa7994faa9cd09950a3b831875bfca7558581cb2e887598adcf20e72"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 41,
+      "retained": 41,
+      "rate": 0.1,
+      "seconds": 2.146461633965373
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.32558077096588756
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 17,
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.948025,
+     "paired": {
+      "combined": {
+       "logloss": 0.2647145967459248,
+       "competition": 0.05197494863808083
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "n": 4864,
+    "classes": 2,
+    "split": [
+     [
+      4864,
+      "cd610a89180b2be8303e02be1b9b8a038644bf99d49919c3db19d97f8e91f7ac"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 1.5619702510302886
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2647145967459248
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 19.1,
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.389088,
+     "paired": {
+      "combined": {
+       "logloss": 0.409540551238568,
+       "competition": 0.409540551238568
+      },
+      "frozen": {
+       "logloss": 0.3890882831926423,
+       "competition": 0.3890882831926423
+      }
+     },
+     "label_sha": "438509bc565972e14fd5e9b12ae285215fad49a7fa32213ddae3be63600d3f6a"
+    },
+    "n": 762,
+    "classes": 4,
+    "split": [
+     [
+      762,
+      "41189ea62091bb429698a85bd88816e3491417697b475819419ac829aee1f731"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 57,
+      "retained": 57,
+      "rate": 0.1,
+      "seconds": 1.9123815359780565
+     },
+     "frozen": {
+      "budget": 58,
+      "retained": 58,
+      "rate": 0.075,
+      "seconds": 0.6164960520109162
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.409540551238568
+     },
+     "frozen": {
+      "logloss": 0.3890882831926423
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 33.1,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.993132,
+     "paired": {
+      "combined": {
+       "logloss": 0.018939417946282407,
+       "competition": 0.007554216727069241
+      },
+      "frozen": {
+       "logloss": 0.01723388880516601,
+       "competition": 0.006868131868131844
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "6e97d99afcf29448572d23d38a4a9d070d71f4f6cfc5ee784b591f4f288578dc"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 49,
+      "retained": 49,
+      "rate": 0.1,
+      "seconds": 5.7962443239521235
+     },
+     "frozen": {
+      "budget": 58,
+      "retained": 58,
+      "rate": 0.075,
+      "seconds": 4.290425483020954
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.018939417946282407
+     },
+     "frozen": {
+      "logloss": 0.01723388880516601
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 208.7,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.27517,
+     "paired": {
+      "combined": {
+       "logloss": 0.2707196915355448,
+       "competition": 0.2707196915355448
+      },
+      "frozen": {
+       "logloss": 0.27516981646116895,
+       "competition": 0.27516981646116895
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "90c76644c9177bde33d9ac03c0fc67bb75a7a72cbdd34bab609602276aa35349"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 84,
+      "retained": 84,
+      "rate": 0.1,
+      "seconds": 98.0245359489927
+     },
+     "frozen": {
+      "budget": 61,
+      "retained": 61,
+      "rate": 0.15,
+      "seconds": 90.79919144499581
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2707196915355448
+     },
+     "frozen": {
+      "logloss": 0.27516981646116895
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 34.1,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.78689,
+     "paired": {
+      "combined": {
+       "logloss": 0.5556717212828882,
+       "competition": 0.21602962051903374
+      },
+      "frozen": {
+       "logloss": 0.553262671130256,
+       "competition": 0.21311045588659727
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "21edad65b204dfea2be848315822aabdbf5b818b9c147d2c1ee564fc725a790d"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 97,
+      "retained": 97,
+      "rate": 0.1,
+      "seconds": 6.438332253019325
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 5.615972219966352
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5556717212828882
+     },
+     "frozen": {
+      "logloss": 0.553262671130256
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 57.5,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.794377,
+     "paired": {
+      "combined": {
+       "logloss": 0.07883628155739321,
+       "competition": 0.21283223398973639
+      },
+      "frozen": {
+       "logloss": 0.07856595229188756,
+       "competition": 0.20562301094310176
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "7063aa2783526ba4a6c3f76798c4d61e62713c6c0b65489c233b936c981fd677"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 9,
+      "retained": 9,
+      "rate": 0.1,
+      "seconds": 20.321807509986684
+     },
+     "frozen": {
+      "budget": 12,
+      "retained": 12,
+      "rate": 0.075,
+      "seconds": 18.249289068975486
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.07883628155739321
+     },
+     "frozen": {
+      "logloss": 0.07856595229188756
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 25,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.523995,
+     "paired": {
+      "combined": {
+       "logloss": 0.69240329611365,
+       "competition": 0.4788474421245571
+      },
+      "frozen": {
+       "logloss": 0.6920840593202893,
+       "competition": 0.4760045941255009
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "357f95b9a2e1df3885d5467dc7642e95f98359b667fa0190c49307feea98b3b3"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 11,
+      "retained": 11,
+      "rate": 0.1,
+      "seconds": 2.5547227719798684
+     },
+     "frozen": {
+      "budget": 13,
+      "retained": 13,
+      "rate": 0.075,
+      "seconds": 0.7428491929313168
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.69240329611365
+     },
+     "frozen": {
+      "logloss": 0.6920840593202893
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 21.5,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000315669,
+     "paired": {
+      "combined": {
+       "logloss": 0.00029680138240542055,
+       "competition": 0.00029680138240542055
+      },
+      "frozen": {
+       "logloss": 0.0003156690730542072,
+       "competition": 0.0003156690730542072
+      }
+     },
+     "label_sha": "6c32994dd217dd6d84db42d478d1f94df5833a217bd411cc7e14e99261bbd848"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "77e086755b71b7c3b10f1561a7ac67e46dfc9efa3d8b9c78f64328bd985d98f9"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 94,
+      "retained": 94,
+      "rate": 0.1,
+      "seconds": 2.5500311049399897
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.15,
+      "seconds": 1.9809439280070364
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.00029680138240542055
+     },
+     "frozen": {
+      "logloss": 0.0003156690730542072
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 218.7,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.763206,
+     "paired": {
+      "combined": {
+       "logloss": 0.5775147789789924,
+       "competition": 0.2341848868873384
+      },
+      "frozen": {
+       "logloss": 0.5796216928115073,
+       "competition": 0.23679414452691372
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "a0cb3350c3e35ac9034499e4d7ab16a389219e7292c864c36dfd77196aed45da"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 96.76340648392215
+     },
+     "frozen": {
+      "budget": 56,
+      "retained": 56,
+      "rate": 0.15,
+      "seconds": 91.57687595998868
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5775147789789924
+     },
+     "frozen": {
+      "logloss": 0.5796216928115073
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 8,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 23.8,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.975214,
+     "paired": {
+      "combined": {
+       "logloss": 0.26496214414083874,
+       "competition": 0.03076923076923077
+      },
+      "frozen": {
+       "logloss": 0.24929808459217923,
+       "competition": 0.0247863247863247
+      }
+     },
+     "label_sha": "6e74631b9d77297662d7aff063ca226784d5134602371f287bdf721955cca4d1"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "fdbcfa77caf5af1540bf5c1b79ef8b1c004745021223f062a6ab83c85e4d497a"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 22,
+      "retained": 22,
+      "rate": 0.1,
+      "seconds": 2.005841758917086
+     },
+     "frozen": {
+      "budget": 33,
+      "retained": 33,
+      "rate": 0.075,
+      "seconds": 0.2719013369642198
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.26496214414083874
+     },
+     "frozen": {
+      "logloss": 0.24929808459217923
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 41.4,
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.809102,
+     "paired": {
+      "combined": {
+       "logloss": 0.5381465458736472,
+       "competition": 0.19089790897908976
+      }
+     },
+     "label_sha": "ba981b61eaff6426e6fcdfe0950a5957852b5dee11aafd8b641657121f638d78"
+    },
+    "n": 4877,
+    "classes": 2,
+    "split": [
+     [
+      4877,
+      "3aa623a83f4ccd0b445369746005b98f1cf3d40db5c2570c12d8f26ee6231a03"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 45,
+      "retained": 45,
+      "rate": 0.1,
+      "seconds": 21.860324708977714
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5381465458736472
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 71.2,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0384793,
+     "paired": {
+      "combined": {
+       "logloss": 0.043136556259603026,
+       "competition": 0.043136556259603026
+      },
+      "frozen": {
+       "logloss": 0.03847927760490165,
+       "competition": 0.03847927760490165
+      }
+     },
+     "label_sha": "a172ceebd1c72071014408815e0e64bd83bad50aacdd7ccc1e279b788bea9358"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "f5f52ace90a01d46eaee8f901547f4bc30929da2fa474e8a88cca5cec2b53277"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 24.55374105204828
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.15,
+      "seconds": 20.8817980310414
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.043136556259603026
+     },
+     "frozen": {
+      "logloss": 0.03847927760490165
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 22.8,
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.871297,
+     "paired": {
+      "combined": {
+       "logloss": 0.2895066321486776,
+       "competition": 0.12870275791624108
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "n": 1898,
+    "classes": 2,
+    "split": [
+     [
+      1898,
+      "3a40817c6ecb1e511597846fe8a0d55fd396418ad6ebb1c24fd00b71987e7de1"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 49,
+      "retained": 49,
+      "rate": 0.1,
+      "seconds": 2.292746651917696
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2895066321486776
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 17.7,
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.943636,
+     "paired": {
+      "combined": {
+       "logloss": 0.2764751688226724,
+       "competition": 0.05636441671206183
+      }
+     },
+     "label_sha": "34da37a4abf6e74b8325f985a9d49f24bcb83be7cf5002b0859ce04f178c1557"
+    },
+    "n": 4864,
+    "classes": 2,
+    "split": [
+     [
+      4864,
+      "32f53242eac6471ee38967a0a0e51b5bf0b95869564dc32bceca61059b0be3e4"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 1.5248187920078635
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2764751688226724
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 20.3,
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.477743,
+     "paired": {
+      "combined": {
+       "logloss": 0.48969946436427914,
+       "competition": 0.48969946436427914
+      },
+      "frozen": {
+       "logloss": 0.47774316821376595,
+       "competition": 0.47774316821376595
+      }
+     },
+     "label_sha": "56bc1984786819e75503e25f934e620bfcd63dd3505a3c4d047cd5079e6d3ea4"
+    },
+    "n": 762,
+    "classes": 4,
+    "split": [
+     [
+      762,
+      "e2cb6c5447b45e0db96dc4773aa18f131849935d534e4bf0687971f52f2fd18c"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 54,
+      "retained": 54,
+      "rate": 0.1,
+      "seconds": 1.7473417998990044
+     },
+     "frozen": {
+      "budget": 64,
+      "retained": 64,
+      "rate": 0.075,
+      "seconds": 0.6088367159245536
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.48969946436427914
+     },
+     "frozen": {
+      "logloss": 0.47774316821376595
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 31.3,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.990382,
+     "paired": {
+      "combined": {
+       "logloss": 0.01808891469974262,
+       "competition": 0.011476505113832802
+      },
+      "frozen": {
+       "logloss": 0.017342909218985132,
+       "competition": 0.009617812374970391
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "438f91239cd1bce8bfa5a3848507b55a60d99fa4fc123f30598e55c089b9c2fe"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 43,
+      "retained": 43,
+      "rate": 0.1,
+      "seconds": 5.799675015965477
+     },
+     "frozen": {
+      "budget": 59,
+      "retained": 59,
+      "rate": 0.075,
+      "seconds": 4.390585477929562
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.01808891469974262
+     },
+     "frozen": {
+      "logloss": 0.017342909218985132
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 217.5,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.266409,
+     "paired": {
+      "combined": {
+       "logloss": 0.2646369914008173,
+       "competition": 0.2646369914008173
+      },
+      "frozen": {
+       "logloss": 0.2664093179462713,
+       "competition": 0.2664093179462713
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "cc6f3491f05e0ae8a758c8f44dd1b175bd8a78d77e86a56ac283e4c0fff63344"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 94,
+      "retained": 94,
+      "rate": 0.1,
+      "seconds": 104.37509690003935
+     },
+     "frozen": {
+      "budget": 58,
+      "retained": 58,
+      "rate": 0.15,
+      "seconds": 91.06678060896229
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2646369914008173
+     },
+     "frozen": {
+      "logloss": 0.2664093179462713
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 38.3,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.787499,
+     "paired": {
+      "combined": {
+       "logloss": 0.5540962308070398,
+       "competition": 0.21307910651880668
+      },
+      "frozen": {
+       "logloss": 0.5539654931366632,
+       "competition": 0.21250087556989272
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "b664c6f77084482566b61d1565dca5ff43eb34c8359aaad0f8cb5b68b0f1372c"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 83,
+      "retained": 83,
+      "rate": 0.1,
+      "seconds": 7.708322257967666
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.831939329975285
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5540962308070398
+     },
+     "frozen": {
+      "logloss": 0.5539654931366632
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 61.3,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.781811,
+     "paired": {
+      "combined": {
+       "logloss": 0.07942295543263887,
+       "competition": 0.21709919717030568
+      },
+      "frozen": {
+       "logloss": 0.07958412556217717,
+       "competition": 0.21818938910357177
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "20b08e7622a678291adedd579e22379ea8c350d3a4b888dbfeb6dd76eab760b5"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 10,
+      "retained": 10,
+      "rate": 0.1,
+      "seconds": 21.562959548085928
+     },
+     "frozen": {
+      "budget": 15,
+      "retained": 15,
+      "rate": 0.075,
+      "seconds": 20.051637797965668
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.07942295543263887
+     },
+     "frozen": {
+      "logloss": 0.07958412556217717
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 24.8,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.530106,
+     "paired": {
+      "combined": {
+       "logloss": 0.6917567187903403,
+       "competition": 0.47010810838314065
+      },
+      "frozen": {
+       "logloss": 0.6919895249245963,
+       "competition": 0.46989417091437
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "eecab48e16bbab58a71d024061f5fc8d7c4dc175b701dfc1922dd52cac7a41bb"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 10,
+      "retained": 10,
+      "rate": 0.1,
+      "seconds": 2.525510738021694
+     },
+     "frozen": {
+      "budget": 26,
+      "retained": 26,
+      "rate": 0.075,
+      "seconds": 0.856228842982091
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6917567187903403
+     },
+     "frozen": {
+      "logloss": 0.6919895249245963
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 22,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00226652,
+     "paired": {
+      "combined": {
+       "logloss": 0.0011714202576853744,
+       "competition": 0.0011714202576853744
+      },
+      "frozen": {
+       "logloss": 0.0022665161288731323,
+       "competition": 0.0022665161288731323
+      }
+     },
+     "label_sha": "6c32994dd217dd6d84db42d478d1f94df5833a217bd411cc7e14e99261bbd848"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "7b05ffadabaa47162352223affe0aa233f8d99a40d1a9b83256eb92401e3f05b"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 60,
+      "retained": 60,
+      "rate": 0.1,
+      "seconds": 2.402436885982752
+     },
+     "frozen": {
+      "budget": 41,
+      "retained": 41,
+      "rate": 0.15,
+      "seconds": 1.618194157956168
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.0011714202576853744
+     },
+     "frozen": {
+      "logloss": 0.0022665161288731323
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 220.6,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.757045,
+     "paired": {
+      "combined": {
+       "logloss": 0.5829775924565234,
+       "competition": 0.24171591325043773
+      },
+      "frozen": {
+       "logloss": 0.5840546792984103,
+       "competition": 0.24295494199379164
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "6fdb8fa02c52a463b9122f92aae345f30d5d1c30e3eb471bfce3fcd7f669106a"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 97.88862789992709
+     },
+     "frozen": {
+      "budget": 61,
+      "retained": 61,
+      "rate": 0.15,
+      "seconds": 91.35413405206054
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5829775924565234
+     },
+     "frozen": {
+      "logloss": 0.5840546792984103
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ },
+ {
+  "host": "ruthenium",
+  "fold": 9,
+  "verified": 1550,
+  "results": {
+   "Australian": {
+    "status": "valid",
+    "seconds": 23,
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.923077,
+     "paired": {
+      "combined": {
+       "logloss": 0.34630787795460555,
+       "competition": 0.07692307692307698
+      },
+      "frozen": {
+       "logloss": 0.34502891107749745,
+       "competition": 0.07692307692307698
+      }
+     },
+     "label_sha": "6e74631b9d77297662d7aff063ca226784d5134602371f287bdf721955cca4d1"
+    },
+    "n": 621,
+    "classes": 2,
+    "split": [
+     [
+      621,
+      "0b05991c63c0c8c14250ce05d386110d81828ea30a18e90e7244b85e846f7788"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 27,
+      "retained": 27,
+      "rate": 0.1,
+      "seconds": 2.215358830988407
+     },
+     "frozen": {
+      "budget": 36,
+      "retained": 36,
+      "rate": 0.075,
+      "seconds": 0.29990839504171163
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.34630787795460555
+     },
+     "frozen": {
+      "logloss": 0.34502891107749745
+     }
+    },
+    "export": "frozen"
+   },
+   "christine": {
+    "status": "valid",
+    "seconds": 41.7,
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.786948,
+     "paired": {
+      "combined": {
+       "logloss": 0.5570605078069985,
+       "competition": 0.21305179718463851
+      }
+     },
+     "label_sha": "961a5a68ac8d485d8a8170442e7a38d0042d5bb1a02be8b257a20239ba4d0413"
+    },
+    "n": 4877,
+    "classes": 2,
+    "split": [
+     [
+      4877,
+      "c68e70a3a48b5403892c5563e608d3df22c80ca7273abd5fadf26955482f1c12"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 38,
+      "retained": 38,
+      "rate": 0.1,
+      "seconds": 21.91652632097248
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5570605078069985
+     }
+    },
+    "export": "combined"
+   },
+   "dilbert": {
+    "status": "valid",
+    "seconds": 72.7,
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0396993,
+     "paired": {
+      "combined": {
+       "logloss": 0.03523550944710704,
+       "competition": 0.03523550944710704
+      },
+      "frozen": {
+       "logloss": 0.03969929951872598,
+       "competition": 0.03969929951872598
+      }
+     },
+     "label_sha": "a5df9c2a48db4a2611683adddc1fa55f30a8afab15bf1be627f087840381e773"
+    },
+    "n": 9000,
+    "classes": 5,
+    "split": [
+     [
+      9000,
+      "fa490a69a623454964076046931b67f618ecb3b02c22a7e89afbb8e6bd90de69"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 24.731301774038002
+     },
+     "frozen": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.15,
+      "seconds": 20.517609030008316
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.03523550944710704
+     },
+     "frozen": {
+      "logloss": 0.03969929951872598
+     }
+    },
+    "export": "frozen"
+   },
+   "kc1": {
+    "status": "valid",
+    "seconds": 22.6,
+    "amlb_export": {
+     "rows": 210,
+     "metric": "auc",
+     "score": 0.768434,
+     "paired": {
+      "combined": {
+       "logloss": 0.3858517309627687,
+       "competition": 0.2315660112359551
+      }
+     },
+     "label_sha": "a964573866db47ddf1706d5dca5670bc357c1bf6e360eaf692ebbab784bee81d"
+    },
+    "n": 1899,
+    "classes": 2,
+    "split": [
+     [
+      1899,
+      "db9e983310ebca7c59732afae6968033bf908c152bb5408f3907533569104212"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 38,
+      "retained": 38,
+      "rate": 0.1,
+      "seconds": 2.4546547631034628
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.3858517309627687
+     }
+    },
+    "export": "combined"
+   },
+   "phoneme": {
+    "status": "valid",
+    "seconds": 17.1,
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.949801,
+     "paired": {
+      "combined": {
+       "logloss": 0.2647621042978622,
+       "competition": 0.0501989138150184
+      }
+     },
+     "label_sha": "34da37a4abf6e74b8325f985a9d49f24bcb83be7cf5002b0859ce04f178c1557"
+    },
+    "n": 4864,
+    "classes": 2,
+    "split": [
+     [
+      4864,
+      "2b29d4b52e7104c287ccb9d8a7f463df1b4f03f2530954f751452dc25d80aa5f"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 96,
+      "retained": 96,
+      "rate": 0.1,
+      "seconds": 1.3791175310034305
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2647621042978622
+     }
+    },
+    "export": "combined"
+   },
+   "vehicle": {
+    "status": "valid",
+    "seconds": 15.6,
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.529737,
+     "paired": {
+      "combined": {
+       "logloss": 0.5315200819529075,
+       "competition": 0.5315200819529075
+      },
+      "frozen": {
+       "logloss": 0.5297370677351818,
+       "competition": 0.5297370677351818
+      }
+     },
+     "label_sha": "56bc1984786819e75503e25f934e620bfcd63dd3505a3c4d047cd5079e6d3ea4"
+    },
+    "n": 762,
+    "classes": 4,
+    "split": [
+     [
+      762,
+      "fa0d4119c6682c3194aa8bafd42689a566ddfdd68c8bcc5a36117678d524d163"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 43,
+      "retained": 43,
+      "rate": 0.1,
+      "seconds": 1.3392152240267023
+     },
+     "frozen": {
+      "budget": 73,
+      "retained": 73,
+      "rate": 0.075,
+      "seconds": 0.8188171529909596
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5315200819529075
+     },
+     "frozen": {
+      "logloss": 0.5297370677351818
+     }
+    },
+    "export": "frozen"
+   },
+   "APSFailure": {
+    "status": "valid",
+    "seconds": 32.8,
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.992667,
+     "paired": {
+      "combined": {
+       "logloss": 0.018208412178031583,
+       "competition": 0.007548390104063607
+      },
+      "frozen": {
+       "logloss": 0.016907596755580716,
+       "competition": 0.007332805052847502
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "n": 68400,
+    "classes": 2,
+    "split": [
+     [
+      68400,
+      "70ff57434db38a027a708dfbc28032552f4a0f331861fdd84970fbe06fb3389d"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 52,
+      "retained": 52,
+      "rate": 0.1,
+      "seconds": 5.873130965977907
+     },
+     "frozen": {
+      "budget": 65,
+      "retained": 65,
+      "rate": 0.075,
+      "seconds": 4.677779834950343
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.018208412178031583
+     },
+     "frozen": {
+      "logloss": 0.016907596755580716
+     }
+    },
+    "export": "frozen"
+   },
+   "Fashion-MNIST": {
+    "status": "valid",
+    "seconds": 216.8,
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.281216,
+     "paired": {
+      "combined": {
+       "logloss": 0.2748897963195131,
+       "competition": 0.2748897963195131
+      },
+      "frozen": {
+       "logloss": 0.28121553231162705,
+       "competition": 0.28121553231162705
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "n": 63000,
+    "classes": 10,
+    "split": [
+     [
+      63000,
+      "74f2aa6f7092ab3cbd006a1b21500a2988052844f1f25b1d93574c6467437048"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 81,
+      "retained": 81,
+      "rate": 0.1,
+      "seconds": 103.91611248301342
+     },
+     "frozen": {
+      "budget": 58,
+      "retained": 58,
+      "rate": 0.15,
+      "seconds": 93.67918556602672
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.2748897963195131
+     },
+     "frozen": {
+      "logloss": 0.28121553231162705
+     }
+    },
+    "export": "frozen"
+   },
+   "higgs": {
+    "status": "valid",
+    "seconds": 36.3,
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.802735,
+     "paired": {
+      "combined": {
+       "logloss": 0.5373804903817525,
+       "competition": 0.1974420335161895
+      },
+      "frozen": {
+       "logloss": 0.5382641791046923,
+       "competition": 0.19726458190170526
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "n": 88245,
+    "classes": 2,
+    "split": [
+     [
+      88245,
+      "6cb761c4bc89644917181fad80a6696c1b97bbddcfdedd02d957018f3dad8f66"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 99,
+      "retained": 99,
+      "rate": 0.1,
+      "seconds": 7.7783751679817215
+     },
+     "frozen": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.075,
+      "seconds": 6.749429740011692
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5373804903817525
+     },
+     "frozen": {
+      "logloss": 0.5382641791046923
+     }
+    },
+    "export": "frozen"
+   },
+   "KDDCup09_appetency": {
+    "status": "valid",
+    "seconds": 59.4,
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.803258,
+     "paired": {
+      "combined": {
+       "logloss": 0.08102036471090122,
+       "competition": 0.2027539643863009
+      },
+      "frozen": {
+       "logloss": 0.08079515759699461,
+       "competition": 0.19674246532091444
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "n": 45000,
+    "classes": 2,
+    "split": [
+     [
+      45000,
+      "68bddf19c82806821570f6a7a793bbb97d7b56551704a443553be1ad5ec71158"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 12,
+      "retained": 12,
+      "rate": 0.1,
+      "seconds": 20.623828052077442
+     },
+     "frozen": {
+      "budget": 18,
+      "retained": 18,
+      "rate": 0.075,
+      "seconds": 19.097304051043466
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.08102036471090122
+     },
+     "frozen": {
+      "logloss": 0.08079515759699461
+     }
+    },
+    "export": "frozen"
+   },
+   "numerai28.6": {
+    "status": "valid",
+    "seconds": 24.3,
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.521137,
+     "paired": {
+      "combined": {
+       "logloss": 0.6925672836295642,
+       "competition": 0.4837408817319695
+      },
+      "frozen": {
+       "logloss": 0.692256324470486,
+       "competition": 0.47886335322522755
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "n": 86688,
+    "classes": 2,
+    "split": [
+     [
+      86688,
+      "7920063c4b0d0019f71723731bfecd20d9b7403779ccd3dfaff74e11bfb683c5"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 6,
+      "retained": 6,
+      "rate": 0.1,
+      "seconds": 2.328239672933705
+     },
+     "frozen": {
+      "budget": 15,
+      "retained": 15,
+      "rate": 0.075,
+      "seconds": 0.7259799219900742
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.6925672836295642
+     },
+     "frozen": {
+      "logloss": 0.692256324470486
+     }
+    },
+    "export": "frozen"
+   },
+   "Shuttle": {
+    "status": "valid",
+    "seconds": 21.9,
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000138409,
+     "paired": {
+      "combined": {
+       "logloss": 0.000525840849960028,
+       "competition": 0.000525840849960028
+      },
+      "frozen": {
+       "logloss": 0.00013840888700028376,
+       "competition": 0.00013840888700028376
+      }
+     },
+     "label_sha": "053420f5bfd064518966f4ccc714b6e302299f190615f38b8117b95a111c14ca"
+    },
+    "n": 52200,
+    "classes": 7,
+    "split": [
+     [
+      52200,
+      "b8414f8fa6c2bc5a1a9b465aa019699d92910f07b0fdee3cc66a772239b13774"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 98,
+      "retained": 98,
+      "rate": 0.1,
+      "seconds": 2.5319035010179505
+     },
+     "frozen": {
+      "budget": 98,
+      "retained": 98,
+      "rate": 0.15,
+      "seconds": 1.9327415300067514
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.000525840849960028
+     },
+     "frozen": {
+      "logloss": 0.00013840888700028376
+     }
+    },
+    "export": "frozen"
+   },
+   "Albert": {
+    "status": "valid",
+    "seconds": 207.5,
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.754855,
+     "paired": {
+      "combined": {
+       "logloss": 0.5849367669890382,
+       "competition": 0.2429784868822985
+      },
+      "frozen": {
+       "logloss": 0.5869377022971097,
+       "competition": 0.24514476261916873
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "n": 382716,
+    "classes": 2,
+    "split": [
+     [
+      382716,
+      "11c9948493a7e2856e72fe19139d1e039bc0660841df5a201790fa452f5a6ed2"
+     ],
+     [
+      0,
+      null
+     ]
+    ],
+    "cells": {
+     "combined": {
+      "budget": 100,
+      "retained": 100,
+      "rate": 0.1,
+      "seconds": 90.66024501703214
+     },
+     "frozen": {
+      "budget": 59,
+      "retained": 59,
+      "rate": 0.15,
+      "seconds": 86.97702753392514
+     }
+    },
+    "outer": {
+     "combined": {
+      "logloss": 0.5849367669890382
+     },
+     "frozen": {
+      "logloss": 0.5869377022971097
+     }
+    },
+    "export": "frozen"
+   }
+  }
+ }
+]
