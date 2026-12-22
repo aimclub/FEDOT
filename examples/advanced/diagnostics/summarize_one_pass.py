@@ -86,8 +86,10 @@ def summarize(root):
     base = budgets['control'] + budgets['control_refit']
     count = sum(r['fits'] for r in valid)
     if len(tasks) == 38:
-        assert count == 201 and (base, budgets['fixed'], budgets['transfer']) == (17690, 11400, 8418)
-    out = dict(incomplete=failures, new_fits_in_complete_tasks=count, rounds=budgets, seconds=cost('seconds'))
+        # Charge the requested horizon even if the booster retains fewer trees.
+        assert count == 201 and (base, budgets['fixed'], budgets['transfer']) == (17692, 11400, 8418)
+    out = dict(incomplete=failures, new_fits_in_complete_tasks=count, rounds=budgets,
+               retained=cost('rounds'), seconds=cost('seconds'))
     for tag, arm in [('h82', 'fixed'), ('h83', 'transfer')]:
         report = aggregate({(t, 3): a[arm] / a['control_refit'] for t, a in tasks.items()})
         savings = 1 - budgets[arm] / base if base else None

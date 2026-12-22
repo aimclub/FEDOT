@@ -31,6 +31,9 @@ def test_reuse_and_weighting():
             for i, n in enumerate((4, 3, 3))]
     for row in rows:
         check(row, row, h)
+    row['cells']['control_refit'] = row['cells']['transfer'] = dict(cell, rounds=78)
+    check(row, row, h)
+    assert row['cells']['control_refit']['budget'] == 80
     assert pool(rows)['fixed'] == 1.9
     row['cells']['transfer'] = dict(cell, loss=.9)
     with pytest.raises(AssertionError):

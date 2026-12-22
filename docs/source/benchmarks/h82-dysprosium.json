@@ -1,0 +1,2648 @@
+{
+ "verified": 1549,
+ "host": "dysprosium",
+ "complete": [
+  "Airlines",
+  "Amazon_employee_access",
+  "Helena",
+  "Robert",
+  "car",
+  "connect-4",
+  "credit-g",
+  "jasmine",
+  "jungle_chess_2pcs_raw_endgame_complete",
+  "mfeat-factors",
+  "nomao",
+  "sylvine"
+ ],
+ "results": [
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 61,
+     "fixed": 100,
+     "transfer": 57
+    }
+   },
+   "status": "valid",
+   "seconds": 21,
+   "n": 1036,
+   "k": 4,
+   "assess": 519,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.5006780853505677,
+     "rounds": 61,
+     "budget": 91,
+     "seconds": 1.8839838290587068,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.46170907490090884,
+     "rounds": 61,
+     "budget": 61,
+     "seconds": 0.3022875190945342,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.4663030413279144,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 3.1217165370471776,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.46068075238406103,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 0.2982438940089196,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      828,
+      "35bc44b11271691fe499c132a842fc17446a1884f3b78552c793a3d41380cba7"
+     ],
+     [
+      208,
+      "3a6eb85861d830bf91f080cf04d87bf9d8cb8243e04f277110d76fc1019e2697"
+     ]
+    ],
+    "_refit": [
+     [
+      1036,
+      "fddfb983f088e7a1d1eea34a320ff1f2d4f9be0380514ac096fe0c6b8af78f54"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 29,
+     "fixed": 100,
+     "transfer": 38
+    }
+   },
+   "status": "valid",
+   "seconds": 16.5,
+   "n": 600,
+   "k": 2,
+   "assess": 300,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.5172352835201361,
+     "rounds": 29,
+     "budget": 59,
+     "seconds": 1.6871163069736212,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.5116374312280535,
+     "rounds": 29,
+     "budget": 29,
+     "seconds": 0.30158600001595914,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.5399394592452275,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.452903114957735,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.5110072415426102,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 0.38567098905332386,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      480,
+      "7617191cda6f519574b173b954798b7d118fe1f9245f5b8708db0e7eb0c89810"
+     ],
+     [
+      120,
+      "75aad45d1f7d90199c8a0bc886ab47ada1414a151980f8a8ba73cdb13ba9579a"
+     ]
+    ],
+    "_refit": [
+     [
+      600,
+      "229ff75d916200dae33a280909c29d14877ae3346e40b47a1f4b7d7f77d18b08"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 27,
+     "fixed": 100,
+     "transfer": 38
+    }
+   },
+   "status": "valid",
+   "seconds": 17.3,
+   "n": 1790,
+   "k": 2,
+   "assess": 895,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.4115267595654471,
+     "rounds": 27,
+     "budget": 57,
+     "seconds": 3.1606664799619466,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.41042051462278056,
+     "rounds": 27,
+     "budget": 27,
+     "seconds": 1.3149368410231546,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.41342077506827274,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.679083887953311,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.4061432470611617,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 1.384277855977416,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      1432,
+      "dddcee908d2beded237b531fbe1a1cc08164fc82a865b745b5bd14a6dcb82d9e"
+     ],
+     [
+      358,
+      "eaeb82515aa176b41a04cfc2d8ad69d8d605a4830072b99dcdd0afdfc4d240d8"
+     ]
+    ],
+    "_refit": [
+     [
+      1790,
+      "79b2ed7bbd55d353ef821e0dbe130e6412ebe7bcdbb6bebccfb00f62399275a6"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 93,
+     "fixed": 100,
+     "transfer": 57
+    }
+   },
+   "status": "valid",
+   "seconds": 17.7,
+   "n": 1200,
+   "k": 10,
+   "assess": 600,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.1980284661892516,
+     "rounds": 93,
+     "budget": 100,
+     "seconds": 2.7857327790698037,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.1911630379504554,
+     "rounds": 91,
+     "budget": 93,
+     "seconds": 1.3228907979791984,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.1907709953260536,
+     "rounds": 96,
+     "budget": 100,
+     "seconds": 2.299022043007426,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.18970943852090574,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 1.2464499269844964,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      960,
+      "aac7c75246edf443cb3991882721690294c1946e22806700b2c5069282b8cad1"
+     ],
+     [
+      240,
+      "1c8c6f57710db8117671df30124292b2b319f7728f94ec4cfe0bec3763bcac2b"
+     ]
+    ],
+    "_refit": [
+     [
+      1200,
+      "e9d744db46e3b5c468cac641782b8b47ee1fcd5228b21aa771819d96fd27e762"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 69,
+     "fixed": 100,
+     "transfer": 32
+    }
+   },
+   "status": "valid",
+   "seconds": 15.7,
+   "n": 3074,
+   "k": 2,
+   "assess": 1537,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.17321136589977607,
+     "rounds": 69,
+     "budget": 99,
+     "seconds": 1.5134670420084149,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.16261015224845932,
+     "rounds": 69,
+     "budget": 69,
+     "seconds": 0.17534622002858669,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.15973444112783497,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.0619773250073195,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.1819776594239363,
+     "rounds": 32,
+     "budget": 32,
+     "seconds": 0.19038578495383263,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      2459,
+      "f500fab92cd2057f41f2ddd2b0c4a8e43856300ec5b8b1c603f14b1d84fb0a90"
+     ],
+     [
+      615,
+      "7d29c31d9447a73727947bace1326c2eaab5768f4a7b48b3195a7e9319963e59"
+     ]
+    ],
+    "_refit": [
+     [
+      3074,
+      "1dc01c1f0cd5549b0c184c4d9eeaaa83a8aeab2179e2da9b5dd3d83ce745e5a2"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 57,
+     "fixed": 100,
+     "transfer": 86
+    }
+   },
+   "status": "valid",
+   "seconds": 17.3,
+   "n": 19661,
+   "k": 2,
+   "assess": 9831,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.174097208469424,
+     "rounds": 57,
+     "budget": 87,
+     "seconds": 2.313433504081331,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.16762814595737213,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 0.7998984609730542,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.16664028115164337,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.447355155949481,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.1662122182723062,
+     "rounds": 86,
+     "budget": 86,
+     "seconds": 0.9761236358899623,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      15728,
+      "4f61a4986cdd0e069712646358b1ebed58b706e6a24a9e2cdbf89f1458325277"
+     ],
+     [
+      3933,
+      "1ee95bbd0ef710d2350c2a0e102711471e86a59b245b43430797fffd6b376e5d"
+     ]
+    ],
+    "_refit": [
+     [
+      19661,
+      "a80582ea5dff0a7e244fe78215bd769b742a0dadb14f3c6bf362f9e55870ba81"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 23,
+   "n": 40534,
+   "k": 3,
+   "assess": 20267,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.48582215013988955,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 7.488725189934485,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.48235833605798134,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.763114972040057,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.4831240937513933,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 7.640995820984244,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.48235833605798134,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.763114972040057,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      32427,
+      "5e72c5a3ded1eb425d57fc37933af515b4d5ae35872bdc65aadf51d44eafc50e"
+     ],
+     [
+      8107,
+      "b8c88ec9bb58bbcbf0a94981e02bbceec76cfc67bffc1554601871c43811b12d"
+     ]
+    ],
+    "_refit": [
+     [
+      40534,
+      "760bf261e79a87584a4e0cbc332a8267d45301db732ccd8c0000b7af5cf3f6d9"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 29,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 84.6,
+   "n": 39117,
+   "k": 100,
+   "assess": 19559,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 2.840486527228135,
+     "rounds": 29,
+     "budget": 59,
+     "seconds": 17.84173419396393,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 2.810058985421307,
+     "rounds": 29,
+     "budget": 29,
+     "seconds": 10.402511494932696,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 2.9632173061729707,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 34.084800900076516,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 2.960663060203339,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 33.81711806508247,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      31293,
+      "50954835fc54f71f0d80047387d258e6ae54c6bc0a14ed3afe463f29deec9216"
+     ],
+     [
+      7824,
+      "ef8a103b619641bf0512e29ec10a7e46da0ca942567d01e855f4cfa08d2d390e"
+     ]
+    ],
+    "_refit": [
+     [
+      39117,
+      "865a6187d56ce483aaf91254ed6635649dcb79cd62639c64eb1ed9dfadda5f66"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 21.5,
+   "n": 26891,
+   "k": 3,
+   "assess": 13446,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.28948924810441,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 3.0491800600429997,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.2839848848849397,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.6674632449867204,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.2842600593035164,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 3.3884963230229914,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.2839848848849397,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.6674632449867204,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      21512,
+      "e0940e27f30ab9bad0786be3af41f9f9bdbba429d599c2b831bb762185c45757"
+     ],
+     [
+      5379,
+      "35db7c27a4186e33d2566e3206940375d718008c1807e859f067069c59118767"
+     ]
+    ],
+    "_refit": [
+     [
+      26891,
+      "23ead53864a30928d0f1426e1e2256338955cac89bbbac11fba5c10d9b85aaa2"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 82
+    }
+   },
+   "status": "valid",
+   "seconds": 21.8,
+   "n": 20678,
+   "k": 2,
+   "assess": 10340,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.08801473891963617,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 8.099660173989832,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.08440281476398313,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.845265252981335,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.08701402555848371,
+     "rounds": 82,
+     "budget": 82,
+     "seconds": 7.58738996705506,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.08440281476398313,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.845265252981335,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      16542,
+      "8f43767fb0f85eceacaa9e33d6b1171db29e477da21ee64ecbc9072075332b37"
+     ],
+     [
+      4136,
+      "60d46ade86819a38dc59b7a6daccbab31e1c6a76254f4247e4c74a541d8451fb"
+     ]
+    ],
+    "_refit": [
+     [
+      20678,
+      "a0158522d6a603e5b96f7d35e61d7d5fc8922608e3e8fff157f80d32cb861e3b"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 85,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 362.6,
+   "n": 6000,
+   "k": 10,
+   "assess": 3000,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 1.508870088563656,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 151.9568194799358,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 1.4706707981701281,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 161.47279313392937,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 1.4729935010878532,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 165.2350231279852,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 1.47300854612027,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 172.16543923004065,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      4800,
+      "aa69bad04cccdf49275668dcd860d1d38bba4a743c8c42a7096bcf0fa0ab3f55"
+     ],
+     [
+      1200,
+      "68374336628cc8e4ab18cd23dc128e2b5199c0c340d2e8120c0adb06862a44a5"
+     ]
+    ],
+    "_refit": [
+     [
+      6000,
+      "7bea8cac109313202d38af4085cabb2ba0a23418a200b6e0d10c8d0dd8b296fa"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 3,
+    "side": "once0",
+    "seed": 104732,
+    "part": 0,
+    "horizons": {
+     "paid": 52,
+     "fixed": 100,
+     "transfer": 86
+    }
+   },
+   "status": "valid",
+   "seconds": 48.5,
+   "n": 323630,
+   "k": 2,
+   "assess": 161815,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.608832491525987,
+     "rounds": 52,
+     "budget": 82,
+     "seconds": 17.081241648062132,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.6073248375072464,
+     "rounds": 52,
+     "budget": 52,
+     "seconds": 11.45905521698296,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.6078030420087867,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 14.83835639199242,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.6075025194088636,
+     "rounds": 86,
+     "budget": 86,
+     "seconds": 13.61667509097606,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      258904,
+      "750ee0d991c3ad5a78106e021c0183a2d035bb539c3570f645788d7146ead9ba"
+     ],
+     [
+      64726,
+      "0b2141a0037a189218bb26b6a9c5bb5480875ad5391ef1037b6270f357cc49ac"
+     ]
+    ],
+    "_refit": [
+     [
+      323630,
+      "5e42b637c9d82a2d7940c30b22a11b76bccdfc7680fd0e72d79e14944e3967c8"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 60,
+     "fixed": 100,
+     "transfer": 57
+    }
+   },
+   "status": "valid",
+   "seconds": 16.8,
+   "n": 1037,
+   "k": 4,
+   "assess": 518,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.4537192252039881,
+     "rounds": 60,
+     "budget": 90,
+     "seconds": 2.297923189937137,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.4370024102904302,
+     "rounds": 60,
+     "budget": 60,
+     "seconds": 0.323526046006009,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.43636539732041574,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.7180729839019477,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.4375141217870915,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 0.2685365800280124,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      829,
+      "9beee4c2e917049b63771b556dff09c2e02dd185556133e9b0d19995d3a9bf6f"
+     ],
+     [
+      208,
+      "beaa14d26d505328f09705026ad1c1e7acbbf1c8c037091bd9d3f8a2a192d6c9"
+     ]
+    ],
+    "_refit": [
+     [
+      1037,
+      "d221426087ccd95af54dd44c07e7e92493ef3be01e9032a57cc0c6f663226d41"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 29,
+     "fixed": 100,
+     "transfer": 38
+    }
+   },
+   "status": "valid",
+   "seconds": 19.6,
+   "n": 600,
+   "k": 2,
+   "assess": 300,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.5374164017038445,
+     "rounds": 29,
+     "budget": 59,
+     "seconds": 1.4037965500028804,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.532802631146893,
+     "rounds": 29,
+     "budget": 29,
+     "seconds": 0.2715516530442983,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.5714967627513095,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.1187884159153327,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.5346387275732147,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 0.36273206199985,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      480,
+      "41293197aecc349db4d173b6dd4086cf11b0ac440b29049db2e9d4b562639e17"
+     ],
+     [
+      120,
+      "587d326cf7b73b453e5318eaf6c874fcdcc6c66e598f1d20c21ad0b0fa51c5c6"
+     ]
+    ],
+    "_refit": [
+     [
+      600,
+      "7f43940dcfb1aba6b85517b5cc5f0463f58bde735a85297ed5ce8eea0437efc0"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 35,
+     "fixed": 100,
+     "transfer": 38
+    }
+   },
+   "status": "valid",
+   "seconds": 19.4,
+   "n": 1790,
+   "k": 2,
+   "assess": 895,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.4528063691261905,
+     "rounds": 35,
+     "budget": 65,
+     "seconds": 2.9047131040133536,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.439553502804194,
+     "rounds": 35,
+     "budget": 35,
+     "seconds": 1.3181165320565924,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.4720166438499083,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.87624486500863,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.43925304600140624,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 1.32898238603957,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      1432,
+      "fb400c00ea4f5839abdc76c117b492ef6e15deed55aac723bd06c7cdc48b2e84"
+     ],
+     [
+      358,
+      "0738ac756445b9fcbedc6d299b325a96dd54114782a68bbbb0b187facc7e02b0"
+     ]
+    ],
+    "_refit": [
+     [
+      1790,
+      "2b942b6d0deab943132fa8cf961c6e74f42930c2cdda281be72bd27a5ccde1cb"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 98,
+     "fixed": 100,
+     "transfer": 57
+    }
+   },
+   "status": "valid",
+   "seconds": 18.2,
+   "n": 1200,
+   "k": 10,
+   "assess": 600,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.12472370172942047,
+     "rounds": 98,
+     "budget": 100,
+     "seconds": 2.3884868799941614,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.11757357731354172,
+     "rounds": 98,
+     "budget": 98,
+     "seconds": 1.165855581057258,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.11745254945745029,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.4040322430664673,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.12025710585875536,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 1.2079354060115293,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      960,
+      "3f962088c390557a9a03e4b35aadde487a18f9f899cd14c52835a4eeace4b83a"
+     ],
+     [
+      240,
+      "4c981d0237521f1d83d96607c663bf81fac00d2aee8b60689a0b0955566b9192"
+     ]
+    ],
+    "_refit": [
+     [
+      1200,
+      "3551dbc92afc49af1009dc41086862c083e358227983e0dc62aba52cb8d0a9a6"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 53,
+     "fixed": 100,
+     "transfer": 32
+    }
+   },
+   "status": "valid",
+   "seconds": 17.9,
+   "n": 3074,
+   "k": 2,
+   "assess": 1537,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.17091624417926163,
+     "rounds": 53,
+     "budget": 83,
+     "seconds": 1.4275962839601561,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.1665840033960473,
+     "rounds": 53,
+     "budget": 53,
+     "seconds": 0.21191730303689837,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.17010827954711963,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.6412038740236312,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.1812675009775241,
+     "rounds": 32,
+     "budget": 32,
+     "seconds": 0.20669249701313674,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      2459,
+      "58b6440d203efb9b6f6b28ed69e2e4de0d3c4a6965c6d30a6eed3d21f7ef1d31"
+     ],
+     [
+      615,
+      "ad7778b23fc0990dd6ab33225d15b5633f97f6f7b1205a216cd53a9199cb90cc"
+     ]
+    ],
+    "_refit": [
+     [
+      3074,
+      "033f76842264200143e9435e0cb9d073ae205ca807d167819dccb168946f3909"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 85,
+     "fixed": 100,
+     "transfer": 86
+    }
+   },
+   "status": "valid",
+   "seconds": 17.7,
+   "n": 19661,
+   "k": 2,
+   "assess": 9831,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.17268341229034165,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 2.143769107060507,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.16611674142887248,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 0.8405114409979433,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.16640694729848732,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.377218583947979,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.16612174210930392,
+     "rounds": 86,
+     "budget": 86,
+     "seconds": 1.1420448799617589,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      15728,
+      "8e93c03f02fb1f9c285945ef9305697a989aed7ac1dca25e7f390b884e125f55"
+     ],
+     [
+      3933,
+      "54d7d6134acbe5dfde64d3ebbe1a3aea27547019c81f62c6cb2febd3980e2dee"
+     ]
+    ],
+    "_refit": [
+     [
+      19661,
+      "71e9e6d167f5541f5aba6469da4fbb5f3eff35d09a93cd1cd910d001344e43e1"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 21.5,
+   "n": 40534,
+   "k": 3,
+   "assess": 20267,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.48026043168800403,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 7.629208276979625,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.4768044344086341,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.460249476018362,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.4775364303441087,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 7.1103504749480635,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.4768044344086341,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.460249476018362,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      32427,
+      "0fd771263c1a2bd37652c2081fbc8984709f02ac521862cbd13ab3745fff9bd0"
+     ],
+     [
+      8107,
+      "abd93a2412184f762f16caa6291676d3f654966e608ff95abe05ca9d416b0d61"
+     ]
+    ],
+    "_refit": [
+     [
+      40534,
+      "9c9c3bca353f0aebdbbced30b6b290fe8e1da0e378a9acb4d21d4c99fb00a8a9"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 33,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 88.5,
+   "n": 39117,
+   "k": 100,
+   "assess": 19559,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 2.8581938500170594,
+     "rounds": 33,
+     "budget": 63,
+     "seconds": 18.40172192803584,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 2.8123116723882062,
+     "rounds": 33,
+     "budget": 33,
+     "seconds": 11.413239368004724,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 2.976001365429532,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 35.444259988027625,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 2.973336621983991,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 33.618794955080375,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      31293,
+      "d860d5327dfda8f5e4b93f04dc80ca303bf734b7c91b955e659ef0d2238ded18"
+     ],
+     [
+      7824,
+      "657667c40e1de859aaa86758653ac2990d58477d9e79c1c6bb6d93395ec6a639"
+     ]
+    ],
+    "_refit": [
+     [
+      39117,
+      "dc08a637d9e7c76220fe8dcfd09f9c1756c4f8dc8759f06a680fd331b1688d88"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 21.7,
+   "n": 26891,
+   "k": 3,
+   "assess": 13446,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.28528916877385496,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 3.6920601750025526,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.27335479361092546,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.6445627139182761,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.2742746857547623,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 3.6476232289569452,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.27335479361092546,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.6445627139182761,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      21512,
+      "fc8536aeb343411419b348927117b2557b968086d10173d8555ffba177be36a4"
+     ],
+     [
+      5379,
+      "e1e57383e42143dc87fe7125f22eb1da775a3ee943dc181749765090658b1dee"
+     ]
+    ],
+    "_refit": [
+     [
+      26891,
+      "406a76fe0cb4a8efd66fd00c862a30de2d4df08571d7392d2264585f44bafbfe"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 82
+    }
+   },
+   "status": "valid",
+   "seconds": 23.1,
+   "n": 20679,
+   "k": 2,
+   "assess": 10339,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.08414923727729048,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 7.999644755967893,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.0818867654676225,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.96820561401546,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.085724545832363,
+     "rounds": 82,
+     "budget": 82,
+     "seconds": 8.287418183987029,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.0818867654676225,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.96820561401546,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      16543,
+      "d7b3ad6163148b460a8129f6fb4318b9c2c4653c9e3f4d2535cd3f986d9d7d4f"
+     ],
+     [
+      4136,
+      "a0aa63721b8fd5491b110b667c0180a97e2e97402d365578edacd688e64505ef"
+     ]
+    ],
+    "_refit": [
+     [
+      20679,
+      "1ff6d107f2301252a0fba5468bc2da41474a04a0572b35240adce59c78ba1a26"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 83,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 345.8,
+   "n": 6000,
+   "k": 10,
+   "assess": 3000,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 1.497552309236125,
+     "rounds": 83,
+     "budget": 100,
+     "seconds": 153.84615363797639,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 1.4904988817058513,
+     "rounds": 83,
+     "budget": 83,
+     "seconds": 160.06802123202942,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 1.4939275530224045,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 159.74700874404516,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 1.4931664870212875,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 160.72527653095312,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      4800,
+      "e84e3b924be8893b25b8864fa83b2375f35e252f6b2564c36d9e9a5507493903"
+     ],
+     [
+      1200,
+      "09fcc59b66b788fe751f6bc4c1ba292d63a9bef42d5e5daff1bc33a5dd07633a"
+     ]
+    ],
+    "_refit": [
+     [
+      6000,
+      "fb1ebd4f3cda1f71972974b5dc678ca3e247912f621f65949cdd83b0a5e185dc"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 3,
+    "side": "once1",
+    "seed": 104732,
+    "part": 1,
+    "horizons": {
+     "paid": 45,
+     "fixed": 100,
+     "transfer": 86
+    }
+   },
+   "status": "valid",
+   "seconds": 45.8,
+   "n": 323630,
+   "k": 2,
+   "assess": 161815,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.6073475589821684,
+     "rounds": 45,
+     "budget": 75,
+     "seconds": 17.277832779916935,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.6058300406484394,
+     "rounds": 45,
+     "budget": 45,
+     "seconds": 10.957406085100956,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.6060319055684786,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 13.891701161977835,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.6057343557647786,
+     "rounds": 86,
+     "budget": 86,
+     "seconds": 13.096140410983935,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      258904,
+      "9e9d71f930da6daea0e3ea449ea00e2e51ecddcc1283bc193e429fceaf0c7d51"
+     ],
+     [
+      64726,
+      "adbff32118b3ac4c46ee3feb3085d3ba5b60299fd356975c89042453ca0bbc9f"
+     ]
+    ],
+    "_refit": [
+     [
+      323630,
+      "11586a27528485060c73e8458daf340b28b2ac43ba9c90ab35d70f1232de61e4"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 97,
+     "fixed": 100,
+     "transfer": 57
+    }
+   },
+   "status": "valid",
+   "seconds": 15.4,
+   "n": 1037,
+   "k": 4,
+   "assess": 518,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.39523263006320547,
+     "rounds": 97,
+     "budget": 100,
+     "seconds": 1.8315016920678318,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.3856429790548816,
+     "rounds": 97,
+     "budget": 97,
+     "seconds": 0.29841409297659993,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.38492906826198603,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.539233060902916,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.39226802985607556,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 0.31066274596378207,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      829,
+      "4ac49a93958d2cba37e45a1fb2cdd52514a4cdf9ddb1ec86db25da5aba660940"
+     ],
+     [
+      208,
+      "ddd01a828f6ef1b2ff801a394af4d4e63237313e6d5c51988bd433d60c34524b"
+     ]
+    ],
+    "_refit": [
+     [
+      1037,
+      "f2b9e1b542dca68e6db34b984e2bc926c0f02c9ce9737d39cabae0dd938cfa96"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 32,
+     "fixed": 100,
+     "transfer": 38
+    }
+   },
+   "status": "valid",
+   "seconds": 18.3,
+   "n": 600,
+   "k": 2,
+   "assess": 300,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.5410560139489066,
+     "rounds": 32,
+     "budget": 62,
+     "seconds": 1.106261485023424,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.5406731262191061,
+     "rounds": 32,
+     "budget": 32,
+     "seconds": 0.29332938301377,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.6435324068719835,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.7023580969544128,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.5496726339254373,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 0.40696712501812726,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      480,
+      "26df4d49b11a0c7be9cecdb6ba4d97beeaf46e3c59578575cce2fef483f7742f"
+     ],
+     [
+      120,
+      "82c0c92a7db5a22d71b534da42a2b7419defbb3eaf48a5e137f2c97b601edd66"
+     ]
+    ],
+    "_refit": [
+     [
+      600,
+      "4d1b1cd1527f69ba24f5d97ec6231148c64c865468ce35c8daf3c23582a45c88"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 32,
+     "fixed": 100,
+     "transfer": 38
+    }
+   },
+   "status": "valid",
+   "seconds": 16.9,
+   "n": 1790,
+   "k": 2,
+   "assess": 895,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.40448167753736863,
+     "rounds": 32,
+     "budget": 62,
+     "seconds": 2.5354267290094867,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.40018651294924584,
+     "rounds": 32,
+     "budget": 32,
+     "seconds": 1.3128500430611894,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.40425157754709795,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.381126175983809,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.39807545854694254,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 1.343904509092681,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      1432,
+      "e4854a64c3616f2ccf0541a46f43d026c73e9c8053cb7cbc562eba6a5defb856"
+     ],
+     [
+      358,
+      "cba14826992bf888a7466f709aa74bc64e6a6efb81b9981c5c7c524568183fd6"
+     ]
+    ],
+    "_refit": [
+     [
+      1790,
+      "a869a2eade675927d282f54874f3ec750e22ddeaee4271c741ef1cbe0b833839"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 99,
+     "fixed": 100,
+     "transfer": 57
+    }
+   },
+   "status": "valid",
+   "seconds": 16.7,
+   "n": 1200,
+   "k": 10,
+   "assess": 600,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.10870224382540153,
+     "rounds": 99,
+     "budget": 100,
+     "seconds": 2.335442799027078,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.09654067792642579,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 1.1680234220111743,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.0964144144343144,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.2567539429292083,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.1005883178698716,
+     "rounds": 57,
+     "budget": 57,
+     "seconds": 1.2129988719243556,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      960,
+      "68b00e43f1d8e432a752f9e45d6e621d6fc8554da82b4b588c203f312ccd2e9f"
+     ],
+     [
+      240,
+      "5bc9acce058a87e10d44fc24ae1f533c11d59f673110e23e97779760470b4303"
+     ]
+    ],
+    "_refit": [
+     [
+      1200,
+      "4a88d898fe296d2be052a665a1c42131358039031ed077d21a2782d817fc4cca"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 76,
+     "fixed": 100,
+     "transfer": 32
+    }
+   },
+   "status": "valid",
+   "seconds": 17.2,
+   "n": 3074,
+   "k": 2,
+   "assess": 1537,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.1463422114061229,
+     "rounds": 76,
+     "budget": 100,
+     "seconds": 0.8695827040355653,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.13730734626903138,
+     "rounds": 76,
+     "budget": 76,
+     "seconds": 0.2522829659283161,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.13466387281230377,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.4437503149965778,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.1628484501212803,
+     "rounds": 32,
+     "budget": 32,
+     "seconds": 0.1813601809553802,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      2459,
+      "3b49936f56aee1bd6b2e4365d8d3533125eb4f87c3f9ae2817b6faa97147eef5"
+     ],
+     [
+      615,
+      "968737099ddff98c7578c07cc274189b5f022d9a049dc0aa8a3e05a561efa11a"
+     ]
+    ],
+    "_refit": [
+     [
+      3074,
+      "1d228f433c21087c1cbc3ac8c18209888be0cd7cf87c00cc36ce7c47392d93f1"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 56,
+     "fixed": 100,
+     "transfer": 86
+    }
+   },
+   "status": "valid",
+   "seconds": 18.5,
+   "n": 19662,
+   "k": 2,
+   "assess": 9830,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.16694874016650924,
+     "rounds": 56,
+     "budget": 86,
+     "seconds": 2.2912823669612408,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.1624639149137008,
+     "rounds": 56,
+     "budget": 56,
+     "seconds": 0.7808887009741738,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.16032345470415155,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 2.1789954759879038,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.16004201221748884,
+     "rounds": 86,
+     "budget": 86,
+     "seconds": 1.0717821499565616,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      15729,
+      "99a2e486d2317ee5b23d4d4781ac9e2f4e62fd456f17a44d643bf60a38919e31"
+     ],
+     [
+      3933,
+      "5ba7a9ba3684979f276a6fefa220bbced248e9db52114ff7354d72629be35863"
+     ]
+    ],
+    "_refit": [
+     [
+      19662,
+      "349d61d2cf700ce006eb6b798958bf5b0507424aa9f92e9fb004a88c93176127"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 20.4,
+   "n": 40534,
+   "k": 3,
+   "assess": 20267,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.4817004988300661,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 7.074451072025113,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.4777411951775779,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.5890923930564895,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.4785451542218444,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 7.414073679014109,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.4777411951775779,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.5890923930564895,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      32427,
+      "0c664b7e5b4ea4f0c471d2a97fa3716ee035277222a4f550d407ba401ba3f5f6"
+     ],
+     [
+      8107,
+      "6cbb3560b06602def452cbed2fa9bd0277e30efa41a130072dd34143904ba438"
+     ]
+    ],
+    "_refit": [
+     [
+      40534,
+      "6859d078ff381efd63cef385bbb7d7755958622d2302c2c6b01e985169b4b507"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 30,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 88.8,
+   "n": 39118,
+   "k": 100,
+   "assess": 19558,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 2.8432980407819177,
+     "rounds": 30,
+     "budget": 60,
+     "seconds": 15.056294361012988,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 2.815572959394897,
+     "rounds": 30,
+     "budget": 30,
+     "seconds": 9.880189914023504,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 2.9745681390044645,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 36.17501438606996,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 2.9717254885077184,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 33.663956750999205,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      31294,
+      "621f9faa94b764ee7a1f1990bec3347fba741305eff6f5aa4af9a8c9a175c063"
+     ],
+     [
+      7824,
+      "9d634e3732ca1eb41fd8a8a6fa4645defd52b6bd286caa4159b0b87b3afc06af"
+     ]
+    ],
+    "_refit": [
+     [
+      39118,
+      "8e630ca2177e733811d9ac740d7d270eee4728ea37760146e34cd0433ea08985"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 21.2,
+   "n": 26892,
+   "k": 3,
+   "assess": 13445,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.28608007249701284,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 3.5519690569490194,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.2790216208093969,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.7704582039732486,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.2796195304054981,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 4.074560706038028,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.2790216208093969,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 1.7704582039732486,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      21513,
+      "39116360e8a3f401df466e660d2d05c03f455adda9354e05d04553e72913e3b3"
+     ],
+     [
+      5379,
+      "7a48532db8247c47ff8c45613704ca31098b757077544408ae0e25518ea68d78"
+     ]
+    ],
+    "_refit": [
+     [
+      26892,
+      "290afe917a836d23643ecc730bc293a0a9fcdec723aacfc3159909647c23c83a"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 100,
+     "fixed": 100,
+     "transfer": 82
+    }
+   },
+   "status": "valid",
+   "seconds": 21.8,
+   "n": 20679,
+   "k": 2,
+   "assess": 10339,
+   "fits": 1,
+   "cells": {
+    "control": {
+     "loss": 0.08422710843551497,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 7.5686883819289505,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.0821979306758153,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.79630778694991,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.08423648083126628,
+     "rounds": 82,
+     "budget": 82,
+     "seconds": 8.027410618029535,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.0821979306758153,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 5.79630778694991,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      16543,
+      "6f51f8dae5603c9e7d5634dfffe74683c046e353cadd739b02f58d92fd2b4699"
+     ],
+     [
+      4136,
+      "4c6985f701035d6fa8b9edfffc8e3889f364c5af88cc378df3a51f7f2fba0da7"
+     ]
+    ],
+    "_refit": [
+     [
+      20679,
+      "5c6ff25d9f4c059566ad1eb2b60bff1e013704e630da06d07d126cd78ce62fe0"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 76,
+     "fixed": 100,
+     "transfer": 99
+    }
+   },
+   "status": "valid",
+   "seconds": 366.1,
+   "n": 6000,
+   "k": 10,
+   "assess": 3000,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 1.4406320449186083,
+     "rounds": 76,
+     "budget": 100,
+     "seconds": 157.70193569804542,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 1.4052407063983336,
+     "rounds": 76,
+     "budget": 76,
+     "seconds": 144.77039138099644,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 1.4041435228546695,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 173.79266073997132,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 1.4047305710355305,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 168.2890301590087,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      4800,
+      "a55a17b17357d574e1c719946ce4d586008ddb34b3f30fb6d4dbbbd4ac9e8e24"
+     ],
+     [
+      1200,
+      "fa8074107d7fc6e1de41a3aa0427e9d56909ac905af62d8ac3a20eb007ba514d"
+     ]
+    ],
+    "_refit": [
+     [
+      6000,
+      "56b4f8a8a058ab04a845e9bcc52865dabf81dd91a5d976a598150feba81aeadb"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 3,
+    "side": "once2",
+    "seed": 104732,
+    "part": 2,
+    "horizons": {
+     "paid": 48,
+     "fixed": 100,
+     "transfer": 86
+    }
+   },
+   "status": "valid",
+   "seconds": 45.4,
+   "n": 323630,
+   "k": 2,
+   "assess": 161815,
+   "fits": 2,
+   "cells": {
+    "control": {
+     "loss": 0.60925359403676,
+     "rounds": 48,
+     "budget": 78,
+     "seconds": 17.2055816949578,
+     "rate": 0.1
+    },
+    "control_refit": {
+     "loss": 0.6075672547977224,
+     "rounds": 48,
+     "budget": 48,
+     "seconds": 11.575697547057644,
+     "rate": 0.1
+    },
+    "fixed": {
+     "loss": 0.6079467530011673,
+     "rounds": 100,
+     "budget": 100,
+     "seconds": 13.807426071027294,
+     "rate": 0.1
+    },
+    "transfer": {
+     "loss": 0.6076188843903512,
+     "rounds": 86,
+     "budget": 86,
+     "seconds": 13.23525215499103,
+     "rate": 0.1
+    }
+   },
+   "splits": {
+    "": [
+     [
+      258904,
+      "24ad079a976af3b09fdaed677e707458adf9a6e0b94f77b7e817bc605ebdd7a4"
+     ],
+     [
+      64726,
+      "59e4c1655c8c2bf5b3294da67d09d1620750a2ed0c9c08fbd17a0f27c3959525"
+     ]
+    ],
+    "_refit": [
+     [
+      323630,
+      "3e1db16ea55ca075ec96d5aa7401b6de2c5a2ebe8d6a6f2800250de589c2cb19"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  }
+ ]
+}
