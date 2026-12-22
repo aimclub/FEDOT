@@ -1,0 +1,1102 @@
+{
+  "fits_in_valid_jobs": 378,
+  "incomplete": [],
+  "h78": {
+    "all": {
+      "pairs": 38,
+      "n": 38,
+      "value": 0.9814159266798393,
+      "median": 0.9816622226621633,
+      "wins": 34,
+      "ties": 0,
+      "losses": 4,
+      "tasks": {
+        "APSFailure": 0.9522047861658562,
+        "Airlines": 0.9971965664179483,
+        "Albert": 0.9970685267896202,
+        "Amazon_employee_access": 0.9817036382780631,
+        "Australian": 0.9729246258316625,
+        "Covertype": 0.9714133188677213,
+        "Fashion-MNIST": 0.9704712310719661,
+        "Helena": 0.9878207191908966,
+        "Jannis": 0.9898311311708854,
+        "KDDCup09_appetency": 0.9956389538086291,
+        "MiniBooNE": 0.9972122968855782,
+        "Robert": 0.9818657366391988,
+        "Shuttle": 1.8562971285675025,
+        "Volkert": 0.9748948407055461,
+        "adult": 1.0019039919305066,
+        "bank-marketing": 0.9856358482321254,
+        "blood-transfusion": 1.0043126669680462,
+        "car": 0.9516134492492376,
+        "christine": 0.990274960325337,
+        "cnae-9": 0.8916766261363701,
+        "connect-4": 0.9855959987889807,
+        "credit-g": 0.9816208070462635,
+        "dilbert": 0.7629440155400188,
+        "fabert": 0.9489767728819941,
+        "guillermo": 0.9620243879500284,
+        "higgs": 0.9954607814464411,
+        "jasmine": 0.9852978734475621,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.9499677197859727,
+        "kc1": 0.9913564760802606,
+        "kr-vs-kp": 0.9318633840033763,
+        "mfeat-factors": 0.9393281935678102,
+        "nomao": 0.958862048620473,
+        "numerai28.6": 0.9995485604698551,
+        "phoneme": 0.9727525257137436,
+        "riccardo": 1.0036647818151438,
+        "segment": 0.8728728788642249,
+        "sylvine": 0.9511319177619415,
+        "vehicle": 0.9451356334762417
+      },
+      "folds": {
+        "3": 0.9814159266798393
+      }
+    },
+    "binary": {
+      "pairs": 22,
+      "n": 22,
+      "value": 0.9820611879750596,
+      "median": 0.9879554042787312,
+      "wins": 19,
+      "ties": 0,
+      "losses": 3,
+      "tasks": {
+        "APSFailure": 0.9522047861658562,
+        "Airlines": 0.9971965664179483,
+        "Albert": 0.9970685267896202,
+        "Amazon_employee_access": 0.9817036382780631,
+        "Australian": 0.9729246258316625,
+        "KDDCup09_appetency": 0.9956389538086291,
+        "MiniBooNE": 0.9972122968855782,
+        "adult": 1.0019039919305066,
+        "bank-marketing": 0.9856358482321254,
+        "blood-transfusion": 1.0043126669680462,
+        "christine": 0.990274960325337,
+        "credit-g": 0.9816208070462635,
+        "guillermo": 0.9620243879500284,
+        "higgs": 0.9954607814464411,
+        "jasmine": 0.9852978734475621,
+        "kc1": 0.9913564760802606,
+        "kr-vs-kp": 0.9318633840033763,
+        "nomao": 0.958862048620473,
+        "numerai28.6": 0.9995485604698551,
+        "phoneme": 0.9727525257137436,
+        "riccardo": 1.0036647818151438,
+        "sylvine": 0.9511319177619415
+      },
+      "folds": {
+        "3": 0.9820611879750596
+      }
+    },
+    "multiclass": {
+      "pairs": 16,
+      "n": 16,
+      "value": 0.9805293846016703,
+      "median": 0.9610423401606019,
+      "wins": 15,
+      "ties": 0,
+      "losses": 1,
+      "tasks": {
+        "Covertype": 0.9714133188677213,
+        "Fashion-MNIST": 0.9704712310719661,
+        "Helena": 0.9878207191908966,
+        "Jannis": 0.9898311311708854,
+        "Robert": 0.9818657366391988,
+        "Shuttle": 1.8562971285675025,
+        "Volkert": 0.9748948407055461,
+        "car": 0.9516134492492376,
+        "cnae-9": 0.8916766261363701,
+        "connect-4": 0.9855959987889807,
+        "dilbert": 0.7629440155400188,
+        "fabert": 0.9489767728819941,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.9499677197859727,
+        "mfeat-factors": 0.9393281935678102,
+        "segment": 0.8728728788642249,
+        "vehicle": 0.9451356334762417
+      },
+      "folds": {
+        "3": 0.9805293846016703
+      }
+    },
+    "passed": true
+  },
+  "h79": {
+    "all": {
+      "pairs": 38,
+      "n": 38,
+      "value": 1.0238856788730526,
+      "median": 1.0,
+      "wins": 10,
+      "ties": 13,
+      "losses": 15,
+      "tasks": {
+        "APSFailure": 0.9264870019185287,
+        "Airlines": 0.9991140196425515,
+        "Albert": 1.0028361286457554,
+        "Amazon_employee_access": 1.0220820135199256,
+        "Australian": 0.9901888006208797,
+        "Covertype": 1.1345247178353817,
+        "Fashion-MNIST": 1.0019092253520183,
+        "Helena": 1.0,
+        "Jannis": 1.0065542453480263,
+        "KDDCup09_appetency": 1.0742799966161647,
+        "MiniBooNE": 1.0250987573864976,
+        "Robert": 1.0,
+        "Shuttle": 3.0064834208290696,
+        "Volkert": 1.0,
+        "adult": 1.0064667825889566,
+        "bank-marketing": 1.0131267714215113,
+        "blood-transfusion": 1.0026812342676235,
+        "car": 1.0,
+        "christine": 1.0,
+        "cnae-9": 1.0100111117196644,
+        "connect-4": 0.9026614030574954,
+        "credit-g": 0.9983086746385438,
+        "dilbert": 0.9567221100352603,
+        "fabert": 1.0,
+        "guillermo": 1.0201142012567015,
+        "higgs": 1.003597792558036,
+        "jasmine": 1.0,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.8369584752813962,
+        "kc1": 1.0,
+        "kr-vs-kp": 1.0,
+        "mfeat-factors": 1.0,
+        "nomao": 0.9899902647760822,
+        "numerai28.6": 1.0002766185177585,
+        "phoneme": 1.0,
+        "riccardo": 0.9215073817014666,
+        "segment": 1.0,
+        "sylvine": 1.0,
+        "vehicle": 0.9898197034139862
+      },
+      "folds": {
+        "3": 1.0238856788730526
+      }
+    },
+    "binary": {
+      "pairs": 22,
+      "n": 22,
+      "value": 0.9993848367571941,
+      "median": 1.0,
+      "wins": 6,
+      "ties": 6,
+      "losses": 10,
+      "tasks": {
+        "APSFailure": 0.9264870019185287,
+        "Airlines": 0.9991140196425515,
+        "Albert": 1.0028361286457554,
+        "Amazon_employee_access": 1.0220820135199256,
+        "Australian": 0.9901888006208797,
+        "KDDCup09_appetency": 1.0742799966161647,
+        "MiniBooNE": 1.0250987573864976,
+        "adult": 1.0064667825889566,
+        "bank-marketing": 1.0131267714215113,
+        "blood-transfusion": 1.0026812342676235,
+        "christine": 1.0,
+        "credit-g": 0.9983086746385438,
+        "guillermo": 1.0201142012567015,
+        "higgs": 1.003597792558036,
+        "jasmine": 1.0,
+        "kc1": 1.0,
+        "kr-vs-kp": 1.0,
+        "nomao": 0.9899902647760822,
+        "numerai28.6": 1.0002766185177585,
+        "phoneme": 1.0,
+        "riccardo": 0.9215073817014666,
+        "sylvine": 1.0
+      },
+      "folds": {
+        "3": 0.9993848367571941
+      }
+    },
+    "multiclass": {
+      "pairs": 16,
+      "n": 16,
+      "value": 1.0585580973208784,
+      "median": 1.0,
+      "wins": 4,
+      "ties": 7,
+      "losses": 5,
+      "tasks": {
+        "Covertype": 1.1345247178353817,
+        "Fashion-MNIST": 1.0019092253520183,
+        "Helena": 1.0,
+        "Jannis": 1.0065542453480263,
+        "Robert": 1.0,
+        "Shuttle": 3.0064834208290696,
+        "Volkert": 1.0,
+        "car": 1.0,
+        "cnae-9": 1.0100111117196644,
+        "connect-4": 0.9026614030574954,
+        "dilbert": 0.9567221100352603,
+        "fabert": 1.0,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.8369584752813962,
+        "mfeat-factors": 1.0,
+        "segment": 1.0,
+        "vehicle": 0.9898197034139862
+      },
+      "folds": {
+        "3": 1.0585580973208784
+      }
+    },
+    "passed": false
+  },
+  "baseline_refit": {
+    "all": {
+      "pairs": 38,
+      "n": 38,
+      "value": 0.9584202327355074,
+      "median": 0.9758360533385322,
+      "wins": 38,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "APSFailure": 0.9707146276425552,
+        "Airlines": 0.9974189631019528,
+        "Albert": 0.9967665991895547,
+        "Amazon_employee_access": 0.965895113397385,
+        "Australian": 0.9829664608584257,
+        "Covertype": 0.9635219965837825,
+        "Fashion-MNIST": 0.9636151598890281,
+        "Helena": 0.9878207191908966,
+        "Jannis": 0.9914404112721488,
+        "KDDCup09_appetency": 0.9922253287750261,
+        "MiniBooNE": 0.9899889975465584,
+        "Robert": 0.9818657366391988,
+        "Shuttle": 0.8030959151121508,
+        "Volkert": 0.9748948407055461,
+        "adult": 0.9969300516413834,
+        "bank-marketing": 0.9923903857584111,
+        "blood-transfusion": 0.9973122408773704,
+        "car": 0.9516134492492376,
+        "christine": 0.990274960325337,
+        "cnae-9": 0.8756020452425695,
+        "connect-4": 0.9924856733311027,
+        "credit-g": 0.9933606195017255,
+        "dilbert": 0.7755694184021603,
+        "fabert": 0.9489767728819941,
+        "guillermo": 0.9767772659715184,
+        "higgs": 0.9961841230095577,
+        "jasmine": 0.9852978734475621,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.971543208463073,
+        "kc1": 0.9913564760802606,
+        "kr-vs-kp": 0.9318633840033763,
+        "mfeat-factors": 0.9393281935678102,
+        "nomao": 0.9691734185585477,
+        "numerai28.6": 0.9994970278998894,
+        "phoneme": 0.9727525257137436,
+        "riccardo": 0.8740300405885705,
+        "segment": 0.8728728788642249,
+        "sylvine": 0.9511319177619415,
+        "vehicle": 0.9693730512150177
+      },
+      "folds": {
+        "3": 0.9584202327355074
+      }
+    },
+    "binary": {
+      "pairs": 22,
+      "n": 22,
+      "value": 0.9774981144155356,
+      "median": 0.9901319789359477,
+      "wins": 22,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "APSFailure": 0.9707146276425552,
+        "Airlines": 0.9974189631019528,
+        "Albert": 0.9967665991895547,
+        "Amazon_employee_access": 0.965895113397385,
+        "Australian": 0.9829664608584257,
+        "KDDCup09_appetency": 0.9922253287750261,
+        "MiniBooNE": 0.9899889975465584,
+        "adult": 0.9969300516413834,
+        "bank-marketing": 0.9923903857584111,
+        "blood-transfusion": 0.9973122408773704,
+        "christine": 0.990274960325337,
+        "credit-g": 0.9933606195017255,
+        "guillermo": 0.9767772659715184,
+        "higgs": 0.9961841230095577,
+        "jasmine": 0.9852978734475621,
+        "kc1": 0.9913564760802606,
+        "kr-vs-kp": 0.9318633840033763,
+        "nomao": 0.9691734185585477,
+        "numerai28.6": 0.9994970278998894,
+        "phoneme": 0.9727525257137436,
+        "riccardo": 0.8740300405885705,
+        "sylvine": 0.9511319177619415
+      },
+      "folds": {
+        "3": 0.9774981144155356
+      }
+    },
+    "multiclass": {
+      "pairs": 16,
+      "n": 16,
+      "value": 0.9327946256122912,
+      "median": 0.9635685782364053,
+      "wins": 16,
+      "ties": 0,
+      "losses": 0,
+      "tasks": {
+        "Covertype": 0.9635219965837825,
+        "Fashion-MNIST": 0.9636151598890281,
+        "Helena": 0.9878207191908966,
+        "Jannis": 0.9914404112721488,
+        "Robert": 0.9818657366391988,
+        "Shuttle": 0.8030959151121508,
+        "Volkert": 0.9748948407055461,
+        "car": 0.9516134492492376,
+        "cnae-9": 0.8756020452425695,
+        "connect-4": 0.9924856733311027,
+        "dilbert": 0.7755694184021603,
+        "fabert": 0.9489767728819941,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.971543208463073,
+        "mfeat-factors": 0.9393281935678102,
+        "segment": 0.8728728788642249,
+        "vehicle": 0.9693730512150177
+      },
+      "folds": {
+        "3": 0.9327946256122912
+      }
+    }
+  },
+  "stopped": {
+    "all": {
+      "pairs": 38,
+      "n": 38,
+      "value": 0.999894870220698,
+      "median": 1.0,
+      "wins": 9,
+      "ties": 13,
+      "losses": 16,
+      "tasks": {
+        "APSFailure": 0.9444969172065906,
+        "Airlines": 0.9993368439606387,
+        "Albert": 1.0025324545276326,
+        "Amazon_employee_access": 1.0056232694440002,
+        "Australian": 1.0004088241634883,
+        "Covertype": 1.1253083523464162,
+        "Fashion-MNIST": 0.9948310547191105,
+        "Helena": 1.0,
+        "Jannis": 1.0081907141020094,
+        "KDDCup09_appetency": 1.0705967446948534,
+        "MiniBooNE": 1.0176734626926944,
+        "Robert": 1.0,
+        "Shuttle": 1.300704783174172,
+        "Volkert": 1.0,
+        "adult": 1.0014701903806178,
+        "bank-marketing": 1.0200697035487523,
+        "blood-transfusion": 0.9956921798587124,
+        "car": 1.0,
+        "christine": 1.0,
+        "cnae-9": 0.9918032717437263,
+        "connect-4": 0.9089713346079916,
+        "credit-g": 1.0102480676595444,
+        "dilbert": 0.9725542049469214,
+        "fabert": 1.0,
+        "guillermo": 1.0357579006967947,
+        "higgs": 1.0043270467984236,
+        "jasmine": 1.0,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.8559673191931717,
+        "kc1": 1.0,
+        "kr-vs-kp": 1.0,
+        "mfeat-factors": 1.0,
+        "nomao": 1.000636380001818,
+        "numerai28.6": 1.0002250484121455,
+        "phoneme": 1.0,
+        "riccardo": 0.8024842047108356,
+        "segment": 1.0,
+        "sylvine": 1.0,
+        "vehicle": 1.0152030164412154
+      },
+      "folds": {
+        "3": 0.999894870220698
+      }
+    },
+    "binary": {
+      "pairs": 22,
+      "n": 22,
+      "value": 0.9947412701645678,
+      "median": 1.0003169362878168,
+      "wins": 4,
+      "ties": 6,
+      "losses": 12,
+      "tasks": {
+        "APSFailure": 0.9444969172065906,
+        "Airlines": 0.9993368439606387,
+        "Albert": 1.0025324545276326,
+        "Amazon_employee_access": 1.0056232694440002,
+        "Australian": 1.0004088241634883,
+        "KDDCup09_appetency": 1.0705967446948534,
+        "MiniBooNE": 1.0176734626926944,
+        "adult": 1.0014701903806178,
+        "bank-marketing": 1.0200697035487523,
+        "blood-transfusion": 0.9956921798587124,
+        "christine": 1.0,
+        "credit-g": 1.0102480676595444,
+        "guillermo": 1.0357579006967947,
+        "higgs": 1.0043270467984236,
+        "jasmine": 1.0,
+        "kc1": 1.0,
+        "kr-vs-kp": 1.0,
+        "nomao": 1.000636380001818,
+        "numerai28.6": 1.0002250484121455,
+        "phoneme": 1.0,
+        "riccardo": 0.8024842047108356,
+        "sylvine": 1.0
+      },
+      "folds": {
+        "3": 0.9947412701645678
+      }
+    },
+    "multiclass": {
+      "pairs": 16,
+      "n": 16,
+      "value": 1.0070246946045538,
+      "median": 1.0,
+      "wins": 5,
+      "ties": 7,
+      "losses": 4,
+      "tasks": {
+        "Covertype": 1.1253083523464162,
+        "Fashion-MNIST": 0.9948310547191105,
+        "Helena": 1.0,
+        "Jannis": 1.0081907141020094,
+        "Robert": 1.0,
+        "Shuttle": 1.300704783174172,
+        "Volkert": 1.0,
+        "car": 1.0,
+        "cnae-9": 0.9918032717437263,
+        "connect-4": 0.9089713346079916,
+        "dilbert": 0.9725542049469214,
+        "fabert": 1.0,
+        "jungle_chess_2pcs_raw_endgame_complete": 0.8559673191931717,
+        "mfeat-factors": 1.0,
+        "segment": 1.0,
+        "vehicle": 1.0152030164412154
+      },
+      "folds": {
+        "3": 1.0070246946045538
+      }
+    }
+  },
+  "times": {
+    "control": 2190.2403728852514,
+    "control_refit": 2074.100065058563,
+    "adaptive": 2205.546154828393,
+    "adaptive_refit": 2118.374178028549
+  },
+  "tasks": {
+    "christine": {
+      "classes": 2,
+      "rows": 4876,
+      "loss": {
+        "control": 0.542779274146475,
+        "control_refit": 0.5375007241708157,
+        "adaptive": 0.542779274146475,
+        "adaptive_refit": 0.5375007241708157
+      },
+      "seconds": {
+        "control": 59.73809027986135,
+        "control_refit": 55.75094607088249,
+        "adaptive": 59.73809027986135,
+        "adaptive_refit": 55.75094607088249
+      }
+    },
+    "higgs": {
+      "classes": 2,
+      "rows": 88245,
+      "loss": {
+        "control": 0.5514818447682436,
+        "control_refit": 0.5493774578861458,
+        "adaptive": 0.5538681325190367,
+        "adaptive_refit": 0.5513540040156812
+      },
+      "seconds": {
+        "control": 23.45408293895889,
+        "control_refit": 16.0736446500523,
+        "adaptive": 18.49688191502355,
+        "adaptive_refit": 15.993617666186765
+      }
+    },
+    "dilbert": {
+      "classes": 5,
+      "rows": 9000,
+      "loss": {
+        "control": 0.08978637476725367,
+        "control_refit": 0.06963556645867733,
+        "adaptive": 0.0873221163268327,
+        "adaptive_refit": 0.06662188607584638
+      },
+      "seconds": {
+        "control": 62.7309841059614,
+        "control_refit": 61.57911649113521,
+        "adaptive": 52.20590279903263,
+        "adaptive_refit": 57.297702554031275
+      }
+    },
+    "KDDCup09_appetency": {
+      "classes": 2,
+      "rows": 45000,
+      "loss": {
+        "control": 0.0838255322090175,
+        "control_refit": 0.08317381625583394,
+        "adaptive": 0.08974334190528774,
+        "adaptive_refit": 0.08935196704587078
+      },
+      "seconds": {
+        "control": 56.86496115196496,
+        "control_refit": 47.27418195002247,
+        "adaptive": 50.27422550704796,
+        "adaptive_refit": 51.4772892028559
+      }
+    },
+    "numerai28.6": {
+      "classes": 2,
+      "rows": 86688,
+      "loss": {
+        "control": 0.6926663851333484,
+        "control_refit": 0.6923179932669419,
+        "adaptive": 0.6928222686034693,
+        "adaptive_refit": 0.692509501244057
+      },
+      "seconds": {
+        "control": 9.427484703948721,
+        "control_refit": 1.9164289179025218,
+        "adaptive": 4.240078434930183,
+        "adaptive_refit": 1.9105291059240699
+      }
+    },
+    "Shuttle": {
+      "classes": 7,
+      "rows": 52200,
+      "loss": {
+        "control": 0.001213666633861956,
+        "control_refit": 0.0009746907159624513,
+        "adaptive": 0.0015786219958431426,
+        "adaptive_refit": 0.0029303914779771254
+      },
+      "seconds": {
+        "control": 7.674884874024428,
+        "control_refit": 4.181093010935001,
+        "adaptive": 4.1498578019673005,
+        "adaptive_refit": 3.0570420121075585
+      }
+    },
+    "Albert": {
+      "classes": 2,
+      "rows": 382716,
+      "loss": {
+        "control": 0.5877426446924452,
+        "control_refit": 0.5858422371487634,
+        "adaptive": 0.5892310762140793,
+        "adaptive_refit": 0.5875037610994345
+      },
+      "seconds": {
+        "control": 235.14743123494554,
+        "control_refit": 222.43452558794525,
+        "adaptive": 230.04360704589635,
+        "adaptive_refit": 240.311889757053
+      }
+    },
+    "Fashion-MNIST": {
+      "classes": 10,
+      "rows": 63000,
+      "loss": {
+        "control": 0.29001854673707794,
+        "control_refit": 0.27946626828483295,
+        "adaptive": 0.2885194567385509,
+        "adaptive_refit": 0.27999983236927634
+      },
+      "seconds": {
+        "control": 231.1159052340081,
+        "control_refit": 243.00077752687503,
+        "adaptive": 250.76363201800268,
+        "adaptive_refit": 263.29653066105675
+      }
+    },
+    "APSFailure": {
+      "classes": 2,
+      "rows": 68400,
+      "loss": {
+        "control": 0.02366338233609542,
+        "control_refit": 0.022970391373146284,
+        "adaptive": 0.022349991667123013,
+        "adaptive_refit": 0.021281769036201537
+      },
+      "seconds": {
+        "control": 18.014764531166293,
+        "control_refit": 10.605678486055695,
+        "adaptive": 13.204938493086956,
+        "adaptive_refit": 11.649772703880444
+      }
+    },
+    "phoneme": {
+      "classes": 2,
+      "rows": 4863,
+      "loss": {
+        "control": 0.29004589303145273,
+        "control_refit": 0.28214287501924395,
+        "adaptive": 0.29004589303145273,
+        "adaptive_refit": 0.28214287501924395
+      },
+      "seconds": {
+        "control": 4.590559714939445,
+        "control_refit": 1.0712485600961372,
+        "adaptive": 4.590559714939445,
+        "adaptive_refit": 1.0712485600961372
+      }
+    },
+    "kc1": {
+      "classes": 2,
+      "rows": 1898,
+      "loss": {
+        "control": 0.35403201304784393,
+        "control_refit": 0.3509719288747114,
+        "adaptive": 0.35403201304784393,
+        "adaptive_refit": 0.3509719288747114
+      },
+      "seconds": {
+        "control": 6.261476903920993,
+        "control_refit": 1.0697938650846481,
+        "adaptive": 6.261476903920993,
+        "adaptive_refit": 1.0697938650846481
+      }
+    },
+    "vehicle": {
+      "classes": 4,
+      "rows": 761,
+      "loss": {
+        "control": 0.576013366869212,
+        "control_refit": 0.5583718349826434,
+        "adaptive": 0.5847705075560845,
+        "adaptive_refit": 0.5526874440972434
+      },
+      "seconds": {
+        "control": 4.76486436103005,
+        "control_refit": 1.3977338639087975,
+        "adaptive": 2.1059706420637667,
+        "adaptive_refit": 2.0633904428686947
+      }
+    },
+    "Australian": {
+      "classes": 2,
+      "rows": 621,
+      "loss": {
+        "control": 0.32668489379061255,
+        "control_refit": 0.3211202938652691,
+        "adaptive": 0.32681845046904073,
+        "adaptive_refit": 0.3179697186374752
+      },
+      "seconds": {
+        "control": 6.4355084389681,
+        "control_refit": 0.7182051030686125,
+        "adaptive": 1.0228800240438432,
+        "adaptive_refit": 0.7897826159605756
+      }
+    },
+    "riccardo": {
+      "classes": 2,
+      "rows": 18000,
+      "loss": {
+        "control": 0.016119526932287728,
+        "control_refit": 0.014088950778895997,
+        "adaptive": 0.012935665750571814,
+        "adaptive_refit": 0.01298307214318129
+      },
+      "seconds": {
+        "control": 176.88815469294786,
+        "control_refit": 187.5652743789833,
+        "adaptive": 202.3862100080587,
+        "adaptive_refit": 194.0119637399912
+      }
+    },
+    "kr-vs-kp": {
+      "classes": 2,
+      "rows": 2876,
+      "loss": {
+        "control": 0.03795785738209341,
+        "control_refit": 0.035371537429595104,
+        "adaptive": 0.03795785738209341,
+        "adaptive_refit": 0.035371537429595104
+      },
+      "seconds": {
+        "control": 8.301567805116065,
+        "control_refit": 2.572614828008227,
+        "adaptive": 8.301567805116065,
+        "adaptive_refit": 2.572614828008227
+      }
+    },
+    "guillermo": {
+      "classes": 2,
+      "rows": 18000,
+      "loss": {
+        "control": 0.40999054638383325,
+        "control_refit": 0.40046944497096965,
+        "adaptive": 0.42465094762805095,
+        "adaptive_refit": 0.4085245679842753
+      },
+      "seconds": {
+        "control": 290.89454081794247,
+        "control_refit": 264.33561787893996,
+        "adaptive": 309.3033766360022,
+        "adaptive_refit": 251.33159398904536
+      }
+    },
+    "segment": {
+      "classes": 7,
+      "rows": 2079,
+      "loss": {
+        "control": 0.1031227297645404,
+        "control_refit": 0.09001303400591187,
+        "adaptive": 0.1031227297645404,
+        "adaptive_refit": 0.09001303400591187
+      },
+      "seconds": {
+        "control": 5.574531091959216,
+        "control_refit": 2.315782039077021,
+        "adaptive": 5.574531091959216,
+        "adaptive_refit": 2.315782039077021
+      }
+    },
+    "blood-transfusion": {
+      "classes": 2,
+      "rows": 673,
+      "loss": {
+        "control": 0.49241702388586345,
+        "control_refit": 0.4910935255377761,
+        "adaptive": 0.49029577991245504,
+        "adaptive_refit": 0.492410262327056
+      },
+      "seconds": {
+        "control": 6.777255336870439,
+        "control_refit": 0.5652289440622553,
+        "adaptive": 0.7601913349935785,
+        "adaptive_refit": 0.5610040079336613
+      }
+    },
+    "cnae-9": {
+      "classes": 9,
+      "rows": 972,
+      "loss": {
+        "control": 0.48013027353941096,
+        "control_refit": 0.42040304949398255,
+        "adaptive": 0.47619477615959804,
+        "adaptive_refit": 0.4246117513897544
+      },
+      "seconds": {
+        "control": 16.0245551741682,
+        "control_refit": 12.169831380946562,
+        "adaptive": 13.862815968110226,
+        "adaptive_refit": 13.790544652030803
+      }
+    },
+    "Covertype": {
+      "classes": 7,
+      "rows": 522911,
+      "loss": {
+        "control": 0.1564380260105354,
+        "control_refit": 0.15073147916329677,
+        "adaptive": 0.17604101729424143,
+        "adaptive_refit": 0.171008588866649
+      },
+      "seconds": {
+        "control": 164.53566478891298,
+        "control_refit": 221.04774447821546,
+        "adaptive": 213.09017356904224,
+        "adaptive_refit": 231.75385401106905
+      }
+    },
+    "bank-marketing": {
+      "classes": 2,
+      "rows": 40690,
+      "loss": {
+        "control": 0.19881360846890994,
+        "control_refit": 0.19730071360248325,
+        "adaptive": 0.20280373865233867,
+        "adaptive_refit": 0.1998906349712441
+      },
+      "seconds": {
+        "control": 13.414407561882399,
+        "control_refit": 8.21271943685133,
+        "adaptive": 8.348055312060751,
+        "adaptive_refit": 7.275750096072443
+      }
+    },
+    "fabert": {
+      "classes": 7,
+      "rows": 7413,
+      "loss": {
+        "control": 1.0045987931986604,
+        "control_refit": 0.9533409208108106,
+        "adaptive": 1.0045987931986604,
+        "adaptive_refit": 0.9533409208108106
+      },
+      "seconds": {
+        "control": 46.984359542955644,
+        "control_refit": 43.005651728017256,
+        "adaptive": 46.984359542955644,
+        "adaptive_refit": 43.005651728017256
+      }
+    },
+    "MiniBooNE": {
+      "classes": 2,
+      "rows": 117057,
+      "loss": {
+        "control": 0.14435573430982965,
+        "control_refit": 0.14291058869948559,
+        "adaptive": 0.14690699999463092,
+        "adaptive_refit": 0.14649746689321552
+      },
+      "seconds": {
+        "control": 15.337568650953472,
+        "control_refit": 8.866480967961252,
+        "adaptive": 11.67843290802557,
+        "adaptive_refit": 9.829327167011797
+      }
+    },
+    "Jannis": {
+      "classes": 4,
+      "rows": 75360,
+      "loss": {
+        "control": 0.7041410183677339,
+        "control_refit": 0.6981138608440958,
+        "adaptive": 0.7099084361366818,
+        "adaptive_refit": 0.7026894703689259
+      },
+      "seconds": {
+        "control": 16.11134897102602,
+        "control_refit": 14.795265527092852,
+        "adaptive": 14.900923190987669,
+        "adaptive_refit": 8.587768299970776
+      }
+    },
+    "adult": {
+      "classes": 2,
+      "rows": 43958,
+      "loss": {
+        "control": 0.30066235284054743,
+        "control_refit": 0.2997393349439468,
+        "adaptive": 0.30110438373950754,
+        "adaptive_refit": 0.30167768405638773
+      },
+      "seconds": {
+        "control": 15.588440034887753,
+        "control_refit": 9.109910559142008,
+        "adaptive": 10.108518364955671,
+        "adaptive_refit": 8.221464950940572
+      }
+    },
+    "Volkert": {
+      "classes": 10,
+      "rows": 52479,
+      "loss": {
+        "control": 0.9214598706248858,
+        "control_refit": 0.8983264737894011,
+        "adaptive": 0.9214598706248858,
+        "adaptive_refit": 0.8983264737894011
+      },
+      "seconds": {
+        "control": 28.183894544956274,
+        "control_refit": 48.50633079302497,
+        "adaptive": 28.183894544956274,
+        "adaptive_refit": 48.50633079302497
+      }
+    },
+    "Airlines": {
+      "classes": 2,
+      "rows": 485445,
+      "loss": {
+        "control": 0.6084778815149718,
+        "control_refit": 0.6069073776511361,
+        "adaptive": 0.6080743657330274,
+        "adaptive_refit": 0.6063696696357467
+      },
+      "seconds": {
+        "control": 51.56465612293687,
+        "control_refit": 33.99215884914156,
+        "adaptive": 47.03186114213895,
+        "adaptive_refit": 38.371590708964504
+      }
+    },
+    "connect-4": {
+      "classes": 3,
+      "rows": 60801,
+      "loss": {
+        "control": 0.4825943602193199,
+        "control_refit": 0.47896798854806444,
+        "adaptive": 0.4386644396828451,
+        "adaptive_refit": 0.43234591656242227
+      },
+      "seconds": {
+        "control": 22.192384538939223,
+        "control_refit": 16.81245684111491,
+        "adaptive": 18.233957969932817,
+        "adaptive_refit": 17.68448391207494
+      }
+    },
+    "nomao": {
+      "classes": 2,
+      "rows": 31018,
+      "loss": {
+        "control": 0.08546377712146927,
+        "control_refit": 0.08282922103574017,
+        "adaptive": 0.08551816456010922,
+        "adaptive_refit": 0.08200012246436905
+      },
+      "seconds": {
+        "control": 23.667993311886676,
+        "control_refit": 17.609778653946705,
+        "adaptive": 18.63372398307547,
+        "adaptive_refit": 18.678803279064596
+      }
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "classes": 3,
+      "rows": 40337,
+      "loss": {
+        "control": 0.2869528514284029,
+        "control_refit": 0.278787093954378,
+        "adaptive": 0.2456222629720065,
+        "adaptive_refit": 0.23333322108418758
+      },
+      "seconds": {
+        "control": 10.293209291994572,
+        "control_refit": 5.082484162878245,
+        "adaptive": 6.270249573979527,
+        "adaptive_refit": 5.5028867840301245
+      }
+    },
+    "jasmine": {
+      "classes": 2,
+      "rows": 2685,
+      "loss": {
+        "control": 0.42293826874300205,
+        "control_refit": 0.41672017679207346,
+        "adaptive": 0.42293826874300205,
+        "adaptive_refit": 0.41672017679207346
+      },
+      "seconds": {
+        "control": 8.600806312984787,
+        "control_refit": 3.9459034161409363,
+        "adaptive": 8.600806312984787,
+        "adaptive_refit": 3.9459034161409363
+      }
+    },
+    "Amazon_employee_access": {
+      "classes": 2,
+      "rows": 29492,
+      "loss": {
+        "control": 0.17124326592045444,
+        "control_refit": 0.16540303375477589,
+        "adaptive": 0.17220621294519572,
+        "adaptive_refit": 0.16905546578238553
+      },
+      "seconds": {
+        "control": 6.748484978103079,
+        "control_refit": 2.4212986029451713,
+        "adaptive": 2.968498700996861,
+        "adaptive_refit": 2.32970862404909
+      }
+    },
+    "Helena": {
+      "classes": 100,
+      "rows": 58676,
+      "loss": {
+        "control": 2.84732620799222,
+        "control_refit": 2.8126478225499634,
+        "adaptive": 2.84732620799222,
+        "adaptive_refit": 2.8126478225499634
+      },
+      "seconds": {
+        "control": 51.29975048301276,
+        "control_refit": 31.695940776960924,
+        "adaptive": 51.29975048301276,
+        "adaptive_refit": 31.695940776960924
+      }
+    },
+    "credit-g": {
+      "classes": 2,
+      "rows": 900,
+      "loss": {
+        "control": 0.5319025663909625,
+        "control_refit": 0.5283710628646842,
+        "adaptive": 0.5373535398796224,
+        "adaptive_refit": 0.5274774154858015
+      },
+      "seconds": {
+        "control": 4.197174341999926,
+        "control_refit": 0.8664670360740274,
+        "adaptive": 1.0875287901144475,
+        "adaptive_refit": 1.1299253120087087
+      }
+    },
+    "Robert": {
+      "classes": 10,
+      "rows": 9000,
+      "loss": {
+        "control": 1.4823514809061298,
+        "control_refit": 1.4554701287581044,
+        "adaptive": 1.4823514809061298,
+        "adaptive_refit": 1.4554701287581044
+      },
+      "seconds": {
+        "control": 463.5049088159576,
+        "control_refit": 466.31120574695524,
+        "adaptive": 463.5049088159576,
+        "adaptive_refit": 466.31120574695524
+      }
+    },
+    "mfeat-factors": {
+      "classes": 10,
+      "rows": 1800,
+      "loss": {
+        "control": 0.14381813724802456,
+        "control_refit": 0.1350924310634743,
+        "adaptive": 0.14381813724802456,
+        "adaptive_refit": 0.1350924310634743
+      },
+      "seconds": {
+        "control": 7.509662458091043,
+        "control_refit": 3.6567698010476306,
+        "adaptive": 7.509662458091043,
+        "adaptive_refit": 3.6567698010476306
+      }
+    },
+    "sylvine": {
+      "classes": 2,
+      "rows": 4611,
+      "loss": {
+        "control": 0.16348994049505355,
+        "control_refit": 0.15550050063784598,
+        "adaptive": 0.16348994049505355,
+        "adaptive_refit": 0.15550050063784598
+      },
+      "seconds": {
+        "control": 3.8106460300041363,
+        "control_refit": 0.6395464889938012,
+        "adaptive": 3.8106460300041363,
+        "adaptive_refit": 0.6395464889938012
+      }
+    },
+    "car": {
+      "classes": 4,
+      "rows": 1555,
+      "loss": {
+        "control": 0.44990931660794264,
+        "control_refit": 0.4281397566266516,
+        "adaptive": 0.44990931660794264,
+        "adaptive_refit": 0.4281397566266516
+      },
+      "seconds": {
+        "control": 6.013408711063676,
+        "control_refit": 0.9242276580771431,
+        "adaptive": 6.013408711063676,
+        "adaptive_refit": 0.9242276580771431
+      }
+    }
+  }
+}

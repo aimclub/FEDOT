@@ -4050,3 +4050,53 @@ nested-stability-20261222 copies. Keep H78 budgets, one worker per
 host and the cutoff. Require completed corresponding H78 jobs and
 host preflight before running. One local test passed with two
 host-only skips.
+
+### H78/H79 results and H80/H81 launch · 2026-12-22 UTC
+
+All 114 H78 jobs and 378 fits completed. The three queues ended at
+15:34:12 on [Ruthenium](h78-ruthenium.json), 15:51:11 on
+[Copper](h78-copper.json) and 15:20:21 UTC on
+[Dysprosium](h78-dysprosium.json). Median job duration was 41.2 s,
+maximum 431.2 s. The separate framework audits checked all stage
+pins, model parameters, matched splits, horizons, row order and
+probability arrays. Every TRAIN row received exactly one assessment
+prediction per policy. The 39 identical policy assignments shared
+their stopped and refitted models.
+
+[Paired results](h78-summary.json) use pooled assessment loss within
+each task. Recomputing weighted sums from the three parts verified
+each geometric ratio within 1e-12.
+
+| Comparison | Ratio | W/T/L | Decision |
+| --- | ---: | --- | --- |
+| H78 H75 refit vs H75 stopped | 0.981416 | 34/0/4 | Pass |
+| H79 H75 refit vs H68 refit | 1.023886 | 10/13/15 | Fail |
+| H68 refit vs H68 stopped | 0.958420 | 38/0/0 | Secondary |
+| H75 stopped vs H68 stopped | 0.999895 | 9/13/16 | Secondary |
+
+Refitting improved the H75 policy by 1.86% and the constant 0.1
+control by 4.16%. On binary tasks the H78 ratio was 0.982061 and on
+multiclass tasks 0.980529. Omitting one task at a time gave H78 ratios
+of 0.964655 to 0.988118. For H79 the corresponding range was 0.994507
+to 1.029479. The development size changes between H73 and H78 can
+cross a leaf or rate threshold. On Shuttle the rate became 0.2.
+The refitted H75 loss of 0.002930 compared to 0.000975 for H68.
+The control won the refitted comparison in aggregate. The single-node
+result supports studying the cost of the refit procedure.
+
+Summed across 114 development partitions, the H68 stopping fits took
+2,190 s and the refits another 2,074 s. For H75 the corresponding
+sums were 2,206 and 2,118 s. These are policy costs with shared cells
+charged to each policy. They include observation and inference, and the
+last refit per job also made the mandatory AMLB export. No speed claim.
+
+H80/H81 started after pushing e42f38ebc5489f3472deb1e4d32697e6570a6e4f.
+Each host verified 1,549 files and completed H78 before running three
+preflight tests, synthetic AMLB transport and a separate matched audit.
+Confirmed isolated parent and framework child paths without overlays.
+
+| Host | Start UTC | Jobs | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | ---: | --- |
+| Ruthenium | 15:37:16 | 12 | 141862 | 9a3f9f2c0fb8b3e56eda5c67bf7ae582bec0015dd795e68b3dd13244ded68b64 |
+| Copper | 15:54:55 | 18 | 2395346 | aa8f0feb7757f1ec1853edccb7dba011d5daeac2a1549ee0b201da22dabb821b |
+| Dysprosium | 15:31:44 | 18 | 127982 | ef2676f3c303d7f83cbbbcd5ed4144400d2fe68b19a6259fe2f3a0a29df50792 |
