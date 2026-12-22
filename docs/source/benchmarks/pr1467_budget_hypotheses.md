@@ -5184,3 +5184,34 @@ per new stage and the parent and child paths without overlays.
 | Ruthenium | 14:28:25 | 39 | 134748 | 220b6d68ef76bd950d3996deccb08765fe1e289a6c4f406cc0ea814e40f5e3e5 |
 | Copper | 14:31:39 | 39 | 2369506 | 5ffa6df8c69ffc114dd059f748bcdc307c5077a4897c09f084059a11f2606938 |
 | Dysprosium | 14:41:32 | 36 | 121801 | a7d091b57dd60806afde025f7ec03d30a731b35636ac658f1264ea278ee9d4b1 |
+
+## H80 and H81 · prospective 2026-12-22 UTC
+
+H76 and H77 each improved all five high-class-count task averages,
+but those validation rows controlled stopping. Test transfer to the
+separate H78 assessment partitions after refit. Use all 16 multiclass
+tasks from the original panel. Compare the five tasks with ≥10 classes
+as the primary cohort and the other eleven separately for transfer risk.
+The two cohorts were fixed from the H72 TRAIN class counts before
+looking at H78 performance. [Plan](h80-nested-stability-plan.json)
+SHA256 797fa0b97ee7022de1a7774b5a03bef9fe62cf905f77a90681a85bd394793f3c.
+
+Use the same H75 rate and H68 leaf schedule at each actual development
+size. Test max_delta_step=1 (H80) and path_smooth=20 (H81) separately.
+Each intervention gets its own stopping fit and all-development refit
+with its retained horizon. Verify the parameters, post-initial update
+bound for H80, identical partitions, class order, fingerprints and
+saved probabilities against the original H78 H75-policy control.
+Reuse controls exactly. The bounded refit supplies the mandatory
+AMLB export unconditionally. No external comparisons.
+
+Pool assessment logloss within task as in H78. For each intervention
+require complete primary coverage, ratio ≤0.99 against the adaptive
+refit, more wins than losses at tolerance 1e-8 and no individual task
+ratio above 1.02. Report the same check separately for transfer to
+the other eleven tasks. Compare stopped models descriptively. No
+combination or threshold optimization. Forty-eight jobs in separate
+nested-stability-20261222 copies. Keep H78 budgets, one worker per
+host and the cutoff. Require completed corresponding H78 jobs and
+host preflight before running. One local test passed with two
+host-only skips.

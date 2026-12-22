@@ -1,0 +1,195 @@
+{
+  "hypothesis": "H80",
+  "tasks": [
+    {
+      "name": "car",
+      "suite": "small",
+      "openml_task_id": 146821,
+      "host": "dysprosium"
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981,
+      "host": "copper"
+    },
+    {
+      "name": "dilbert",
+      "suite": "small",
+      "openml_task_id": 168909,
+      "host": "ruthenium"
+    },
+    {
+      "name": "fabert",
+      "suite": "small",
+      "openml_task_id": 168910,
+      "host": "copper"
+    },
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium"
+    },
+    {
+      "name": "segment",
+      "suite": "small",
+      "openml_task_id": 146822,
+      "host": "copper"
+    },
+    {
+      "name": "vehicle",
+      "suite": "small",
+      "openml_task_id": 53,
+      "host": "ruthenium"
+    },
+    {
+      "name": "connect-4",
+      "suite": "medium",
+      "openml_task_id": 146195,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Jannis",
+      "suite": "medium",
+      "openml_task_id": 168330,
+      "host": "copper"
+    },
+    {
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "suite": "medium",
+      "openml_task_id": 167119,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Shuttle",
+      "suite": "medium",
+      "openml_task_id": 146212,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331,
+      "host": "copper"
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593,
+      "host": "copper"
+    }
+  ],
+  "folds": [
+    3
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 48,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "bagging_freq": 1,
+  "bagging_fraction": 0.85,
+  "target": 0.99,
+  "metric": "pooled OOF logloss per task, geometric ratio across tasks",
+  "cap": 100,
+  "secondary": "H81",
+  "deadline_utc": "2026-12-23T10:25:00Z",
+  "latest_start_utc": "2026-12-23T08:55:00Z",
+  "policy": {
+    "default": "fast",
+    "rules": [
+      [
+        "rows",
+        0,
+        1000,
+        "slow"
+      ],
+      [
+        "rows",
+        1000,
+        5000,
+        "combined"
+      ],
+      [
+        "density",
+        1280,
+        1536,
+        "slow"
+      ],
+      [
+        "rows",
+        20000,
+        50000,
+        "high"
+      ],
+      [
+        "rows",
+        65536,
+        100000,
+        "slow"
+      ]
+    ]
+  },
+  "inner_folds": 3,
+  "split_seed": 104878,
+  "class_cap": 10,
+  "require_more_wins": true,
+  "h78_manifests": [
+    "220b6d68ef76bd950d3996deccb08765fe1e289a6c4f406cc0ea814e40f5e3e5",
+    "5ffa6df8c69ffc114dd059f748bcdc307c5077a4897c09f084059a11f2606938",
+    "a7d091b57dd60806afde025f7ec03d30a731b35636ac658f1264ea278ee9d4b1"
+  ],
+  "settings": {
+    "bounded": {
+      "max_delta_step": 1.0
+    },
+    "smooth": {
+      "path_smooth": 20.0
+    }
+  },
+  "primary": "H75 refit, >=10 classes",
+  "harm_limit": 1.02
+}
