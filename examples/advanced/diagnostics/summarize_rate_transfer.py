@@ -87,7 +87,9 @@ def summarize(rows, outer=False):
     if outer:
         ratios, auc = {}, {}
         for key, r in valid.items():
-            left, right = r['outer'][r['export']], r['outer']['combined']
+            paired = r['amlb_export']['paired']
+            assert paired.keys() == r['outer'].keys()
+            left, right = paired[r['export']], paired['combined']
             ratios[key] = left['logloss'] / right['logloss']
             if r['classes'] == 2:
                 auc[key] = right['competition'] - left['competition']
@@ -130,5 +132,14 @@ if __name__ == '__main__':
     mode, *paths = sys.argv[1:]
     assert mode in ('internal', 'outer')
     reports = [report for path in paths for report in json.loads(Path(path).read_text())]
+    if mode == 'outer':
+        # Load the internally verified metadata only after the mode is explicit.
+        for report in reports:
+            path = root / f"h73-{report['host']}.json"
+            original, = [r for r in json.loads(path.read_text()) if r['fold'] == report['fold']]
+            assert report['results'].keys() == original['results'].keys()
+            for name, row in report['results'].items():
+                assert row.keys() <= {'outer', 'amlb_export'}
+                report['results'][name] = dict(original['results'][name], **row)
     data = checked(plan, reports, mode == 'outer')
     print(json.dumps(summarize(data, mode == 'outer'), allow_nan=False, indent=2))

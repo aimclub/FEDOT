@@ -1,0 +1,3197 @@
+[
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 0,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.72271,
+     "paired": {
+      "combined": {
+       "logloss": 0.48859089243597753,
+       "competition": 0.2685185185185185
+      },
+      "frozen": {
+       "logloss": 0.5009687103852616,
+       "competition": 0.2772904483430799
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2685185185185185,
+      "logloss": 0.48859089243597753
+     },
+     "frozen": {
+      "competition": 0.2772904483430799,
+      "logloss": 0.5009687103852616
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.353148,
+     "paired": {
+      "combined": {
+       "logloss": 0.3350259972433062,
+       "competition": 0.3350259972433062
+      },
+      "frozen": {
+       "logloss": 0.35314779254879347,
+       "competition": 0.35314779254879347
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.3350259972433062,
+      "logloss": 0.3350259972433062
+     },
+     "frozen": {
+      "competition": 0.3531477925487934,
+      "logloss": 0.3531477925487934
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 824,
+     "metric": "logloss",
+     "score": 0.844107,
+     "paired": {
+      "combined": {
+       "logloss": 0.8402651961449852,
+       "competition": 0.8402651961449852
+      },
+      "frozen": {
+       "logloss": 0.844106612461277,
+       "competition": 0.844106612461277
+      }
+     },
+     "label_sha": "d96c57d2c9ebd52e8e50d634822b46922b1613996a65ed2e428489136d8e75e2"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8402651961449852,
+      "logloss": 0.8402651961449852
+     },
+     "frozen": {
+      "competition": 0.844106612461277,
+      "logloss": 0.844106612461277
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 320,
+     "metric": "auc",
+     "score": 0.999804,
+     "paired": {
+      "combined": {
+       "logloss": 0.023584919411352732,
+       "competition": 0.0001956870572580316
+      }
+     },
+     "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0001956870572580316,
+      "logloss": 0.02358491941135273
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0945122,
+     "paired": {
+      "combined": {
+       "logloss": 0.09451224713833,
+       "competition": 0.09451224713833
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.09451224713833,
+      "logloss": 0.09451224713833
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4885,
+     "metric": "auc",
+     "score": 0.918066,
+     "paired": {
+      "combined": {
+       "logloss": 0.2959629171950918,
+       "competition": 0.08155828125388465
+      },
+      "frozen": {
+       "logloss": 0.29685366429492277,
+       "competition": 0.08193362621213063
+      }
+     },
+     "label_sha": "42404dfd7d11fded079ef7eb06e969bc8f85809a9e1cfac34e6df68c777ff9b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08155828125388465,
+      "logloss": 0.29596291719509177
+     },
+     "frozen": {
+      "competition": 0.08193362621213063,
+      "logloss": 0.29685366429492266
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4522,
+     "metric": "auc",
+     "score": 0.929132,
+     "paired": {
+      "combined": {
+       "logloss": 0.19824787209334574,
+       "competition": 0.06739061789132883
+      },
+      "frozen": {
+       "logloss": 0.20303782107791818,
+       "competition": 0.07086763840501598
+      }
+     },
+     "label_sha": "86e337f05d3880e3f101c0c961cdb3a9c862371d13f2daa2da605829a04aa00a"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.06739061789132883,
+      "logloss": 0.19824787209334574
+     },
+     "frozen": {
+      "competition": 0.07086763840501598,
+      "logloss": 0.20303782107791815
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.89217,
+     "paired": {
+      "combined": {
+       "logloss": 0.3866297041734008,
+       "competition": 0.10241666666666671
+      },
+      "frozen": {
+       "logloss": 0.3937585116588538,
+       "competition": 0.10783020833333334
+      }
+     },
+     "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.10241666666666671,
+      "logloss": 0.38662970417340076
+     },
+     "frozen": {
+      "competition": 0.10783020833333334,
+      "logloss": 0.3937585116588538
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8374,
+     "metric": "logloss",
+     "score": 0.688093,
+     "paired": {
+      "combined": {
+       "logloss": 0.6901394285013307,
+       "competition": 0.6901394285013307
+      },
+      "frozen": {
+       "logloss": 0.6880931605033985,
+       "competition": 0.6880931605033985
+      }
+     },
+     "label_sha": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6901394285013307,
+      "logloss": 0.6901394285013307
+     },
+     "frozen": {
+      "competition": 0.6880931605033985,
+      "logloss": 0.6880931605033985
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13007,
+     "metric": "auc",
+     "score": 0.983163,
+     "paired": {
+      "combined": {
+       "logloss": 0.1501746003218104,
+       "competition": 0.01725613085800548
+      },
+      "frozen": {
+       "logloss": 0.15214441394036884,
+       "competition": 0.016837076044452837
+      }
+     },
+     "label_sha": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.01725613085800548,
+      "logloss": 0.1501746003218104
+     },
+     "frozen": {
+      "competition": 0.016837076044452837,
+      "logloss": 0.15214441394036884
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999715,
+     "paired": {
+      "combined": {
+       "logloss": 0.012179168117087422,
+       "competition": 0.0002546666666666253
+      },
+      "frozen": {
+       "logloss": 0.011850605642922693,
+       "competition": 0.0002853333333332486
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0002546666666666253,
+      "logloss": 0.012179168117087422
+     },
+     "frozen": {
+      "competition": 0.0002853333333332486,
+      "logloss": 0.011850605642922693
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.905691,
+     "paired": {
+      "combined": {
+       "logloss": 0.8733657239679303,
+       "competition": 0.8733657239679303
+      },
+      "frozen": {
+       "logloss": 0.9056910324681365,
+       "competition": 0.9056910324681365
+      }
+     },
+     "label_sha": "618b0381c5006bbfb0e77224dccb4dad2cbb3b72047e3ef12670570dcb40ac1a"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8733657239679303,
+      "logloss": 0.8733657239679303
+     },
+     "frozen": {
+      "competition": 0.9056910324681365,
+      "logloss": 0.9056910324681365
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58102,
+     "metric": "logloss",
+     "score": 0.129273,
+     "paired": {
+      "combined": {
+       "logloss": 0.1520900760759314,
+       "competition": 0.1520900760759314
+      },
+      "frozen": {
+       "logloss": 0.12927255404203605,
+       "competition": 0.12927255404203605
+      }
+     },
+     "label_sha": "e739eec433bfce97c65db40eca13989cc1448cceb864903aa8400e03af335c5c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1520900760759314,
+      "logloss": 0.1520900760759314
+     },
+     "frozen": {
+      "competition": 0.12924665343630462,
+      "logloss": 0.12924665343630462
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 1,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.815789,
+     "paired": {
+      "combined": {
+       "logloss": 0.4221396362471937,
+       "competition": 0.15886939571150105
+      },
+      "frozen": {
+       "logloss": 0.423324099538447,
+       "competition": 0.1842105263157895
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.15886939571150105,
+      "logloss": 0.42213963624719364
+     },
+     "frozen": {
+      "competition": 0.1842105263157895,
+      "logloss": 0.423324099538447
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.509186,
+     "paired": {
+      "combined": {
+       "logloss": 0.5157316059258088,
+       "competition": 0.5157316059258088
+      },
+      "frozen": {
+       "logloss": 0.5091864366308351,
+       "competition": 0.5091864366308351
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5157316059258087,
+      "logloss": 0.5157316059258087
+     },
+     "frozen": {
+      "competition": 0.5091864366308351,
+      "logloss": 0.5091864366308351
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 824,
+     "metric": "logloss",
+     "score": 0.88331,
+     "paired": {
+      "combined": {
+       "logloss": 0.8693011201001675,
+       "competition": 0.8693011201001675
+      },
+      "frozen": {
+       "logloss": 0.8833096620053995,
+       "competition": 0.8833096620053995
+      }
+     },
+     "label_sha": "d96c57d2c9ebd52e8e50d634822b46922b1613996a65ed2e428489136d8e75e2"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8693011201001675,
+      "logloss": 0.8693011201001675
+     },
+     "frozen": {
+      "competition": 0.8833096620053995,
+      "logloss": 0.8833096620053995
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 320,
+     "metric": "auc",
+     "score": 0.997965,
+     "paired": {
+      "combined": {
+       "logloss": 0.06784677455242276,
+       "competition": 0.002035145395483662
+      }
+     },
+     "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.002035145395483662,
+      "logloss": 0.06784677455242276
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0821759,
+     "paired": {
+      "combined": {
+       "logloss": 0.08217594619475843,
+       "competition": 0.08217594619475843
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08217594619475843,
+      "logloss": 0.08217594619475843
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4885,
+     "metric": "auc",
+     "score": 0.910123,
+     "paired": {
+      "combined": {
+       "logloss": 0.3074574508406431,
+       "competition": 0.08997171733727682
+      },
+      "frozen": {
+       "logloss": 0.3074675492799257,
+       "competition": 0.08987698906354591
+      }
+     },
+     "label_sha": "42404dfd7d11fded079ef7eb06e969bc8f85809a9e1cfac34e6df68c777ff9b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08997171733727682,
+      "logloss": 0.3074574508406431
+     },
+     "frozen": {
+      "competition": 0.08987698906354591,
+      "logloss": 0.3074675492799257
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.928347,
+     "paired": {
+      "combined": {
+       "logloss": 0.20375813876077659,
+       "competition": 0.07080288231678167
+      },
+      "frozen": {
+       "logloss": 0.2057459402643299,
+       "competition": 0.0716528546167915
+      }
+     },
+     "label_sha": "f9681901d573474cbb5581cd1478f2bbeded4c3e94ec2b2e70872ed3351cfa86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07080288231678167,
+      "logloss": 0.20375813876077659
+     },
+     "frozen": {
+      "competition": 0.0716528546167915,
+      "logloss": 0.2057459402643299
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.877852,
+     "paired": {
+      "combined": {
+       "logloss": 0.401958919157368,
+       "competition": 0.11201250000000007
+      },
+      "frozen": {
+       "logloss": 0.42814569372806044,
+       "competition": 0.12214791666666658
+      }
+     },
+     "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.11201250000000007,
+      "logloss": 0.401958919157368
+     },
+     "frozen": {
+      "competition": 0.12214791666666658,
+      "logloss": 0.42814569372806044
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8374,
+     "metric": "logloss",
+     "score": 0.686947,
+     "paired": {
+      "combined": {
+       "logloss": 0.6896175042986619,
+       "competition": 0.6896175042986619
+      },
+      "frozen": {
+       "logloss": 0.6869472758861698,
+       "competition": 0.6869472758861698
+      }
+     },
+     "label_sha": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6896175042986619,
+      "logloss": 0.6896175042986619
+     },
+     "frozen": {
+      "competition": 0.6869472758861698,
+      "logloss": 0.6869472758861698
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13007,
+     "metric": "auc",
+     "score": 0.984298,
+     "paired": {
+      "combined": {
+       "logloss": 0.1430224415404223,
+       "competition": 0.015485322687139313
+      },
+      "frozen": {
+       "logloss": 0.14497256156031568,
+       "competition": 0.0157023457641412
+      }
+     },
+     "label_sha": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.015485322687139313,
+      "logloss": 0.1430224415404223
+     },
+     "frozen": {
+      "competition": 0.0157023457641412,
+      "logloss": 0.14497256156031568
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999403,
+     "paired": {
+      "combined": {
+       "logloss": 0.013957245912865223,
+       "competition": 0.00040000000000006697
+      },
+      "frozen": {
+       "logloss": 0.014321934927577978,
+       "competition": 0.0005973333333333386
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00040000000000006697,
+      "logloss": 0.013957245912865223
+     },
+     "frozen": {
+      "competition": 0.0005973333333333386,
+      "logloss": 0.014321934927577978
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.88774,
+     "paired": {
+      "combined": {
+       "logloss": 0.8583705454878496,
+       "competition": 0.8583705454878496
+      },
+      "frozen": {
+       "logloss": 0.8877398297519158,
+       "competition": 0.8877398297519158
+      }
+     },
+     "label_sha": "e82a93eb71ed209ad8a7def46df2c03fb6bb34ea021d87859e07676d91a03355"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8583705454878496,
+      "logloss": 0.8583705454878496
+     },
+     "frozen": {
+      "competition": 0.8877398297519158,
+      "logloss": 0.8877398297519158
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58102,
+     "metric": "logloss",
+     "score": 0.129403,
+     "paired": {
+      "combined": {
+       "logloss": 0.1502485678424893,
+       "competition": 0.1502485678424893
+      },
+      "frozen": {
+       "logloss": 0.12940315258282545,
+       "competition": 0.12940315258282545
+      }
+     },
+     "label_sha": "82f21883513161118aecca8c62db1eeabeae08da268f806fdff403f6f9e966fc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1502485678424893,
+      "logloss": 0.1502485678424893
+     },
+     "frozen": {
+      "competition": 0.12938056602288472,
+      "logloss": 0.12938056602288472
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 2,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.684211,
+     "paired": {
+      "combined": {
+       "logloss": 0.5300283620443896,
+       "competition": 0.317738791423002
+      },
+      "frozen": {
+       "logloss": 0.5202065082683748,
+       "competition": 0.3157894736842105
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.317738791423002,
+      "logloss": 0.5300283620443896
+     },
+     "frozen": {
+      "competition": 0.3157894736842105,
+      "logloss": 0.5202065082683748
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.337031,
+     "paired": {
+      "combined": {
+       "logloss": 0.3286487340351992,
+       "competition": 0.3286487340351992
+      },
+      "frozen": {
+       "logloss": 0.33703065589132986,
+       "competition": 0.33703065589132986
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.3286487340351992,
+      "logloss": 0.3286487340351992
+     },
+     "frozen": {
+      "competition": 0.33703065589132986,
+      "logloss": 0.33703065589132986
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 824,
+     "metric": "logloss",
+     "score": 0.875352,
+     "paired": {
+      "combined": {
+       "logloss": 0.8743275040260663,
+       "competition": 0.8743275040260663
+      },
+      "frozen": {
+       "logloss": 0.8753520886879865,
+       "competition": 0.8753520886879865
+      }
+     },
+     "label_sha": "d96c57d2c9ebd52e8e50d634822b46922b1613996a65ed2e428489136d8e75e2"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8743275040260661,
+      "logloss": 0.8743275040260661
+     },
+     "frozen": {
+      "competition": 0.8753520886879865,
+      "logloss": 0.8753520886879865
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 320,
+     "metric": "auc",
+     "score": 0.999491,
+     "paired": {
+      "combined": {
+       "logloss": 0.026849624877836386,
+       "competition": 0.0005087863488708599
+      }
+     },
+     "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0005087863488708599,
+      "logloss": 0.026849624877836386
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0533593,
+     "paired": {
+      "combined": {
+       "logloss": 0.053359259400992225,
+       "competition": 0.053359259400992225
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.053359259400992225,
+      "logloss": 0.053359259400992225
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.918567,
+     "paired": {
+      "combined": {
+       "logloss": 0.2969015113817256,
+       "competition": 0.08236446521521157
+      },
+      "frozen": {
+       "logloss": 0.29577313436709307,
+       "competition": 0.08143296020909208
+      }
+     },
+     "label_sha": "f276f75be22ab2c554784b2a7e1a53eb187e130a0b4d0d5bedc221f147578b30"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08236446521521157,
+      "logloss": 0.2969015113817256
+     },
+     "frozen": {
+      "competition": 0.08143296020909208,
+      "logloss": 0.2957731343670931
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.938738,
+     "paired": {
+      "combined": {
+       "logloss": 0.18685032660176878,
+       "competition": 0.057627542419432354
+      },
+      "frozen": {
+       "logloss": 0.19175965843815618,
+       "competition": 0.06126241140125244
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.057627542419432354,
+      "logloss": 0.18685032660176876
+     },
+     "frozen": {
+      "competition": 0.06126241140125244,
+      "logloss": 0.19175965843815618
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.906818,
+     "paired": {
+      "combined": {
+       "logloss": 0.3645934164530019,
+       "competition": 0.08847604166666667
+      },
+      "frozen": {
+       "logloss": 0.3706387807217439,
+       "competition": 0.0931822916666668
+      }
+     },
+     "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08847604166666667,
+      "logloss": 0.36459341645300186
+     },
+     "frozen": {
+      "competition": 0.0931822916666668,
+      "logloss": 0.37063878072174383
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8374,
+     "metric": "logloss",
+     "score": 0.686261,
+     "paired": {
+      "combined": {
+       "logloss": 0.6897120861320497,
+       "competition": 0.6897120861320497
+      },
+      "frozen": {
+       "logloss": 0.6862612528901577,
+       "competition": 0.6862612528901577
+      }
+     },
+     "label_sha": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6897120861320497,
+      "logloss": 0.6897120861320497
+     },
+     "frozen": {
+      "competition": 0.6862612528901577,
+      "logloss": 0.6862612528901577
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13007,
+     "metric": "auc",
+     "score": 0.98487,
+     "paired": {
+      "combined": {
+       "logloss": 0.13887811696218647,
+       "competition": 0.014647037380263184
+      },
+      "frozen": {
+       "logloss": 0.1429477215717124,
+       "competition": 0.015130244590161102
+      }
+     },
+     "label_sha": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.014647037380263184,
+      "logloss": 0.13887811696218647
+     },
+     "frozen": {
+      "competition": 0.015130244590161102,
+      "logloss": 0.1429477215717124
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999852,
+     "paired": {
+      "combined": {
+       "logloss": 0.013615483302195553,
+       "competition": 0.00025200000000003
+      },
+      "frozen": {
+       "logloss": 0.013599955800081071,
+       "competition": 0.000148000000000037
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00025200000000003,
+      "logloss": 0.013615483302195553
+     },
+     "frozen": {
+      "competition": 0.000148000000000037,
+      "logloss": 0.01359995580008107
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.89747,
+     "paired": {
+      "combined": {
+       "logloss": 0.8745188714976894,
+       "competition": 0.8745188714976894
+      },
+      "frozen": {
+       "logloss": 0.8974700418111803,
+       "competition": 0.8974700418111803
+      }
+     },
+     "label_sha": "f135fe63bdcaaf18d433f19dfbe5788d6bc6f06c7b95c72c43e79eda662a1eaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8745188714976894,
+      "logloss": 0.8745188714976894
+     },
+     "frozen": {
+      "competition": 0.8974700418111802,
+      "logloss": 0.8974700418111802
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.128974,
+     "paired": {
+      "combined": {
+       "logloss": 0.14978719763605014,
+       "competition": 0.14978719763605014
+      },
+      "frozen": {
+       "logloss": 0.12897437361613304,
+       "competition": 0.12897437361613304
+      }
+     },
+     "label_sha": "dd79046ac34eb0acbe4ce5b04b88cdda57bff76948e03a58387a6bc0e7916ec7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.14978719763605014,
+      "logloss": 0.14978719763605014
+     },
+     "frozen": {
+      "competition": 0.12894847256461575,
+      "logloss": 0.12894847256461575
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 4,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.827973,
+     "paired": {
+      "combined": {
+       "logloss": 0.4313798139772588,
+       "competition": 0.17056530214424948
+      },
+      "frozen": {
+       "logloss": 0.4460665330905021,
+       "competition": 0.17202729044834308
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.17056530214424948,
+      "logloss": 0.4313798139772588
+     },
+     "frozen": {
+      "competition": 0.17202729044834308,
+      "logloss": 0.4460665330905021
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.424735,
+     "paired": {
+      "combined": {
+       "logloss": 0.42440431953748065,
+       "competition": 0.42440431953748065
+      },
+      "frozen": {
+       "logloss": 0.4247346789049717,
+       "competition": 0.4247346789049717
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.42440431953748065,
+      "logloss": 0.42440431953748065
+     },
+     "frozen": {
+      "competition": 0.4247346789049715,
+      "logloss": 0.4247346789049715
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 824,
+     "metric": "logloss",
+     "score": 0.907401,
+     "paired": {
+      "combined": {
+       "logloss": 0.9052268981933828,
+       "competition": 0.9052268981933828
+      },
+      "frozen": {
+       "logloss": 0.9074005389742871,
+       "competition": 0.9074005389742871
+      }
+     },
+     "label_sha": "ecfe59e3307c2ce95ce2b8326e824b1b83fc2f3396cdfac614c3e07dc8445795"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.9052268981933826,
+      "logloss": 0.9052268981933826
+     },
+     "frozen": {
+      "competition": 0.907400538974287,
+      "logloss": 0.907400538974287
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 320,
+     "metric": "auc",
+     "score": 1,
+     "paired": {
+      "combined": {
+       "logloss": 0.01197384997506325,
+       "competition": 0
+      }
+     },
+     "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0,
+      "logloss": 0.01197384997506325
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0347877,
+     "paired": {
+      "combined": {
+       "logloss": 0.034787672476212055,
+       "competition": 0.034787672476212055
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.03478767247621205,
+      "logloss": 0.03478767247621205
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.914631,
+     "paired": {
+      "combined": {
+       "logloss": 0.30004296761497223,
+       "competition": 0.08548292187062234
+      },
+      "frozen": {
+       "logloss": 0.30007113207141584,
+       "competition": 0.08536887413922756
+      }
+     },
+     "label_sha": "f276f75be22ab2c554784b2a7e1a53eb187e130a0b4d0d5bedc221f147578b30"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08548292187062234,
+      "logloss": 0.30004296761497223
+     },
+     "frozen": {
+      "competition": 0.08536887413922756,
+      "logloss": 0.3000711320714158
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.934528,
+     "paired": {
+      "combined": {
+       "logloss": 0.19364310043354516,
+       "competition": 0.06288616931405355
+      },
+      "frozen": {
+       "logloss": 0.19751376120122538,
+       "competition": 0.065472154138144
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.06288616931405355,
+      "logloss": 0.19364310043354516
+     },
+     "frozen": {
+      "competition": 0.065472154138144,
+      "logloss": 0.19751376120122538
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.889796,
+     "paired": {
+      "combined": {
+       "logloss": 0.3810802246597183,
+       "competition": 0.09984375000000001
+      },
+      "frozen": {
+       "logloss": 0.4020328625295524,
+       "competition": 0.11020416666666666
+      }
+     },
+     "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.09984375000000001,
+      "logloss": 0.3810802246597183
+     },
+     "frozen": {
+      "competition": 0.11020416666666666,
+      "logloss": 0.4020328625295524
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8373,
+     "metric": "logloss",
+     "score": 0.693083,
+     "paired": {
+      "combined": {
+       "logloss": 0.6946565119299594,
+       "competition": 0.6946565119299594
+      },
+      "frozen": {
+       "logloss": 0.6930834419036779,
+       "competition": 0.6930834419036779
+      }
+     },
+     "label_sha": "d3da9dd9fc380ee2afa6c272204b18cbb55a4008fa7e66c28c65791a3d569bb3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6946565119299594,
+      "logloss": 0.6946565119299594
+     },
+     "frozen": {
+      "competition": 0.6930834419036779,
+      "logloss": 0.6930834419036779
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13006,
+     "metric": "auc",
+     "score": 0.985458,
+     "paired": {
+      "combined": {
+       "logloss": 0.13552507421805093,
+       "competition": 0.014282886739873102
+      },
+      "frozen": {
+       "logloss": 0.13819942588264078,
+       "competition": 0.014542231855236065
+      }
+     },
+     "label_sha": "d0f5367264e57776255d4c2aeaad9c83d11eec42410a08eb8b5609e470b1da4c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.014282886739873102,
+      "logloss": 0.13552507421805093
+     },
+     "frozen": {
+      "competition": 0.014542231855236065,
+      "logloss": 0.13819942588264078
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999888,
+     "paired": {
+      "combined": {
+       "logloss": 0.009691112576779983,
+       "competition": 0.000012000000000012001
+      },
+      "frozen": {
+       "logloss": 0.009043072833747208,
+       "competition": 0.00011200000000000099
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.000012000000000012001,
+      "logloss": 0.009691112576779985
+     },
+     "frozen": {
+      "competition": 0.00011200000000000099,
+      "logloss": 0.009043072833747208
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.896124,
+     "paired": {
+      "combined": {
+       "logloss": 0.8669820335680662,
+       "competition": 0.8669820335680662
+      },
+      "frozen": {
+       "logloss": 0.8961238416299355,
+       "competition": 0.8961238416299355
+      }
+     },
+     "label_sha": "bb439f094cbbe7085c79e9a46cb955ee78dedd910fed7d1305e63415c21b1aa3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8669820335680662,
+      "logloss": 0.8669820335680662
+     },
+     "frozen": {
+      "competition": 0.8961238416299355,
+      "logloss": 0.8961238416299355
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.126144,
+     "paired": {
+      "combined": {
+       "logloss": 0.14788455928002467,
+       "competition": 0.14788455928002467
+      },
+      "frozen": {
+       "logloss": 0.12614379034397588,
+       "competition": 0.12614379034397588
+      }
+     },
+     "label_sha": "dd79046ac34eb0acbe4ce5b04b88cdda57bff76948e03a58387a6bc0e7916ec7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.14788455928002464,
+      "logloss": 0.14788455928002464
+     },
+     "frozen": {
+      "competition": 0.12614379034397588,
+      "logloss": 0.12614379034397588
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 5,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.681774,
+     "paired": {
+      "combined": {
+       "logloss": 0.5029645702673129,
+       "competition": 0.31822612085769975
+      },
+      "frozen": {
+       "logloss": 0.5055142226426577,
+       "competition": 0.31822612085769975
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.31822612085769975,
+      "logloss": 0.5029645702673129
+     },
+     "frozen": {
+      "competition": 0.31822612085769975,
+      "logloss": 0.5055142226426577
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.347751,
+     "paired": {
+      "combined": {
+       "logloss": 0.3396563651987623,
+       "competition": 0.3396563651987623
+      },
+      "frozen": {
+       "logloss": 0.3477507860980875,
+       "competition": 0.3477507860980875
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.3396563651987623,
+      "logloss": 0.3396563651987623
+     },
+     "frozen": {
+      "competition": 0.3477507860980875,
+      "logloss": 0.3477507860980875
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 824,
+     "metric": "logloss",
+     "score": 0.857823,
+     "paired": {
+      "combined": {
+       "logloss": 0.8484609191344402,
+       "competition": 0.8484609191344402
+      },
+      "frozen": {
+       "logloss": 0.8578233773653339,
+       "competition": 0.8578233773653339
+      }
+     },
+     "label_sha": "9f4723a679f11d4c06442299a7e429b2a596485f9a3cd3b1fe28fab778de1db9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8484609191344401,
+      "logloss": 0.8484609191344401
+     },
+     "frozen": {
+      "competition": 0.8578233773653339,
+      "logloss": 0.8578233773653339
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 320,
+     "metric": "auc",
+     "score": 0.999843,
+     "paired": {
+      "combined": {
+       "logloss": 0.025128734187179917,
+       "competition": 0.00015654964580635866
+      }
+     },
+     "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00015654964580635866,
+      "logloss": 0.025128734187179917
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0821315,
+     "paired": {
+      "combined": {
+       "logloss": 0.08213153884345728,
+       "competition": 0.08213153884345728
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08213153884345728,
+      "logloss": 0.08213153884345728
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.907474,
+     "paired": {
+      "combined": {
+       "logloss": 0.3126177523501555,
+       "competition": 0.09317093557549394
+      },
+      "frozen": {
+       "logloss": 0.31163580293617166,
+       "competition": 0.09252619544606233
+      }
+     },
+     "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.09317093557549394,
+      "logloss": 0.3126177523501555
+     },
+     "frozen": {
+      "competition": 0.09252619544606233,
+      "logloss": 0.31163580293617166
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.92489,
+     "paired": {
+      "combined": {
+       "logloss": 0.2049164969962947,
+       "competition": 0.0720112247178667
+      },
+      "frozen": {
+       "logloss": 0.2083541174723777,
+       "competition": 0.07511004996761017
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0720112247178667,
+      "logloss": 0.2049164969962947
+     },
+     "frozen": {
+      "competition": 0.07511004996761017,
+      "logloss": 0.2083541174723777
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.894797,
+     "paired": {
+      "combined": {
+       "logloss": 0.3884303380819129,
+       "competition": 0.10269583333333332
+      },
+      "frozen": {
+       "logloss": 0.39346631679935035,
+       "competition": 0.10520312499999995
+      }
+     },
+     "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.10269583333333332,
+      "logloss": 0.38843033808191285
+     },
+     "frozen": {
+      "competition": 0.10520312499999995,
+      "logloss": 0.39346631679935035
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8373,
+     "metric": "logloss",
+     "score": 0.689438,
+     "paired": {
+      "combined": {
+       "logloss": 0.6959241807047658,
+       "competition": 0.6959241807047658
+      },
+      "frozen": {
+       "logloss": 0.6894384907966982,
+       "competition": 0.6894384907966982
+      }
+     },
+     "label_sha": "d3da9dd9fc380ee2afa6c272204b18cbb55a4008fa7e66c28c65791a3d569bb3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6959241807047658,
+      "logloss": 0.6959241807047658
+     },
+     "frozen": {
+      "competition": 0.6894384907966982,
+      "logloss": 0.6894384907966982
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13006,
+     "metric": "auc",
+     "score": 0.983927,
+     "paired": {
+      "combined": {
+       "logloss": 0.1437675456622487,
+       "competition": 0.016099433665013096
+      },
+      "frozen": {
+       "logloss": 0.14467028407100918,
+       "competition": 0.01607290318424326
+      }
+     },
+     "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.016099433665013096,
+      "logloss": 0.1437675456622487
+     },
+     "frozen": {
+      "competition": 0.01607290318424326,
+      "logloss": 0.14467028407100918
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999825,
+     "paired": {
+      "combined": {
+       "logloss": 0.01259904345662519,
+       "competition": 0.000160000000000049
+      },
+      "frozen": {
+       "logloss": 0.01193719698951577,
+       "competition": 0.0001746666666666563
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.000160000000000049,
+      "logloss": 0.01259904345662519
+     },
+     "frozen": {
+      "competition": 0.0001746666666666563,
+      "logloss": 0.01193719698951577
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.902195,
+     "paired": {
+      "combined": {
+       "logloss": 0.874263651487042,
+       "competition": 0.874263651487042
+      },
+      "frozen": {
+       "logloss": 0.9021951630038522,
+       "competition": 0.9021951630038522
+      }
+     },
+     "label_sha": "5ee4ed340078cd240d9976694e6b9a20290d28eff1fe873a733fc50dada1a3d8"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.874263651487042,
+      "logloss": 0.874263651487042
+     },
+     "frozen": {
+      "competition": 0.9021951630038522,
+      "logloss": 0.9021951630038522
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.1301,
+     "paired": {
+      "combined": {
+       "logloss": 0.1478151069452482,
+       "competition": 0.1478151069452482
+      },
+      "frozen": {
+       "logloss": 0.13010008156120575,
+       "competition": 0.13010008156120575
+      }
+     },
+     "label_sha": "b174d3f1ddb77920e5f84e7b4b230c0bdafbc8689b558da2e7b5716fb3bb3f23"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1478151069452482,
+      "logloss": 0.1478151069452482
+     },
+     "frozen": {
+      "competition": 0.13010008156120575,
+      "logloss": 0.13010008156120575
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 6,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.766569,
+     "paired": {
+      "combined": {
+       "logloss": 0.47419146457504185,
+       "competition": 0.2514619883040935
+      },
+      "frozen": {
+       "logloss": 0.4759957624299035,
+       "competition": 0.23343079922027288
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2514619883040935,
+      "logloss": 0.47419146457504185
+     },
+     "frozen": {
+      "competition": 0.23343079922027288,
+      "logloss": 0.4759957624299035
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.431806,
+     "paired": {
+      "combined": {
+       "logloss": 0.43569303583881575,
+       "competition": 0.43569303583881575
+      },
+      "frozen": {
+       "logloss": 0.4318059529866653,
+       "competition": 0.4318059529866653
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.43569303583881563,
+      "logloss": 0.43569303583881563
+     },
+     "frozen": {
+      "competition": 0.4318059529866653,
+      "logloss": 0.4318059529866653
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 824,
+     "metric": "logloss",
+     "score": 0.880927,
+     "paired": {
+      "combined": {
+       "logloss": 0.8734560217251623,
+       "competition": 0.8734560217251623
+      },
+      "frozen": {
+       "logloss": 0.8809270787054836,
+       "competition": 0.8809270787054836
+      }
+     },
+     "label_sha": "8e63fd3c919f87885f15feff633c8ebd6e819e9715ef3294df5a5a16b1e967fc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8734560217251623,
+      "logloss": 0.8734560217251623
+     },
+     "frozen": {
+      "competition": 0.8809270787054836,
+      "logloss": 0.8809270787054836
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 319,
+     "metric": "auc",
+     "score": 0.998464,
+     "paired": {
+      "combined": {
+       "logloss": 0.04163090151807731,
+       "competition": 0.0015355539806284346
+      }
+     },
+     "label_sha": "5959e8750c85c66b2420b2816ab0dfbbb416d7448b4667ca4a67863bd23f3e83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0015355539806284346,
+      "logloss": 0.04163090151807731
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.101503,
+     "paired": {
+      "combined": {
+       "logloss": 0.1015033521089874,
+       "competition": 0.1015033521089874
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1015033521089874,
+      "logloss": 0.1015033521089874
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.918436,
+     "paired": {
+      "combined": {
+       "logloss": 0.29668230759425024,
+       "competition": 0.08177699590244625
+      },
+      "frozen": {
+       "logloss": 0.2966085142824406,
+       "competition": 0.08156388626323596
+      }
+     },
+     "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08177699590244625,
+      "logloss": 0.29668230759425024
+     },
+     "frozen": {
+      "competition": 0.08156388626323596,
+      "logloss": 0.2966085142824406
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.921396,
+     "paired": {
+      "combined": {
+       "logloss": 0.2076151669059723,
+       "competition": 0.07523601077391096
+      },
+      "frozen": {
+       "logloss": 0.21192269873390424,
+       "competition": 0.078603804963424
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07523601077391096,
+      "logloss": 0.2076151669059723
+     },
+     "frozen": {
+      "competition": 0.078603804963424,
+      "logloss": 0.21192269873390418
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.899957,
+     "paired": {
+      "combined": {
+       "logloss": 0.3872305829710548,
+       "competition": 0.100559375
+      },
+      "frozen": {
+       "logloss": 0.3885663231668007,
+       "competition": 0.10004270833333329
+      }
+     },
+     "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.100559375,
+      "logloss": 0.3872305829710548
+     },
+     "frozen": {
+      "competition": 0.10004270833333329,
+      "logloss": 0.3885663231668007
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8373,
+     "metric": "logloss",
+     "score": 0.694295,
+     "paired": {
+      "combined": {
+       "logloss": 0.6951210973865503,
+       "competition": 0.6951210973865503
+      },
+      "frozen": {
+       "logloss": 0.6942950258962948,
+       "competition": 0.6942950258962948
+      }
+     },
+     "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6951210973865503,
+      "logloss": 0.6951210973865503
+     },
+     "frozen": {
+      "competition": 0.6942950258962948,
+      "logloss": 0.6942950258962948
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13006,
+     "metric": "auc",
+     "score": 0.986334,
+     "paired": {
+      "combined": {
+       "logloss": 0.13195783470898365,
+       "competition": 0.013452066507757099
+      },
+      "frozen": {
+       "logloss": 0.13345285212802938,
+       "competition": 0.013665920923940034
+      }
+     },
+     "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.013452066507757099,
+      "logloss": 0.13195783470898365
+     },
+     "frozen": {
+      "competition": 0.013665920923940034,
+      "logloss": 0.13345285212802938
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999855,
+     "paired": {
+      "combined": {
+       "logloss": 0.012083277990946275,
+       "competition": 0.00019999999999997797
+      },
+      "frozen": {
+       "logloss": 0.009176674445647638,
+       "competition": 0.00014533333333333065
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00019999999999997797,
+      "logloss": 0.012083277990946275
+     },
+     "frozen": {
+      "competition": 0.00014533333333333065,
+      "logloss": 0.009176674445647638
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.854431,
+     "paired": {
+      "combined": {
+       "logloss": 0.8380313112686144,
+       "competition": 0.8380313112686144
+      },
+      "frozen": {
+       "logloss": 0.8544306480933761,
+       "competition": 0.8544306480933761
+      }
+     },
+     "label_sha": "5ee4ed340078cd240d9976694e6b9a20290d28eff1fe873a733fc50dada1a3d8"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8380313112686144,
+      "logloss": 0.8380313112686144
+     },
+     "frozen": {
+      "competition": 0.854430648093376,
+      "logloss": 0.854430648093376
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.1267,
+     "paired": {
+      "combined": {
+       "logloss": 0.1483495015245072,
+       "competition": 0.1483495015245072
+      },
+      "frozen": {
+       "logloss": 0.12669971275653713,
+       "competition": 0.12669971275653713
+      }
+     },
+     "label_sha": "b174d3f1ddb77920e5f84e7b4b230c0bdafbc8689b558da2e7b5716fb3bb3f23"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1483495015245072,
+      "logloss": 0.1483495015245072
+     },
+     "frozen": {
+      "competition": 0.12669971275653713,
+      "logloss": 0.12669971275653713
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 7,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 75,
+     "metric": "auc",
+     "score": 0.749025,
+     "paired": {
+      "combined": {
+       "logloss": 0.47820391535605705,
+       "competition": 0.2392787524366472
+      },
+      "frozen": {
+       "logloss": 0.48046633168341707,
+       "competition": 0.25097465886939563
+      }
+     },
+     "label_sha": "3eca9d4236374fa66a47f60d8f58e3c8a02900e22702948c5b9aa7eface4eb52"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2392787524366472,
+      "logloss": 0.47820391535605705
+     },
+     "frozen": {
+      "competition": 0.25097465886939563,
+      "logloss": 0.48046633168341707
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.425325,
+     "paired": {
+      "combined": {
+       "logloss": 0.4339439295718297,
+       "competition": 0.4339439295718297
+      },
+      "frozen": {
+       "logloss": 0.4253248426800822,
+       "competition": 0.4253248426800822
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4339439295718297,
+      "logloss": 0.4339439295718297
+     },
+     "frozen": {
+      "competition": 0.4253248426800821,
+      "logloss": 0.4253248426800821
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 823,
+     "metric": "logloss",
+     "score": 0.902577,
+     "paired": {
+      "combined": {
+       "logloss": 0.8935241044460925,
+       "competition": 0.8935241044460925
+      },
+      "frozen": {
+       "logloss": 0.9025774179364495,
+       "competition": 0.9025774179364495
+      }
+     },
+     "label_sha": "3d18013a0d5cf3a2fc07c42eaaa7e4186a0cdc936777400e130c058728f0bee6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8935241044460925,
+      "logloss": 0.8935241044460925
+     },
+     "frozen": {
+      "competition": 0.9025774179364495,
+      "logloss": 0.9025774179364495
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 319,
+     "metric": "auc",
+     "score": 0.999311,
+     "paired": {
+      "combined": {
+       "logloss": 0.041299951135963874,
+       "competition": 0.0006894106523793742
+      }
+     },
+     "label_sha": "88370367048a24ea985a1ce606da292f1348283b67ab3521e444c2acb61e50be"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0006894106523793742,
+      "logloss": 0.041299951135963874
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.125335,
+     "paired": {
+      "combined": {
+       "logloss": 0.1253348240562692,
+       "competition": 0.1253348240562692
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.12533482405626917,
+      "logloss": 0.12533482405626917
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.917023,
+     "paired": {
+      "combined": {
+       "logloss": 0.29684033647874886,
+       "competition": 0.08284024145517843
+      },
+      "frozen": {
+       "logloss": 0.29735171795787657,
+       "competition": 0.08297736386484866
+      }
+     },
+     "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08284024145517843,
+      "logloss": 0.29684033647874886
+     },
+     "frozen": {
+      "competition": 0.08297736386484866,
+      "logloss": 0.29735171795787657
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.939389,
+     "paired": {
+      "combined": {
+       "logloss": 0.18895170207539166,
+       "competition": 0.05787946403203381
+      },
+      "frozen": {
+       "logloss": 0.19153196603029898,
+       "competition": 0.060611298210788256
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.05787946403203381,
+      "logloss": 0.18895170207539166
+     },
+     "frozen": {
+      "competition": 0.060611298210788256,
+      "logloss": 0.19153196603029898
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.883876,
+     "paired": {
+      "combined": {
+       "logloss": 0.398646051161664,
+       "competition": 0.11276042561477051
+      },
+      "frozen": {
+       "logloss": 0.40998963505325975,
+       "competition": 0.11612361112412661
+      }
+     },
+     "label_sha": "f123edbb9bf14a24ce67273b5e0e94d937c73ab59e065f5c691df332f6e252d7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.11276042561477051,
+      "logloss": 0.398646051161664
+     },
+     "frozen": {
+      "competition": 0.11612361112412661,
+      "logloss": 0.40998963505325975
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8373,
+     "metric": "logloss",
+     "score": 0.691982,
+     "paired": {
+      "combined": {
+       "logloss": 0.6955885238271373,
+       "competition": 0.6955885238271373
+      },
+      "frozen": {
+       "logloss": 0.6919818271934585,
+       "competition": 0.6919818271934585
+      }
+     },
+     "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6955885238271373,
+      "logloss": 0.6955885238271373
+     },
+     "frozen": {
+      "competition": 0.6919818271934585,
+      "logloss": 0.6919818271934585
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13006,
+     "metric": "auc",
+     "score": 0.985445,
+     "paired": {
+      "combined": {
+       "logloss": 0.13770829843179241,
+       "competition": 0.014480737582505121
+      },
+      "frozen": {
+       "logloss": 0.13872690951111835,
+       "competition": 0.014554706671273787
+      }
+     },
+     "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.014480737582505121,
+      "logloss": 0.13770829843179241
+     },
+     "frozen": {
+      "competition": 0.014554706671273787,
+      "logloss": 0.13872690951111835
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999689,
+     "paired": {
+      "combined": {
+       "logloss": 0.01653349349651065,
+       "competition": 0.00033600000000000296
+      },
+      "frozen": {
+       "logloss": 0.01621902416346697,
+       "competition": 0.0003106666666666813
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00033600000000000296,
+      "logloss": 0.01653349349651065
+     },
+     "frozen": {
+      "competition": 0.0003106666666666813,
+      "logloss": 0.01621902416346697
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.895041,
+     "paired": {
+      "combined": {
+       "logloss": 0.867218368022345,
+       "competition": 0.867218368022345
+      },
+      "frozen": {
+       "logloss": 0.8950406195504469,
+       "competition": 0.8950406195504469
+      }
+     },
+     "label_sha": "5ee4ed340078cd240d9976694e6b9a20290d28eff1fe873a733fc50dada1a3d8"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8672183680223449,
+      "logloss": 0.8672183680223449
+     },
+     "frozen": {
+      "competition": 0.8950406195504469,
+      "logloss": 0.8950406195504469
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.125555,
+     "paired": {
+      "combined": {
+       "logloss": 0.14713127044554422,
+       "competition": 0.14713127044554422
+      },
+      "frozen": {
+       "logloss": 0.1255549502801603,
+       "competition": 0.1255549502801603
+      }
+     },
+     "label_sha": "b174d3f1ddb77920e5f84e7b4b230c0bdafbc8689b558da2e7b5716fb3bb3f23"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.14713127044554422,
+      "logloss": 0.14713127044554422
+     },
+     "frozen": {
+      "competition": 0.1255549502801603,
+      "logloss": 0.1255549502801603
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 8,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 74,
+     "metric": "auc",
+     "score": 0.748194,
+     "paired": {
+      "combined": {
+       "logloss": 0.46353743581686746,
+       "competition": 0.23890608875129005
+      },
+      "frozen": {
+       "logloss": 0.4627622320327247,
+       "competition": 0.25180598555211564
+      }
+     },
+     "label_sha": "736d440a6f8f36827b1790066f241e835734e76be00e61199db0a784323090c6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.23890608875129005,
+      "logloss": 0.46353743581686746
+     },
+     "frozen": {
+      "competition": 0.25180598555211564,
+      "logloss": 0.4627622320327246
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.362636,
+     "paired": {
+      "combined": {
+       "logloss": 0.36415312116797566,
+       "competition": 0.36415312116797566
+      },
+      "frozen": {
+       "logloss": 0.3626357572799423,
+       "competition": 0.3626357572799423
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.3641531211679756,
+      "logloss": 0.3641531211679756
+     },
+     "frozen": {
+      "competition": 0.3626357572799423,
+      "logloss": 0.3626357572799423
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 823,
+     "metric": "logloss",
+     "score": 0.890367,
+     "paired": {
+      "combined": {
+       "logloss": 0.8884604672166734,
+       "competition": 0.8884604672166734
+      },
+      "frozen": {
+       "logloss": 0.8903666404629657,
+       "competition": 0.8903666404629657
+      }
+     },
+     "label_sha": "3d18013a0d5cf3a2fc07c42eaaa7e4186a0cdc936777400e130c058728f0bee6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8884604672166734,
+      "logloss": 0.8884604672166734
+     },
+     "frozen": {
+      "competition": 0.8903666404629657,
+      "logloss": 0.8903666404629657
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 319,
+     "metric": "auc",
+     "score": 0.999803,
+     "paired": {
+      "combined": {
+       "logloss": 0.020567700559624758,
+       "competition": 0.00019697447210831331
+      }
+     },
+     "label_sha": "88370367048a24ea985a1ce606da292f1348283b67ab3521e444c2acb61e50be"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00019697447210831331,
+      "logloss": 0.020567700559624758
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0915039,
+     "paired": {
+      "combined": {
+       "logloss": 0.09150385517705675,
+       "competition": 0.09150385517705675
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.09150385517705675,
+      "logloss": 0.09150385517705675
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.925763,
+     "paired": {
+      "combined": {
+       "logloss": 0.2860183166152603,
+       "competition": 0.07441544521032917
+      },
+      "frozen": {
+       "logloss": 0.28617673315662695,
+       "competition": 0.07423710548524165
+      }
+     },
+     "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07441544521032917,
+      "logloss": 0.2860183166152603
+     },
+     "frozen": {
+      "competition": 0.07423710548524165,
+      "logloss": 0.2861767331566269
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.934468,
+     "paired": {
+      "combined": {
+       "logloss": 0.19159573356573129,
+       "competition": 0.0626394566069759
+      },
+      "frozen": {
+       "logloss": 0.19519449475431133,
+       "competition": 0.06553229332009958
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0626394566069759,
+      "logloss": 0.19159573356573129
+     },
+     "frozen": {
+      "competition": 0.06553229332009958,
+      "logloss": 0.19519449475431133
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.874085,
+     "paired": {
+      "combined": {
+       "logloss": 0.40166030380554263,
+       "competition": 0.11390890661068986
+      },
+      "frozen": {
+       "logloss": 0.42402403306732356,
+       "competition": 0.12591537475570058
+      }
+     },
+     "label_sha": "f123edbb9bf14a24ce67273b5e0e94d937c73ab59e065f5c691df332f6e252d7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.11390890661068986,
+      "logloss": 0.40166030380554263
+     },
+     "frozen": {
+      "competition": 0.12591537475570058,
+      "logloss": 0.42402403306732356
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8373,
+     "metric": "logloss",
+     "score": 0.684004,
+     "paired": {
+      "combined": {
+       "logloss": 0.6884958337451996,
+       "competition": 0.6884958337451996
+      },
+      "frozen": {
+       "logloss": 0.6840039282099589,
+       "competition": 0.6840039282099589
+      }
+     },
+     "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.6884958337451996,
+      "logloss": 0.6884958337451996
+     },
+     "frozen": {
+      "competition": 0.6840039282099589,
+      "logloss": 0.6840039282099589
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13006,
+     "metric": "auc",
+     "score": 0.984977,
+     "paired": {
+      "combined": {
+       "logloss": 0.13835605178038848,
+       "competition": 0.014469141478327674
+      },
+      "frozen": {
+       "logloss": 0.14247808935354267,
+       "competition": 0.015023323982266135
+      }
+     },
+     "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.014469141478327674,
+      "logloss": 0.13835605178038848
+     },
+     "frozen": {
+      "competition": 0.015023323982266135,
+      "logloss": 0.14247808935354267
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999981,
+     "paired": {
+      "combined": {
+       "logloss": 0.009135062124383923,
+       "competition": 0.00007066666666666332
+      },
+      "frozen": {
+       "logloss": 0.005221737425493091,
+       "competition": 0.00001866666666661132
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00007066666666666332,
+      "logloss": 0.009135062124383923
+     },
+     "frozen": {
+      "competition": 0.00001866666666661132,
+      "logloss": 0.005221737425493091
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.8968,
+     "paired": {
+      "combined": {
+       "logloss": 0.8610649644703237,
+       "competition": 0.8610649644703237
+      },
+      "frozen": {
+       "logloss": 0.8968000989019943,
+       "competition": 0.8968000989019943
+      }
+     },
+     "label_sha": "6a934b6469fa1b98086408a731f147860043058008ef6772d65c3f7f4508bfbf"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8610649644703237,
+      "logloss": 0.8610649644703237
+     },
+     "frozen": {
+      "competition": 0.8968000989019942,
+      "logloss": 0.8968000989019942
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.127307,
+     "paired": {
+      "combined": {
+       "logloss": 0.14964077903256587,
+       "competition": 0.14964077903256587
+      },
+      "frozen": {
+       "logloss": 0.1273073179705438,
+       "competition": 0.1273073179705438
+      }
+     },
+     "label_sha": "b174d3f1ddb77920e5f84e7b4b230c0bdafbc8689b558da2e7b5716fb3bb3f23"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.14964077903256587,
+      "logloss": 0.14964077903256587
+     },
+     "frozen": {
+      "competition": 0.1273073179705438,
+      "logloss": 0.1273073179705438
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 9,
+  "results": {
+   "blood-transfusion": {
+    "amlb_export": {
+     "rows": 74,
+     "metric": "auc",
+     "score": 0.73839,
+     "paired": {
+      "combined": {
+       "logloss": 0.4789877555527899,
+       "competition": 0.259545923632611
+      },
+      "frozen": {
+       "logloss": 0.48182286644588446,
+       "competition": 0.26160990712074306
+      }
+     },
+     "label_sha": "736d440a6f8f36827b1790066f241e835734e76be00e61199db0a784323090c6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.259545923632611,
+      "logloss": 0.4789877555527899
+     },
+     "frozen": {
+      "competition": 0.26160990712074306,
+      "logloss": 0.48182286644588446
+     }
+    }
+   },
+   "cnae-9": {
+    "amlb_export": {
+     "rows": 108,
+     "metric": "logloss",
+     "score": 0.302437,
+     "paired": {
+      "combined": {
+       "logloss": 0.2952647686063835,
+       "competition": 0.2952647686063835
+      },
+      "frozen": {
+       "logloss": 0.30243747003863325,
+       "competition": 0.30243747003863325
+      }
+     },
+     "label_sha": "c8e79f065799242cc3037561fa22482808eeb9807bd9eba5018c409c548277e7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2952647686063835,
+      "logloss": 0.2952647686063835
+     },
+     "frozen": {
+      "competition": 0.30243747003863325,
+      "logloss": 0.30243747003863325
+     }
+    }
+   },
+   "fabert": {
+    "amlb_export": {
+     "rows": 823,
+     "metric": "logloss",
+     "score": 0.913513,
+     "paired": {
+      "combined": {
+       "logloss": 0.9027597738881555,
+       "competition": 0.9027597738881555
+      },
+      "frozen": {
+       "logloss": 0.9135127870166273,
+       "competition": 0.9135127870166273
+      }
+     },
+     "label_sha": "3d18013a0d5cf3a2fc07c42eaaa7e4186a0cdc936777400e130c058728f0bee6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.9027597738881555,
+      "logloss": 0.9027597738881555
+     },
+     "frozen": {
+      "competition": 0.9135127870166273,
+      "logloss": 0.9135127870166273
+     }
+    }
+   },
+   "kr-vs-kp": {
+    "amlb_export": {
+     "rows": 319,
+     "metric": "auc",
+     "score": 0.999764,
+     "paired": {
+      "combined": {
+       "logloss": 0.024127997101316818,
+       "competition": 0.0002363693665301536
+      }
+     },
+     "label_sha": "88370367048a24ea985a1ce606da292f1348283b67ab3521e444c2acb61e50be"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0002363693665301536,
+      "logloss": 0.024127997101316818
+     }
+    }
+   },
+   "segment": {
+    "amlb_export": {
+     "rows": 231,
+     "metric": "logloss",
+     "score": 0.0797436,
+     "paired": {
+      "combined": {
+       "logloss": 0.07974364403409942,
+       "competition": 0.07974364403409942
+      }
+     },
+     "label_sha": "321609e2a56aa7ceffd6b8869f70f5c3f61fc60e13f00db43de90f5c5666ee83"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07974364403409942,
+      "logloss": 0.07974364403409942
+     }
+    }
+   },
+   "adult": {
+    "amlb_export": {
+     "rows": 4884,
+     "metric": "auc",
+     "score": 0.922396,
+     "paired": {
+      "combined": {
+       "logloss": 0.2887657042504062,
+       "competition": 0.07816748736712309
+      },
+      "frozen": {
+       "logloss": 0.2888952679054971,
+       "competition": 0.07760449107553025
+      }
+     },
+     "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07816748736712309,
+      "logloss": 0.2887657042504062
+     },
+     "frozen": {
+      "competition": 0.07760449107553025,
+      "logloss": 0.2888952679054971
+     }
+    }
+   },
+   "bank-marketing": {
+    "amlb_export": {
+     "rows": 4521,
+     "metric": "auc",
+     "score": 0.942247,
+     "paired": {
+      "combined": {
+       "logloss": 0.18755977564442797,
+       "competition": 0.05782761174522966
+      },
+      "frozen": {
+       "logloss": 0.18798320784309355,
+       "competition": 0.05775255615200148
+      }
+     },
+     "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.05782761174522966,
+      "logloss": 0.18755977564442797
+     },
+     "frozen": {
+      "competition": 0.05775255615200148,
+      "logloss": 0.18798320784309355
+     }
+    }
+   },
+   "guillermo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.892213,
+     "paired": {
+      "combined": {
+       "logloss": 0.37499386113809297,
+       "competition": 0.09384120558226328
+      },
+      "frozen": {
+       "logloss": 0.3977095534919958,
+       "competition": 0.10778749249010044
+      }
+     },
+     "label_sha": "f123edbb9bf14a24ce67273b5e0e94d937c73ab59e065f5c691df332f6e252d7"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.09384120558226328,
+      "logloss": 0.37499386113809297
+     },
+     "frozen": {
+      "competition": 0.10778749249010044,
+      "logloss": 0.3977095534919958
+     }
+    }
+   },
+   "Jannis": {
+    "amlb_export": {
+     "rows": 8373,
+     "metric": "logloss",
+     "score": 0.700419,
+     "paired": {
+      "combined": {
+       "logloss": 0.7015180797957805,
+       "competition": 0.7015180797957805
+      },
+      "frozen": {
+       "logloss": 0.7004186042067059,
+       "competition": 0.7004186042067059
+      }
+     },
+     "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.7015180797957805,
+      "logloss": 0.7015180797957805
+     },
+     "frozen": {
+      "competition": 0.7004186042067059,
+      "logloss": 0.7004186042067059
+     }
+    }
+   },
+   "MiniBooNE": {
+    "amlb_export": {
+     "rows": 13006,
+     "metric": "auc",
+     "score": 0.986187,
+     "paired": {
+      "combined": {
+       "logloss": 0.13427641936902374,
+       "competition": 0.01358706155891476
+      },
+      "frozen": {
+       "logloss": 0.13555670517259075,
+       "competition": 0.013813068458010891
+      }
+     },
+     "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.01358706155891476,
+      "logloss": 0.13427641936902374
+     },
+     "frozen": {
+      "competition": 0.013813068458010891,
+      "logloss": 0.13555670517259075
+     }
+    }
+   },
+   "riccardo": {
+    "amlb_export": {
+     "rows": 2000,
+     "metric": "auc",
+     "score": 0.999757,
+     "paired": {
+      "combined": {
+       "logloss": 0.01641812465661821,
+       "competition": 0.00031999999999998696
+      },
+      "frozen": {
+       "logloss": 0.015134521711790118,
+       "competition": 0.00024266666666672432
+      }
+     },
+     "label_sha": "84539ff47be942e50934f91dff2a00680f9745a8b7360319fcaaa52ca23bb34f"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00031999999999998696,
+      "logloss": 0.01641812465661821
+     },
+     "frozen": {
+      "competition": 0.00024266666666672432,
+      "logloss": 0.015134521711790116
+     }
+    }
+   },
+   "Volkert": {
+    "amlb_export": {
+     "rows": 5831,
+     "metric": "logloss",
+     "score": 0.896105,
+     "paired": {
+      "combined": {
+       "logloss": 0.8662249440284233,
+       "competition": 0.8662249440284233
+      },
+      "frozen": {
+       "logloss": 0.896104783107074,
+       "competition": 0.896104783107074
+      }
+     },
+     "label_sha": "6a934b6469fa1b98086408a731f147860043058008ef6772d65c3f7f4508bfbf"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.8662249440284233,
+      "logloss": 0.8662249440284233
+     },
+     "frozen": {
+      "competition": 0.896104783107074,
+      "logloss": 0.896104783107074
+     }
+    }
+   },
+   "Covertype": {
+    "amlb_export": {
+     "rows": 58101,
+     "metric": "logloss",
+     "score": 0.125936,
+     "paired": {
+      "combined": {
+       "logloss": 0.14626620832008366,
+       "competition": 0.14626620832008366
+      },
+      "frozen": {
+       "logloss": 0.12593639174820492,
+       "competition": 0.12593639174820492
+      }
+     },
+     "label_sha": "b7f65235bd2dbf0cf16b958f630a65d7ffa754925b7333fc9211518d690302ec"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.14626620832008366,
+      "logloss": 0.14626620832008366
+     },
+     "frozen": {
+      "competition": 0.12593639174820492,
+      "logloss": 0.12593639174820492
+     }
+    }
+   }
+  }
+ }
+]

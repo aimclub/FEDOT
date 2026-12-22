@@ -1,0 +1,6518 @@
+[
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 0,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 30,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "1a591f360ffef3d8ec036e768b629c369fb30b602986bef07fa826d23b5c8415"
+     ],
+     [
+      135,
+      "7880babb7b65ce1478f8f64e6d52e02fe4b403953d99495a77a706b0f8eeb294"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4794413544855237,
+      "paid": 44,
+      "retained": 14,
+      "best": 14,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.4350353309419006,
+      "trees": 14,
+      "median": 16,
+      "fraction": 0.8491768454593733
+     },
+     "frozen": {
+      "loss": 0.4795510320998117,
+      "paid": 59,
+      "retained": 29,
+      "best": 29,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.2164790160022676,
+      "trees": 29,
+      "median": 16,
+      "fraction": 0.8488014357133701
+     },
+     "decay": {
+      "loss": 0.47750979650568065,
+      "paid": 36,
+      "retained": 6,
+      "best": 6,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.14492069801781327,
+      "trees": 6,
+      "median": 16,
+      "fraction": 0.8488228004956629
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 34.6,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "48d9b14d4696dc9f29455d701342f95e6bfac6976cb5e061a4161eba09cefbac"
+     ],
+     [
+      195,
+      "86981c3a7408f68a410d35c9b724be52e3abace58392d5c45e1dbce279dcddd1"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4325761639832349,
+      "paid": 75,
+      "retained": 45,
+      "best": 45,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.462845038040541,
+      "trees": 405,
+      "median": 11,
+      "fraction": 0.8506792506792507
+     },
+     "frozen": {
+      "loss": 0.4346187108504633,
+      "paid": 78,
+      "retained": 48,
+      "best": 48,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 3.9014810480875894,
+      "trees": 432,
+      "median": 13,
+      "fraction": 0.8506810381810381
+     },
+     "decay": {
+      "loss": 0.43738079849787853,
+      "paid": 54,
+      "retained": 24,
+      "best": 24,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.8036283280234784,
+      "trees": 216,
+      "median": 12,
+      "fraction": 0.8497962247962247
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 69.1,
+    "n": 7413,
+    "classes": 7,
+    "split": [
+     [
+      5930,
+      "15de9f8e4f6ba15f3a592bdf2a7bcb70b15b848a305e68278a412ed450f89193"
+     ],
+     [
+      1483,
+      "b4c1c49ba6cae09c4ca5dc0a176d2548465fdae601bdc579616a061543dfcf86"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8532274957113898,
+      "paid": 94,
+      "retained": 64,
+      "best": 64,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 16.048006807104684,
+      "trees": 448,
+      "median": 32,
+      "fraction": 0.8505454258010118
+     },
+     "frozen": {
+      "loss": 0.862965116245991,
+      "paid": 77,
+      "retained": 47,
+      "best": 47,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 14.59510870592203,
+      "trees": 329,
+      "median": 32,
+      "fraction": 0.8509203114348246
+     },
+     "decay": {
+      "loss": 0.8618982972823441,
+      "paid": 87,
+      "retained": 57,
+      "best": 57,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 12.845510724000633,
+      "trees": 399,
+      "median": 32,
+      "fraction": 0.8506434720866246
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 28.1,
+    "n": 2876,
+    "classes": 2,
+    "split": [
+     [
+      2300,
+      "05e5d239875b68a91f68791f27d2e8271a8d3d028cfd1593ae9b2ac467b8eff1"
+     ],
+     [
+      576,
+      "eb75fbbcac6e8aa59b9aeee00e356b88bde501b690f72f03acae3a63b0cf7f3d"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.032749806554981185,
+      "paid": 100,
+      "retained": 92,
+      "best": 92,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 3.275635472033173,
+      "trees": 92,
+      "median": 16,
+      "fraction": 0.8512618147448016
+     },
+     "decay": {
+      "loss": 0.03570303477723592,
+      "paid": 100,
+      "retained": 94,
+      "best": 94,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 1.1051260860404,
+      "trees": 94,
+      "median": 16,
+      "fraction": 0.8511193339500462
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 20.6,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "d949476e1da8475d4ea01fefc5f852c06c072386d29533681f406b0a71845040"
+     ],
+     [
+      416,
+      "734a0dcac1cdbad3a137defd4336479c8afea39d42edede7a429636269d8c46c"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.1098799594103781,
+      "paid": 82,
+      "retained": 52,
+      "best": 52,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.5678415859583765,
+      "trees": 364,
+      "median": 12,
+      "fraction": 0.8506611826986138
+     },
+     "decay": {
+      "loss": 0.10416623232897049,
+      "paid": 78,
+      "retained": 48,
+      "best": 48,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.6917297780746594,
+      "trees": 336,
+      "median": 7,
+      "fraction": 0.850744630888685
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 35.6,
+    "n": 43957,
+    "classes": 2,
+    "split": [
+     [
+      35165,
+      "dda818e04cc1c63529bb7564384581f696541bd08fc63cdee3607b54b1c7e9af"
+     ],
+     [
+      8792,
+      "79b260296dff473f9ff6f40201973e45e07a6f635b41658883840b36f9d90e48"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.29480573559762696,
+      "paid": 100,
+      "retained": 91,
+      "best": 91,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.377313188044354,
+      "trees": 91,
+      "median": 32,
+      "fraction": 0.8500457029107675
+     },
+     "frozen": {
+      "loss": 0.2951091234572832,
+      "paid": 100,
+      "retained": 87,
+      "best": 87,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.001156711950898,
+      "trees": 87,
+      "median": 32,
+      "fraction": 0.8500415937346271
+     },
+     "decay": {
+      "loss": 0.29477764783214006,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.7910775730852038,
+      "trees": 98,
+      "median": 32,
+      "fraction": 0.8500192967845464
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 29,
+    "n": 40689,
+    "classes": 2,
+    "split": [
+     [
+      32551,
+      "d242821618fc37165f6e16c24e6033b814e120869f2756d76df4988d474dbfce"
+     ],
+     [
+      8138,
+      "cb9d81f3bf71f23c182109b8a91f6f3a07f72b8c4e36f2cb0a7fda8f800c66a5"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.19714566211362142,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.603262285003439,
+      "trees": 99,
+      "median": 32,
+      "fraction": 0.850057206267461
+     },
+     "frozen": {
+      "loss": 0.19974047613535548,
+      "paid": 73,
+      "retained": 43,
+      "best": 43,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 3.2938538460293785,
+      "trees": 43,
+      "median": 32,
+      "fraction": 0.8499413800026148
+     },
+     "decay": {
+      "loss": 0.20003828730354783,
+      "paid": 100,
+      "retained": 93,
+      "best": 93,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.2575592870125547,
+      "trees": 93,
+      "median": 32,
+      "fraction": 0.850064894030641
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 388.6,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "d5455be1f19711c89e974cc9c1be66371653981aff684f58a33b0b74cf3dd93a"
+     ],
+     [
+      3600,
+      "ba8e40974b0ff707ae73c1273eb9c0c4167306065ba90a2eba2df2385f27b3de"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.40118745905909703,
+      "paid": 100,
+      "retained": 97,
+      "best": 97,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 111.40036194107961,
+      "trees": 97,
+      "median": 64,
+      "fraction": 0.8502920962199313
+     },
+     "frozen": {
+      "loss": 0.40630012415038613,
+      "paid": 92,
+      "retained": 62,
+      "best": 62,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 120.18212888995185,
+      "trees": 62,
+      "median": 64,
+      "fraction": 0.8500089605734767
+     },
+     "decay": {
+      "loss": 0.4041868228341065,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 121.43478189909365,
+      "trees": 99,
+      "median": 64,
+      "fraction": 0.850243406285073
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 50.9,
+    "n": 75359,
+    "classes": 4,
+    "split": [
+     [
+      60287,
+      "4173f945e1bb3cc0bcc128d886ba4560bb5f3e9c9fc882eb70179580a8bfedf1"
+     ],
+     [
+      15072,
+      "8162b25084287edf425ebf9b52be4bfbb8c2d6889c86cc5941a08ad56e5751cf"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.6971439288610324,
+      "paid": 96,
+      "retained": 66,
+      "best": 66,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.872158078011125,
+      "trees": 264,
+      "median": 64,
+      "fraction": 0.849932469485607
+     },
+     "frozen": {
+      "loss": 0.6976456512399423,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 11.55929677002132,
+      "trees": 400,
+      "median": 64,
+      "fraction": 0.8499696451971404
+     },
+     "decay": {
+      "loss": 0.702569138334721,
+      "paid": 71,
+      "retained": 41,
+      "best": 41,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 5.934721800033003,
+      "trees": 164,
+      "median": 64,
+      "fraction": 0.850087811674806
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 46.4,
+    "n": 117057,
+    "classes": 2,
+    "split": [
+     [
+      93645,
+      "31a3847cb0b2dfa1bc7c3f8217c71a92fb6836298a1fffbfd13b2bc866b51d9d"
+     ],
+     [
+      23412,
+      "017b0e3af2677ff108a23dab92defdb0e55ecfdaf675b2da4cede31981d8ec10"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1356987437917568,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.298069552052766,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.850011960061936
+     },
+     "frozen": {
+      "loss": 0.13723939318734713,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 5.220095979981124,
+      "trees": 99,
+      "median": 128,
+      "fraction": 0.8499924764220775
+     },
+     "decay": {
+      "loss": 0.13775432865768295,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 6.630358036025427,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.850011960061936
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 177.7,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "e2682f93e14c8ffcf8693fb18349efedfc0c20ef110b5609765b828058d6d477"
+     ],
+     [
+      3600,
+      "f0a3dd886d7d6b5233b4fbbd12c7683cf99c08132232445946ed5f35119023ca"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.014718723678720732,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 44.12175353500061,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.013388011790644593,
+      "paid": 100,
+      "retained": 87,
+      "best": 87,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 50.88498201104812,
+      "trees": 87,
+      "median": 64,
+      "fraction": 0.8501787994891443
+     },
+     "decay": {
+      "loss": 0.014452841526986573,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 50.076246781041846,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 100.7,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "c1cf3524905735d549110296304892dd05ffec88abb39e268538c1c3089f0614"
+     ],
+     [
+      10496,
+      "8553c56b19c3a9ee0ed3da527325f833ad82fa4a00f736f4a7f367eee7aec15d"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8662398631972604,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 13.347021908964962,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     },
+     "frozen": {
+      "loss": 0.8942543218686331,
+      "paid": 98,
+      "retained": 68,
+      "best": 68,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 32.03878658800386,
+      "trees": 680,
+      "median": 64,
+      "fraction": 0.8499171933737885
+     },
+     "decay": {
+      "loss": 0.8904770453580682,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 29.961908131022938,
+      "trees": 980,
+      "median": 64,
+      "fraction": 0.8500277323134193
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 285.5,
+    "n": 522910,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "9c52971440182da74e20a40b116ad538f8276ece606ee340422567cf983681c4"
+     ],
+     [
+      104582,
+      "5a6c496fa42edee1ed06deb8f43a2f7437108b839a8598d5b72701a1d6adbb65"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.15212296480972737,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 64.65074376494158,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.12724314291033592,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 93.80102775595151,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15346803809232404,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 94.96043421095237,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 1,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 24,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "73b6688dea30d363196e4101f57ca133598abb51899869b7c1691f2d502212ce"
+     ],
+     [
+      135,
+      "d798677a9737aa39e180aa2a37c73b86e46b30bf0255e270e8842b26ae21f898"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4577873075035641,
+      "paid": 46,
+      "retained": 16,
+      "best": 16,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.5439628879539669,
+      "trees": 16,
+      "median": 16,
+      "fraction": 0.8508364312267658
+     },
+     "frozen": {
+      "loss": 0.46476418817042486,
+      "paid": 59,
+      "retained": 29,
+      "best": 29,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.19731158297508955,
+      "trees": 29,
+      "median": 16,
+      "fraction": 0.8488014357133701
+     },
+     "decay": {
+      "loss": 0.47191949655228954,
+      "paid": 37,
+      "retained": 7,
+      "best": 7,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.33458344789687544,
+      "trees": 7,
+      "median": 16,
+      "fraction": 0.8475836431226765
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 35,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "f28c1b85e7884ff071acfad63b6aa612cc3208c21a05381b41d683b88f694c2d"
+     ],
+     [
+      195,
+      "5c48d50fbe76a6db4ba814250f3dffdf21945ebec78d8854500566378438567a"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.3943922644181278,
+      "paid": 71,
+      "retained": 41,
+      "best": 41,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.058126674965024,
+      "trees": 369,
+      "median": 11,
+      "fraction": 0.8506450701572653
+     },
+     "frozen": {
+      "loss": 0.39586956087944275,
+      "paid": 100,
+      "retained": 71,
+      "best": 71,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.824285443057306,
+      "trees": 639,
+      "median": 10,
+      "fraction": 0.8507362255393751
+     },
+     "decay": {
+      "loss": 0.3959647424387654,
+      "paid": 59,
+      "retained": 29,
+      "best": 29,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.812336101895198,
+      "trees": 261,
+      "median": 11,
+      "fraction": 0.8502196778058847
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 69.7,
+    "n": 7413,
+    "classes": 7,
+    "split": [
+     [
+      5930,
+      "9871e2003404c23a8d41d7c67c28a8e7ebe17561239b22d3f43354af86723145"
+     ],
+     [
+      1483,
+      "967b6e2cd23a25788ce2ad6ca4aa13e91173b95f3a259c830aa2a38efbcd9b99"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8590296576139547,
+      "paid": 91,
+      "retained": 61,
+      "best": 61,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.53195681993384,
+      "trees": 427,
+      "median": 32,
+      "fraction": 0.8505459873386227
+     },
+     "frozen": {
+      "loss": 0.8631167956577208,
+      "paid": 74,
+      "retained": 44,
+      "best": 44,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 13.363491688040085,
+      "trees": 308,
+      "median": 32,
+      "fraction": 0.850314272573969
+     },
+     "decay": {
+      "loss": 0.8618024292448768,
+      "paid": 94,
+      "retained": 64,
+      "best": 64,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 14.141544034006074,
+      "trees": 448,
+      "median": 32,
+      "fraction": 0.8505454258010118
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 32.8,
+    "n": 2876,
+    "classes": 2,
+    "split": [
+     [
+      2300,
+      "6db8b523f26a462ce48e2231138226d68bbbad8e8d1750fc41f5c57bcec67fd5"
+     ],
+     [
+      576,
+      "a3f6e0f67532830f02ee2e551563d437be520f2f36e9b37475b251e4f9621440"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.03863559139425164,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.915095412055962,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512565217391305
+     },
+     "decay": {
+      "loss": 0.03839935593381755,
+      "paid": 99,
+      "retained": 69,
+      "best": 69,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.830383667955175,
+      "trees": 69,
+      "median": 16,
+      "fraction": 0.851638311279143
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 22,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "474180dec59c10c4055e2b7fe2af56f25e4b444e1dae6dc6520d7335bfe981eb"
+     ],
+     [
+      416,
+      "32b7b9a677b1afafd0625389d81a15d1d7775353978db71882876a9a89c06b3c"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.11801650793691082,
+      "paid": 87,
+      "retained": 57,
+      "best": 57,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.6058516569901258,
+      "trees": 399,
+      "median": 10,
+      "fraction": 0.8510706460195335
+     },
+     "decay": {
+      "loss": 0.1259301256454268,
+      "paid": 58,
+      "retained": 28,
+      "best": 28,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.6413721969584003,
+      "trees": 196,
+      "median": 16,
+      "fraction": 0.850946694126041
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 34.7,
+    "n": 43957,
+    "classes": 2,
+    "split": [
+     [
+      35165,
+      "bac8e3b37358efef068ed7fff6c880942deb9ba1969fa93cebf6380902076682"
+     ],
+     [
+      8792,
+      "22123963befa98512b4d9116ebc387e5e8663cf4639f87269d7026708b072d30"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.2946940791498909,
+      "paid": 100,
+      "retained": 82,
+      "best": 82,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.027223307988606,
+      "trees": 82,
+      "median": 32,
+      "fraction": 0.8500376274913041
+     },
+     "frozen": {
+      "loss": 0.29485281226862287,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 3.3898659410187975,
+      "trees": 99,
+      "median": 32,
+      "fraction": 0.8500187428098703
+     },
+     "decay": {
+      "loss": 0.2959055052341753,
+      "paid": 71,
+      "retained": 41,
+      "best": 41,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 2.6940966789843515,
+      "trees": 41,
+      "median": 32,
+      "fraction": 0.8499810995550592
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 29.8,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "7b6dc007fc41034bd5c09fd27a507202c1b3ac3b43a554472d9d80679bfd14dd"
+     ],
+     [
+      8138,
+      "0fc5d2481b9e57d434acf50c2aa854e2ef4d7889e71bf9dd7df80524cfc6362a"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1965054230812002,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.744322152924724,
+      "trees": 99,
+      "median": 32,
+      "fraction": 0.8500568476606816
+     },
+     "frozen": {
+      "loss": 0.19886580376051946,
+      "paid": 90,
+      "retained": 60,
+      "best": 60,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 3.3352088190149516,
+      "trees": 60,
+      "median": 32,
+      "fraction": 0.8497859834521176
+     },
+     "decay": {
+      "loss": 0.19739799295657967,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 2.433851002017036,
+      "trees": 100,
+      "median": 32,
+      "fraction": 0.8500857090194152
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 387.3,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "487d72011a5f2d0d759f079e59b45865603b7715bac1e24333d2eb52ed23dd94"
+     ],
+     [
+      3600,
+      "5c65313a40801998174a089ebe46beb75a2967a1b9fb65519696515224ef90c7"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.39850903842349883,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 121.12209382397123,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.40409059984644957,
+      "paid": 100,
+      "retained": 82,
+      "best": 82,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 119.84833646798506,
+      "trees": 82,
+      "median": 64,
+      "fraction": 0.8501532859078591
+     },
+     "decay": {
+      "loss": 0.40567507098310446,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 114.00015829200856,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 47.5,
+    "n": 75359,
+    "classes": 4,
+    "split": [
+     [
+      60287,
+      "56c466f23349fd2787d96d97f1943c7844cd10fccaca177e683d0c23fc028a68"
+     ],
+     [
+      15072,
+      "b1bb41b6b2900453d9a90cec076db57f26f45d375d98bf4707359fc9cc5e37a7"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.6948393840250919,
+      "paid": 100,
+      "retained": 86,
+      "best": 86,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.013339302968234,
+      "trees": 344,
+      "median": 64,
+      "fraction": 0.8499703549803054
+     },
+     "frozen": {
+      "loss": 0.6933184731650904,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 6.364202258992009,
+      "trees": 400,
+      "median": 64,
+      "fraction": 0.8499696451971404
+     },
+     "decay": {
+      "loss": 0.6986139279859114,
+      "paid": 98,
+      "retained": 68,
+      "best": 68,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 5.945727201993577,
+      "trees": 272,
+      "median": 64,
+      "fraction": 0.8498964267977
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 35.9,
+    "n": 117057,
+    "classes": 2,
+    "split": [
+     [
+      93645,
+      "cc8b46dd516e9ece9dd0744a581d5ceb8e6bb5f341e5a8aca3ee7cbdc6cc4208"
+     ],
+     [
+      23412,
+      "020b8b8a7d5d0256c173ae7174bb2c113bff52ecf66decccd321eecedbef23a6"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.13548461939056483,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.95510615198873,
+      "trees": 99,
+      "median": 128,
+      "fraction": 0.8499924764220775
+     },
+     "frozen": {
+      "loss": 0.13716367921958766,
+      "paid": 100,
+      "retained": 92,
+      "best": 92,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 4.990793686010875,
+      "trees": 92,
+      "median": 128,
+      "fraction": 0.8499981428475255
+     },
+     "decay": {
+      "loss": 0.1371650986114215,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 6.6573304400080815,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.850011960061936
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 172.8,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "dd0cf51864fa3a73c52b9bc2be50f83790f1f8b4c6fd32a2290058b512b6e14c"
+     ],
+     [
+      3600,
+      "a51ebdcfa2354838e9d124a499650c7193f55d5263a784d9fe4c8cb5f31e523c"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.014080649526363426,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 39.194789084023796,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.013307416339047985,
+      "paid": 100,
+      "retained": 82,
+      "best": 82,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 52.813956932979636,
+      "trees": 82,
+      "median": 64,
+      "fraction": 0.8501532859078591
+     },
+     "decay": {
+      "loss": 0.01467541002290175,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 50.12048398703337,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 94,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "c1a7be961877ae16c4963ebc0bce989584b2189755084c767f2b461505524eca"
+     ],
+     [
+      10496,
+      "1083de3381126b2b9e84192184c8fa8136453ccf9ad32228ac993861605ce185"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8627722213218497,
+      "paid": 100,
+      "retained": 97,
+      "best": 97,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 14.591406350024045,
+      "trees": 970,
+      "median": 64,
+      "fraction": 0.8500598303044113
+     },
+     "frozen": {
+      "loss": 0.8914253120113027,
+      "paid": 95,
+      "retained": 65,
+      "best": 65,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 27.81762454798445,
+      "trees": 650,
+      "median": 64,
+      "fraction": 0.8499894646001404
+     },
+     "decay": {
+      "loss": 0.8860364968855721,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 26.48098663496785,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 271.3,
+    "n": 522910,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "e7ea79a2a07715c352148ae5329e8c571918d9e9806085f7b507fc67e43c7787"
+     ],
+     [
+      104582,
+      "f63cd8294c340316d5c5c0c7ba7e998d5245435e383c2bcb7c3aebe7ca7eab03"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1515602615926039,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 68.41296641598456,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.12982074666857915,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 87.39724525494967,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15662032968071068,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 85.03073803998996,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 2,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 28.8,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "959f62ffbd38c8495e5fdacdfd7c8dcedba000562916ee439df1f418e1fc9b0a"
+     ],
+     [
+      135,
+      "19411af2ece278f157568c6fb61230cc1e62216c82f1dac3e25ee37b31f4857f"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4491156777967144,
+      "paid": 52,
+      "retained": 22,
+      "best": 22,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.519125447026454,
+      "trees": 22,
+      "median": 16,
+      "fraction": 0.8498648191956742
+     },
+     "frozen": {
+      "loss": 0.45356202820382613,
+      "paid": 52,
+      "retained": 22,
+      "best": 22,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.1793918979819864,
+      "trees": 22,
+      "median": 16,
+      "fraction": 0.8498648191956742
+     },
+     "decay": {
+      "loss": 0.4586487314343639,
+      "paid": 45,
+      "retained": 15,
+      "best": 15,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.16587684396654367,
+      "trees": 15,
+      "median": 16,
+      "fraction": 0.848451053283767
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 35.3,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "e9fb06d3467c7ce7db95c0db46007fd14d3afa2fef6a0a6134ef2888f9f0fb1e"
+     ],
+     [
+      195,
+      "7f247c06687ec6f630fa2ac75b3b480bc56673fb24c6612fdacdbd0ef1d8d2d6"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4175421445295039,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.321772650931962,
+      "trees": 360,
+      "median": 12,
+      "fraction": 0.8508687258687259
+     },
+     "frozen": {
+      "loss": 0.42786908613586444,
+      "paid": 79,
+      "retained": 49,
+      "best": 49,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.52521784894634,
+      "trees": 441,
+      "median": 13,
+      "fraction": 0.8507341160402385
+     },
+     "decay": {
+      "loss": 0.42512365578331984,
+      "paid": 55,
+      "retained": 25,
+      "best": 25,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.166345851030201,
+      "trees": 225,
+      "median": 12,
+      "fraction": 0.85003861003861
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 65,
+    "n": 7413,
+    "classes": 7,
+    "split": [
+     [
+      5930,
+      "3591d94be4e47cfeaf5e3bea1323535fb3726e038142704bc235d2be5f97a88e"
+     ],
+     [
+      1483,
+      "721de08a0f5a7a3c1cae270a03e10b8c9d9c7566e8a07862909834022a7e8f86"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8686313236542395,
+      "paid": 91,
+      "retained": 61,
+      "best": 61,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.931453127996065,
+      "trees": 427,
+      "median": 32,
+      "fraction": 0.8505459873386227
+     },
+     "frozen": {
+      "loss": 0.8716009571755632,
+      "paid": 67,
+      "retained": 37,
+      "best": 37,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 12.918810472008772,
+      "trees": 259,
+      "median": 32,
+      "fraction": 0.8503304316120505
+     },
+     "decay": {
+      "loss": 0.8716009571755632,
+      "paid": 67,
+      "retained": 37,
+      "best": 37,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 11.682018382009119,
+      "trees": 259,
+      "median": 32,
+      "fraction": 0.8503304316120505
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 31.8,
+    "n": 2876,
+    "classes": 2,
+    "split": [
+     [
+      2300,
+      "539ff1008e06106c2662876dea454825f68566b125534f4ca043eb96313f71f4"
+     ],
+     [
+      576,
+      "d493f6e4651c9b1bb1a793e37ab5570ae3d8659c7ee23a3f1c1312d9a5dfc405"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.029751737883029743,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 3.330997024080716,
+      "trees": 99,
+      "median": 16,
+      "fraction": 0.8511945542380326
+     },
+     "decay": {
+      "loss": 0.0291141928760712,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8972141459817067,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512565217391305
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 23.2,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "6ac6a083af6a67929ddd2cf87d065d998c1ead336939284f957b725e15b44ca0"
+     ],
+     [
+      416,
+      "9dd43709a17630b2cc7d063720658ca36cb72bd4dc8d1f42abf4cd76c7112e35"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.1390494906057032,
+      "paid": 76,
+      "retained": 46,
+      "best": 46,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.0385912449564785,
+      "trees": 322,
+      "median": 16,
+      "fraction": 0.8503354438588423
+     },
+     "decay": {
+      "loss": 0.12871416074524175,
+      "paid": 58,
+      "retained": 28,
+      "best": 28,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.7389999879524112,
+      "trees": 196,
+      "median": 16,
+      "fraction": 0.850946694126041
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 43.4,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "b3c9de72766072eb642224def7664f14ca9cbd58fbb453331287835862130cf4"
+     ],
+     [
+      8792,
+      "80bd61f0313d0f319193c3609162ed9724197d307c95727a4f7085b581d6dd4f"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.2945521100034252,
+      "paid": 100,
+      "retained": 83,
+      "best": 83,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.9709178019547835,
+      "trees": 83,
+      "median": 32,
+      "fraction": 0.8500187407195752
+     },
+     "frozen": {
+      "loss": 0.29409306433849863,
+      "paid": 100,
+      "retained": 91,
+      "best": 91,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 3.7599020790075883,
+      "trees": 91,
+      "median": 32,
+      "fraction": 0.8500449672604595
+     },
+     "decay": {
+      "loss": 0.29439145109433257,
+      "paid": 98,
+      "retained": 68,
+      "best": 68,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.600094232009724,
+      "trees": 68,
+      "median": 32,
+      "fraction": 0.8498307188427324
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 33,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "6232ff8db90ebea1c68c33659640db36e35aa27f803a8a2a365a4f0f95b3d764"
+     ],
+     [
+      8138,
+      "5f1f2985edb29a82e6247ba093195fd70e419b3d6cb8a5c7cdb2e72521c20ad2"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1993627093886476,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.559007738018408,
+      "trees": 100,
+      "median": 32,
+      "fraction": 0.8500857090194152
+     },
+     "frozen": {
+      "loss": 0.20285412577188983,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 3.311643060995266,
+      "trees": 40,
+      "median": 32,
+      "fraction": 0.8500675841730155
+     },
+     "decay": {
+      "loss": 0.20166634961113075,
+      "paid": 100,
+      "retained": 91,
+      "best": 91,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.4755229259608313,
+      "trees": 91,
+      "median": 32,
+      "fraction": 0.8500769014715931
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 397.7,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "20781b7d339d3791609ddeb30b6ae43aa5314d982d0d4b27d7e718601dc68928"
+     ],
+     [
+      3600,
+      "bef5a27bd0a37afb125f626ff7944e4c9b7415ab60e51657836d619bc08f6137"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4054156325806102,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 114.56276738108136,
+      "trees": 99,
+      "median": 64,
+      "fraction": 0.850243406285073
+     },
+     "frozen": {
+      "loss": 0.4186614641181852,
+      "paid": 98,
+      "retained": 68,
+      "best": 68,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 125.92248989909422,
+      "trees": 68,
+      "median": 64,
+      "fraction": 0.8498641748366014
+     },
+     "decay": {
+      "loss": 0.4160431734913513,
+      "paid": 100,
+      "retained": 95,
+      "best": 95,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 120.031845015008,
+      "trees": 95,
+      "median": 64,
+      "fraction": 0.8502317251461988
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 53.4,
+    "n": 75359,
+    "classes": 4,
+    "split": [
+     [
+      60287,
+      "c98728441f71df601ac93227fe88c20f39c4db886b272ebc879e3f5df990ca19"
+     ],
+     [
+      15072,
+      "f38fae9681309ef8228491e863e5eb6a8b963046c1b326e0712fb40cfbac2789"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.698527907246277,
+      "paid": 100,
+      "retained": 74,
+      "best": 74,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.545635489979759,
+      "trees": 296,
+      "median": 64,
+      "fraction": 0.8499136338388581
+     },
+     "frozen": {
+      "loss": 0.6953638041046561,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 9.38237108499743,
+      "trees": 392,
+      "median": 64,
+      "fraction": 0.8499630847412529
+     },
+     "decay": {
+      "loss": 0.7014860043285107,
+      "paid": 100,
+      "retained": 81,
+      "best": 81,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 8.08039967098739,
+      "trees": 324,
+      "median": 64,
+      "fraction": 0.8499389852694325
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 45.6,
+    "n": 117057,
+    "classes": 2,
+    "split": [
+     [
+      93645,
+      "03fc809893515468ebc4de78443fe76968b6aa268e64695922b165a781610d9a"
+     ],
+     [
+      23412,
+      "7ffde9c308b3a51922628779c4ff92b52a2b41a4e3114e5b579e39ce6210189d"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1357593389958753,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.774315653019585,
+      "trees": 99,
+      "median": 128,
+      "fraction": 0.8499924764220775
+     },
+     "frozen": {
+      "loss": 0.13640688339541887,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 5.318741368944757,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.850011960061936
+     },
+     "decay": {
+      "loss": 0.13729681260570098,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 5.2311617160448804,
+      "trees": 99,
+      "median": 128,
+      "fraction": 0.8499924764220775
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 183.6,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "8e23dc9426a62dfcc25957561e62a7a5cd8b0971a404f56a9c1cfa4f1363e1c6"
+     ],
+     [
+      3600,
+      "b36df8260cff40df87561c194a44a4bbae96e066d6e7b158e67431cde9b50d6d"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.014790029354757607,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 42.44748958398122,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.015350377978840085,
+      "paid": 100,
+      "retained": 80,
+      "best": 80,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 52.72199956304394,
+      "trees": 80,
+      "median": 64,
+      "fraction": 0.8500894097222222
+     },
+     "decay": {
+      "loss": 0.01558691577007944,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 52.005538872093894,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 107.4,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "5ad4ff060c9e7a1eede151d82574700d8b5b2b3955576355629df90e7c42927d"
+     ],
+     [
+      10496,
+      "847bc60e61d84d979d3af81d07f089b8c8bb64be96ddda90413a63c3aa99d5bb"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.868568033653059,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.21811192505993,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     },
+     "frozen": {
+      "loss": 0.8962784766127189,
+      "paid": 98,
+      "retained": 68,
+      "best": 68,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 30.700618127011694,
+      "trees": 680,
+      "median": 64,
+      "fraction": 0.8499171933737885
+     },
+     "decay": {
+      "loss": 0.8902634681235602,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 31.826472393004224,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 278.4,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "9475902fe20a57de34a0da420a23a09116b4f07d49dd2b5fb0eff484758f17df"
+     ],
+     [
+      104583,
+      "ff72f78565d6061547f3f324756b36af4a3a028bc72fc6e406d31431cb2eb1b5"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.15011438647298894,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 61.65231023798697,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.12718576217834252,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 95.48316547996365,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.1536424716097249,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 87.7013382660225,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 4,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 27.8,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "c624cd09cb4352ecf94d9029198cff2ba6f3da52b56b5da95c2ba24683c45e6d"
+     ],
+     [
+      135,
+      "4b14bc6b3e978240b52788428608c4678ad655d91c00286b97e16b2ceaeb7222"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4797841731943664,
+      "paid": 47,
+      "retained": 17,
+      "best": 17,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.5062485178932548,
+      "trees": 17,
+      "median": 16,
+      "fraction": 0.8510824404111087
+     },
+     "frozen": {
+      "loss": 0.4817336317963997,
+      "paid": 45,
+      "retained": 15,
+      "best": 15,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.20170164993032813,
+      "trees": 15,
+      "median": 16,
+      "fraction": 0.848451053283767
+     },
+     "decay": {
+      "loss": 0.487506533936575,
+      "paid": 37,
+      "retained": 7,
+      "best": 7,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.14917073003016412,
+      "trees": 7,
+      "median": 16,
+      "fraction": 0.8475836431226765
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 34.6,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "06d658f05b298bfe367f8ca1e9f140a0a897de83162d6ed3f0127919924d77ec"
+     ],
+     [
+      195,
+      "209420381f2fafdb5b98b55aa85ba1c04e211edc23ade147219931504080919c"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.43488125841349495,
+      "paid": 68,
+      "retained": 38,
+      "best": 38,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.284577987971716,
+      "trees": 342,
+      "median": 12,
+      "fraction": 0.8501659554291133
+     },
+     "frozen": {
+      "loss": 0.4253632889110766,
+      "paid": 76,
+      "retained": 46,
+      "best": 46,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.552209882996976,
+      "trees": 414,
+      "median": 13,
+      "fraction": 0.8507917855743943
+     },
+     "decay": {
+      "loss": 0.4297310659393161,
+      "paid": 51,
+      "retained": 21,
+      "best": 21,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.034596754005179,
+      "trees": 189,
+      "median": 13,
+      "fraction": 0.8492982778697065
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 70,
+    "n": 7413,
+    "classes": 7,
+    "split": [
+     [
+      5930,
+      "09dd0d363a65714639a5608b91b88a79d2f88010622ea6e1e2a04d9e67cbaf2e"
+     ],
+     [
+      1483,
+      "239b41e3139fbf74140c48e3bbdbf5eaeb8a709852e30ddad7aa5b18f69e9db6"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8780488053598418,
+      "paid": 99,
+      "retained": 69,
+      "best": 69,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 16.008439205004834,
+      "trees": 483,
+      "median": 32,
+      "fraction": 0.850502236234328
+     },
+     "frozen": {
+      "loss": 0.8822892706265774,
+      "paid": 74,
+      "retained": 44,
+      "best": 44,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 12.671714771888219,
+      "trees": 308,
+      "median": 32,
+      "fraction": 0.850314272573969
+     },
+     "decay": {
+      "loss": 0.8822892706265774,
+      "paid": 74,
+      "retained": 44,
+      "best": 44,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 12.163509861915372,
+      "trees": 308,
+      "median": 32,
+      "fraction": 0.850314272573969
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 27.4,
+    "n": 2876,
+    "classes": 2,
+    "split": [
+     [
+      2300,
+      "b959102e4b8877a8357fef648eb16fe41b43294b759dc58b13ccd360dc5daf0b"
+     ],
+     [
+      576,
+      "fd78c9ba0dbf58e8180f2246ce5f9178f8fee70712bb7dadc40c2a1faa92f95e"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.03383923806295383,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.6873628000030294,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512565217391305
+     },
+     "decay": {
+      "loss": 0.03573567622802235,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8981923850951716,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512565217391305
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 21.2,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "cdbe4335d73f95d97fca3174056d68ac5d00c6a7490cbfb8c2ef7c8cdaf6bd52"
+     ],
+     [
+      416,
+      "bd777a7472e2aba90d2a6f01d0609d63bc42d9503620462886002b8dd7344969"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.13906825273346513,
+      "paid": 75,
+      "retained": 45,
+      "best": 45,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.0240411409176886,
+      "trees": 315,
+      "median": 16,
+      "fraction": 0.8503711443865027
+     },
+     "decay": {
+      "loss": 0.13390852384996577,
+      "paid": 60,
+      "retained": 30,
+      "best": 30,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.7019527630181983,
+      "trees": 210,
+      "median": 16,
+      "fraction": 0.8512112786744699
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 40.6,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "15a814d47e851cb701f55e6d15a574a8aebffc61193a01de73536dd2f5c5d1e1"
+     ],
+     [
+      8792,
+      "13cbeb3551cec52b1796f5cc3ea20d8091db89f2ff5c894d9d58020bbd1608e5"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.29299983658350137,
+      "paid": 100,
+      "retained": 81,
+      "best": 81,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.080745337996632,
+      "trees": 81,
+      "median": 32,
+      "fraction": 0.8500020713048448
+     },
+     "frozen": {
+      "loss": 0.29251818025262577,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.245725051034242,
+      "trees": 100,
+      "median": 32,
+      "fraction": 0.850042939202639
+     },
+     "decay": {
+      "loss": 0.29286648155758455,
+      "paid": 77,
+      "retained": 47,
+      "best": 47,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.78136419900693,
+      "trees": 47,
+      "median": 32,
+      "fraction": 0.8499390731618186
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 30.5,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "b62ad2e6756ced8ca69ac4f9d6410fc7922a400dee946f8b4d39f2f8eb372e77"
+     ],
+     [
+      8138,
+      "003b6280f7875128430afc20e05272b2497c25e28e3ff946ce52997d2feaf15a"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.20116596670267467,
+      "paid": 100,
+      "retained": 91,
+      "best": 91,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.849291614023969,
+      "trees": 91,
+      "median": 32,
+      "fraction": 0.8500769014715931
+     },
+     "frozen": {
+      "loss": 0.20408383159211202,
+      "paid": 60,
+      "retained": 30,
+      "best": 30,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 2.8104220570530742,
+      "trees": 30,
+      "median": 32,
+      "fraction": 0.8498484476120258
+     },
+     "decay": {
+      "loss": 0.19989448274494914,
+      "paid": 100,
+      "retained": 90,
+      "best": 90,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 2.4811697360128164,
+      "trees": 90,
+      "median": 32,
+      "fraction": 0.8500805548728871
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 410.4,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "b1f5ea87385b9a515599985810ed32b7131e5135ac7b7e76f5e8671bbeb12d6a"
+     ],
+     [
+      3600,
+      "8c56be896255509a9cdb8aa1e66af18b9f41687f0a05a60e086ee5f540823f33"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.38538057756789335,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 127.2765746070072,
+      "trees": 99,
+      "median": 64,
+      "fraction": 0.850243406285073
+     },
+     "frozen": {
+      "loss": 0.3870462279747903,
+      "paid": 100,
+      "retained": 97,
+      "best": 97,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 126.08607367705554,
+      "trees": 97,
+      "median": 64,
+      "fraction": 0.8502920962199313
+     },
+     "decay": {
+      "loss": 0.38560327081992907,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 121.13883219496347,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 50.5,
+    "n": 75360,
+    "classes": 4,
+    "split": [
+     [
+      60288,
+      "19f3324494e67a8bd945b824728cb00f5b5331e3fce1c18ab66ca3e06b4a1b2c"
+     ],
+     [
+      15072,
+      "a5af87c42af0e54637600ab43a4d7960792de54dc4ff36c21b5961a954df45b7"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.6940090305657634,
+      "paid": 100,
+      "retained": 81,
+      "best": 81,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.690631881006993,
+      "trees": 324,
+      "median": 64,
+      "fraction": 0.8499390169982439
+     },
+     "frozen": {
+      "loss": 0.6928151607899162,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 8.003712236997671,
+      "trees": 400,
+      "median": 64,
+      "fraction": 0.8499696457006369
+     },
+     "decay": {
+      "loss": 0.6992264286579695,
+      "paid": 100,
+      "retained": 71,
+      "best": 71,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 9.627501355018467,
+      "trees": 284,
+      "median": 64,
+      "fraction": 0.8499308950838791
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 44.5,
+    "n": 117058,
+    "classes": 2,
+    "split": [
+     [
+      93646,
+      "6edf1267e5c8c1f730ac6c00c5f0d44271701311c0444d98fd917870179dddec"
+     ],
+     [
+      23412,
+      "2f15ba0e3f7619fc2df8c753dbd113131b6a77b53fa9e6957b32c3ef51feff4e"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.13542599243979103,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.327252889983356,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     },
+     "frozen": {
+      "loss": 0.1378512789723434,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 5.983458406990394,
+      "trees": 98,
+      "median": 128,
+      "fraction": 0.8500000217928831
+     },
+     "decay": {
+      "loss": 0.13753246240209419,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 6.23423066700343,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 172,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "5113386b3a012615608b52bfab8a439617c88b266d7ffda0d7170fd13a1240b6"
+     ],
+     [
+      3600,
+      "3c817f74f284308a63cb3dc9ef2fe70ad6c45d1753fff40bcd9749282e771456"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.015274935499432584,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 38.8989231310552,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.014296094692224386,
+      "paid": 100,
+      "retained": 82,
+      "best": 82,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 51.978235242073424,
+      "trees": 82,
+      "median": 64,
+      "fraction": 0.8501532859078591
+     },
+     "decay": {
+      "loss": 0.014603519092781252,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 51.22730671300087,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 98.3,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "090aa91d83ad5ed909f00df9bd09433d48efe3992ce0cc97eef392760d3275a6"
+     ],
+     [
+      10496,
+      "29146187c59db3ab63b0daf935cad61cb64d0123e580fc6d43e3dd5a26535a26"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8703573247297421,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.787739221006632,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     },
+     "frozen": {
+      "loss": 0.8940531144085435,
+      "paid": 85,
+      "retained": 55,
+      "best": 55,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 23.73822183907032,
+      "trees": 550,
+      "median": 64,
+      "fraction": 0.8500328054862032
+     },
+     "decay": {
+      "loss": 0.8867603595131597,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 31.097755589988083,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 278.5,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "5024f6395a575103a8f00cfb191ccecc3d797fdb81235d693afa0da8f5d09188"
+     ],
+     [
+      104583,
+      "2b84e6b80be48ec1c6cbf6f0365ab31910616af9124ffc2556f07b30fc75fbd9"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.14940298297587762,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 67.00086658797227,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.1273855280692952,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 91.39644839102402,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15251098393470014,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 86.37446009507403,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 5,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 26.5,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "c836e844bcee11a2512a8309a1acecd3a1e61081efe018b8669cdcd27f9af6fd"
+     ],
+     [
+      135,
+      "ffc746e31a88c9d960c1befd742109c87178a32224eeb5dd6b69a2147ba466ce"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4512990407504101,
+      "paid": 48,
+      "retained": 18,
+      "best": 18,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.0544389199931175,
+      "trees": 18,
+      "median": 16,
+      "fraction": 0.8516109045848823
+     },
+     "frozen": {
+      "loss": 0.45313844466492814,
+      "paid": 56,
+      "retained": 26,
+      "best": 26,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.1880200479645282,
+      "trees": 26,
+      "median": 16,
+      "fraction": 0.8486559908492994
+     },
+     "decay": {
+      "loss": 0.452549504290586,
+      "paid": 41,
+      "retained": 11,
+      "best": 11,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.20212895702570677,
+      "trees": 11,
+      "median": 16,
+      "fraction": 0.8470767151064549
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 37.2,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "9ff068b9f0405e689ba95e8654ac2da6c0dd5dfb62661df186068dd900b8d550"
+     ],
+     [
+      195,
+      "95ceca5c9de90e22bb3a4070af95f317b0a036450050984ed61fa900c8ccb7be"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4071321873457694,
+      "paid": 65,
+      "retained": 35,
+      "best": 35,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.586463604005985,
+      "trees": 315,
+      "median": 13,
+      "fraction": 0.8501562787277073
+     },
+     "frozen": {
+      "loss": 0.3995302023035378,
+      "paid": 76,
+      "retained": 46,
+      "best": 46,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.488440810004249,
+      "trees": 414,
+      "median": 13,
+      "fraction": 0.8507917855743943
+     },
+     "decay": {
+      "loss": 0.4032178987132436,
+      "paid": 58,
+      "retained": 28,
+      "best": 28,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.6654037319822237,
+      "trees": 252,
+      "median": 12,
+      "fraction": 0.8507997793712079
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 72.5,
+    "n": 7413,
+    "classes": 7,
+    "split": [
+     [
+      5930,
+      "d3b6ac5e8de707cebb86a99665ff04a6e3288c43da7d8f663945932f3e73a804"
+     ],
+     [
+      1483,
+      "b70130b6b2ecf562cd28771159634cd1ae0308faa1f919febd15cbe3f7b0c15f"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8690675661846853,
+      "paid": 95,
+      "retained": 65,
+      "best": 65,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 14.860364994034171,
+      "trees": 455,
+      "median": 32,
+      "fraction": 0.8506083798157997
+     },
+     "frozen": {
+      "loss": 0.8815833945551907,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 13.143163340049796,
+      "trees": 280,
+      "median": 32,
+      "fraction": 0.8504468802698144
+     },
+     "decay": {
+      "loss": 0.8815833945551907,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 13.264075760962442,
+      "trees": 280,
+      "median": 32,
+      "fraction": 0.8504468802698144
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 31.7,
+    "n": 2876,
+    "classes": 2,
+    "split": [
+     [
+      2300,
+      "799a554b76490d6afa3e447aa0bdcf3962b7f408dbec2703dcd27cb54674c18a"
+     ],
+     [
+      576,
+      "5ffef55c82c060dad83d99983adf733e7cb16df62ee172523ee2c62342343975"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.03677711727469331,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.9112259129760787,
+      "trees": 99,
+      "median": 16,
+      "fraction": 0.8511945542380326
+     },
+     "decay": {
+      "loss": 0.03556187717857717,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8834614580264315,
+      "trees": 99,
+      "median": 16,
+      "fraction": 0.8511945542380326
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 22.6,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "f9faabff9f5d0132f930a0a5f9b90817d84dcf9598fb9e3f8440c4f209cf13c3"
+     ],
+     [
+      416,
+      "6543306d37c22884f728bc384b11a8a4f7a895bd4f0c1df644308300cb27df9f"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.1186266321180933,
+      "paid": 68,
+      "retained": 38,
+      "best": 38,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.9796144999563694,
+      "trees": 266,
+      "median": 16,
+      "fraction": 0.8511092825268222
+     },
+     "decay": {
+      "loss": 0.12184476739756216,
+      "paid": 64,
+      "retained": 34,
+      "best": 34,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8405126259895042,
+      "trees": 238,
+      "median": 13,
+      "fraction": 0.8511963529066272
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 38,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "82f25d4ff52f37dc346ca5675f581ef331341c42b3534799b1ecfeadb9b1a0f1"
+     ],
+     [
+      8792,
+      "550d483207c38234c0e100c84b5720bde46a5c3526c715c60306694fb9d8f08a"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.2931842846524559,
+      "paid": 100,
+      "retained": 89,
+      "best": 89,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.386538643040694,
+      "trees": 89,
+      "median": 32,
+      "fraction": 0.8500118538910477
+     },
+     "frozen": {
+      "loss": 0.293575704584624,
+      "paid": 100,
+      "retained": 93,
+      "best": 93,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.011496538994834,
+      "trees": 93,
+      "median": 32,
+      "fraction": 0.8500090813524059
+     },
+     "decay": {
+      "loss": 0.2927268682088825,
+      "paid": 100,
+      "retained": 76,
+      "best": 76,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.2108979299664497,
+      "trees": 76,
+      "median": 32,
+      "fraction": 0.8498950092343981
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 34.5,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "9a2dcbb63e83d52fb26904bde6326e589389a388d4811fbfd6fa0104090bbc16"
+     ],
+     [
+      8138,
+      "306399d612a74d45c2823c58561cfe81544d6103471b5531ad9545a4a606e86a"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.196930397823161,
+      "paid": 100,
+      "retained": 89,
+      "best": 89,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.609472009004094,
+      "trees": 89,
+      "median": 32,
+      "fraction": 0.8500466669059842
+     },
+     "frozen": {
+      "loss": 0.19709855756170916,
+      "paid": 66,
+      "retained": 36,
+      "best": 36,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 3.427017632056959,
+      "trees": 36,
+      "median": 32,
+      "fraction": 0.8500373760956829
+     },
+     "decay": {
+      "loss": 0.19586378434628604,
+      "paid": 94,
+      "retained": 64,
+      "best": 64,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.2985481679206714,
+      "trees": 64,
+      "median": 32,
+      "fraction": 0.8498292155627919
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 386.5,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "42a71c54176cf49aeb75218f8f9a72e0ef57c5d2c71539754b54d2e97c25e382"
+     ],
+     [
+      3600,
+      "e7a81b63aa60d9408e7a28e49024d1cc1d648ad1472dd144f36b21e122902db4"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.3853976121922212,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 111.47073711408302,
+      "trees": 99,
+      "median": 64,
+      "fraction": 0.850243406285073
+     },
+     "frozen": {
+      "loss": 0.3936190224151677,
+      "paid": 100,
+      "retained": 78,
+      "best": 78,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 124.58527201495599,
+      "trees": 78,
+      "median": 64,
+      "fraction": 0.8501157407407407
+     },
+     "decay": {
+      "loss": 0.39068599183080865,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 117.01245041610673,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 56,
+    "n": 75360,
+    "classes": 4,
+    "split": [
+     [
+      60288,
+      "424fe2e5c4ad56dd64f0150789affeec9d82723a1144a00edb252f936ddef79a"
+     ],
+     [
+      15072,
+      "b43d111066f710aa28875cec66fa2f1197ed1bc4d60d56bc8b8ad0f474df48a5"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.6965096370140078,
+      "paid": 92,
+      "retained": 62,
+      "best": 62,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.196174615994096,
+      "trees": 248,
+      "median": 64,
+      "fraction": 0.849947403003219
+     },
+     "frozen": {
+      "loss": 0.6954287149993728,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 10.384193347999826,
+      "trees": 400,
+      "median": 64,
+      "fraction": 0.8499696457006369
+     },
+     "decay": {
+      "loss": 0.7021923518000007,
+      "paid": 100,
+      "retained": 73,
+      "best": 73,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 11.157020482001826,
+      "trees": 292,
+      "median": 64,
+      "fraction": 0.8499260626617806
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 37.4,
+    "n": 117058,
+    "classes": 2,
+    "split": [
+     [
+      93646,
+      "8839d7add97e8a3e98826c8093c0fdce2a1bbec8bbca7d09bae29ae5dbb42549"
+     ],
+     [
+      23412,
+      "4c74b606b2c2882a1626c3ca88a294ce3d7457aa0a53601fe380686ba8b37781"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1358239260842214,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.9440132970921695,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     },
+     "frozen": {
+      "loss": 0.13539805778260064,
+      "paid": 100,
+      "retained": 87,
+      "best": 87,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 5.780996412970126,
+      "trees": 87,
+      "median": 128,
+      "fraction": 0.8500164841868411
+     },
+     "decay": {
+      "loss": 0.13665668955584498,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 5.7111785259330645,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 182.1,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "d877a5a174395d6e4300db36ae7b8e65d7052ebf5d83e402bcc456c3b7fa0652"
+     ],
+     [
+      3600,
+      "ecc2596ba6263049f871efc356e2c2661b1c78d042600e706efd883ce02a4d99"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.01141493590811774,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 42.111963471979834,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.011060588230332513,
+      "paid": 100,
+      "retained": 89,
+      "best": 89,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 54.91138935799245,
+      "trees": 89,
+      "median": 64,
+      "fraction": 0.8502052122347066
+     },
+     "decay": {
+      "loss": 0.01266686679710314,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 52.431005386053585,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 103.3,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "69c6f232ba462d95f63412ba1550a6788b499a476dc0a81aaa88d8ee586c24f2"
+     ],
+     [
+      10496,
+      "87781e9314e1ee438d7bbd0143ab902aa4fdb6f011a6f88108ebffe4e3c3cf8e"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8568432783072898,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.726817823015153,
+      "trees": 980,
+      "median": 64,
+      "fraction": 0.8500277323134193
+     },
+     "frozen": {
+      "loss": 0.8879094579335791,
+      "paid": 100,
+      "retained": 70,
+      "best": 70,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 31.34238115802873,
+      "trees": 700,
+      "median": 64,
+      "fraction": 0.8499559345449348
+     },
+     "decay": {
+      "loss": 0.8842099813162287,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 31.714415502967313,
+      "trees": 980,
+      "median": 64,
+      "fraction": 0.8500277323134193
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 277.3,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "1cc7d7808578e7567341a073643f748ecc334c82db0f2ebd5bacacc67cf19fd0"
+     ],
+     [
+      104583,
+      "45818cb486037905cc4fdf54f2fae901fabdefbfbb6fd6e192823de9fc9dd571"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1478251049359617,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 69.39637296891306,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.13043951591655684,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 90.55787326104473,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15485921895171198,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 85.72921204101294,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 6,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 31.2,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "c033389829dd6d8c7147278a68cd784bb3209f3b250ccfc7507fd4aeb7ebbe2a"
+     ],
+     [
+      135,
+      "7fce423e871a4ffc42c6c3e2e366fe644176e3fa3d2008378ac3fac3e252b7a1"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4802486704088336,
+      "paid": 43,
+      "retained": 13,
+      "best": 13,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.337420545052737,
+      "trees": 13,
+      "median": 16,
+      "fraction": 0.8480125822133256
+     },
+     "frozen": {
+      "loss": 0.48478888808236975,
+      "paid": 43,
+      "retained": 13,
+      "best": 13,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.19569556298665702,
+      "trees": 13,
+      "median": 16,
+      "fraction": 0.8480125822133256
+     },
+     "decay": {
+      "loss": 0.4835010401266551,
+      "paid": 35,
+      "retained": 5,
+      "best": 5,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.22102545597590506,
+      "trees": 5,
+      "median": 16,
+      "fraction": 0.8527881040892193
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 34.2,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "23c901a233198eaabeb5062a2cb7a09f34708b9f2a93b58e197f9946834d8e8f"
+     ],
+     [
+      195,
+      "ed6a0b55be839d54617ccbd0cd63ea2851735253d94dc44c955b5c84aeac6625"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4158683422666191,
+      "paid": 100,
+      "retained": 79,
+      "best": 79,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.178299965918995,
+      "trees": 711,
+      "median": 8,
+      "fraction": 0.8511965853738006
+     },
+     "frozen": {
+      "loss": 0.4170493882419314,
+      "paid": 100,
+      "retained": 79,
+      "best": 79,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.945847255992703,
+      "trees": 711,
+      "median": 10,
+      "fraction": 0.8511965853738006
+     },
+     "decay": {
+      "loss": 0.4221452007523727,
+      "paid": 58,
+      "retained": 28,
+      "best": 28,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.221567397937179,
+      "trees": 252,
+      "median": 11.5,
+      "fraction": 0.8507997793712079
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 66.9,
+    "n": 7413,
+    "classes": 7,
+    "split": [
+     [
+      5930,
+      "7153b231680ba93c1b291726dff65d9e4b79822dbe9658b53f8015195f3556de"
+     ],
+     [
+      1483,
+      "e38338ce7f6653d3c3e3e587b30437d974daab00f569002d1a4103d1dced3165"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8932176278999948,
+      "paid": 94,
+      "retained": 64,
+      "best": 64,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.388830746058375,
+      "trees": 448,
+      "median": 32,
+      "fraction": 0.8505454258010118
+     },
+     "frozen": {
+      "loss": 0.9032022365800346,
+      "paid": 63,
+      "retained": 33,
+      "best": 33,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 14.819667843054049,
+      "trees": 231,
+      "median": 32,
+      "fraction": 0.850339823189739
+     },
+     "decay": {
+      "loss": 0.9032022365800346,
+      "paid": 63,
+      "retained": 33,
+      "best": 33,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 11.806120583089069,
+      "trees": 231,
+      "median": 32,
+      "fraction": 0.850339823189739
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 32.3,
+    "n": 2877,
+    "classes": 2,
+    "split": [
+     [
+      2301,
+      "c71e70d8192ca53eab37e3cd4ffbd2eb6a69e1a74e0215b36d78e81b8bb9f9c2"
+     ],
+     [
+      576,
+      "60448854785688efa15784da58f88b01bee903ae9252aca72201f3dd362279e9"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.02966394829052457,
+      "paid": 100,
+      "retained": 84,
+      "best": 84,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 3.137958390987478,
+      "trees": 84,
+      "median": 16,
+      "fraction": 0.8511982367914571
+     },
+     "decay": {
+      "loss": 0.030534100869014053,
+      "paid": 100,
+      "retained": 80,
+      "best": 80,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8290626980597153,
+      "trees": 80,
+      "median": 16,
+      "fraction": 0.8514613211647111
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 23.1,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "67d1680735d6778df53ae4b66e37fe68f8d058a4a5614cbd5b79a48d0bac475a"
+     ],
+     [
+      416,
+      "eca643573221b312543a1a7eb536028cb441dadff4240b8679b77b674421c8e3"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.12005096603576135,
+      "paid": 100,
+      "retained": 74,
+      "best": 74,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.074262956972234,
+      "trees": 518,
+      "median": 7,
+      "fraction": 0.8514359275370014
+     },
+     "decay": {
+      "loss": 0.1216191324576431,
+      "paid": 57,
+      "retained": 27,
+      "best": 27,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.75263141898904,
+      "trees": 189,
+      "median": 16,
+      "fraction": 0.8508527270633691
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 38.9,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "4623767075cd717b20bb83fc6b31fa17705096a58f282e4d8fef45fae439ed2c"
+     ],
+     [
+      8792,
+      "c63e1c5e634877cbedb93fec03e5e50c79bd7b7fe453e713dc4eff866898a522"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.29618308558785506,
+      "paid": 100,
+      "retained": 72,
+      "best": 72,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.384172352962196,
+      "trees": 72,
+      "median": 32,
+      "fraction": 0.849915796192029
+     },
+     "frozen": {
+      "loss": 0.29610388771478896,
+      "paid": 100,
+      "retained": 84,
+      "best": 84,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.240035417024046,
+      "trees": 84,
+      "median": 32,
+      "fraction": 0.85000595813597
+     },
+     "decay": {
+      "loss": 0.2947344640730096,
+      "paid": 100,
+      "retained": 73,
+      "best": 73,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.9621809099335223,
+      "trees": 73,
+      "median": 32,
+      "fraction": 0.8499153525470975
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 30.2,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "0643b668bdd75c9d2787912433784d5093093f25f43152f5d3424e321cbc36e4"
+     ],
+     [
+      8138,
+      "665cc96934be06113aba2c0201a3f917d9aa0460bb6d9c02b4e4ab9fc4589018"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.19525546572058952,
+      "paid": 100,
+      "retained": 89,
+      "best": 89,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.659438404021785,
+      "trees": 89,
+      "median": 32,
+      "fraction": 0.8500466669059842
+     },
+     "frozen": {
+      "loss": 0.1979449410789922,
+      "paid": 76,
+      "retained": 46,
+      "best": 46,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 2.5488914469024166,
+      "trees": 46,
+      "median": 32,
+      "fraction": 0.849953118488679
+     },
+     "decay": {
+      "loss": 0.19654825739385126,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 2.6010591980302706,
+      "trees": 98,
+      "median": 32,
+      "fraction": 0.8500697157703091
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 391.2,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "0ee855983bdb266bfb45eeab970146113aa771ac8d438c2ee25aeb942e3aa7f7"
+     ],
+     [
+      3600,
+      "171934ed64aaa39b1556ff4407a0a9394bd9837bdff90707fa1ee7bc2b53774f"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.38455521541088733,
+      "paid": 100,
+      "retained": 94,
+      "best": 94,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 117.39572059002239,
+      "trees": 94,
+      "median": 64,
+      "fraction": 0.850205378250591
+     },
+     "frozen": {
+      "loss": 0.38886560301462264,
+      "paid": 100,
+      "retained": 77,
+      "best": 77,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 122.185891401954,
+      "trees": 77,
+      "median": 64,
+      "fraction": 0.8500793650793651
+     },
+     "decay": {
+      "loss": 0.38568270678377525,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 117.76759672805201,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 51.8,
+    "n": 75360,
+    "classes": 4,
+    "split": [
+     [
+      60288,
+      "2062c948df1abfac7491b3cea2388f0826c666ef5d495ccac4409582cc7435b6"
+     ],
+     [
+      15072,
+      "39359064a970b9ec374d7ff3605996db6a3998f4ceaec6377f0b8c1db971566e"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.6986223726330996,
+      "paid": 100,
+      "retained": 90,
+      "best": 90,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.360111778019927,
+      "trees": 360,
+      "median": 64,
+      "fraction": 0.8499725392191554
+     },
+     "frozen": {
+      "loss": 0.6964172744078837,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 9.940996380988508,
+      "trees": 396,
+      "median": 64,
+      "fraction": 0.8499585826417037
+     },
+     "decay": {
+      "loss": 0.7072420654430759,
+      "paid": 77,
+      "retained": 47,
+      "best": 47,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 7.771429836982861,
+      "trees": 188,
+      "median": 64,
+      "fraction": 0.8500671951935673
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 42.7,
+    "n": 117058,
+    "classes": 2,
+    "split": [
+     [
+      93646,
+      "ad32d2730db6beb6fe1f0e483db7cc735bdf6973f7ee97bd6ce65db16f6dbadd"
+     ],
+     [
+      23412,
+      "1b90de28b09b26d9463c24157be8efbea4972765ba2d8770227b91bd0f2f8d39"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.13925913081354707,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.032898123958148,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     },
+     "frozen": {
+      "loss": 0.14036608923719593,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 5.614885924034752,
+      "trees": 98,
+      "median": 128,
+      "fraction": 0.8500000217928831
+     },
+     "decay": {
+      "loss": 0.14031405444230696,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.681557793985121,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 173.7,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "e23687776af088d6c2025a9756116600eca74b51017085f50de6ad6e97909eb0"
+     ],
+     [
+      3600,
+      "8d249090f385cf1be9154b6a49a517db36e02f6646cd0c96506c494e37d66d4c"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.012021289325729309,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 41.72835001896601,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.01039659272885251,
+      "paid": 100,
+      "retained": 91,
+      "best": 91,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 48.628971543046646,
+      "trees": 91,
+      "median": 64,
+      "fraction": 0.8502434371184371
+     },
+     "decay": {
+      "loss": 0.012527833663779428,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 49.256011663004756,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 115.6,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "78370aed8825006d0c70a79e00fc5a9572368584e6b5463f7114c0fca08f9f3c"
+     ],
+     [
+      10496,
+      "511c81aa7302a615e8f77096cf7108f13352fb2b894584d80c614a29fb9ab10a"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8575534844580825,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 13.125450256979093,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     },
+     "frozen": {
+      "loss": 0.8753974867645324,
+      "paid": 99,
+      "retained": 69,
+      "best": 69,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 36.58853997697588,
+      "trees": 690,
+      "median": 64,
+      "fraction": 0.849936844692486
+     },
+     "decay": {
+      "loss": 0.8731795861670365,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 38.50296998396516,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 276.6,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "da526e0114e162730460227b9ebfe2c743bbfe0514fd1a181b2b26bec881c93d"
+     ],
+     [
+      104583,
+      "f5623709ca4712f59229dfac388c1c10b21dbb25d77fdb7837b686b8c291f13c"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.14920032605438835,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 62.83273071993608,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.12587701473088816,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 92.38594682095572,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15408249010723024,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 88.98756073298864,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 7,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 25.9,
+    "n": 673,
+    "classes": 2,
+    "split": [
+     [
+      538,
+      "9e1d251635091ac7b73bbc201f3c3b05e2beed60fe996409f246aca4d9ea38a4"
+     ],
+     [
+      135,
+      "2d7843dd6ae0ffdf7c92498a1517387c88b609974d9666de0e9cfe92efb7f8a5"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.511009412739642,
+      "paid": 39,
+      "retained": 9,
+      "best": 9,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.8056840150384232,
+      "trees": 9,
+      "median": 16,
+      "fraction": 0.8444857496902106
+     },
+     "frozen": {
+      "loss": 0.5076653475233789,
+      "paid": 43,
+      "retained": 13,
+      "best": 13,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.1905037990072742,
+      "trees": 13,
+      "median": 16,
+      "fraction": 0.8480125822133256
+     },
+     "decay": {
+      "loss": 0.5119318425921967,
+      "paid": 35,
+      "retained": 5,
+      "best": 5,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.2685220440616831,
+      "trees": 5,
+      "median": 16,
+      "fraction": 0.8527881040892193
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 33.7,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "c236969db5d1af3f0040e7fb2db9197c1e9a37d1efba295ee07917e550063cdc"
+     ],
+     [
+      195,
+      "a1a6c0413826ed064f01a4aa498043b41fa8f0de081398023eeefd0563555693"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.3713845121303646,
+      "paid": 76,
+      "retained": 46,
+      "best": 46,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.653905206010677,
+      "trees": 414,
+      "median": 11,
+      "fraction": 0.8507917855743943
+     },
+     "frozen": {
+      "loss": 0.37182339579848317,
+      "paid": 81,
+      "retained": 51,
+      "best": 51,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 3.5626404880313203,
+      "trees": 459,
+      "median": 12,
+      "fraction": 0.8504807328336741
+     },
+     "decay": {
+      "loss": 0.355729998639001,
+      "paid": 55,
+      "retained": 25,
+      "best": 25,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.3582939100451767,
+      "trees": 225,
+      "median": 12,
+      "fraction": 0.85003861003861
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 67.8,
+    "n": 7414,
+    "classes": 7,
+    "split": [
+     [
+      5931,
+      "59dd72dbbb3ddc0d81ad0396e3b3301a141ebfe358c2c212e7ebce4d6c4f17ae"
+     ],
+     [
+      1483,
+      "4d8399414fc44080afa4ef860edb8eda52a7be8c7e419ad2af2c8a260947f374"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.9022452446484064,
+      "paid": 100,
+      "retained": 70,
+      "best": 70,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.696311398991384,
+      "trees": 490,
+      "median": 32,
+      "fraction": 0.8505431509983862
+     },
+     "frozen": {
+      "loss": 0.9099185740166743,
+      "paid": 72,
+      "retained": 42,
+      "best": 42,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 15.985116049996577,
+      "trees": 294,
+      "median": 32,
+      "fraction": 0.8504468049232844
+     },
+     "decay": {
+      "loss": 0.9099185740166743,
+      "paid": 72,
+      "retained": 42,
+      "best": 42,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 12.684718973003328,
+      "trees": 294,
+      "median": 32,
+      "fraction": 0.8504468049232844
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 23.2,
+    "n": 2877,
+    "classes": 2,
+    "split": [
+     [
+      2301,
+      "5ad8643800182f732879ae54d8ffb3915ceceaeac6e7575d5f32ad5aa66b460b"
+     ],
+     [
+      576,
+      "480b897c27610306ed68f78a584e5cc584e802753bcb40274694645502337b06"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.02524294162561217,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.3372920039109886,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512342459800087
+     },
+     "decay": {
+      "loss": 0.025910475797903995,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8912177770398557,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512342459800087
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 18.2,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "e178fcab15a5cca386cbcd6ff594418c49ba801efd5fb2c6a0873d9c343bd585"
+     ],
+     [
+      416,
+      "8ccbad485408993de0c937417bd9ff82f70324c3621fe99822b41ba25a83b038"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.10797527964441445,
+      "paid": 100,
+      "retained": 98,
+      "best": 98,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.6259700399823487,
+      "trees": 686,
+      "median": 5,
+      "fraction": 0.8517144977013946
+     },
+     "decay": {
+      "loss": 0.1069167380114138,
+      "paid": 75,
+      "retained": 45,
+      "best": 45,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.8484355380060151,
+      "trees": 315,
+      "median": 8,
+      "fraction": 0.850501873352144
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 37.1,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "9acd4d1fe0a5a86ab8bc467a15213d85f469c964262ca714c350268493e83f93"
+     ],
+     [
+      8792,
+      "15082689b968644f52f3375c5ded93df37b0d5c18810e91e8e652432ed06116c"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.2961031241173065,
+      "paid": 100,
+      "retained": 84,
+      "best": 84,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.296632778015919,
+      "trees": 84,
+      "median": 32,
+      "fraction": 0.85000595813597
+     },
+     "frozen": {
+      "loss": 0.29601827408844406,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.578375395969488,
+      "trees": 100,
+      "median": 32,
+      "fraction": 0.850042939202639
+     },
+     "decay": {
+      "loss": 0.2965897966966563,
+      "paid": 68,
+      "retained": 38,
+      "best": 38,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.047310032998212,
+      "trees": 38,
+      "median": 32,
+      "fraction": 0.8499904213699236
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 36.5,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "c0d114b463a6beeb0de49ddbfbb4c16a35907d12f60e04f7de531382eddd3baf"
+     ],
+     [
+      8138,
+      "b3145a58c52333bb02d2da1504c5981f1a5f13ecea5f086bc4ee9e29e9e9732b"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1935750723081169,
+      "paid": 100,
+      "retained": 93,
+      "best": 93,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.008099311962724,
+      "trees": 93,
+      "median": 32,
+      "fraction": 0.8500668574614777
+     },
+     "frozen": {
+      "loss": 0.19540671615141042,
+      "paid": 75,
+      "retained": 45,
+      "best": 45,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 2.740346914040856,
+      "trees": 45,
+      "median": 32,
+      "fraction": 0.8499447038584419
+     },
+     "decay": {
+      "loss": 0.19436187080830766,
+      "paid": 100,
+      "retained": 93,
+      "best": 93,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.4490026329876855,
+      "trees": 93,
+      "median": 32,
+      "fraction": 0.8500668574614777
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 413.4,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "4202dc4bcaf9d5d3a747addd190954da89025008867cb931c12c54c1144016e8"
+     ],
+     [
+      3600,
+      "b57c691d288e06254ce3e56f568cd297eee47d9fb1b073c513b682542dd4e6f7"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.37160126301852897,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 118.43985775206238,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.3787309590550612,
+      "paid": 100,
+      "retained": 97,
+      "best": 97,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 141.77247008006088,
+      "trees": 97,
+      "median": 64,
+      "fraction": 0.8502920962199313
+     },
+     "decay": {
+      "loss": 0.38183906510236065,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 117.5916954590939,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 55.2,
+    "n": 75360,
+    "classes": 4,
+    "split": [
+     [
+      60288,
+      "1365af963742f8fc630ea1927dc926d6e3354f6c480341cd3fbdcca7e44397d9"
+     ],
+     [
+      15072,
+      "81014b6d58127c87700c32f3f7c9dddd7de721cd6d7d8baddbad795f81884f03"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.696203174323361,
+      "paid": 100,
+      "retained": 77,
+      "best": 77,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.595513149048202,
+      "trees": 308,
+      "median": 64,
+      "fraction": 0.8499188742520748
+     },
+     "frozen": {
+      "loss": 0.6953794015675814,
+      "paid": 100,
+      "retained": 96,
+      "best": 96,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 9.898064687964506,
+      "trees": 384,
+      "median": 64,
+      "fraction": 0.8499711800026539
+     },
+     "decay": {
+      "loss": 0.7004059717198429,
+      "paid": 100,
+      "retained": 82,
+      "best": 82,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 7.720337169012055,
+      "trees": 328,
+      "median": 64,
+      "fraction": 0.8499476901118533
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 50.6,
+    "n": 117058,
+    "classes": 2,
+    "split": [
+     [
+      93646,
+      "ee1f8851a439be3b38587db37a091c2ea749e413cb20261bfc3cfc397feddf94"
+     ],
+     [
+      23412,
+      "a5916a8476a93927a0efb36e7dec00c581df1e672f8d583d9ded33f7b3afc7ab"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.13841720934479798,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.407189649995416,
+      "trees": 99,
+      "median": 128,
+      "fraction": 0.849992891777912
+     },
+     "frozen": {
+      "loss": 0.13748079053232215,
+      "paid": 100,
+      "retained": 97,
+      "best": 97,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 6.31143233703915,
+      "trees": 97,
+      "median": 128,
+      "fraction": 0.8500159957514932
+     },
+     "decay": {
+      "loss": 0.13759743395930607,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 7.054202332044952,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 181.9,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "2d3cbf4bf638a40d5f616d2df903ff4b3e09a82f632a396c47656e84c25dfb87"
+     ],
+     [
+      3600,
+      "6b424fedac0442f7cdcd8b4b7113d9b2c662e5611fd29b52eff6214de52504f3"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.010576316796057746,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 40.73256709903944,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.008085151262709634,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 52.23499868903309,
+      "trees": 99,
+      "median": 64,
+      "fraction": 0.850243406285073
+     },
+     "decay": {
+      "loss": 0.010620771138545457,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 50.014991331030615,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 91.6,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "477a31339e3e1ab5aef0a58c6de2678c2451987b15fa8b03a384aca0b94f3428"
+     ],
+     [
+      10496,
+      "35eed7f1d85beec27bdff3001255ec43c768e342d2bc328816337e968048c7a8"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8650491368052762,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 13.323155386955477,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     },
+     "frozen": {
+      "loss": 0.8911027522175096,
+      "paid": 100,
+      "retained": 76,
+      "best": 76,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 28.916401718975976,
+      "trees": 760,
+      "median": 64,
+      "fraction": 0.8499364404389245
+     },
+     "decay": {
+      "loss": 0.8851415551288309,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 25.269380048965104,
+      "trees": 990,
+      "median": 64,
+      "fraction": 0.8500203425292152
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 281.7,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "00a11535b546af805d66135de3aee47be7b6432109c1e5b131085e300c9b5bd5"
+     ],
+     [
+      104583,
+      "fdb4ed61e43425e4dc80500b8e07e4c29dcb0b5306593fc862682b1bef5c1bc3"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.14918914288542423,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 70.6838372470811,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.12754624737322082,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 92.06218349398114,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15547085535555832,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 85.87259690603241,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 8,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 22.6,
+    "n": 674,
+    "classes": 2,
+    "split": [
+     [
+      539,
+      "adfa7fe3e6c2075685e0d3f7c2ead657ce71a6218b6872580b736f2d39ea971c"
+     ],
+     [
+      135,
+      "7b4d94089e7818e39f2c1d1f6db7c287c2c03e42dfe1d2e166f1e612e892bcb4"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4937709539194302,
+      "paid": 41,
+      "retained": 11,
+      "best": 11,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.6778343489859253,
+      "trees": 11,
+      "median": 16,
+      "fraction": 0.8473604317760163
+     },
+     "frozen": {
+      "loss": 0.49001192844571617,
+      "paid": 49,
+      "retained": 19,
+      "best": 19,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.15862655790988356,
+      "trees": 19,
+      "median": 16,
+      "fraction": 0.8511864075773851
+     },
+     "decay": {
+      "loss": 0.4940664757375653,
+      "paid": 35,
+      "retained": 5,
+      "best": 5,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 0.12390027497895062,
+      "trees": 5,
+      "median": 16,
+      "fraction": 0.8526901669758813
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 33.7,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "21ce54aa706b59e9236f127dcd2b44431ab407d1708a4515f1b24e5508e7e4f4"
+     ],
+     [
+      195,
+      "43abd54ab0fd7b4bcc68ef5e3c93bca42657bf05f04ab8e344472932c5806299"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.3490309349918835,
+      "paid": 77,
+      "retained": 47,
+      "best": 47,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.81264681997709,
+      "trees": 423,
+      "median": 11,
+      "fraction": 0.8506257016895316
+     },
+     "frozen": {
+      "loss": 0.35418206786243567,
+      "paid": 100,
+      "retained": 81,
+      "best": 81,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.811645377078094,
+      "trees": 729,
+      "median": 10,
+      "fraction": 0.8510732955177399
+     },
+     "decay": {
+      "loss": 0.3461085702450151,
+      "paid": 64,
+      "retained": 34,
+      "best": 34,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.6446624340023845,
+      "trees": 306,
+      "median": 10,
+      "fraction": 0.8501400560224089
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 68.2,
+    "n": 7414,
+    "classes": 7,
+    "split": [
+     [
+      5931,
+      "7fd4d441cde581b389f37a31a0c9e49187f8fe2087baeae771747cc25af6432a"
+     ],
+     [
+      1483,
+      "2f094dea6484c19d2194937715251dd98edffe280ea4d18116caa1e8affd29ba"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.9013159969021182,
+      "paid": 91,
+      "retained": 61,
+      "best": 61,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 12.753702188027091,
+      "trees": 427,
+      "median": 32,
+      "fraction": 0.8505463098860945
+     },
+     "frozen": {
+      "loss": 0.9081246874085313,
+      "paid": 71,
+      "retained": 41,
+      "best": 41,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 14.744577090954408,
+      "trees": 287,
+      "median": 32,
+      "fraction": 0.8504262432609152
+     },
+     "decay": {
+      "loss": 0.9081246874085313,
+      "paid": 71,
+      "retained": 41,
+      "best": 41,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 15.390537986066192,
+      "trees": 287,
+      "median": 32,
+      "fraction": 0.8504262432609152
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 32,
+    "n": 2877,
+    "classes": 2,
+    "split": [
+     [
+      2301,
+      "38677a08d4cdb8878fa052df903e26943eb2161daede02e10becf91fef5408ae"
+     ],
+     [
+      576,
+      "07bb4a6725a78661014d561125d719c6880ed7be68a5cc42a827a2ed56a9e93b"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.02778128339557208,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.425233696005307,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512342459800087
+     },
+     "decay": {
+      "loss": 0.02879135149360849,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.9538719260599464,
+      "trees": 100,
+      "median": 16,
+      "fraction": 0.8512342459800087
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 24.8,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "0469bf6a91dac83d038b299ce645c05748cb0c2115b97476cfbbe4fd27b334a1"
+     ],
+     [
+      416,
+      "20aca3293360373c6ffc74445ea1b667ac49c4d2ea6b1c9b8867f5d866c3c8ee"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.10873637862000383,
+      "paid": 77,
+      "retained": 47,
+      "best": 47,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.101566339028068,
+      "trees": 329,
+      "median": 15,
+      "fraction": 0.8503778376121736
+     },
+     "decay": {
+      "loss": 0.11324858979313193,
+      "paid": 72,
+      "retained": 42,
+      "best": 42,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.783791814930737,
+      "trees": 294,
+      "median": 9,
+      "fraction": 0.8504662638757648
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 35,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "26d238092912870643265689234939b02158a5422ebe42ed684d6cee1365cb5d"
+     ],
+     [
+      8792,
+      "6e553c5439e4f46bb2c8ff7cda9494d580c7cf5f98103884b87ca50bf1e439da"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.28950110749193053,
+      "paid": 99,
+      "retained": 69,
+      "best": 69,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.077020335011184,
+      "trees": 69,
+      "median": 32,
+      "fraction": 0.8498537371819124
+     },
+     "frozen": {
+      "loss": 0.29020634928909916,
+      "paid": 100,
+      "retained": 84,
+      "best": 84,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 3.9041220359504223,
+      "trees": 84,
+      "median": 32,
+      "fraction": 0.85000595813597
+     },
+     "decay": {
+      "loss": 0.28976185230529633,
+      "paid": 100,
+      "retained": 75,
+      "best": 75,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.793687195982784,
+      "trees": 75,
+      "median": 32,
+      "fraction": 0.8499035052797209
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 28,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "fb71cb9f2bd12f6b2425d59a810e64d446f4617cf5d2504b4149b46b5d2813f2"
+     ],
+     [
+      8138,
+      "c2a7696b8dbb2d28d37d0e4bc695dbddb482287f3f901fd61c85080aa0a463bb"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1898474658575405,
+      "paid": 100,
+      "retained": 81,
+      "best": 81,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 3.697762712952681,
+      "trees": 81,
+      "median": 32,
+      "fraction": 0.8499889256012793
+     },
+     "frozen": {
+      "loss": 0.1928104816149376,
+      "paid": 76,
+      "retained": 46,
+      "best": 46,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 2.319044879055582,
+      "trees": 46,
+      "median": 32,
+      "fraction": 0.849953118488679
+     },
+     "decay": {
+      "loss": 0.19048814436574452,
+      "paid": 100,
+      "retained": 93,
+      "best": 93,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 2.4446768490597606,
+      "trees": 93,
+      "median": 32,
+      "fraction": 0.8500668574614777
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 404.2,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "d597ce28968f517e1b5cfd7173fdf84f7a53abfbc157f22a4c36c851f101da2f"
+     ],
+     [
+      3600,
+      "07a23deec4df0081cd253b2025e1fb04cbe0799df154b86e82d28aaa2bff1349"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.3787258755513317,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 125.11858754500281,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.3839432922723769,
+      "paid": 100,
+      "retained": 81,
+      "best": 81,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 126.65350968309212,
+      "trees": 81,
+      "median": 64,
+      "fraction": 0.8500960219478737
+     },
+     "decay": {
+      "loss": 0.38016792470149724,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 123.70805424801074,
+      "trees": 99,
+      "median": 64,
+      "fraction": 0.850243406285073
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 55.9,
+    "n": 75360,
+    "classes": 4,
+    "split": [
+     [
+      60288,
+      "084e071b987b695126db6f34674846ae9b85605a28fc46327e09e321d1581db0"
+     ],
+     [
+      15072,
+      "4db0039579b5c968ac3412b588c6bc4bb6282b40cbefeeead53641bf3dd3faa6"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.692420273060225,
+      "paid": 100,
+      "retained": 75,
+      "best": 75,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.2020218800753355,
+      "trees": 300,
+      "median": 64,
+      "fraction": 0.8499037951167728
+     },
+     "frozen": {
+      "loss": 0.6917590048427905,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 13.252172539010644,
+      "trees": 396,
+      "median": 64,
+      "fraction": 0.8499585826417037
+     },
+     "decay": {
+      "loss": 0.6997971622533324,
+      "paid": 100,
+      "retained": 71,
+      "best": 71,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 8.373574122902937,
+      "trees": 284,
+      "median": 64,
+      "fraction": 0.8499308950838791
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 46.7,
+    "n": 117058,
+    "classes": 2,
+    "split": [
+     [
+      93646,
+      "e8365b785b85c0d0f0cfa52ef2a6850352377d4e1ccef13b311667f7951defeb"
+     ],
+     [
+      23412,
+      "c64bba6a075807d90d0b90aa5ec7e4f9d1ef19cee3600d2e17ad90c735b6d5f2"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.13700199068335017,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.8802098269807175,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     },
+     "frozen": {
+      "loss": 0.1381134586955404,
+      "paid": 100,
+      "retained": 97,
+      "best": 97,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 7.080489465966821,
+      "trees": 97,
+      "median": 128,
+      "fraction": 0.8500159957514932
+     },
+     "decay": {
+      "loss": 0.14005371561765778,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 6.727209286997095,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 180.9,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "f1dbe1c73e8dc0223778586cf4fe11beb97b69b513158e054310b1eee680ed1e"
+     ],
+     [
+      3600,
+      "5d08ffd866623c5b380686e94aad978322b23aa8d906bbaa35aac490ccb54456"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.010935512578834638,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 42.72446731198579,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.009182033258990816,
+      "paid": 100,
+      "retained": 92,
+      "best": 92,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 51.68806787801441,
+      "trees": 92,
+      "median": 64,
+      "fraction": 0.8502498490338164
+     },
+     "decay": {
+      "loss": 0.012071509949750654,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 53.192405787995085,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 101.7,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "27c2e74c06d2c1b253751172c62c2392f0d5216eb28e2385b81038c559c0e5da"
+     ],
+     [
+      10496,
+      "390752db817501fcc08b4b629d3b9e92f973f2ce6762dce0a1980ad5b410355d"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8595529261085814,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.992878321907483,
+      "trees": 990,
+      "median": 64,
+      "fraction": 0.8500203425292152
+     },
+     "frozen": {
+      "loss": 0.8820323061161687,
+      "paid": 93,
+      "retained": 63,
+      "best": 63,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 26.649861066951416,
+      "trees": 630,
+      "median": 64,
+      "fraction": 0.8500065597223971
+     },
+     "decay": {
+      "loss": 0.877551231967034,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 29.6004495350644,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 266.2,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "bcd1607649a0fa28ce5a3c714dc9536d6fb1682d4de25c43d393c28f0f6f5eb2"
+     ],
+     [
+      104583,
+      "4de203abef56bef32e0f9d07aea13dd67b724c35db9e13c32c8e718212940849"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.15038127583351368,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 59.513993533095345,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.1268552267059417,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 92.34923049900681,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.15375096431255603,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 82.89200339093804,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "copper",
+  "fold": 9,
+  "results": {
+   "blood-transfusion": {
+    "status": "valid",
+    "seconds": 28.7,
+    "n": 674,
+    "classes": 2,
+    "split": [
+     [
+      539,
+      "b1c6e6034f28e9e56e154f1ea4bb35f726d95cc3d3ec430572b25193762761f4"
+     ],
+     [
+      135,
+      "c8e4b535aeb0f04ff10dfbc239bfd6169fe0a3da709444949db84b4c9ad3ff9b"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.4804703050700863,
+      "paid": 47,
+      "retained": 17,
+      "best": 17,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 2.283916600048542,
+      "trees": 17,
+      "median": 16,
+      "fraction": 0.8509221870566408
+     },
+     "frozen": {
+      "loss": 0.47752576809697955,
+      "paid": 53,
+      "retained": 23,
+      "best": 23,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 0.17387161299120635,
+      "trees": 23,
+      "median": 16,
+      "fraction": 0.8479470839719286
+     },
+     "decay": {
+      "loss": 0.4785748094728332,
+      "paid": 51,
+      "retained": 21,
+      "best": 21,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.1749312860192731,
+      "trees": 21,
+      "median": 16,
+      "fraction": 0.849721706864564
+     }
+    },
+    "outer": {}
+   },
+   "cnae-9": {
+    "status": "valid",
+    "seconds": 31.4,
+    "n": 972,
+    "classes": 9,
+    "split": [
+     [
+      777,
+      "ff9a34ab810f7480e8011d9def22150940ae963ab1826ffbeb8863aeeb45bfc1"
+     ],
+     [
+      195,
+      "939869ad0680871df1f5443e2cb752c8cd90205ba2d3b7b20bfac9f7c3110f50"
+     ]
+    ],
+    "leaves": 16,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.35075716631596804,
+      "paid": 69,
+      "retained": 39,
+      "best": 39,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.161156381946057,
+      "trees": 351,
+      "median": 12,
+      "fraction": 0.8503118503118504
+     },
+     "frozen": {
+      "loss": 0.35339843695880535,
+      "paid": 79,
+      "retained": 49,
+      "best": 49,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 4.54204024001956,
+      "trees": 441,
+      "median": 13,
+      "fraction": 0.8507341160402385
+     },
+     "decay": {
+      "loss": 0.34030408494592834,
+      "paid": 60,
+      "retained": 30,
+      "best": 30,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 4.046018047025427,
+      "trees": 270,
+      "median": 11,
+      "fraction": 0.8501930501930502
+     }
+    },
+    "outer": {}
+   },
+   "fabert": {
+    "status": "valid",
+    "seconds": 63.7,
+    "n": 7414,
+    "classes": 7,
+    "split": [
+     [
+      5931,
+      "e944234bd70c271ad90a3e3681a7e4f61a5e59def75fdb1202d4ad19e9a5eac8"
+     ],
+     [
+      1483,
+      "3ea159555471d9eb511723cd9709ae4a181faa014a938f962a7d9dd723ab3c5f"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.9044325113017274,
+      "paid": 94,
+      "retained": 64,
+      "best": 64,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 15.432798693072982,
+      "trees": 448,
+      "median": 32,
+      "fraction": 0.850552183442927
+     },
+     "frozen": {
+      "loss": 0.9174086904144041,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 10.561723625054583,
+      "trees": 280,
+      "median": 32,
+      "fraction": 0.850438374641713
+     },
+     "decay": {
+      "loss": 0.9174086904144041,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 11.424355415045284,
+      "trees": 280,
+      "median": 32,
+      "fraction": 0.850438374641713
+     }
+    },
+    "outer": {}
+   },
+   "kr-vs-kp": {
+    "status": "valid",
+    "seconds": 32.2,
+    "n": 2877,
+    "classes": 2,
+    "split": [
+     [
+      2301,
+      "a8f07c2ee5ff5556e9e60375ec04df7378c8d62f122a0c468b5d04694ea7877a"
+     ],
+     [
+      576,
+      "5dbf0062b793686164db8b817c1f15f7a6dc4945ba75f4086f3d360d2886bad4"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.03609798221406132,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 3.021109974011779,
+      "trees": 99,
+      "median": 16,
+      "fraction": 0.8512021562869021
+     },
+     "decay": {
+      "loss": 0.03494983530109949,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.9892159239389002,
+      "trees": 99,
+      "median": 16,
+      "fraction": 0.8512021562869021
+     }
+    },
+    "outer": {}
+   },
+   "segment": {
+    "status": "valid",
+    "seconds": 25,
+    "n": 2079,
+    "classes": 7,
+    "split": [
+     [
+      1663,
+      "486cb6dc676195f56637da8e12dc85437ca35fed5d95b3aebfa3113de316bafb"
+     ],
+     [
+      416,
+      "c89fba9033b46e05ab57f2553bedc1de96e9b1a3a32f19dd01bf3a2381b61c20"
+     ]
+    ],
+    "leaves": 16,
+    "export": "combined",
+    "cells": {
+     "combined": {
+      "loss": 0.0871649770003106,
+      "paid": 100,
+      "retained": 90,
+      "best": 90,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 1.9727441910654306,
+      "trees": 630,
+      "median": 6,
+      "fraction": 0.8519034763509009
+     },
+     "decay": {
+      "loss": 0.08400967761570705,
+      "paid": 70,
+      "retained": 40,
+      "best": 40,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 0.7955455969786271,
+      "trees": 280,
+      "median": 9,
+      "fraction": 0.8504948591820036
+     }
+    },
+    "outer": {}
+   },
+   "adult": {
+    "status": "valid",
+    "seconds": 36.1,
+    "n": 43958,
+    "classes": 2,
+    "split": [
+     [
+      35166,
+      "5deefa26587532e8357ab669dd0041f1cb3b765dfa0ae6a12a19b5030936b6bc"
+     ],
+     [
+      8792,
+      "d58636d24b439fa3636c98114a2e87878a06609f7992e4fc1e95d19db9783165"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.29425271686619897,
+      "paid": 100,
+      "retained": 86,
+      "best": 86,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.246000886079855,
+      "trees": 86,
+      "median": 32,
+      "fraction": 0.8500384885506481
+     },
+     "frozen": {
+      "loss": 0.2949907922122147,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 3.3024648160208017,
+      "trees": 99,
+      "median": 32,
+      "fraction": 0.8500184119532354
+     },
+     "decay": {
+      "loss": 0.29467787564560677,
+      "paid": 100,
+      "retained": 89,
+      "best": 89,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 3.8948911600746214,
+      "trees": 89,
+      "median": 32,
+      "fraction": 0.8500118538910477
+     }
+    },
+    "outer": {}
+   },
+   "bank-marketing": {
+    "status": "valid",
+    "seconds": 31.7,
+    "n": 40690,
+    "classes": 2,
+    "split": [
+     [
+      32552,
+      "8124f485519cdaf699f522222fbf5bda85471b7a62b20cfb3c528e88d69dc444"
+     ],
+     [
+      8138,
+      "f74e9ae96a3e1afff6846dcebc90096568180b9eff92ff93c4c8d09517d11114"
+     ]
+    ],
+    "leaves": 32,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.19141800331433806,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 4.707159687997773,
+      "trees": 99,
+      "median": 32,
+      "fraction": 0.8500568476606816
+     },
+     "frozen": {
+      "loss": 0.19374055536442045,
+      "paid": 66,
+      "retained": 36,
+      "best": 36,
+      "rate": 0.2,
+      "last": 0.2,
+      "seconds": 3.4013229560805485,
+      "trees": 36,
+      "median": 32,
+      "fraction": 0.8500373760956829
+     },
+     "decay": {
+      "loss": 0.19137163354561706,
+      "paid": 100,
+      "retained": 96,
+      "best": 96,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 2.773681101971306,
+      "trees": 96,
+      "median": 32,
+      "fraction": 0.850088256225936
+     }
+    },
+    "outer": {}
+   },
+   "guillermo": {
+    "status": "valid",
+    "seconds": 391.9,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "5f97aeef8db7e1b10624d34be18eb8053dfdcb47494c7d0431b86ae5695420ae"
+     ],
+     [
+      3600,
+      "2e604b3f0899656c03ae529c197b11f288a412f6bd630ec2fd9b93af1fc2635f"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.3891073863728415,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 116.66148133901879,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.391397263290129,
+      "paid": 100,
+      "retained": 75,
+      "best": 75,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 124.49924266792368,
+      "trees": 75,
+      "median": 64,
+      "fraction": 0.8500361111111111
+     },
+     "decay": {
+      "loss": 0.3921742021782884,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 116.66497146897018,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Jannis": {
+    "status": "valid",
+    "seconds": 50.6,
+    "n": 75360,
+    "classes": 4,
+    "split": [
+     [
+      60288,
+      "4b923cfca0b055c0607a26895dbb79bd2df544df65d6361cac6c8ee734b9234a"
+     ],
+     [
+      15072,
+      "46a9a510400e06123a8055e66da384e39b1b10cc8a7723b03273f7f49fccbce3"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.6901648790763694,
+      "paid": 100,
+      "retained": 71,
+      "best": 71,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 6.853602256975137,
+      "trees": 284,
+      "median": 64,
+      "fraction": 0.8499308950838791
+     },
+     "frozen": {
+      "loss": 0.6900460060490571,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.075,
+      "last": 0.075,
+      "seconds": 7.45117046800442,
+      "trees": 400,
+      "median": 64,
+      "fraction": 0.8499696457006369
+     },
+     "decay": {
+      "loss": 0.6966071710046137,
+      "paid": 66,
+      "retained": 36,
+      "best": 36,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 6.766245018923655,
+      "trees": 144,
+      "median": 64,
+      "fraction": 0.8500581468211842
+     }
+    },
+    "outer": {}
+   },
+   "MiniBooNE": {
+    "status": "valid",
+    "seconds": 48.2,
+    "n": 117058,
+    "classes": 2,
+    "split": [
+     [
+      93646,
+      "8b4fb78474d316595561d6b3550796e9ac5a3041a14a9f12c2a46256f00d675c"
+     ],
+     [
+      23412,
+      "c28e1f8ff465d170b190dd1932a95956a4fac0d9b04f6ff92a32829dee62c6ba"
+     ]
+    ],
+    "leaves": 128,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.1385368755358277,
+      "paid": 100,
+      "retained": 99,
+      "best": 99,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 5.867849400034174,
+      "trees": 99,
+      "median": 128,
+      "fraction": 0.849992891777912
+     },
+     "frozen": {
+      "loss": 0.14174385894795982,
+      "paid": 100,
+      "retained": 84,
+      "best": 84,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 7.195605935994536,
+      "trees": 84,
+      "median": 128,
+      "fraction": 0.85002206892624
+     },
+     "decay": {
+      "loss": 0.14140043816161543,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 5.515651252004318,
+      "trees": 100,
+      "median": 128,
+      "fraction": 0.8500126006449822
+     }
+    },
+    "outer": {}
+   },
+   "riccardo": {
+    "status": "valid",
+    "seconds": 181.5,
+    "n": 18000,
+    "classes": 2,
+    "split": [
+     [
+      14400,
+      "3ba9eef909c187151647133fb37271e05880052ced9ec9de6f430c73b948a964"
+     ],
+     [
+      3600,
+      "686621fe274bf6d62ecb88a4f8d64d7dff5d678f073964bc0c3175c3b88c5e34"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.011080689602630487,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 41.049077296978794,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     },
+     "frozen": {
+      "loss": 0.008480838956547951,
+      "paid": 100,
+      "retained": 88,
+      "best": 88,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 53.14370746794157,
+      "trees": 88,
+      "median": 64,
+      "fraction": 0.8501799242424243
+     },
+     "decay": {
+      "loss": 0.010907884738064129,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 53.174194065039046,
+      "trees": 100,
+      "median": 64,
+      "fraction": 0.85030625
+     }
+    },
+    "outer": {}
+   },
+   "Volkert": {
+    "status": "valid",
+    "seconds": 92.7,
+    "n": 52479,
+    "classes": 10,
+    "split": [
+     [
+      41983,
+      "7b2b766e1a31a175726b4f26833f474fb7e37957b6be848353cda4008b4ee086"
+     ],
+     [
+      10496,
+      "e12e6425d85d51d25fbced5b0ca2400c293bc6cace6048094dd9ba2c34a3f9df"
+     ]
+    ],
+    "leaves": 64,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.8616671555219679,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 14.073757158010267,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     },
+     "frozen": {
+      "loss": 0.8874328496039904,
+      "paid": 100,
+      "retained": 80,
+      "best": 80,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 25.67508767696563,
+      "trees": 800,
+      "median": 64,
+      "fraction": 0.8499913655527237
+     },
+     "decay": {
+      "loss": 0.8824834945778767,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 24.735997348907404,
+      "trees": 1000,
+      "median": 64,
+      "fraction": 0.8500383488554892
+     }
+    },
+    "outer": {}
+   },
+   "Covertype": {
+    "status": "valid",
+    "seconds": 277.7,
+    "n": 522911,
+    "classes": 7,
+    "split": [
+     [
+      418328,
+      "e0264b99384224883f632c005e9d097f1e1ba65fb49f42bbae8f18cb29ee1173"
+     ],
+     [
+      104583,
+      "f8853a97c0a73c58eabc21c00f948c2284a06992cd00964bdbaf1fa3a5dad8f7"
+     ]
+    ],
+    "leaves": 244,
+    "export": "frozen",
+    "cells": {
+     "combined": {
+      "loss": 0.14970743896848637,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.1,
+      "last": 0.1,
+      "seconds": 63.949286276008934,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "frozen": {
+      "loss": 0.12962321384500208,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.15,
+      "seconds": 93.79870585200842,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     },
+     "decay": {
+      "loss": 0.1535184238067321,
+      "paid": 100,
+      "retained": 100,
+      "best": 100,
+      "rate": 0.15,
+      "last": 0.05,
+      "seconds": 82.99228960205801,
+      "trees": 700,
+      "median": 244,
+      "fraction": 0.8500504149853704
+     }
+    },
+    "outer": {}
+   }
+  }
+ }
+]

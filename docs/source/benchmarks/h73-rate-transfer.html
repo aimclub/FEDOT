@@ -1,0 +1,58 @@
+<section id="h73-transfer" lang="ru" aria-label="Изменение logloss относительно H68 на девяти фолдах">
+<style>
+#h73-transfer{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h73-transfer h3{margin:0 0 6px;font-weight:500}
+#h73-transfer .r{display:grid;grid-template-columns:52px repeat(2,minmax(0,1fr));align-items:center;gap:12px;min-height:31px}
+#h73-transfer .key{margin:9px 0;color:var(--muted-foreground)}
+#h73-transfer .result{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:6px;text-align:right}
+#h73-transfer .track{height:13px;position:relative;background:var(--muted)}
+#h73-transfer .track:after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--zero);width:1px;background:var(--foreground)}
+#h73-transfer .track i{display:block;position:absolute;top:0;bottom:0;background:var(--viz-series-1)}
+#h73-transfer .up i{background:var(--viz-series-2)}
+#h73-transfer .total{margin-top:8px;font-weight:500}
+@media(max-width:480px){
+#h73-transfer .r{grid-template-columns:42px repeat(2,minmax(0,1fr));gap:7px}
+#h73-transfer .result{grid-template-columns:minmax(0,1fr) 56px;gap:3px}
+}
+</style>
+<h3>Правило №48 на 38 задачах AMLB</h3>
+<div class="text-small">Изменение logloss к H68 · меньше лучше</div>
+<div class="r key text-small"><span>Фолд</span><span>Внутренняя валидация</span><span>Внешний тест</span></div>
+<div class="folds"></div>
+<script>
+(() => {
+  const root = document.getElementById('h73-transfer');
+  const data = [['0',-1.097,-0.419],['1',-0.944,-2.111],['2',-0.682,-0.899],
+    ['4',-1.909,-0.639],['5',-0.237,0.063],['6',-1.522,-1.779],
+    ['7',-1.209,-1.388],['8',-1.212,-2.924],['9',-1.442,1.507],['Все',-1.140,-0.962]];
+  const values = data.flatMap(d => d.slice(1));
+  const low = Math.min(0,...values), high = Math.max(0,...values);
+  const position = v => (v-low)*100/(high-low);
+  root.style.setProperty('--zero',position(0)+'%');
+  for (const [label,inside,outside] of data) {
+    const row = document.createElement('div');
+    row.className = label === 'Все' ? 'r total' : 'r';
+    const key = document.createElement('span');
+    key.textContent = label;
+    row.append(key);
+    for (const value of [inside,outside]) {
+      const cell = document.createElement('div');
+      cell.className = 'result';
+      const track = document.createElement('div');
+      track.setAttribute('aria-hidden','true');
+      track.className = value > 0 ? 'track up' : 'track';
+      const bar = document.createElement('i');
+      bar.style.left = position(Math.min(0,value))+'%';
+      bar.style.width = Math.abs(position(value)-position(0))+'%';
+      track.append(bar);
+      const text = document.createElement('span');
+      text.className = 'text-small';
+      text.textContent = (value > 0 ? '+' : '−')+Math.abs(value).toFixed(2).replace('.',',')+'%';
+      cell.append(track,text);
+      row.append(cell);
+    }
+    root.querySelector('.folds').append(row);
+  }
+})();
+</script>
+</section>

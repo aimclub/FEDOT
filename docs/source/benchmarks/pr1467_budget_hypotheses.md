@@ -5016,3 +5016,87 @@ their original gates. Jobs use the same per-fit and job limits and
 deadline as H73. Each new copy must pass preflight and wait for its
 H73 queue to finish before training. Two local tests passed with two
 host-only skips.
+
+### H73–H75 internal results · 2026-12-22 UTC
+
+All 342 AMLB jobs completed. Ruthenium finished 117 at 13:42:59,
+Copper 117 at 14:12:37 and Dysprosium 108 at 13:09:12 UTC. No worker
+from this stage remained at 14:14:20. The 945 fits comprise 342 controls,
+261 distinct frozen candidates and 342 decay models. The 81 identical
+assignments shared the original fit. No missing arms, retries or timeouts.
+Median AMLB duration was 37.3 s, maximum 578.4 s. The slowest recorded
+arm took 207.803 s. Separate audits verified all pinned files, settings,
+splits, labels, curves, actual rate traces and probability arrays on
+[Ruthenium](h73-ruthenium.json), [Copper](h73-copper.json) and
+[Dysprosium](h73-dysprosium.json). A second calculation using differences
+of log losses reproduced the three overall ratios within 1e-12.
+
+[Internal validation](h73-internal-summary.json) uses the geometric
+mean of paired logloss ratios on nine folds per task. The counts
+refer to the 38 task means. Each fold's stopping decisions also used
+its validation labels. Trial 48 and H75 use the predeclared TRAIN size
+and class count. The validation rows overlap between partitions.
+
+| Comparison to H68 | Ratio | W/T/L | Decision |
+| --- | ---: | --- | --- |
+| H73 frozen trial 48 | 0.988597 | 13/9/16 | Pass |
+| H74 two-stage decay | 1.017781 | 6/0/32 | Fail |
+| H75 class-count cap | 0.984796 | 13/13/12 | Pass |
+
+**H73.** The 1.14% reduction is smaller than the development estimate
+of 2.09%. Each fold improved in aggregate, with six of nine reaching
+1%. Ratios ranged from 0.980913 to 0.997632. The 22 binary tasks
+averaged 0.990054 and 16 multiclass tasks 0.986598. Removing the
+three largest development gains leaves 0.995241. Shuttle reversed
+direction with a 9.24% increase. The median task was unchanged.
+
+**H74.** 300 of 342 fits reached the rate change. The schedule lost
+to H68 on every fold in aggregate and to trial 48 by 2.95% overall.
+APSFailure had the largest task regression against H68 at 19.88%.
+Closing this fixed decay schedule.
+
+**H75.** Pushed 0583a0f4 before the internal comparison. The cap
+changed 36 of 342 decisions and reduced geometric loss relative to
+trial 48 by 3.59% on those four tasks and 0.38% over the full panel.
+The reductions on Fashion-MNIST, Helena, Robert and Volkert were
+2.71%, 4.51%, 4.25% and 2.89%. H75 simply kept the baseline on
+these four tasks. It has no separate outer comparison.
+### H73 descriptive outer audit · 2026-12-22 UTC
+
+After all three queues finished, rechecked each manifest, model and
+internal result before scoring both frozen probability arrays. The
+first CSV score check on Copper flagged Covertype. The fixed diagnostic
+floor of 1e-15 differs from sklearn's float64 epsilon. Three Covertype
+folds exceeded 1e-5 score difference despite matching probabilities
+within 1.2e-16. The [export auditor](../../../examples/advanced/diagnostics/audit_transfer_export.py)
+recomputed both arms with sklearn, verified both clipping formulas
+directly and checked the AMLB CSV class order, labels, probabilities,
+argmax and scores. No stage edits, fits or score-dependent choices.
+All 342 exports passed. The paired files preserve both conventions for
+[Ruthenium](h73-outer-ruthenium.json), [Copper](h73-outer-copper.json)
+and [Dysprosium](h73-outer-dysprosium.json).
+
+[Outer summary](h73-outer-summary.json) for trial 48 against H68 on
+the [nine folds](h73-rate-transfer.html). The all-task logloss ratio
+was 0.990379 with sklearn and 0.990377 with the fixed floor. The
+aggregate favored trial 48 on seven folds. On binary tasks mean AUC
+rose 0.000868 (9 wins, 6 ties, 7 losses). Multiclass geometric logloss
+fell 0.69% (6 wins, 3 ties, 7 losses). A separate pooled calculation
+matched the equal-task analysis within 1e-12. These estimates are
+descriptive. Fold 3 TRAIN already included rows from the other test
+partitions. No independent-dataset, speed or full-search claim.
+### H76/H77 launch · 2026-12-22 UTC
+
+Pushed 77d7b3c39e511fc03301dcd3431ebbb2a0a0e2ac before the new runs.
+Each host finished its own H73 queue, passed four tests including
+real 10- and 100-class synthetic fits, synthetic AMLB transport and
+a separate check against its original transport control. Checked
+1,541 files in each leaf-stability-20261222 copy, including the saved
+H73 child and the new diagnostic child. Verified isolated parent and
+child paths and absence of overlays.
+
+| Host | Start UTC | Jobs | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | ---: | --- |
+| Ruthenium | 13:46:38 | 8 | 130456 | 0631b7ca5949613027022b09571c2228475a70229273ec12bff8e06490f62d47 |
+| Copper | 14:16:20 | 8 | 2362735 | bb64b9c6b7afb5992e72dadebecfa46f73c863687f9bf402e3ca3d0148290051 |
+| Dysprosium | 13:11:16 | 24 | 114328 | 923bb5a210815b8edef50f54f69eb750e3a0c9abb6335b93e0d213417e4c286d |

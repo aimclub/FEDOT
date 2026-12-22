@@ -1,0 +1,3125 @@
+[
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 0,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.941426,
+     "paired": {
+      "combined": {
+       "logloss": 0.3195335571274011,
+       "competition": 0.05772495755517837
+      },
+      "frozen": {
+       "logloss": 0.33371903028993183,
+       "competition": 0.058573853989813296
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.05772495755517837,
+      "logloss": 0.3195335571274011
+     },
+     "frozen": {
+      "competition": 0.058573853989813296,
+      "logloss": 0.33371903028993183
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.8172,
+     "paired": {
+      "combined": {
+       "logloss": 0.52400400846408,
+       "competition": 0.18279979847768946
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.18279979847768946,
+      "logloss": 0.52400400846408
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0729265,
+     "paired": {
+      "combined": {
+       "logloss": 0.07570148302007944,
+       "competition": 0.07570148302007944
+      },
+      "frozen": {
+       "logloss": 0.07292649654879456,
+       "competition": 0.07292649654879456
+      }
+     },
+     "label_sha": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07570148302007944,
+      "logloss": 0.07570148302007944
+     },
+     "frozen": {
+      "competition": 0.07292649654879456,
+      "logloss": 0.07292649654879456
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.824459,
+     "paired": {
+      "combined": {
+       "logloss": 0.326869913855897,
+       "competition": 0.1755412011173184
+      }
+     },
+     "label_sha": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1755412011173184,
+      "logloss": 0.326869913855897
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.950542,
+     "paired": {
+      "combined": {
+       "logloss": 0.2586273040516922,
+       "competition": 0.04945832921729387
+      }
+     },
+     "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.04945832921729387,
+      "logloss": 0.2586273040516922
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.504753,
+     "paired": {
+      "combined": {
+       "logloss": 0.5266495114472532,
+       "competition": 0.5266495114472532
+      },
+      "frozen": {
+       "logloss": 0.5047529605589376,
+       "competition": 0.5047529605589376
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5266495114472532,
+      "logloss": 0.5266495114472532
+     },
+     "frozen": {
+      "competition": 0.5047529605589376,
+      "logloss": 0.5047529605589376
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.99133,
+     "paired": {
+      "combined": {
+       "logloss": 0.019406817828004595,
+       "competition": 0.006077671745086
+      },
+      "frozen": {
+       "logloss": 0.01813156339092911,
+       "competition": 0.008669533689803943
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.006077671745086,
+      "logloss": 0.019406817828004595
+     },
+     "frozen": {
+      "competition": 0.008669533689803943,
+      "logloss": 0.01813156339092911
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.298445,
+     "paired": {
+      "combined": {
+       "logloss": 0.28452447859939306,
+       "competition": 0.28452447859939306
+      },
+      "frozen": {
+       "logloss": 0.29844516004546123,
+       "competition": 0.29844516004546123
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.28452447859939306,
+      "logloss": 0.28452447859939306
+     },
+     "frozen": {
+      "competition": 0.29844516004546123,
+      "logloss": 0.29844516004546123
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.794562,
+     "paired": {
+      "combined": {
+       "logloss": 0.5457931468021661,
+       "competition": 0.20536286232823264
+      },
+      "frozen": {
+       "logloss": 0.5464458676909549,
+       "competition": 0.20543841629534598
+      }
+     },
+     "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.20536286232823264,
+      "logloss": 0.5457931468021661
+     },
+     "frozen": {
+      "competition": 0.20543841629534598,
+      "logloss": 0.5464458676909549
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.792782,
+     "paired": {
+      "combined": {
+       "logloss": 0.0820404217923982,
+       "competition": 0.24301098886013728
+      },
+      "frozen": {
+       "logloss": 0.07917286845943414,
+       "competition": 0.20721768833551835
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24301098886013728,
+      "logloss": 0.0820404217923982
+     },
+     "frozen": {
+      "competition": 0.20721768833551835,
+      "logloss": 0.07917286845943414
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.520421,
+     "paired": {
+      "combined": {
+       "logloss": 0.6928278932559613,
+       "competition": 0.48598026730103827
+      },
+      "frozen": {
+       "logloss": 0.6926716941883623,
+       "competition": 0.4795791812113557
+      }
+     },
+     "label_sha": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.48598026730103827,
+      "logloss": 0.6928278932559613
+     },
+     "frozen": {
+      "competition": 0.4795791812113557,
+      "logloss": 0.6926716941883623
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000994996,
+     "paired": {
+      "combined": {
+       "logloss": 0.0008122339095327059,
+       "competition": 0.0008122339095327059
+      },
+      "frozen": {
+       "logloss": 0.0009949955030290757,
+       "competition": 0.0009949955030290757
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0008122339095327059,
+      "logloss": 0.0008122339095327059
+     },
+     "frozen": {
+      "competition": 0.0009949955030290757,
+      "logloss": 0.0009949955030290757
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.754864,
+     "paired": {
+      "combined": {
+       "logloss": 0.5853563911432227,
+       "competition": 0.24430023905626996
+      },
+      "frozen": {
+       "logloss": 0.5859539747151965,
+       "competition": 0.2451361578074165
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24430023905626996,
+      "logloss": 0.5853563911432227
+     },
+     "frozen": {
+      "competition": 0.2451361578074165,
+      "logloss": 0.5859539747151965
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 1,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.929542,
+     "paired": {
+      "combined": {
+       "logloss": 0.3752236993799117,
+       "competition": 0.08998302207130726
+      },
+      "frozen": {
+       "logloss": 0.33259585938910463,
+       "competition": 0.07045840407470283
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.08998302207130726,
+      "logloss": 0.3752236993799117
+     },
+     "frozen": {
+      "competition": 0.07045840407470283,
+      "logloss": 0.33259585938910463
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.809888,
+     "paired": {
+      "combined": {
+       "logloss": 0.531507669061205,
+       "competition": 0.19011179041679716
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.19011179041679716,
+      "logloss": 0.531507669061205
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0588629,
+     "paired": {
+      "combined": {
+       "logloss": 0.05871772026595946,
+       "competition": 0.05871772026595946
+      },
+      "frozen": {
+       "logloss": 0.05886294383141788,
+       "competition": 0.05886294383141788
+      }
+     },
+     "label_sha": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.05871772026595946,
+      "logloss": 0.05871772026595946
+     },
+     "frozen": {
+      "competition": 0.05886294383141788,
+      "logloss": 0.05886294383141788
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.804469,
+     "paired": {
+      "combined": {
+       "logloss": 0.34082944853580976,
+       "competition": 0.1955307262569832
+      }
+     },
+     "label_sha": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1955307262569832,
+      "logloss": 0.34082944853580976
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.955053,
+     "paired": {
+      "combined": {
+       "logloss": 0.252009664499685,
+       "competition": 0.0449471500543317
+      }
+     },
+     "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0449471500543317,
+      "logloss": 0.252009664499685
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.493804,
+     "paired": {
+      "combined": {
+       "logloss": 0.5033444822671983,
+       "competition": 0.5033444822671983
+      },
+      "frozen": {
+       "logloss": 0.4938044146257611,
+       "competition": 0.4938044146257611
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5033444822671983,
+      "logloss": 0.5033444822671983
+     },
+     "frozen": {
+      "competition": 0.4938044146257611,
+      "logloss": 0.4938044146257611
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.988256,
+     "paired": {
+      "combined": {
+       "logloss": 0.02675908939049313,
+       "competition": 0.012393012340196963
+      },
+      "frozen": {
+       "logloss": 0.025291368588921965,
+       "competition": 0.011743579762350631
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.012393012340196963,
+      "logloss": 0.02675908939049313
+     },
+     "frozen": {
+      "competition": 0.011743579762350631,
+      "logloss": 0.025291368588921965
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.284134,
+     "paired": {
+      "combined": {
+       "logloss": 0.2731155737183696,
+       "competition": 0.2731155737183696
+      },
+      "frozen": {
+       "logloss": 0.284134134674884,
+       "competition": 0.284134134674884
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2731155737183696,
+      "logloss": 0.2731155737183696
+     },
+     "frozen": {
+      "competition": 0.284134134674884,
+      "logloss": 0.284134134674884
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.786797,
+     "paired": {
+      "combined": {
+       "logloss": 0.552235000135329,
+       "competition": 0.21358776737025353
+      },
+      "frozen": {
+       "logloss": 0.552088613278731,
+       "competition": 0.2132029847907777
+      }
+     },
+     "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.21358776737025353,
+      "logloss": 0.552235000135329
+     },
+     "frozen": {
+      "competition": 0.2132029847907777,
+      "logloss": 0.552088613278731
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.772007,
+     "paired": {
+      "combined": {
+       "logloss": 0.08243213861882644,
+       "competition": 0.24293091180312953
+      },
+      "frozen": {
+       "logloss": 0.08069793403494582,
+       "competition": 0.22799310879726564
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24293091180312953,
+      "logloss": 0.08243213861882644
+     },
+     "frozen": {
+      "competition": 0.22799310879726564,
+      "logloss": 0.08069793403494582
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.530099,
+     "paired": {
+      "combined": {
+       "logloss": 0.6924382694457136,
+       "competition": 0.4803150988154905
+      },
+      "frozen": {
+       "logloss": 0.6916530656920383,
+       "competition": 0.4699011769636705
+      }
+     },
+     "label_sha": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4803150988154905,
+      "logloss": 0.6924382694457136
+     },
+     "frozen": {
+      "competition": 0.4699011769636705,
+      "logloss": 0.6916530656920383
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000415847,
+     "paired": {
+      "combined": {
+       "logloss": 0.0006100673183625045,
+       "competition": 0.0006100673183625045
+      },
+      "frozen": {
+       "logloss": 0.00041584651333392484,
+       "competition": 0.00041584651333392484
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0006100673183625045,
+      "logloss": 0.0006100673183625045
+     },
+     "frozen": {
+      "competition": 0.00041584651333392484,
+      "logloss": 0.00041584651333392484
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.75537,
+     "paired": {
+      "combined": {
+       "logloss": 0.5840482051641093,
+       "competition": 0.24193411048335844
+      },
+      "frozen": {
+       "logloss": 0.586211616367045,
+       "competition": 0.24462999136926322
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24193411048335844,
+      "logloss": 0.5840482051641093
+     },
+     "frozen": {
+      "competition": 0.24462999136926322,
+      "logloss": 0.586211616367045
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 2,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.926995,
+     "paired": {
+      "combined": {
+       "logloss": 0.36354333419063095,
+       "competition": 0.07300509337860783
+      },
+      "frozen": {
+       "logloss": 0.3458074669970943,
+       "competition": 0.07300509337860794
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07300509337860783,
+      "logloss": 0.36354333419063095
+     },
+     "frozen": {
+      "competition": 0.07300509337860794,
+      "logloss": 0.3458074669970943
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.815648,
+     "paired": {
+      "combined": {
+       "logloss": 0.5301786874747987,
+       "competition": 0.18435206492286327
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.18435206492286327,
+      "logloss": 0.5301786874747987
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0666694,
+     "paired": {
+      "combined": {
+       "logloss": 0.06797263942350557,
+       "competition": 0.06797263942350557
+      },
+      "frozen": {
+       "logloss": 0.0666693677093754,
+       "competition": 0.0666693677093754
+      }
+     },
+     "label_sha": "7a57f55569108407d079e09afd7e47638d6006fa253bb0285c8c7c691b644476"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.06797263942350557,
+      "logloss": 0.06797263942350557
+     },
+     "frozen": {
+      "competition": 0.0666693677093754,
+      "logloss": 0.0666693677093754
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.832315,
+     "paired": {
+      "combined": {
+       "logloss": 0.3375714431199418,
+       "competition": 0.16768505586592175
+      }
+     },
+     "label_sha": "b8ceb2cf76f5ecf2da1e18a20265aaf9a666724ef94245c9d9ac132432325956"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.16768505586592175,
+      "logloss": 0.3375714431199418
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.93607,
+     "paired": {
+      "combined": {
+       "logloss": 0.2919472912683755,
+       "competition": 0.06393032368533691
+      }
+     },
+     "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.06393032368533691,
+      "logloss": 0.2919472912683755
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.5272,
+     "paired": {
+      "combined": {
+       "logloss": 0.5497524400679317,
+       "competition": 0.5497524400679317
+      },
+      "frozen": {
+       "logloss": 0.5272004973268645,
+       "competition": 0.5272004973268645
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5497524400679317,
+      "logloss": 0.5497524400679317
+     },
+     "frozen": {
+      "competition": 0.5272004973268645,
+      "logloss": 0.5272004973268645
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.987354,
+     "paired": {
+      "combined": {
+       "logloss": 0.024086489640477046,
+       "competition": 0.01791221119077957
+      },
+      "frozen": {
+       "logloss": 0.022024138599321327,
+       "competition": 0.01264633016800154
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.01791221119077957,
+      "logloss": 0.024086489640477046
+     },
+     "frozen": {
+      "competition": 0.01264633016800154,
+      "logloss": 0.022024138599321327
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.287109,
+     "paired": {
+      "combined": {
+       "logloss": 0.27404236025281176,
+       "competition": 0.27404236025281176
+      },
+      "frozen": {
+       "logloss": 0.2871086924048236,
+       "competition": 0.2871086924048236
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.27404236025281176,
+      "logloss": 0.27404236025281176
+     },
+     "frozen": {
+      "competition": 0.2871086924048236,
+      "logloss": 0.2871086924048236
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.797054,
+     "paired": {
+      "combined": {
+       "logloss": 0.5445748409353204,
+       "competition": 0.20418451263892634
+      },
+      "frozen": {
+       "logloss": 0.5438470625577253,
+       "competition": 0.20294647114134834
+      }
+     },
+     "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.20418451263892634,
+      "logloss": 0.5445748409353204
+     },
+     "frozen": {
+      "competition": 0.20294647114134834,
+      "logloss": 0.5438470625577253
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.773964,
+     "paired": {
+      "combined": {
+       "logloss": 0.08378173052201433,
+       "competition": 0.23380212730421734
+      },
+      "frozen": {
+       "logloss": 0.08285036379849967,
+       "competition": 0.2260357967323986
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.23380212730421734,
+      "logloss": 0.08378173052201433
+     },
+     "frozen": {
+      "competition": 0.2260357967323986,
+      "logloss": 0.08285036379849967
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.524711,
+     "paired": {
+      "combined": {
+       "logloss": 0.6928398705851377,
+       "competition": 0.484925525700179
+      },
+      "frozen": {
+       "logloss": 0.6925079213347559,
+       "competition": 0.47528857303557415
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.484925525700179,
+      "logloss": 0.6928398705851377
+     },
+     "frozen": {
+      "competition": 0.47528857303557415,
+      "logloss": 0.6925079213347559
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00016465,
+     "paired": {
+      "combined": {
+       "logloss": 0.00014418783768999186,
+       "competition": 0.00014418783768999186
+      },
+      "frozen": {
+       "logloss": 0.00016464993331435972,
+       "competition": 0.00016464993331435972
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00014418783768999186,
+      "logloss": 0.00014418783768999186
+     },
+     "frozen": {
+      "competition": 0.00016464993331435972,
+      "logloss": 0.00016464993331435972
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.757582,
+     "paired": {
+      "combined": {
+       "logloss": 0.5819260185772729,
+       "competition": 0.23993116690334393
+      },
+      "frozen": {
+       "logloss": 0.5841085986138764,
+       "competition": 0.24241780708146532
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.23993116690334393,
+      "logloss": 0.5819260185772729
+     },
+     "frozen": {
+      "competition": 0.24241780708146532,
+      "logloss": 0.5841085986138764
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 4,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.967742,
+     "paired": {
+      "combined": {
+       "logloss": 0.25624762916703014,
+       "competition": 0.03650254668930386
+      },
+      "frozen": {
+       "logloss": 0.2445642884308194,
+       "competition": 0.032258064516129004
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.03650254668930386,
+      "logloss": 0.25624762916703014
+     },
+     "frozen": {
+      "competition": 0.032258064516129004,
+      "logloss": 0.2445642884308194
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.797334,
+     "paired": {
+      "combined": {
+       "logloss": 0.5494444709844338,
+       "competition": 0.2026660857014475
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2026660857014475,
+      "logloss": 0.5494444709844338
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0646393,
+     "paired": {
+      "combined": {
+       "logloss": 0.06908858087972802,
+       "competition": 0.06908858087972802
+      },
+      "frozen": {
+       "logloss": 0.064639285433144,
+       "competition": 0.064639285433144
+      }
+     },
+     "label_sha": "3d8cffb9c22d14718e8c821d3177658c131579d393e94dfe57f4b9e667584ed8"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.06908858087972802,
+      "logloss": 0.06908858087972802
+     },
+     "frozen": {
+      "competition": 0.064639285433144,
+      "logloss": 0.064639285433144
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.770003,
+     "paired": {
+      "combined": {
+       "logloss": 0.3946343221388698,
+       "competition": 0.2299965951651345
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2299965951651345,
+      "logloss": 0.3946343221388698
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.927563,
+     "paired": {
+      "combined": {
+       "logloss": 0.30633266978485957,
+       "competition": 0.0724368745443702
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0724368745443702,
+      "logloss": 0.30633266978485957
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.481746,
+     "paired": {
+      "combined": {
+       "logloss": 0.5165982687262116,
+       "competition": 0.5165982687262116
+      },
+      "frozen": {
+       "logloss": 0.48174563445614343,
+       "competition": 0.48174563445614343
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5165982687262116,
+      "logloss": 0.5165982687262116
+     },
+     "frozen": {
+      "competition": 0.48174563445614343,
+      "logloss": 0.48174563445614343
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.991801,
+     "paired": {
+      "combined": {
+       "logloss": 0.018296911868596773,
+       "competition": 0.007659685592475318
+      },
+      "frozen": {
+       "logloss": 0.016757424599456703,
+       "competition": 0.008199086295309854
+      }
+     },
+     "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.007659685592475318,
+      "logloss": 0.018296911868596773
+     },
+     "frozen": {
+      "competition": 0.008199086295309854,
+      "logloss": 0.016757424599456703
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.277791,
+     "paired": {
+      "combined": {
+       "logloss": 0.2683974722699539,
+       "competition": 0.2683974722699539
+      },
+      "frozen": {
+       "logloss": 0.27779123059024535,
+       "competition": 0.27779123059024535
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2683974722699539,
+      "logloss": 0.2683974722699539
+     },
+     "frozen": {
+      "competition": 0.27779123059024535,
+      "logloss": 0.27779123059024535
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.799022,
+     "paired": {
+      "combined": {
+       "logloss": 0.541000430317273,
+       "competition": 0.20047561707953632
+      },
+      "frozen": {
+       "logloss": 0.5421325545549291,
+       "competition": 0.2009780418341659
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.20047561707953632,
+      "logloss": 0.541000430317273
+     },
+     "frozen": {
+      "competition": 0.2009780418341659,
+      "logloss": 0.5421325545549291
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.8213,
+     "paired": {
+      "combined": {
+       "logloss": 0.08222857426338478,
+       "competition": 0.19245948672894375
+      },
+      "frozen": {
+       "logloss": 0.08032435930479064,
+       "competition": 0.17869996041905467
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.19245948672894375,
+      "logloss": 0.08222857426338478
+     },
+     "frozen": {
+      "competition": 0.17869996041905467,
+      "logloss": 0.08032435930479064
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.530049,
+     "paired": {
+      "combined": {
+       "logloss": 0.6921420805716229,
+       "competition": 0.4759142371838887
+      },
+      "frozen": {
+       "logloss": 0.6918763833830923,
+       "competition": 0.469951368949707
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4759142371838887,
+      "logloss": 0.6921420805716229
+     },
+     "frozen": {
+      "competition": 0.469951368949707,
+      "logloss": 0.6918763833830923
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000950812,
+     "paired": {
+      "combined": {
+       "logloss": 0.000753833820168722,
+       "competition": 0.000753833820168722
+      },
+      "frozen": {
+       "logloss": 0.000950812213883236,
+       "competition": 0.000950812213883236
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.000753833820168722,
+      "logloss": 0.000753833820168722
+     },
+     "frozen": {
+      "competition": 0.000950812213883236,
+      "logloss": 0.000950812213883236
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.756629,
+     "paired": {
+      "combined": {
+       "logloss": 0.5825507751555077,
+       "competition": 0.24080870507174512
+      },
+      "frozen": {
+       "logloss": 0.584985194061798,
+       "competition": 0.24337091938701783
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24080870507174512,
+      "logloss": 0.5825507751555077
+     },
+     "frozen": {
+      "competition": 0.24337091938701783,
+      "logloss": 0.584985194061798
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 5,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.976231,
+     "paired": {
+      "combined": {
+       "logloss": 0.22830335487115322,
+       "competition": 0.022920203735144362
+      },
+      "frozen": {
+       "logloss": 0.23102492953441964,
+       "competition": 0.02376910016977929
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.022920203735144362,
+      "logloss": 0.22830335487115322
+     },
+     "frozen": {
+      "competition": 0.02376910016977929,
+      "logloss": 0.23102492953441964
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.80579,
+     "paired": {
+      "combined": {
+       "logloss": 0.5377466552950863,
+       "competition": 0.1942103184869487
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1942103184869487,
+      "logloss": 0.5377466552950863
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0483176,
+     "paired": {
+      "combined": {
+       "logloss": 0.047879441927126405,
+       "competition": 0.047879441927126405
+      },
+      "frozen": {
+       "logloss": 0.048317574523784074,
+       "competition": 0.048317574523784074
+      }
+     },
+     "label_sha": "3d8cffb9c22d14718e8c821d3177658c131579d393e94dfe57f4b9e667584ed8"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.047879441927126405,
+      "logloss": 0.047879441927126405
+     },
+     "frozen": {
+      "competition": 0.048317574523784074,
+      "logloss": 0.048317574523784074
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.777494,
+     "paired": {
+      "combined": {
+       "logloss": 0.3656277224525407,
+       "competition": 0.2225059584610145
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2225059584610145,
+      "logloss": 0.3656277224525407
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.945805,
+     "paired": {
+      "combined": {
+       "logloss": 0.27172109500731295,
+       "competition": 0.054195109019815724
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.054195109019815724,
+      "logloss": 0.27172109500731295
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 85,
+     "metric": "logloss",
+     "score": 0.544886,
+     "paired": {
+      "combined": {
+       "logloss": 0.510317634591177,
+       "competition": 0.510317634591177
+      },
+      "frozen": {
+       "logloss": 0.5448862801421606,
+       "competition": 0.5448862801421606
+      }
+     },
+     "label_sha": "80da761543f3edcc76ede46b76b829cc23badca70615465e484e5887201c77a3"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.510317634591177,
+      "logloss": 0.510317634591177
+     },
+     "frozen": {
+      "competition": 0.5448862801421606,
+      "logloss": 0.5448862801421606
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.992986,
+     "paired": {
+      "combined": {
+       "logloss": 0.02386959049134652,
+       "competition": 0.009300261421152256
+      },
+      "frozen": {
+       "logloss": 0.021680648076094954,
+       "competition": 0.00701428299519502
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.009300261421152256,
+      "logloss": 0.02386959049134652
+     },
+     "frozen": {
+      "competition": 0.00701428299519502,
+      "logloss": 0.021680648076094954
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.287153,
+     "paired": {
+      "combined": {
+       "logloss": 0.2757168375815312,
+       "competition": 0.2757168375815312
+      },
+      "frozen": {
+       "logloss": 0.28715319096387,
+       "competition": 0.28715319096387
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2757168375815312,
+      "logloss": 0.2757168375815312
+     },
+     "frozen": {
+      "competition": 0.28715319096387,
+      "logloss": 0.28715319096387
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.79721,
+     "paired": {
+      "combined": {
+       "logloss": 0.5457355298794228,
+       "competition": 0.20466157167780386
+      },
+      "frozen": {
+       "logloss": 0.5443978403712679,
+       "competition": 0.20278975143666522
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.20466157167780386,
+      "logloss": 0.5457355298794228
+     },
+     "frozen": {
+      "competition": 0.20278975143666522,
+      "logloss": 0.5443978403712679
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.786937,
+     "paired": {
+      "combined": {
+       "logloss": 0.08173874608213565,
+       "competition": 0.22450174911171672
+      },
+      "frozen": {
+       "logloss": 0.0810777083267882,
+       "competition": 0.2130633134971024
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.22450174911171672,
+      "logloss": 0.08173874608213565
+     },
+     "frozen": {
+      "competition": 0.2130633134971024,
+      "logloss": 0.0810777083267882
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.519766,
+     "paired": {
+      "combined": {
+       "logloss": 0.6928185115822522,
+       "competition": 0.4810469038550398
+      },
+      "frozen": {
+       "logloss": 0.6927886707844046,
+       "competition": 0.4802339716573709
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4810469038550398,
+      "logloss": 0.6928185115822522
+     },
+     "frozen": {
+      "competition": 0.4802339716573709,
+      "logloss": 0.6927886707844046
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000679491,
+     "paired": {
+      "combined": {
+       "logloss": 0.0004953151765429539,
+       "competition": 0.0004953151765429539
+      },
+      "frozen": {
+       "logloss": 0.0006794910098084862,
+       "competition": 0.0006794910098084862
+      }
+     },
+     "label_sha": "fdaf6cb7ca367509e50beb8d6c74af85bb8aeecba400cab2c16b0f76b01ab196"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0004953151765429539,
+      "logloss": 0.0004953151765429539
+     },
+     "frozen": {
+      "competition": 0.0006794910098084862,
+      "logloss": 0.0006794910098084862
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.753625,
+     "paired": {
+      "combined": {
+       "logloss": 0.5836529907244121,
+       "competition": 0.2422464607259004
+      },
+      "frozen": {
+       "logloss": 0.5877402074424433,
+       "competition": 0.2463745848775578
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2422464607259004,
+      "logloss": 0.5836529907244121
+     },
+     "frozen": {
+      "competition": 0.2463745848775578,
+      "logloss": 0.5877402074424433
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 6,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.921053,
+     "paired": {
+      "combined": {
+       "logloss": 0.37256424605814686,
+       "competition": 0.0857385398981324
+      },
+      "frozen": {
+       "logloss": 0.37665270057431083,
+       "competition": 0.07894736842105265
+      }
+     },
+     "label_sha": "ee0197739bdc1243990fb46d77bed8a3dbc5f7b5fc0adbf3556d5fe858fe9f86"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0857385398981324,
+      "logloss": 0.37256424605814686
+     },
+     "frozen": {
+      "competition": 0.07894736842105265,
+      "logloss": 0.37665270057431083
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.822538,
+     "paired": {
+      "combined": {
+       "logloss": 0.5194978311650505,
+       "competition": 0.17746218052586427
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.17746218052586427,
+      "logloss": 0.5194978311650505
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0583435,
+     "paired": {
+      "combined": {
+       "logloss": 0.05857720364340659,
+       "competition": 0.05857720364340659
+      },
+      "frozen": {
+       "logloss": 0.058343484060255205,
+       "competition": 0.058343484060255205
+      }
+     },
+     "label_sha": "3d8cffb9c22d14718e8c821d3177658c131579d393e94dfe57f4b9e667584ed8"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.05857720364340659,
+      "logloss": 0.05857720364340659
+     },
+     "frozen": {
+      "competition": 0.058343484060255205,
+      "logloss": 0.058343484060255205
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.803201,
+     "paired": {
+      "combined": {
+       "logloss": 0.3481539254542777,
+       "competition": 0.1967994552264215
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1967994552264215,
+      "logloss": 0.3481539254542777
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.960219,
+     "paired": {
+      "combined": {
+       "logloss": 0.23548663532605263,
+       "competition": 0.03978063489959571
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.03978063489959571,
+      "logloss": 0.23548663532605263
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.512862,
+     "paired": {
+      "combined": {
+       "logloss": 0.5308155628124608,
+       "competition": 0.5308155628124608
+      },
+      "frozen": {
+       "logloss": 0.5128619062601061,
+       "competition": 0.5128619062601061
+      }
+     },
+     "label_sha": "4dcc869506c016634773819e82de4196fbcefe4e7aaee41fecfafefe27b4bd63"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5308155628124608,
+      "logloss": 0.5308155628124608
+     },
+     "frozen": {
+      "competition": 0.5128619062601061,
+      "logloss": 0.5128619062601061
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.99353,
+     "paired": {
+      "combined": {
+       "logloss": 0.017080427881167398,
+       "competition": 0.008264579181864518
+      },
+      "frozen": {
+       "logloss": 0.01630793923392519,
+       "competition": 0.006470464847983415
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.008264579181864518,
+      "logloss": 0.017080427881167398
+     },
+     "frozen": {
+      "competition": 0.006470464847983415,
+      "logloss": 0.01630793923392519
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.260175,
+     "paired": {
+      "combined": {
+       "logloss": 0.24640391321154312,
+       "competition": 0.24640391321154312
+      },
+      "frozen": {
+       "logloss": 0.2601750812630105,
+       "competition": 0.2601750812630105
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24640391321154312,
+      "logloss": 0.24640391321154312
+     },
+     "frozen": {
+      "competition": 0.2601750812630105,
+      "logloss": 0.2601750812630105
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.799425,
+     "paired": {
+      "combined": {
+       "logloss": 0.5421719396674713,
+       "competition": 0.20124691171158116
+      },
+      "frozen": {
+       "logloss": 0.5420364839897225,
+       "competition": 0.2005748413767907
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.20124691171158116,
+      "logloss": 0.5421719396674713
+     },
+     "frozen": {
+      "competition": 0.2005748413767907,
+      "logloss": 0.5420364839897225
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.765239,
+     "paired": {
+      "combined": {
+       "logloss": 0.08407129182032606,
+       "competition": 0.23206102329327194
+      },
+      "frozen": {
+       "logloss": 0.08314699586984507,
+       "competition": 0.23476076407239888
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.23206102329327194,
+      "logloss": 0.08407129182032606
+     },
+     "frozen": {
+      "competition": 0.23476076407239888,
+      "logloss": 0.08314699586984507
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.532997,
+     "paired": {
+      "combined": {
+       "logloss": 0.6913519683199838,
+       "competition": 0.468141492028323
+      },
+      "frozen": {
+       "logloss": 0.6913932347167782,
+       "competition": 0.4670025763047232
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.468141492028323,
+      "logloss": 0.6913519683199838
+     },
+     "frozen": {
+      "competition": 0.4670025763047232,
+      "logloss": 0.6913932347167782
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00044113,
+     "paired": {
+      "combined": {
+       "logloss": 0.0004391066288901543,
+       "competition": 0.0004391066288901543
+      },
+      "frozen": {
+       "logloss": 0.0004411303512115293,
+       "competition": 0.0004411303512115293
+      }
+     },
+     "label_sha": "3fdaa648d56df5e93c59a2b2aa1eb54c1b75479bf20448f59819b2f43004bd89"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0004391066288901543,
+      "logloss": 0.0004391066288901543
+     },
+     "frozen": {
+      "competition": 0.0004411303512115293,
+      "logloss": 0.0004411303512115293
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.755926,
+     "paired": {
+      "combined": {
+       "logloss": 0.585718797059177,
+       "competition": 0.24426948736141618
+      },
+      "frozen": {
+       "logloss": 0.5853685571978382,
+       "competition": 0.24407391923498034
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.24426948736141618,
+      "logloss": 0.585718797059177
+     },
+     "frozen": {
+      "competition": 0.24407391923498034,
+      "logloss": 0.5853685571978382
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 7,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.960684,
+     "paired": {
+      "combined": {
+       "logloss": 0.2618412449272296,
+       "competition": 0.03931623931623929
+      },
+      "frozen": {
+       "logloss": 0.25932412967936747,
+       "competition": 0.03931623931623929
+      }
+     },
+     "label_sha": "6e74631b9d77297662d7aff063ca226784d5134602371f287bdf721955cca4d1"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.03931623931623929,
+      "logloss": 0.2618412449272296
+     },
+     "frozen": {
+      "competition": 0.03931623931623929,
+      "logloss": 0.25932412967936747
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 542,
+     "metric": "auc",
+     "score": 0.806988,
+     "paired": {
+      "combined": {
+       "logloss": 0.5361120297676879,
+       "competition": 0.19301207772225326
+      }
+     },
+     "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.19301207772225326,
+      "logloss": 0.5361120297676879
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0591423,
+     "paired": {
+      "combined": {
+       "logloss": 0.06501543647082583,
+       "competition": 0.06501543647082583
+      },
+      "frozen": {
+       "logloss": 0.059142311452642184,
+       "competition": 0.059142311452642184
+      }
+     },
+     "label_sha": "a172ceebd1c72071014408815e0e64bd83bad50aacdd7ccc1e279b788bea9358"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.06501543647082583,
+      "logloss": 0.06501543647082583
+     },
+     "frozen": {
+      "competition": 0.059142311452642184,
+      "logloss": 0.059142311452642184
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.85223,
+     "paired": {
+      "combined": {
+       "logloss": 0.31546199774609207,
+       "competition": 0.14776983316309156
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.14776983316309156,
+      "logloss": 0.31546199774609207
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.949781,
+     "paired": {
+      "combined": {
+       "logloss": 0.2603546612777235,
+       "competition": 0.05021870236596193
+      }
+     },
+     "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.05021870236596193,
+      "logloss": 0.2603546612777235
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.425624,
+     "paired": {
+      "combined": {
+       "logloss": 0.4314528571506572,
+       "competition": 0.4314528571506572
+      },
+      "frozen": {
+       "logloss": 0.42562367759741854,
+       "competition": 0.42562367759741854
+      }
+     },
+     "label_sha": "438509bc565972e14fd5e9b12ae285215fad49a7fa32213ddae3be63600d3f6a"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4314528571506572,
+      "logloss": 0.4314528571506572
+     },
+     "frozen": {
+      "competition": 0.42562367759741854,
+      "logloss": 0.42562367759741854
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.992311,
+     "paired": {
+      "combined": {
+       "logloss": 0.01973553327988967,
+       "competition": 0.008716142464817
+      },
+      "frozen": {
+       "logloss": 0.01851999214856055,
+       "competition": 0.007688714608120817
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.008716142464817,
+      "logloss": 0.01973553327988967
+     },
+     "frozen": {
+      "competition": 0.007688714608120817,
+      "logloss": 0.01851999214856055
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.284456,
+     "paired": {
+      "combined": {
+       "logloss": 0.2776898951369708,
+       "competition": 0.2776898951369708
+      },
+      "frozen": {
+       "logloss": 0.2844555829797883,
+       "competition": 0.2844555829797883
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2776898951369708,
+      "logloss": 0.2776898951369708
+     },
+     "frozen": {
+      "competition": 0.2844555829797883,
+      "logloss": 0.2844555829797883
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.784175,
+     "paired": {
+      "combined": {
+       "logloss": 0.5575928923149198,
+       "competition": 0.21728372046115219
+      },
+      "frozen": {
+       "logloss": 0.5558550769929111,
+       "competition": 0.21582491039966656
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.21728372046115219,
+      "logloss": 0.5575928923149198
+     },
+     "frozen": {
+      "competition": 0.21582491039966656,
+      "logloss": 0.5558550769929111
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.796022,
+     "paired": {
+      "combined": {
+       "logloss": 0.08028868987550543,
+       "competition": 0.20759977029324217
+      },
+      "frozen": {
+       "logloss": 0.07939577440066359,
+       "competition": 0.20397799940056616
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.20759977029324217,
+      "logloss": 0.08028868987550543
+     },
+     "frozen": {
+      "competition": 0.20397799940056616,
+      "logloss": 0.07939577440066359
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.522823,
+     "paired": {
+      "combined": {
+       "logloss": 0.6920195625086689,
+       "competition": 0.4748791963695438
+      },
+      "frozen": {
+       "logloss": 0.6921881818364983,
+       "competition": 0.4771772939883291
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4748791963695438,
+      "logloss": 0.6920195625086689
+     },
+     "frozen": {
+      "competition": 0.4771772939883291,
+      "logloss": 0.6921881818364983
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.000566342,
+     "paired": {
+      "combined": {
+       "logloss": 0.0005244220811261681,
+       "competition": 0.0005244220811261681
+      },
+      "frozen": {
+       "logloss": 0.0005663417531981638,
+       "competition": 0.0005663417531981638
+      }
+     },
+     "label_sha": "6c32994dd217dd6d84db42d478d1f94df5833a217bd411cc7e14e99261bbd848"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0005244220811261681,
+      "logloss": 0.0005244220811261681
+     },
+     "frozen": {
+      "competition": 0.0005663417531981638,
+      "logloss": 0.0005663417531981638
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.759784,
+     "paired": {
+      "combined": {
+       "logloss": 0.5798935537553398,
+       "competition": 0.23687047739168232
+      },
+      "frozen": {
+       "logloss": 0.5827403867506704,
+       "competition": 0.24021593529556717
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.23687047739168232,
+      "logloss": 0.5798935537553398
+     },
+     "frozen": {
+      "competition": 0.24021593529556717,
+      "logloss": 0.5827403867506704
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 8,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.973504,
+     "paired": {
+      "combined": {
+       "logloss": 0.26721944596491026,
+       "competition": 0.03076923076923077
+      },
+      "frozen": {
+       "logloss": 0.25597627041050225,
+       "competition": 0.0264957264957264
+      }
+     },
+     "label_sha": "6e74631b9d77297662d7aff063ca226784d5134602371f287bdf721955cca4d1"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.03076923076923077,
+      "logloss": 0.26721944596491026
+     },
+     "frozen": {
+      "competition": 0.0264957264957264,
+      "logloss": 0.25597627041050225
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.804059,
+     "paired": {
+      "combined": {
+       "logloss": 0.5412281798388986,
+       "competition": 0.1959409594095941
+      }
+     },
+     "label_sha": "ba981b61eaff6426e6fcdfe0950a5957852b5dee11aafd8b641657121f638d78"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.1959409594095941,
+      "logloss": 0.5412281798388986
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0477742,
+     "paired": {
+      "combined": {
+       "logloss": 0.0527732063382048,
+       "competition": 0.0527732063382048
+      },
+      "frozen": {
+       "logloss": 0.04777420131833456,
+       "competition": 0.04777420131833456
+      }
+     },
+     "label_sha": "a172ceebd1c72071014408815e0e64bd83bad50aacdd7ccc1e279b788bea9358"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0527732063382048,
+      "logloss": 0.0527732063382048
+     },
+     "frozen": {
+      "competition": 0.04777420131833456,
+      "logloss": 0.04777420131833456
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 211,
+     "metric": "auc",
+     "score": 0.87998,
+     "paired": {
+      "combined": {
+       "logloss": 0.2830269457825263,
+       "competition": 0.12002042900919307
+      }
+     },
+     "label_sha": "2f5cc4138678b478e1ac27dd4e2402637a60b099a7e496c295d0e9eed92fc9cc"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.12002042900919307,
+      "logloss": 0.2830269457825263
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.937825,
+     "paired": {
+      "combined": {
+       "logloss": 0.28899691321886456,
+       "competition": 0.062175011142475034
+      }
+     },
+     "label_sha": "34da37a4abf6e74b8325f985a9d49f24bcb83be7cf5002b0859ce04f178c1557"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.062175011142475034,
+      "logloss": 0.28899691321886456
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.437851,
+     "paired": {
+      "combined": {
+       "logloss": 0.4658481103870522,
+       "competition": 0.4658481103870522
+      },
+      "frozen": {
+       "logloss": 0.4378507791966863,
+       "competition": 0.4378507791966863
+      }
+     },
+     "label_sha": "56bc1984786819e75503e25f934e620bfcd63dd3505a3c4d047cd5079e6d3ea4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4658481103870522,
+      "logloss": 0.4658481103870522
+     },
+     "frozen": {
+      "competition": 0.4378507791966863,
+      "logloss": 0.4378507791966863
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.986352,
+     "paired": {
+      "combined": {
+       "logloss": 0.02060833318131009,
+       "competition": 0.011813478144337086
+      },
+      "frozen": {
+       "logloss": 0.01798108134082803,
+       "competition": 0.013648378839258957
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.011813478144337086,
+      "logloss": 0.02060833318131009
+     },
+     "frozen": {
+      "competition": 0.013648378839258957,
+      "logloss": 0.01798108134082803
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.279071,
+     "paired": {
+      "combined": {
+       "logloss": 0.2692530405308506,
+       "competition": 0.2692530405308506
+      },
+      "frozen": {
+       "logloss": 0.279070973034554,
+       "competition": 0.279070973034554
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2692530405308506,
+      "logloss": 0.2692530405308506
+     },
+     "frozen": {
+      "competition": 0.279070973034554,
+      "logloss": 0.279070973034554
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.784589,
+     "paired": {
+      "combined": {
+       "logloss": 0.5561587042078134,
+       "competition": 0.2151054194499492
+      },
+      "frozen": {
+       "logloss": 0.5565501241755041,
+       "competition": 0.21541127406752736
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2151054194499492,
+      "logloss": 0.5561587042078134
+     },
+     "frozen": {
+      "competition": 0.21541127406752736,
+      "logloss": 0.5565501241755041
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.772176,
+     "paired": {
+      "combined": {
+       "logloss": 0.08100887739938117,
+       "competition": 0.22429240480553858
+      },
+      "frozen": {
+       "logloss": 0.08172184440657106,
+       "competition": 0.22782380301959138
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.22429240480553858,
+      "logloss": 0.08100887739938117
+     },
+     "frozen": {
+      "competition": 0.22782380301959138,
+      "logloss": 0.08172184440657106
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.52386,
+     "paired": {
+      "combined": {
+       "logloss": 0.692285405421892,
+       "competition": 0.4742553863603318
+      },
+      "frozen": {
+       "logloss": 0.6923789837713685,
+       "competition": 0.4761402912360968
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.4742553863603318,
+      "logloss": 0.692285405421892
+     },
+     "frozen": {
+      "competition": 0.4761402912360968,
+      "logloss": 0.6923789837713685
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00117701,
+     "paired": {
+      "combined": {
+       "logloss": 0.0011284906213310526,
+       "competition": 0.0011284906213310526
+      },
+      "frozen": {
+       "logloss": 0.001177010953062884,
+       "competition": 0.001177010953062884
+      }
+     },
+     "label_sha": "6c32994dd217dd6d84db42d478d1f94df5833a217bd411cc7e14e99261bbd848"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.0011284906213310526,
+      "logloss": 0.0011284906213310526
+     },
+     "frozen": {
+      "competition": 0.001177010953062884,
+      "logloss": 0.001177010953062884
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.754709,
+     "paired": {
+      "combined": {
+       "logloss": 0.583995829272981,
+       "competition": 0.2427397553389672
+      },
+      "frozen": {
+       "logloss": 0.5862508049572025,
+       "competition": 0.24529136295183573
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2427397553389672,
+      "logloss": 0.583995829272981
+     },
+     "frozen": {
+      "competition": 0.24529136295183573,
+      "logloss": 0.5862508049572025
+     }
+    }
+   }
+  }
+ },
+ {
+  "verified": 1533,
+  "host": "ruthenium",
+  "fold": 9,
+  "results": {
+   "Australian": {
+    "amlb_export": {
+     "rows": 69,
+     "metric": "auc",
+     "score": 0.923932,
+     "paired": {
+      "combined": {
+       "logloss": 0.35438084924877145,
+       "competition": 0.07948717948717954
+      },
+      "frozen": {
+       "logloss": 0.3475011387965425,
+       "competition": 0.07606837606837613
+      }
+     },
+     "label_sha": "6e74631b9d77297662d7aff063ca226784d5134602371f287bdf721955cca4d1"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.07948717948717954,
+      "logloss": 0.35438084924877145
+     },
+     "frozen": {
+      "competition": 0.07606837606837613,
+      "logloss": 0.3475011387965425
+     }
+    }
+   },
+   "christine": {
+    "amlb_export": {
+     "rows": 541,
+     "metric": "auc",
+     "score": 0.779705,
+     "paired": {
+      "combined": {
+       "logloss": 0.5657671891377812,
+       "competition": 0.22029520295202953
+      }
+     },
+     "label_sha": "961a5a68ac8d485d8a8170442e7a38d0042d5bb1a02be8b257a20239ba4d0413"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.22029520295202953,
+      "logloss": 0.5657671891377812
+     }
+    }
+   },
+   "dilbert": {
+    "amlb_export": {
+     "rows": 1000,
+     "metric": "logloss",
+     "score": 0.0445937,
+     "paired": {
+      "combined": {
+       "logloss": 0.051281718682058226,
+       "competition": 0.051281718682058226
+      },
+      "frozen": {
+       "logloss": 0.044593681791552715,
+       "competition": 0.044593681791552715
+      }
+     },
+     "label_sha": "a5df9c2a48db4a2611683adddc1fa55f30a8afab15bf1be627f087840381e773"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.051281718682058226,
+      "logloss": 0.051281718682058226
+     },
+     "frozen": {
+      "competition": 0.044593681791552715,
+      "logloss": 0.044593681791552715
+     }
+    }
+   },
+   "kc1": {
+    "amlb_export": {
+     "rows": 210,
+     "metric": "auc",
+     "score": 0.729635,
+     "paired": {
+      "combined": {
+       "logloss": 0.41040874946013306,
+       "competition": 0.2703651685393257
+      }
+     },
+     "label_sha": "a964573866db47ddf1706d5dca5670bc357c1bf6e360eaf692ebbab784bee81d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2703651685393257,
+      "logloss": 0.41040874946013306
+     }
+    }
+   },
+   "phoneme": {
+    "amlb_export": {
+     "rows": 540,
+     "metric": "auc",
+     "score": 0.948596,
+     "paired": {
+      "combined": {
+       "logloss": 0.26554663185732075,
+       "competition": 0.051403951864507524
+      }
+     },
+     "label_sha": "34da37a4abf6e74b8325f985a9d49f24bcb83be7cf5002b0859ce04f178c1557"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.051403951864507524,
+      "logloss": 0.26554663185732075
+     }
+    }
+   },
+   "vehicle": {
+    "amlb_export": {
+     "rows": 84,
+     "metric": "logloss",
+     "score": 0.566092,
+     "paired": {
+      "combined": {
+       "logloss": 0.5815081890270748,
+       "competition": 0.5815081890270748
+      },
+      "frozen": {
+       "logloss": 0.5660918873888698,
+       "competition": 0.5660918873888698
+      }
+     },
+     "label_sha": "56bc1984786819e75503e25f934e620bfcd63dd3505a3c4d047cd5079e6d3ea4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.5815081890270748,
+      "logloss": 0.5815081890270748
+     },
+     "frozen": {
+      "competition": 0.5660918873888698,
+      "logloss": 0.5660918873888698
+     }
+    }
+   },
+   "APSFailure": {
+    "amlb_export": {
+     "rows": 7600,
+     "metric": "auc",
+     "score": 0.992653,
+     "paired": {
+      "combined": {
+       "logloss": 0.020885548189245685,
+       "competition": 0.009610529096213183
+      },
+      "frozen": {
+       "logloss": 0.01987148160222513,
+       "competition": 0.0073468860584449125
+      }
+     },
+     "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.009610529096213183,
+      "logloss": 0.020885548189245685
+     },
+     "frozen": {
+      "competition": 0.0073468860584449125,
+      "logloss": 0.01987148160222513
+     }
+    }
+   },
+   "Fashion-MNIST": {
+    "amlb_export": {
+     "rows": 7000,
+     "metric": "logloss",
+     "score": 0.287264,
+     "paired": {
+      "combined": {
+       "logloss": 0.283773245748844,
+       "competition": 0.283773245748844
+      },
+      "frozen": {
+       "logloss": 0.2872644561245508,
+       "competition": 0.2872644561245508
+      }
+     },
+     "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.283773245748844,
+      "logloss": 0.283773245748844
+     },
+     "frozen": {
+      "competition": 0.2872644561245508,
+      "logloss": 0.2872644561245508
+     }
+    }
+   },
+   "higgs": {
+    "amlb_export": {
+     "rows": 9805,
+     "metric": "auc",
+     "score": 0.801204,
+     "paired": {
+      "combined": {
+       "logloss": 0.5391321257080488,
+       "competition": 0.19906209871452574
+      },
+      "frozen": {
+       "logloss": 0.5398240670387608,
+       "competition": 0.1987958169340518
+      }
+     },
+     "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.19906209871452574,
+      "logloss": 0.5391321257080488
+     },
+     "frozen": {
+      "competition": 0.1987958169340518,
+      "logloss": 0.5398240670387608
+     }
+    }
+   },
+   "KDDCup09_appetency": {
+    "amlb_export": {
+     "rows": 5000,
+     "metric": "auc",
+     "score": 0.777786,
+     "paired": {
+      "combined": {
+       "logloss": 0.08230380731554285,
+       "competition": 0.22990580650179948
+      },
+      "frozen": {
+       "logloss": 0.08177747260262361,
+       "competition": 0.22221383319720234
+      }
+     },
+     "label_sha": "1856d0613d4a2d60a345c926b637cc98f9566f4116ad1a0737599ac20407b0d4"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.22990580650179948,
+      "logloss": 0.08230380731554285
+     },
+     "frozen": {
+      "competition": 0.22221383319720234,
+      "logloss": 0.08177747260262361
+     }
+    }
+   },
+   "numerai28.6": {
+    "amlb_export": {
+     "rows": 9632,
+     "metric": "auc",
+     "score": 0.525084,
+     "paired": {
+      "combined": {
+       "logloss": 0.6923058454039268,
+       "competition": 0.47732609943118465
+      },
+      "frozen": {
+       "logloss": 0.6921840755237213,
+       "competition": 0.47491595575523915
+      }
+     },
+     "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.47732609943118465,
+      "logloss": 0.6923058454039268
+     },
+     "frozen": {
+      "competition": 0.47491595575523915,
+      "logloss": 0.6921840755237213
+     }
+    }
+   },
+   "Shuttle": {
+    "amlb_export": {
+     "rows": 5800,
+     "metric": "logloss",
+     "score": 0.00099487,
+     "paired": {
+      "combined": {
+       "logloss": 0.00029329564295048935,
+       "competition": 0.00029329564295048935
+      },
+      "frozen": {
+       "logloss": 0.0009948697587253853,
+       "competition": 0.0009948697587253853
+      }
+     },
+     "label_sha": "053420f5bfd064518966f4ccc714b6e302299f190615f38b8117b95a111c14ca"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.00029329564295048935,
+      "logloss": 0.00029329564295048935
+     },
+     "frozen": {
+      "competition": 0.0009948697587253853,
+      "logloss": 0.0009948697587253853
+     }
+    }
+   },
+   "Albert": {
+    "amlb_export": {
+     "rows": 42524,
+     "metric": "auc",
+     "score": 0.752021,
+     "paired": {
+      "combined": {
+       "logloss": 0.5872631234227706,
+       "competition": 0.2456256654184985
+      },
+      "frozen": {
+       "logloss": 0.5893676440680683,
+       "competition": 0.2479791544298796
+      }
+     },
+     "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+    },
+    "outer": {
+     "combined": {
+      "competition": 0.2456256654184985,
+      "logloss": 0.5872631234227706
+     },
+     "frozen": {
+      "competition": 0.2479791544298796,
+      "logloss": 0.5893676440680683
+     }
+    }
+   }
+  }
+ }
+]
