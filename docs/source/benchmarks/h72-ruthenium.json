@@ -1,0 +1,916 @@
+{
+  "verified": 1524,
+  "host": "ruthenium",
+  "results": {
+    "Australian": {
+      "status": "valid",
+      "seconds": 23.4,
+      "n": 621,
+      "leaves": 16,
+      "classes": 2,
+      "split": [
+        [
+          496,
+          "b5e9b313969a0f3d4e42671c1f310d20bd164a69079f4adfdbc94ae88847dccb"
+        ],
+        [
+          125,
+          "4e56c1a4a17a18247c51ca244ecb912330f69b8d010c9e39af88b9b89f19b5b9"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 39,
+          "paid": 69,
+          "loss": 0.3057385254604389,
+          "seconds": 0.39344609196996316,
+          "trees": 39,
+          "median": 16.0,
+          "fraction": 0.850237799834574
+        },
+        "lama": {
+          "rate": 0.01,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.4046359091585532,
+          "seconds": 2.039213411975652,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8509879032258064
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 48,
+          "paid": 78,
+          "loss": 0.3068544659429929,
+          "seconds": 0.46373004297493026,
+          "trees": 48,
+          "median": 16.0,
+          "fraction": 0.8503864247311829
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 22,
+          "paid": 52,
+          "loss": 0.3160863196850508,
+          "seconds": 0.3430578020052053,
+          "trees": 22,
+          "median": 16.0,
+          "fraction": 0.8498900293255133
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 14,
+          "paid": 44,
+          "loss": 0.3165071188973997,
+          "seconds": 0.34798861597664654,
+          "trees": 14,
+          "median": 16.0,
+          "fraction": 0.8477822580645161
+        }
+      },
+      "missing": []
+    },
+    "christine": {
+      "status": "valid",
+      "seconds": 102.7,
+      "n": 4876,
+      "leaves": 16,
+      "classes": 2,
+      "split": [
+        [
+          3900,
+          "759f09552f4d8ddb9458c943129b1a9f4cf7fd07a2f8160b257accdeff95f9d5"
+        ],
+        [
+          976,
+          "47cb3717ac26f801e754bdd2fe7b5d325890d82420f02e0e0f5d4db71c0c5aff"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 63,
+          "paid": 93,
+          "loss": 0.550338611766767,
+          "seconds": 20.914745406014845,
+          "trees": 63,
+          "median": 16.0,
+          "fraction": 0.850984940984941
+        },
+        "lama": {
+          "rate": 0.01,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5857625062846116,
+          "seconds": 23.11992804100737,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8506846153846154
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 58,
+          "paid": 88,
+          "loss": 0.5473051264908082,
+          "seconds": 20.70986745803384,
+          "trees": 58,
+          "median": 16.0,
+          "fraction": 0.8512290008841733
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 26,
+          "paid": 56,
+          "loss": 0.5534991345921568,
+          "seconds": 19.749723826011177,
+          "trees": 26,
+          "median": 16.0,
+          "fraction": 0.8505226824457593
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 24,
+          "paid": 54,
+          "loss": 0.5567409851612866,
+          "seconds": 19.598628841980826,
+          "trees": 24,
+          "median": 16.0,
+          "fraction": 0.8512286324786325
+        }
+      },
+      "missing": []
+    },
+    "dilbert": {
+      "status": "valid",
+      "seconds": 119.8,
+      "n": 9000,
+      "leaves": 32,
+      "classes": 5,
+      "split": [
+        [
+          7200,
+          "61afa59f4e569df4eec73d865973dff97e8772063a332e1913941f02492e6964"
+        ],
+        [
+          1800,
+          "9b6d0923c26767903e9a0aa263d9fafe9a4b06c6ac98bd9549dc8d08a49e248a"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.0596467345914878,
+          "seconds": 23.466985847975593,
+          "trees": 500,
+          "median": 32.0,
+          "fraction": 0.8502375
+        },
+        "lama": {
+          "rate": 0.01,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5933095985289268,
+          "seconds": 28.330077463004272,
+          "trees": 500,
+          "median": 32.0,
+          "fraction": 0.8502375
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.06493775728424259,
+          "seconds": 26.18482220300939,
+          "trees": 500,
+          "median": 32.0,
+          "fraction": 0.8502375
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.05510909739009777,
+          "seconds": 19.71614595502615,
+          "trees": 500,
+          "median": 10.5,
+          "fraction": 0.8502375
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 97,
+          "paid": 100,
+          "loss": 0.05296828655402429,
+          "seconds": 18.10103629808873,
+          "trees": 485,
+          "median": 7.0,
+          "fraction": 0.8502018900343642
+        }
+      },
+      "missing": []
+    },
+    "kc1": {
+      "status": "valid",
+      "seconds": 25.9,
+      "n": 1898,
+      "leaves": 16,
+      "classes": 2,
+      "split": [
+        [
+          1518,
+          "c9d2176267320f8706306a3a81484ba26998f37754e6a1a254935953dc08245a"
+        ],
+        [
+          380,
+          "d258fec4d63c4484da1af4ef2b3c4c6fd9bb9210715536b3555c6b94b50476e9"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 53,
+          "paid": 83,
+          "loss": 0.3375637891390852,
+          "seconds": 0.6429262510500848,
+          "trees": 53,
+          "median": 16.0,
+          "fraction": 0.8506351455490094
+        },
+        "lama": {
+          "rate": 0.01,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.3571184121883445,
+          "seconds": 2.4113196489633992,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8522200263504612
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 56,
+          "paid": 86,
+          "loss": 0.3338297680341158,
+          "seconds": 0.5455829090205953,
+          "trees": 56,
+          "median": 16.0,
+          "fraction": 0.850684641445511
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 18,
+          "paid": 48,
+          "loss": 0.34134475527586505,
+          "seconds": 0.4591592859942466,
+          "trees": 18,
+          "median": 16.0,
+          "fraction": 0.8511930903235251
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 22,
+          "paid": 52,
+          "loss": 0.34256601785341206,
+          "seconds": 0.40743241598829627,
+          "trees": 22,
+          "median": 16.0,
+          "fraction": 0.8512097257156547
+        }
+      },
+      "missing": []
+    },
+    "phoneme": {
+      "status": "valid",
+      "seconds": 17.6,
+      "n": 4863,
+      "leaves": 16,
+      "classes": 2,
+      "split": [
+        [
+          3890,
+          "047affc0ebbce7247e804e296751c26529a552005864066ba1976e9a0d1896c7"
+        ],
+        [
+          973,
+          "316c8c2e261d01b4fb3f9bff529042392cfd88d94161acdb42fd97548be7ff42"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.29091767607050384,
+          "seconds": 0.4792336000245996,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8507120822622108
+        },
+        "lama": {
+          "rate": 0.01,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.4102216916387971,
+          "seconds": 1.3759213800076395,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8507120822622108
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.29334288238615797,
+          "seconds": 0.526146702002734,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8507120822622108
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.2964614586724002,
+          "seconds": 0.4136247879359871,
+          "trees": 100,
+          "median": 16.0,
+          "fraction": 0.8507120822622108
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 88,
+          "paid": 100,
+          "loss": 0.2985785895916171,
+          "seconds": 0.43197732500266284,
+          "trees": 88,
+          "median": 16.0,
+          "fraction": 0.8505959336293527
+        }
+      },
+      "missing": []
+    },
+    "vehicle": {
+      "status": "valid",
+      "seconds": 16.8,
+      "n": 761,
+      "leaves": 16,
+      "classes": 4,
+      "split": [
+        [
+          608,
+          "421b036ce741b884265c209241d939f6a5ee7b8a3c820fa5cfde7843670bde56"
+        ],
+        [
+          153,
+          "f7e7aac96ebceff30d037ce96e85f719c95cd3d46718f004ed6e0370d56b0318"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 53,
+          "paid": 83,
+          "loss": 0.47156326750910815,
+          "seconds": 0.6464317840291187,
+          "trees": 212,
+          "median": 16.0,
+          "fraction": 0.8507634061569016
+        },
+        "lama": {
+          "rate": 0.01,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.7116981761070332,
+          "seconds": 1.5639782970538363,
+          "trees": 400,
+          "median": 16.0,
+          "fraction": 0.8510526315789475
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 97,
+          "paid": 100,
+          "loss": 0.4491770125891448,
+          "seconds": 0.8089725569589064,
+          "trees": 388,
+          "median": 16.0,
+          "fraction": 0.8510241454150842
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 36,
+          "paid": 66,
+          "loss": 0.4534875480452884,
+          "seconds": 0.5333751259604469,
+          "trees": 144,
+          "median": 16.0,
+          "fraction": 0.8508315058479532
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 21,
+          "paid": 51,
+          "loss": 0.46993674158273974,
+          "seconds": 0.49205205705948174,
+          "trees": 84,
+          "median": 16.0,
+          "fraction": 0.8475877192982457
+        }
+      },
+      "missing": []
+    },
+    "APSFailure": {
+      "status": "valid",
+      "seconds": 43.6,
+      "n": 68400,
+      "leaves": 64,
+      "classes": 2,
+      "split": [
+        [
+          54720,
+          "0409a80dd96b6103e19c58ce4c6475ebd7db36403e1858491b225edd94cb6bea"
+        ],
+        [
+          13680,
+          "2a2a6ed229f718cc05702820e76a589edb94b1260706877364315cb611ec41dc"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 48,
+          "paid": 78,
+          "loss": 0.023019646423407553,
+          "seconds": 5.506146392959636,
+          "trees": 48,
+          "median": 64.0,
+          "fraction": 0.8501260203460039
+        },
+        "lama": {
+          "rate": 0.03,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.02108625992539035,
+          "seconds": 6.899581822101027,
+          "trees": 100,
+          "median": 64.0,
+          "fraction": 0.8500095029239766
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 66,
+          "paid": 96,
+          "loss": 0.021558316226656816,
+          "seconds": 5.7335801989538595,
+          "trees": 66,
+          "median": 64.0,
+          "fraction": 0.8499689881268829
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 31,
+          "paid": 61,
+          "loss": 0.026994983667971807,
+          "seconds": 5.185526862042025,
+          "trees": 31,
+          "median": 64.0,
+          "fraction": 0.8500359601961894
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 25,
+          "paid": 55,
+          "loss": 0.030945734578562697,
+          "seconds": 5.04942313907668,
+          "trees": 25,
+          "median": 64.0,
+          "fraction": 0.8500760233918129
+        }
+      },
+      "missing": []
+    },
+    "Fashion-MNIST": {
+      "status": "valid",
+      "seconds": 453.9,
+      "n": 63000,
+      "leaves": 64,
+      "classes": 10,
+      "split": [
+        [
+          50400,
+          "cab34c961fa46dd7ea233b42bc3342446a46bf7b8f7d4e273917a08195c180c5"
+        ],
+        [
+          12600,
+          "0a9798e98dc89ed43fa7dc26128d35d2b31e8837f8598fe4071a4391f7172609"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 89,
+          "paid": 100,
+          "loss": 0.274192094501059,
+          "seconds": 122.4142193319858,
+          "trees": 890,
+          "median": 64.0,
+          "fraction": 0.849980604601391
+        },
+        "lama": {
+          "rate": 0.03,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.31088114801018385,
+          "seconds": 110.79054279008415,
+          "trees": 1000,
+          "median": 64.0,
+          "fraction": 0.8500269841269842
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.27120637319619084,
+          "seconds": 122.3094005859457,
+          "trees": 1000,
+          "median": 64.0,
+          "fraction": 0.8500269841269842
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 61,
+          "paid": 91,
+          "loss": 0.2837122913807015,
+          "seconds": 101.91993978188839,
+          "trees": 610,
+          "median": 64.0,
+          "fraction": 0.8499554384595368
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 38,
+          "paid": 68,
+          "loss": 0.2956742214911405,
+          "seconds": 97.6708553750068,
+          "trees": 380,
+          "median": 64.0,
+          "fraction": 0.8500699665831245
+        }
+      },
+      "missing": []
+    },
+    "higgs": {
+      "status": "valid",
+      "seconds": 53.8,
+      "n": 88245,
+      "leaves": 64,
+      "classes": 2,
+      "split": [
+        [
+          70596,
+          "9d0745a593a5ee8f6d43e2d6b66d3dfeb5fc1ea9c5cbe65668dbeca76a80d712"
+        ],
+        [
+          17649,
+          "cccd5e97b1eb5a41bba9c8bf0a4c5c01e54575e36d33de83ef0817d66a020a15"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5447434589553974,
+          "seconds": 8.067878670000937,
+          "trees": 100,
+          "median": 64.0,
+          "fraction": 0.8500138818063346
+        },
+        "lama": {
+          "rate": 0.03,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5587511066943069,
+          "seconds": 9.686821519979276,
+          "trees": 100,
+          "median": 64.0,
+          "fraction": 0.8500138818063346
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5457250961911895,
+          "seconds": 7.53751779103186,
+          "trees": 100,
+          "median": 64.0,
+          "fraction": 0.8500138818063346
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 97,
+          "paid": 100,
+          "loss": 0.5464258515403912,
+          "seconds": 7.625303553999402,
+          "trees": 97,
+          "median": 64.0,
+          "fraction": 0.8500296152990182
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 34,
+          "paid": 64,
+          "loss": 0.5493003881863378,
+          "seconds": 6.979042394086719,
+          "trees": 34,
+          "median": 64.0,
+          "fraction": 0.850056910406522
+        }
+      },
+      "missing": []
+    },
+    "KDDCup09_appetency": {
+      "status": "valid",
+      "seconds": 104.8,
+      "n": 45000,
+      "leaves": 32,
+      "classes": 2,
+      "split": [
+        [
+          36000,
+          "b9ba8bd41d25626d551cbe14061c118e1e3501d12c19ecdfd51f226d2b61e457"
+        ],
+        [
+          9000,
+          "a4d66b12326a04206b43111be103dd9045a867e15b8514a336940452bf374973"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 7,
+          "paid": 37,
+          "loss": 0.0839544208285882,
+          "seconds": 21.167328974988777,
+          "trees": 7,
+          "median": 32.0,
+          "fraction": 0.8496230158730159
+        },
+        "lama": {
+          "rate": 0.03,
+          "retained": 28,
+          "paid": 58,
+          "loss": 0.08110150039113757,
+          "seconds": 22.947032455005683,
+          "trees": 28,
+          "median": 32.0,
+          "fraction": 0.8499335317460317
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 9,
+          "paid": 39,
+          "loss": 0.08333828289966143,
+          "seconds": 19.489793844986707,
+          "trees": 9,
+          "median": 32.0,
+          "fraction": 0.8502592592592593
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 4,
+          "paid": 34,
+          "loss": 0.08679752134245909,
+          "seconds": 19.54886078007985,
+          "trees": 4,
+          "median": 32.0,
+          "fraction": 0.8501805555555556
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 1,
+          "paid": 31,
+          "loss": 0.09034122195566677,
+          "seconds": 19.376588787999935,
+          "trees": 1,
+          "median": 32.0,
+          "fraction": 0.85175
+        }
+      },
+      "missing": []
+    },
+    "numerai28.6": {
+      "status": "valid",
+      "seconds": 28.5,
+      "n": 86688,
+      "leaves": 64,
+      "classes": 2,
+      "split": [
+        [
+          69350,
+          "8c55182f46ff6931465c049d1c7abc803e17353430265d7149347ff26cae8ada"
+        ],
+        [
+          17338,
+          "dc2a139109c099179f57360f6728d32a1bf99420b69e49b0ac73b050cec33cf2"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 11,
+          "paid": 41,
+          "loss": 0.6921503797413823,
+          "seconds": 1.9361559340031818,
+          "trees": 11,
+          "median": 64.0,
+          "fraction": 0.8501448515435538
+        },
+        "lama": {
+          "rate": 0.03,
+          "retained": 67,
+          "paid": 97,
+          "loss": 0.6919446464667423,
+          "seconds": 3.5636436640052125,
+          "trees": 67,
+          "median": 64.0,
+          "fraction": 0.8499320986990068
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 23,
+          "paid": 53,
+          "loss": 0.6920390672851995,
+          "seconds": 1.8960027330322191,
+          "trees": 23,
+          "median": 64.0,
+          "fraction": 0.8500003134697971
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 7,
+          "paid": 37,
+          "loss": 0.6924210018884374,
+          "seconds": 1.7288689429406077,
+          "trees": 7,
+          "median": 64.0,
+          "fraction": 0.8500628283036359
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 4,
+          "paid": 34,
+          "loss": 0.6923393958691503,
+          "seconds": 1.7270103730261326,
+          "trees": 4,
+          "median": 64.0,
+          "fraction": 0.8506813266041817
+        }
+      },
+      "missing": []
+    },
+    "Shuttle": {
+      "status": "valid",
+      "seconds": 27.5,
+      "n": 52200,
+      "leaves": 64,
+      "classes": 7,
+      "split": [
+        [
+          41760,
+          "243e5ede75e9ed2db255d002c6bedecb64beda930e74923b6c531bbf4e873e6f"
+        ],
+        [
+          10440,
+          "161780259eaf7a72c6db03ff3313ea2cbb97b886a834d4e91268fca5968510b1"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 98,
+          "paid": 100,
+          "loss": 0.0008120142972046049,
+          "seconds": 3.005218837002758,
+          "trees": 686,
+          "median": 2.0,
+          "fraction": 0.8500555736282802
+        },
+        "lama": {
+          "rate": 0.03,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.003324319259323212,
+          "seconds": 3.779262127005495,
+          "trees": 700,
+          "median": 19.5,
+          "fraction": 0.8500549969226674
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.0007363880404935595,
+          "seconds": 3.046295671025291,
+          "trees": 700,
+          "median": 3.0,
+          "fraction": 0.8500299812291434
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 82,
+          "paid": 100,
+          "loss": 0.0006638405632697277,
+          "seconds": 2.001400085981004,
+          "trees": 574,
+          "median": 2.0,
+          "fraction": 0.8500754483869176
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 78,
+          "paid": 100,
+          "loss": 0.0013952753733645277,
+          "seconds": 1.7900845600524917,
+          "trees": 546,
+          "median": 2.0,
+          "fraction": 0.8500036660551374
+        }
+      },
+      "missing": []
+    },
+    "Albert": {
+      "status": "valid",
+      "seconds": 393.8,
+      "n": 382716,
+      "leaves": 244,
+      "classes": 2,
+      "split": [
+        [
+          306172,
+          "801e4266ec5ab4bd718be002d3536d3fc9cb8c102654ba42a0c10ecedcd0342f"
+        ],
+        [
+          76544,
+          "0f1b875ffcdaacf3393c4069e4272a5b96662dc8c30038f1b9470a63c0506beb"
+        ]
+      ],
+      "cells": {
+        "combined": {
+          "rate": 0.1,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5847752098509663,
+          "seconds": 96.67863744898932,
+          "trees": 100,
+          "median": 244.0,
+          "fraction": 0.8499792600237775
+        },
+        "lama": {
+          "rate": 0.05,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5892185585764569,
+          "seconds": 97.61826028698124,
+          "trees": 100,
+          "median": 244.0,
+          "fraction": 0.8499792600237775
+        },
+        "slow": {
+          "rate": 0.075,
+          "retained": 100,
+          "paid": 100,
+          "loss": 0.5849631370861627,
+          "seconds": 89.94266785704531,
+          "trees": 100,
+          "median": 244.0,
+          "fraction": 0.8499792600237775
+        },
+        "fast": {
+          "rate": 0.15,
+          "retained": 58,
+          "paid": 88,
+          "loss": 0.5870005536817953,
+          "seconds": 88.01773111801594,
+          "trees": 58,
+          "median": 244.0,
+          "fraction": 0.849940612601346
+        },
+        "high": {
+          "rate": 0.2,
+          "retained": 49,
+          "paid": 79,
+          "loss": 0.5886278373377841,
+          "seconds": 86.76214280701242,
+          "trees": 49,
+          "median": 244.0,
+          "fraction": 0.849957753504966
+        }
+      },
+      "missing": []
+    }
+  }
+}

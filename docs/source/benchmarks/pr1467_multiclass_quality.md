@@ -3596,3 +3596,128 @@ Local tests passed five with three host-only skips. Each host passed
 all eight including binary, multiclass, categorical and larger synthetic
 cases and split corruption rejection. Synthetic AMLB transport and a
 separate audit passed on all hosts. All main measurements are pending.
+
+### H72 launch · 2026-12-22 UTC
+
+Pushed f42eedb9393e92c6b38e85bf15496c2c5489471b before any main
+measurements. Foreground run 6ec66409b18c4583b0e1d35a1ab0c6fc
+initialized with baseline 1.0, goal 0.99 and a 50-iteration limit.
+The official Codex Goal was created after initialization. Each new
+stage has 1524 verified files. Checked parent and framework child
+paths, eight-thread settings and no defaults overlays. All stages
+ran in isolated learning-rate-20261222 copies.
+
+| Host | Tasks | UTC start | Queue PID | Manifest SHA256 |
+| --- | ---: | --- | ---: | --- |
+| Ruthenium | 13 | 08:25:10 | 105420 | 14bf8a0871221f107f57c0324b3c6bb580a246c71c1f69d84858c22f5f00d7b3 |
+| Copper | 13 | 08:25:15 | 2255670 | 29dc882d523cff07a512a0620dd0017036dfa365248bb56ede0adba2a047ce76 |
+| Dysprosium | 12 | 08:25:07 | 88486 | e31dfd95ad2856343e58a9661a3a3d9cfbd8e1ff479c1d25f9bab89895364fc1 |
+
+### H72 results · all 50 iterations completed on 2026-12-22
+
+**Target met.** Trial 11 first crossed 0.99 at 0.9885247232. Trial 48
+reached **0.9791249454**, a 2.0875% reduction in the geometric mean
+validation logloss ratio relative to H68. The search continued through
+trial 50. The median task ratio was 1.0, with 14 improvements, nine
+unchanged tasks and 15 regressions. All comparisons use the same internal
+validation rows of the fold 3 TRAIN partition. Dionis remains outside
+this 38-task panel after the H63 timeout.
+
+#### Measurements and verification
+
+[Ruthenium](h72-ruthenium.json) finished 13 jobs at 08:50:58 UTC,
+[Copper](h72-copper.json) finished 13 at 08:56:35 and
+[Dysprosium](h72-dysprosium.json) finished 12 at 08:47:14. All workers
+were absent by 08:58. The median AMLB job took 49.75 s and the longest
+735.3 s including all four new fits. The maximum measured time for one
+arm was 214.542 s. All jobs passed the process and training budgets.
+There were no missing measurements, timeouts or retries. The 152 new
+fits and 38 frozen H68 controls cover five measured rates per task.
+The 50 policies made 1,900 exact lookups without interpolation or
+further training. The direct LightAutoML size rule was the preassigned
+AMLB export. External predictions and scores were excluded from selection.
+
+Each host verified 1,524 stage files and the 1,520-file H68 reference.
+Audits matched TRAIN labels, ordered split fingerprints, model settings
+apart from rate, tree counts, sampled root counts and validation curves.
+The original Dysprosium audit stopped on mfeat-factors because it assumed
+the saved round count equalled the index of minimum loss. A separate
+[read-only audit](../../../examples/advanced/diagnostics/audit_rate_retention.py)
+reconstructed the 1,440 fit and 360 validation rows from cached OpenML
+task 12 TRAIN data, matched both fingerprints and predicted with all
+five saved boosters. At 0.15 and 0.2 the saved boosters contained 93
+and 74 rounds, while the curve minima occurred at 98 and 93. Their
+replayed losses matched entry 100 within 1e-12 at 0.13423804036362452
+and 0.1302066985598202. We used those verified values. The remaining
+188 cells met the original round check. The underlying library cause
+is unresolved. No source or result in a started stage changed.
+
+#### What the 100-round budget supports
+
+| Trial | Rate policy | Validation ratio to H68 |
+| ---: | --- | ---: |
+| 1 | LightAutoML size steps | 1.526554 |
+| 2 | Constant 0.075 | 1.015129 |
+| 3 | Constant 0.15 | 0.994455 |
+| 4 | Constant 0.2 | 1.023118 |
+| 11 | 0.075 through 1,000 rows, 0.1 through 5,000, then 0.15 | 0.988525 |
+| 46 | Trial 48 without the density condition | 0.981311 |
+| 48 | Size and rows per allowed leaf | 0.979125 |
+| 50 | Best rule using only TRAIN size | 0.979966 |
+
+The direct LightAutoML schedule retained round 100 on 34 tasks and
+lost to H68 on 34. This is consistent with insufficient progress at
+small steps within 100 rounds. LightAutoML uses a much longer budget.
+This transfer test cannot rank the frameworks.
+
+Apply the [winning rule](h72-best.json) in order, stopping at the first
+match. Here n counts all TRAIN rows before internal splitting and L is
+the H68 leaf cap. Sampling stayed at 85% each round with patience 30.
+
+| First matching condition | Rate |
+| --- | ---: |
+| n ≤ 1,000 | 0.075 |
+| 1,000 < n ≤ 5,000 | 0.1 |
+| 1,280 < n/L ≤ 1,536 | 0.075 |
+| 20,000 < n ≤ 50,000 | 0.2 |
+| 65,536 < n ≤ 100,000 | 0.075 |
+| Otherwise | 0.15 |
+
+The rule assigned 0.075, 0.1, 0.15 and 0.2 to 11, 9, 14 and 4 tasks.
+The density condition changed only adult and KDDCup09_appetency
+relative to trial 46. Trial 48 beat the best size-only trial by just
+0.084 percentage points. H68 sets the leaf cap from n, so this design
+cannot isolate an independent effect of tree complexity.
+
+#### Sensitivity and decision
+
+Ratios were 0.990984 on 22 binary tasks and 0.963050 on 16 multiclass
+tasks, both using logloss. The largest reductions were on Shuttle
+(18.25%), jungle_chess_2pcs_raw_endgame_complete (17.74%) and Covertype
+(14.96%). Removing these three together raises the ratio to 0.993087,
+missing the target. Four increases exceeded 2% on Robert (6.42%),
+Helena (4.63%), Fashion-MNIST (3.47%) and Volkert (3.36%).
+
+Omitting any single task gave 0.976922–0.983910 for the fixed winner.
+Reselecting from the frozen 50 rules plus H68 on the other 37 tasks
+gave a geometric mean held-out ratio of 0.987398. Trial 48 won 36
+selections, trials 41 and 50 one each. The menu itself used all 38
+tasks during development. This sensitivity check still carries selection
+bias. Keep the candidate experimental. Independent validation would
+need a frozen rule and fresh data. No model or default changed.
+
+#### Reproducibility
+
+The [history](h72-history.json) contains 50 distinct assignment vectors,
+all verified. Trials 3, 5, 11, 29, 31, 33, 36, 37, 38, 39 and 48 improved
+the retained score and passed guards. The controller reverted all 39
+other trials. We checked each trial parent, changed path, verification
+log, guard when applicable and exact rollback tree. The clean isolated
+copy completed at 09:00:54 UTC on a7caa2eb110c292406ed94a39534483f3955c0de.
+The policy in the publication branch stays at the H68 baseline.
+
+Run `python examples/advanced/diagnostics/audit_rate_policies.py` from
+the repository root to reproduce the [summary](h72-summary.json) from
+the host exports and history. Seven publication tests passed, including
+duplicate, truncation, guard, loss and rollback corruption checks.
+[Selected iterations](h72-rate-outcomes.html) show the retained gain.

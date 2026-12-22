@@ -1,0 +1,259 @@
+{
+  "iterations": 50,
+  "distinct": 50,
+  "improvements": [
+    3,
+    5,
+    11,
+    29,
+    31,
+    33,
+    36,
+    37,
+    38,
+    39,
+    48
+  ],
+  "best_iteration": 48,
+  "first_target": 11,
+  "ratio": 0.9791249454199054,
+  "median": 1.0,
+  "wins": 14,
+  "losses": 15,
+  "groups": {
+    "binary": {
+      "n": 22,
+      "ratio": 0.9909837643208615,
+      "median": 1.0
+    },
+    "multiclass": {
+      "n": 16,
+      "ratio": 0.9630504363741991,
+      "median": 0.9980383759488789
+    },
+    "16": {
+      "n": 14,
+      "ratio": 0.9957497617946116,
+      "median": 1.0
+    },
+    "32": {
+      "n": 9,
+      "ratio": 0.9706473812290375,
+      "median": 1.0012950994643839
+    },
+    "64": {
+      "n": 11,
+      "ratio": 0.9710807933064939,
+      "median": 0.9960767518977578
+    },
+    "128": {
+      "n": 1,
+      "ratio": 1.0062780464246903,
+      "median": 1.0062780464246903
+    },
+    "244": {
+      "n": 3,
+      "ratio": 0.9489026912059813,
+      "median": 1.000952672080686
+    }
+  },
+  "omit_range": [
+    0.9769221924047135,
+    0.9839099641370703
+  ],
+  "leave_one_out_fixed_menu": 0.9873981770611164,
+  "fixed_menu_choices": {
+    "Australian": {
+      "iteration": 48,
+      "ratio": 1.003649983203371
+    },
+    "christine": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "dilbert": {
+      "iteration": 48,
+      "ratio": 0.9239248010395258
+    },
+    "kc1": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "phoneme": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "vehicle": {
+      "iteration": 48,
+      "ratio": 0.9525275684889282
+    },
+    "APSFailure": {
+      "iteration": 48,
+      "ratio": 0.9365181302148593
+    },
+    "Fashion-MNIST": {
+      "iteration": 48,
+      "ratio": 1.034720902136023
+    },
+    "higgs": {
+      "iteration": 48,
+      "ratio": 1.0018020174811726
+    },
+    "KDDCup09_appetency": {
+      "iteration": 50,
+      "ratio": 1.0338648100458667
+    },
+    "numerai28.6": {
+      "iteration": 48,
+      "ratio": 0.9998391787977862
+    },
+    "Shuttle": {
+      "iteration": 48,
+      "ratio": 0.8175232450401775
+    },
+    "Albert": {
+      "iteration": 48,
+      "ratio": 1.0038054688251852
+    },
+    "blood-transfusion": {
+      "iteration": 48,
+      "ratio": 1.0007423505414503
+    },
+    "cnae-9": {
+      "iteration": 48,
+      "ratio": 0.9703606687491043
+    },
+    "fabert": {
+      "iteration": 48,
+      "ratio": 1.0074729381733407
+    },
+    "kr-vs-kp": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "segment": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "adult": {
+      "iteration": 48,
+      "ratio": 1.0012950994643839
+    },
+    "bank-marketing": {
+      "iteration": 48,
+      "ratio": 1.0105192078467697
+    },
+    "guillermo": {
+      "iteration": 48,
+      "ratio": 0.993293036192495
+    },
+    "Jannis": {
+      "iteration": 48,
+      "ratio": 0.9960767518977578
+    },
+    "MiniBooNE": {
+      "iteration": 48,
+      "ratio": 1.0062780464246903
+    },
+    "riccardo": {
+      "iteration": 48,
+      "ratio": 0.9091366884768983
+    },
+    "Volkert": {
+      "iteration": 48,
+      "ratio": 1.0336383952504455
+    },
+    "Covertype": {
+      "iteration": 48,
+      "ratio": 0.8503582594884627
+    },
+    "car": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "credit-g": {
+      "iteration": 48,
+      "ratio": 1.0148168196306036
+    },
+    "jasmine": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "mfeat-factors": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "sylvine": {
+      "iteration": 48,
+      "ratio": 1.0
+    },
+    "Amazon_employee_access": {
+      "iteration": 48,
+      "ratio": 1.0041412376105743
+    },
+    "connect-4": {
+      "iteration": 48,
+      "ratio": 0.9380472429756895
+    },
+    "Helena": {
+      "iteration": 48,
+      "ratio": 1.046320444469524
+    },
+    "jungle_chess_2pcs_raw_endgame_complete": {
+      "iteration": 41,
+      "ratio": 1.0874151742443734
+    },
+    "nomao": {
+      "iteration": 48,
+      "ratio": 0.930579085463441
+    },
+    "Robert": {
+      "iteration": 48,
+      "ratio": 1.0642147941045033
+    },
+    "Airlines": {
+      "iteration": 48,
+      "ratio": 1.000952672080686
+    }
+  },
+  "per_task": {
+    "Australian": 1.003649983203371,
+    "christine": 1.0,
+    "dilbert": 0.9239248010395258,
+    "kc1": 1.0,
+    "phoneme": 1.0,
+    "vehicle": 0.9525275684889282,
+    "APSFailure": 0.9365181302148593,
+    "Fashion-MNIST": 1.034720902136023,
+    "higgs": 1.0018020174811726,
+    "KDDCup09_appetency": 0.9926610424698807,
+    "numerai28.6": 0.9998391787977862,
+    "Shuttle": 0.8175232450401775,
+    "Albert": 1.0038054688251852,
+    "blood-transfusion": 1.0007423505414503,
+    "cnae-9": 0.9703606687491043,
+    "fabert": 1.0074729381733407,
+    "kr-vs-kp": 1.0,
+    "segment": 1.0,
+    "adult": 1.0012950994643839,
+    "bank-marketing": 1.0105192078467697,
+    "guillermo": 0.993293036192495,
+    "Jannis": 0.9960767518977578,
+    "MiniBooNE": 1.0062780464246903,
+    "riccardo": 0.9091366884768983,
+    "Volkert": 1.0336383952504455,
+    "Covertype": 0.8503582594884627,
+    "car": 1.0,
+    "credit-g": 1.0148168196306036,
+    "jasmine": 1.0,
+    "mfeat-factors": 1.0,
+    "sylvine": 1.0,
+    "Amazon_employee_access": 1.0041412376105743,
+    "connect-4": 0.9380472429756895,
+    "Helena": 1.046320444469524,
+    "jungle_chess_2pcs_raw_endgame_complete": 0.8226182608702866,
+    "nomao": 0.930579085463441,
+    "Robert": 1.0642147941045033,
+    "Airlines": 1.000952672080686
+  }
+}

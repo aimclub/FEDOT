@@ -1,0 +1,47 @@
+<section id="h72-rate" lang="ru" aria-label="Лучшее сохранённое правило learning rate на выбранных итерациях">
+<style>
+#h72-rate{--viz-series-1:var(--chart-1);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h72-rate h3{margin:0 0 5px;font-weight:500}
+#h72-rate .sub{color:var(--muted-foreground)}
+#h72-rate .row{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;align-items:center;min-height:33px}
+#h72-rate .row>span:last-child{text-align:right}
+#h72-rate .track{height:13px;background:var(--muted);position:relative}
+#h72-rate .track:after{content:"";position:absolute;inset:-4px auto -4px var(--target);width:2px;background:var(--foreground);transform:translateX(-1px)}
+#h72-rate .track i{display:block;height:100%;background:var(--viz-series-1)}
+#h72-rate .heading{margin-top:8px;text-align:center}
+#h72-rate .heading>span:first-child{text-align:left}
+#h72-rate .footer{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:12px}
+</style>
+<h3>Снижение logloss относительно H68</h3>
+<div class="sub text-small">Лучшее правило к указанной итерации · внутренняя валидация · 38 задач</div>
+<div class="row heading text-small"><span>Шаг</span><span>Цель 1%</span><span>Выигрыш</span></div>
+<div class="bars" role="img" aria-label="На шаге 11 снижение впервые превысило один процент. Лучшее правило шага 48 сохранилось до шага 50 с выигрышем 2,09 процента."></div>
+<div class="footer"><span>14 улучшений</span><span>9 без изменений</span><span>15 ухудшений</span></div>
+<script>
+(() => {
+  const root = document.getElementById('h72-rate');
+  const bars = root.querySelector('.bars');
+  const points = [['3',0.55446],['5',0.992285],['11',1.147528],['31',1.275532],
+                  ['36',1.320573],['39',1.892321],['48–50',2.087505]];
+  const max = Math.max(...points.map(p => p[1])) * 1.08;
+  root.querySelector('.heading > span:nth-child(2)').style.transform =
+    'translateX(' + (100 / max - 50) + '%)';
+  for (const [step, gain] of points) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const label = document.createElement('span');
+    label.textContent = step;
+    const track = document.createElement('div');
+    track.className = 'track';
+    track.style.setProperty('--target', 100 / max + '%');
+    const bar = document.createElement('i');
+    bar.style.width = 100 * gain / max + '%';
+    track.append(bar);
+    const value = document.createElement('span');
+    value.textContent = gain.toFixed(2).replace('.', ',') + '%';
+    row.append(label, track, value);
+    bars.append(row);
+  }
+})();
+</script>
+</section>
