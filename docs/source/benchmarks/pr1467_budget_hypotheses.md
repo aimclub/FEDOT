@@ -5100,3 +5100,46 @@ child paths and absence of overlays.
 | Ruthenium | 13:46:38 | 8 | 130456 | 0631b7ca5949613027022b09571c2228475a70229273ec12bff8e06490f62d47 |
 | Copper | 14:16:20 | 8 | 2362735 | bb64b9c6b7afb5992e72dadebecfa46f73c863687f9bf402e3ca3d0148290051 |
 | Dysprosium | 13:11:16 | 24 | 114328 | 923bb5a210815b8edef50f54f69eb750e3a0c9abb6335b93e0d213417e4c286d |
+
+## H78 and H79 · prospective 2026-12-22 UTC
+
+The H73–H75 internal results reuse the early-stopping validation
+rows for scoring. Test whether the H75 improvement survives when
+stopping and assessment use distinct rows, and whether a second fit
+can reclaim the data reserved for early stopping. This adapts the
+refit strategy used by AutoGluon and exercised in H60 to the actual
+H75 single-node policy. No ensemble or second serving model.
+
+[Protocol](h78-nested-refit-plan.json) SHA256
+50957d8545fb5efbb8c350f2ffa1c131d55b68e3d208753cf993295c75a2dc28.
+Use only the OpenML fold 3 TRAIN partition of the same 38 tasks.
+Make three stratified assessment folds with shuffle seed 104878.
+Each of 114 AMLB jobs uses two thirds of TRAIN for development and
+one third for assessment. Compute H68 leaf caps and H75 rates on the
+actual development size. Within development, fit the H68 and H75
+policies with native FEDOT stopping, sampling and the 100-round
+ceiling. When the policies agree share one pair of fits. Refit each
+distinct policy on all development rows with evaluation disabled and
+n_estimators equal to its own retained round count. Model seed 104732.
+Only the prescribed H75 refit supplies the mandatory AMLB export.
+Ignore external estimates. Jobs and all trained subsets are new.
+
+Pool all assessment rows once per task, then take the geometric mean
+of task logloss ratios. H78 compares H75 refit against H75 stopped.
+H79 compares H75 refit against H68 refit. Each requires all 38 tasks,
+a ratio ≤0.99 and more wins than losses (1e-8 tolerance). Separately
+report H68 refit vs stopped, the two stopped policies, binary and
+multiclass comparisons and incremental costs. Require disjoint
+assessment partitions, consistent labels, matching fit fingerprints
+within each mode, exact budgets, serialized tree counts, finite ordered
+probabilities and absence of an evaluation set on refit. Retain all
+failures. Same time bounds, worker limits and cutoff as H73.
+
+The new split separates stopping from assessment for each model.
+All tasks and their labels were previously explored. This is an
+internal development check. No claims of independent validation.
+Local tests passed two with three host-only skips. Ruthenium passed
+all five, including real binary and multiclass fits, corruption of
+the fold assignment, the synthetic AMLB transport and separate audit.
+Require each host to finish H76/H77 and pass its own tests before
+training in the new nested-refit-20261222 copy.
