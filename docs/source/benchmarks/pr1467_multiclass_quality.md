@@ -3978,3 +3978,44 @@ all five, including real binary and multiclass fits, corruption of
 the fold assignment, the synthetic AMLB transport and separate audit.
 Require each host to finish H76/H77 and pass its own tests before
 training in the new nested-refit-20261222 copy.
+
+### H76/H77 results and H78/H79 launch · 2026-12-22 UTC
+
+All 40 jobs completed. [Ruthenium](h76-ruthenium.json) finished at
+14:23:25, [Copper](h76-copper.json) at 14:28:58 and
+[Dysprosium](h76-dysprosium.json) at 14:38:29 UTC. Independent audits
+verified all 1,541 new and 1,533 reference files per host. We matched
+the H73 TRAIN controls, splits, validation probabilities and model
+settings. Eighty new models and 40 shared controls. Median job duration
+90.1 s, maximum 526.1 s. No failures or retries.
+
+[Both interventions passed](h76-summary.json). Each improved validation
+logloss in 38/40 pairs and on all five task averages. The values below
+are percentage changes against H68, averaged geometrically over eight
+folds per task. The validation rows also determined early stopping.
+
+| Task | H76 bounded updates | H77 path smoothing |
+| --- | ---: | ---: |
+| Fashion-MNIST | −1.69% | −1.39% |
+| Helena | −4.86% | −1.28% |
+| Robert | −2.25% | −2.03% |
+| Volkert | −1.19% | −0.54% |
+| mfeat-factors | −1.95% | −4.24% |
+| All five | −2.40% | −1.90% |
+
+The maximum post-initial update magnitude was 0.1 in the bounded arm.
+1,157,657 leaf values reached the limit within 1e-9. All 40 smoothed
+models differed from their controls in the serialized post-initial
+leaf values. A second calculation over all pairs confirmed both
+ratios within 1e-12. Neither experiment selected on outer scores.
+
+For H78/H79, pushed a2023de264218784cfa4616dcbffca53e20e4508 before
+the main runs. Each server passed all five tests, synthetic AMLB
+transport and an independent refit check. Verified 1,541 pinned files
+per new stage and the parent and child paths without overlays.
+
+| Host | Start UTC | Jobs | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | ---: | --- |
+| Ruthenium | 14:28:25 | 39 | 134748 | 220b6d68ef76bd950d3996deccb08765fe1e289a6c4f406cc0ea814e40f5e3e5 |
+| Copper | 14:31:39 | 39 | 2369506 | 5ffa6df8c69ffc114dd059f748bcdc307c5077a4897c09f084059a11f2606938 |
+| Dysprosium | 14:41:32 | 36 | 121801 | a7d091b57dd60806afde025f7ec03d30a731b35636ac658f1264ea278ee9d4b1 |

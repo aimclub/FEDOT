@@ -1,0 +1,542 @@
+{
+ "verified": 1541,
+ "host": "ruthenium",
+ "results": [
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 1,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 258,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "cc7727da49c39a40efee735f68cb1651f934d227e6f22531ae79da98acee72c3"
+    ],
+    [
+     12600,
+     "ea9f87169dcc6d25bee05dd2edad67074650fe55e9348933447932e1ae5724ba"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.2818191316966936,
+     "paid": 100,
+     "retained": 88,
+     "seconds": 112.94733100500889,
+     "trees": 880,
+     "median": 64,
+     "fraction": 0.850014880952381,
+     "leaves": 48259,
+     "maximum": 0.8377153197015828,
+     "over": 7714,
+     "at": 0,
+     "leaf_sha256": "ecc940df6aaf1e4ebea25611fd8f4c0f05fbbf28f6c22bedfc6e4ce07be86a48"
+    },
+    "bounded": {
+     "loss": 0.27572579700915106,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 116.00117158901412,
+     "trees": 960,
+     "median": 64,
+     "fraction": 0.8500113673941798,
+     "leaves": 53832,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9414,
+     "leaf_sha256": "c6fbfe31b80572f46429b3ec0ceeeda62f73bc4f925fba127da4e0205e943b0e"
+    },
+    "smooth": {
+     "loss": 0.2772832658020662,
+     "paid": 100,
+     "retained": 95,
+     "seconds": 121.58460415003356,
+     "trees": 950,
+     "median": 64,
+     "fraction": 0.8500142021720969,
+     "leaves": 51930,
+     "maximum": 0.6625083572513252,
+     "over": 5933,
+     "at": 0,
+     "leaf_sha256": "079c68bdf52536d56ccfa64a5193fd1cd31590da43dc423b1db62872f3599acf"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 2,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 258.2,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "f2495ee6a376de8dd95aa2618d037f54d71f3ebc35a2829aa3eeba4719895876"
+    ],
+    [
+     12600,
+     "6f4d038419c1d9dd3ded7cdc57075f7bfcfd3a68848c2e638e695140cac9b395"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.27735396533085943,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 112.35811370203737,
+     "trees": 960,
+     "median": 64,
+     "fraction": 0.8500113673941798,
+     "leaves": 51384,
+     "maximum": 0.7973833408089129,
+     "over": 7643,
+     "at": 0,
+     "leaf_sha256": "d4222b1ecaf4b95dd9d2db0e03e76f7d4f403b26750594a4dd17655df92685bd"
+    },
+    "bounded": {
+     "loss": 0.26969187033956765,
+     "paid": 100,
+     "retained": 95,
+     "seconds": 114.28596898796968,
+     "trees": 950,
+     "median": 64,
+     "fraction": 0.8500142021720969,
+     "leaves": 53445,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9435,
+     "leaf_sha256": "5b226d0a141ebf6476d0f196ed5f0bca7761dbcd9b74d29ff54c1219a90ae8a6"
+    },
+    "smooth": {
+     "loss": 0.27374842578555275,
+     "paid": 100,
+     "retained": 98,
+     "seconds": 118.99286689504515,
+     "trees": 980,
+     "median": 64,
+     "fraction": 0.8500072886297375,
+     "leaves": 53118,
+     "maximum": 0.8384894442096059,
+     "over": 5973,
+     "at": 0,
+     "leaf_sha256": "da9c67246e418c172c363ab2d6f3c803f4feb129c3f40c3f094ba3fcd989f2fd"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 4,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 259.8,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "6f32f9e9efb7b408786978844bd21e8af95f5b9a388368eafe3e03854f167880"
+    ],
+    [
+     12600,
+     "8667f6adfb8e8a814f9925514867894f25d0279f18cfe56b589b75e10913a8c9"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.272656274601139,
+     "paid": 100,
+     "retained": 86,
+     "seconds": 108.14270971203223,
+     "trees": 860,
+     "median": 64,
+     "fraction": 0.8500173034330012,
+     "leaves": 47575,
+     "maximum": 0.9259950525128352,
+     "over": 7723,
+     "at": 0,
+     "leaf_sha256": "dbc65a2b772671cd1610a852cf1fbf0aa8375a8895d2325ce4a20b2e236ad4dc"
+    },
+    "bounded": {
+     "loss": 0.26753545937437406,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 111.34887838899158,
+     "trees": 990,
+     "median": 64,
+     "fraction": 0.8500080166746834,
+     "leaves": 55069,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9368,
+     "leaf_sha256": "01a849fb5e009bbe20e653b8a8da05a16e3da5bdda68a531b32a973f05f05ced"
+    },
+    "smooth": {
+     "loss": 0.265098649590463,
+     "paid": 100,
+     "retained": 93,
+     "seconds": 123.16504832997452,
+     "trees": 930,
+     "median": 64,
+     "fraction": 0.8499801587301588,
+     "leaves": 51226,
+     "maximum": 0.73770957249529,
+     "over": 6076,
+     "at": 0,
+     "leaf_sha256": "bee8b77619ee057ffa8f776a6b5df7fe28fb5d7b1e2d711bb8d61094208da3ad"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 5,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 266,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "806cc108fb8124598b49eeb99e18ecfe8e46ce316c678362068e0e514f245c9d"
+    ],
+    [
+     12600,
+     "8836e3978445c7916ea22c3e25c0660fa3861bfa83046aff24e4ba31b93365bd"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.268914165995963,
+     "paid": 100,
+     "retained": 95,
+     "seconds": 106.83623560296837,
+     "trees": 950,
+     "median": 64,
+     "fraction": 0.8500142021720969,
+     "leaves": 51032,
+     "maximum": 0.8018868120789,
+     "over": 7773,
+     "at": 0,
+     "leaf_sha256": "0905f1be6b4cd728ae6856d1db3ac7581cb6faccc2c90109e747c1481e876862"
+    },
+    "bounded": {
+     "loss": 0.26407390555995425,
+     "paid": 100,
+     "retained": 98,
+     "seconds": 116.43141092604492,
+     "trees": 980,
+     "median": 64,
+     "fraction": 0.8500072886297375,
+     "leaves": 54634,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9538,
+     "leaf_sha256": "decd4c9f74f290f305b1cb94a58a9c7509250f2811b6f861abc2611fd30ab25c"
+    },
+    "smooth": {
+     "loss": 0.2659977870191673,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 123.27433466003276,
+     "trees": 990,
+     "median": 64,
+     "fraction": 0.8500080166746834,
+     "leaves": 53504,
+     "maximum": 0.7536678700016082,
+     "over": 5897,
+     "at": 0,
+     "leaf_sha256": "dac3003b120975e8a926035a3a833893cfb9602d15073255562da92ecee724ce"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 6,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 253.8,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "70e4e749bcbd3eae1759c0da37dac665e75231988fa1dc25545fde4de7aa62e1"
+    ],
+    [
+     12600,
+     "dc7c11d36e48502debd4ac1ff56f6db0fc4a86a56149e5b6887efa11030c155b"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.2745797802336927,
+     "paid": 100,
+     "retained": 85,
+     "seconds": 111.01204780302942,
+     "trees": 850,
+     "median": 64,
+     "fraction": 0.8499957983193277,
+     "leaves": 47176,
+     "maximum": 0.8167954309587269,
+     "over": 7825,
+     "at": 0,
+     "leaf_sha256": "b60da32f0ce3157ee7e6e879f5accaa0417069dcb10d3fa123ee21af7c8371ea"
+    },
+    "bounded": {
+     "loss": 0.27043810648847777,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 110.25687092798762,
+     "trees": 960,
+     "median": 64,
+     "fraction": 0.8500113673941798,
+     "leaves": 53909,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9356,
+     "leaf_sha256": "dc9e5cf7e931795b12641cd543d81a2009475f576be1f32f25b8809f2c853844"
+    },
+    "smooth": {
+     "loss": 0.26863889374757555,
+     "paid": 100,
+     "retained": 91,
+     "seconds": 118.30436649604235,
+     "trees": 910,
+     "median": 64,
+     "fraction": 0.8500008721437293,
+     "leaves": 50437,
+     "maximum": 0.7184466390020857,
+     "over": 6008,
+     "at": 0,
+     "leaf_sha256": "667b8f420aebfdc0c8f0293f93ff33d6c6704e71db9d2e5a5510ac60bf454fc9"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 7,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 274.1,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "5b220d733f8485a9372c5835885b9f05b314f0c346bf1fe888a9599485fa92d5"
+    ],
+    [
+     12600,
+     "7c23c36bb23743fd89c26364790a878c5e67da2a584cc25929d50e4e4104fb13"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.270057744403509,
+     "paid": 100,
+     "retained": 84,
+     "seconds": 107.29854590294417,
+     "trees": 840,
+     "median": 64,
+     "fraction": 0.8499976379440666,
+     "leaves": 46738,
+     "maximum": 0.8485870641465532,
+     "over": 7661,
+     "at": 0,
+     "leaf_sha256": "39c5be3e13eaaf658c31fc3557338c0a1cab16bf7444a36b6635462a8dd852fb"
+    },
+    "bounded": {
+     "loss": 0.265292463935342,
+     "paid": 100,
+     "retained": 89,
+     "seconds": 118.77285626006778,
+     "trees": 890,
+     "median": 64,
+     "fraction": 0.849980604601391,
+     "leaves": 51064,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9492,
+     "leaf_sha256": "92aa1f39b28f3328f411d953b4172a0c68031c614ddbd97b8288e5787f64a05b"
+    },
+    "smooth": {
+     "loss": 0.2683709316286533,
+     "paid": 100,
+     "retained": 90,
+     "seconds": 130.19049856706988,
+     "trees": 900,
+     "median": 64,
+     "fraction": 0.8500008818342152,
+     "leaves": 50026,
+     "maximum": 0.7225419847606023,
+     "over": 5999,
+     "at": 0,
+     "leaf_sha256": "80e8d2cf04efd40f90dea96fc25bfe591e15ae90dededed21672d6671d731d02"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 8,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 266.6,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "dfbce1c7c2ff8f482e7e7609a9d4380a14d71859dc3eba7fa5252882688caef0"
+    ],
+    [
+     12600,
+     "198d09ed1dacba52a68110da4092fb563bafdc134b06c76804487f37b48feb03"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.26458700277811226,
+     "paid": 100,
+     "retained": 94,
+     "seconds": 105.81841270602308,
+     "trees": 940,
+     "median": 64,
+     "fraction": 0.8499883907463696,
+     "leaves": 50672,
+     "maximum": 0.7776384762779149,
+     "over": 7756,
+     "at": 0,
+     "leaf_sha256": "e09b35a397b0dc7f994eeb9b1cbb4ec1c52b7d95067c2fd4caf1713c28ed725d"
+    },
+    "bounded": {
+     "loss": 0.26272655164568504,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 120.68333260295913,
+     "trees": 1000,
+     "median": 64,
+     "fraction": 0.8500269841269842,
+     "leaves": 55454,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9418,
+     "leaf_sha256": "4fc86c25c8617abd3f8741072efe7ed796d56dcdfe8cbc71b3d014abe450ea21"
+    },
+    "smooth": {
+     "loss": 0.2611040100768452,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 119.44272788404487,
+     "trees": 960,
+     "median": 64,
+     "fraction": 0.8500113673941798,
+     "leaves": 52342,
+     "maximum": 0.6795531848796564,
+     "over": 6027,
+     "at": 0,
+     "leaf_sha256": "e91943880c0cb768d7144d3c0f1cab8916a1e2300aa50089b6f74615fdac2a72"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 9,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 272.6,
+   "n": 63000,
+   "classes": 10,
+   "split": [
+    [
+     50400,
+     "7ec6607c7e96a86314fcd864501a630a2abf4783d0e2ac1fd3ba82defa12fac4"
+    ],
+    [
+     12600,
+     "a5340539282a475beb5e8fc9b65025fcce1a68f5e21853ace9e0de0fdab5e522"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.2663859846747562,
+     "paid": 100,
+     "retained": 81,
+     "seconds": 113.22717830492184,
+     "trees": 810,
+     "median": 64,
+     "fraction": 0.8499772192827749,
+     "leaves": 45590,
+     "maximum": 0.7851446371795605,
+     "over": 7741,
+     "at": 0,
+     "leaf_sha256": "9210996b99122b88b2033885fc6cab9381fe2c12a0bc9d715b37e2b56b9cbb2e"
+    },
+    "bounded": {
+     "loss": 0.26393893206604957,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 115.65486800903454,
+     "trees": 960,
+     "median": 64,
+     "fraction": 0.8500113673941798,
+     "leaves": 53843,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 9504,
+     "leaf_sha256": "1ca03dde5a9e44789f793fafbdfa862924c14da20825580cfde4b065af76b807"
+    },
+    "smooth": {
+     "loss": 0.26587209032061915,
+     "paid": 100,
+     "retained": 92,
+     "seconds": 127.58484155195765,
+     "trees": 920,
+     "median": 64,
+     "fraction": 0.8499937456866805,
+     "leaves": 50815,
+     "maximum": 0.636186684907484,
+     "over": 6059,
+     "at": 0,
+     "leaf_sha256": "0ab145b6938b04cec4dc7fd67a43e4efbee9924147074b64fd3c73cac5dc58bc"
+    }
+   }
+  }
+ ]
+}

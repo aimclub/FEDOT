@@ -1,0 +1,1614 @@
+{
+ "verified": 1541,
+ "host": "dysprosium",
+ "results": [
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 1,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 21.7,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "29021ad1babdb6a07bab3dfd0d25b626a14b5f4583f04ea21519b397c13825d2"
+    ],
+    [
+     360,
+     "13e16385c27e5f22f458f9e59cb029aef190ac7c6acce564a60478ba184cc38e"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.14490499541628377,
+     "paid": 90,
+     "retained": 60,
+     "seconds": 2.663120627985336,
+     "trees": 600,
+     "median": 5,
+     "fraction": 0.851420902285264,
+     "leaves": 4771,
+     "maximum": 0.5441251797138108,
+     "over": 1153,
+     "at": 0,
+     "leaf_sha256": "48ebb83a16de12fdf1a3ac0184115bf9ad571f02d31100e337a6e0a75abc3652"
+    },
+    "bounded": {
+     "loss": 0.1580953461068244,
+     "paid": 100,
+     "retained": 93,
+     "seconds": 3.2435653299326077,
+     "trees": 930,
+     "median": 3,
+     "fraction": 0.8514775219298245,
+     "leaves": 6477,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 990,
+     "leaf_sha256": "05dcd4b79e351ccbfa5084676b4f3fa0135ad4a3da2878cb711ef5078ff45d6e"
+    },
+    "smooth": {
+     "loss": 0.14302591241014387,
+     "paid": 91,
+     "retained": 61,
+     "seconds": 1.4253609579754993,
+     "trees": 610,
+     "median": 6,
+     "fraction": 0.851223544973545,
+     "leaves": 5016,
+     "maximum": 0.5107126379125182,
+     "over": 987,
+     "at": 0,
+     "leaf_sha256": "d567ee8201b1ff23fff9207d80973c1c7af268698f7a53d9510d1cc3c0ecce3f"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 1,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 92.3,
+   "n": 58676,
+   "classes": 100,
+   "split": [
+    [
+     46940,
+     "53ffb56403d767d3841d12e142be02f74f351574e9f5caec32cf0b1c5df2643f"
+    ],
+    [
+     11736,
+     "2f0b3ef904fec299f0403609816fe0040978d5265c3f823df5d91c8776aeead1"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.8323356470100953,
+     "paid": 57,
+     "retained": 27,
+     "seconds": 25.943607563967817,
+     "trees": 2700,
+     "median": 64,
+     "fraction": 0.8499952658239834,
+     "leaves": 161659,
+     "maximum": 2.9045728906193986,
+     "over": 79681,
+     "at": 0,
+     "leaf_sha256": "8a1b4fdaa08a53dd181e7213a2c6e3e0ac6657870c1e077dcaad3fc18f39666b"
+    },
+    "bounded": {
+     "loss": 2.675078252898046,
+     "paid": 81,
+     "retained": 51,
+     "seconds": 45.302366793039255,
+     "trees": 5100,
+     "median": 64,
+     "fraction": 0.8500697594760103,
+     "leaves": 300748,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 119109,
+     "leaf_sha256": "55f09148841ac844682c7c58a22e781d7d3a75309e34b4142164ee32baba361e"
+    },
+    "smooth": {
+     "loss": 2.7857295524775587,
+     "paid": 58,
+     "retained": 28,
+     "seconds": 27.07727970101405,
+     "trees": 2800,
+     "median": 64,
+     "fraction": 0.8499376103232089,
+     "leaves": 167908,
+     "maximum": 2.8126579189846055,
+     "over": 68515,
+     "at": 0,
+     "leaf_sha256": "504f122bc58eb7bf65c4b179c901650e38bc60592fcce06d93ae50c6701aa2af"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 1,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 508.9,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "29055782d7844449619582b24f701172e4fba7b7bd99f2de111f12aa2a10346e"
+    ],
+    [
+     1800,
+     "8b161e1f02740246ce094882a3bfc49b7ab47638684bcadca09c991db88907ec"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.4390690953183098,
+     "paid": 100,
+     "retained": 80,
+     "seconds": 189.74194840306882,
+     "trees": 800,
+     "median": 32,
+     "fraction": 0.8502065972222222,
+     "leaves": 24932,
+     "maximum": 0.7715281571466379,
+     "over": 3328,
+     "at": 0,
+     "leaf_sha256": "e888b215ff46e5303612192f2b72beff8ebb5852bffa9b3a8e4a3c02a71a4d08"
+    },
+    "bounded": {
+     "loss": 1.412079707205127,
+     "paid": 100,
+     "retained": 94,
+     "seconds": 225.33642987394705,
+     "trees": 940,
+     "median": 32,
+     "fraction": 0.8502467494089835,
+     "leaves": 29056,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4362,
+     "leaf_sha256": "ee1d5c92675995df2f3a7fa5b1d1e0cbfb12085356a927ce7764161c4373e635"
+    },
+    "smooth": {
+     "loss": 1.3998054627604581,
+     "paid": 100,
+     "retained": 93,
+     "seconds": 257.51565445296,
+     "trees": 930,
+     "median": 32,
+     "fraction": 0.85026284348865,
+     "leaves": 28816,
+     "maximum": 0.6738465139060309,
+     "over": 2691,
+     "at": 0,
+     "leaf_sha256": "85f253862ee4a7cf86d2262e646ee2ab8249ff9dece47e926e19bf89a6a9b7cf"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 2,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 21.6,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "ea0444393afdd62defa43eea0adebdb960c9d94d55cc6dd7818aad8a1b52af1e"
+    ],
+    [
+     360,
+     "c6d111881a1f48f9a741c66ba678a1f95a5d9602f165391acf3bcb0838710f03"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.15596529710380244,
+     "paid": 93,
+     "retained": 63,
+     "seconds": 2.2468506350414827,
+     "trees": 630,
+     "median": 5,
+     "fraction": 0.8510968101609463,
+     "leaves": 4823,
+     "maximum": 0.5786172910076227,
+     "over": 1157,
+     "at": 0,
+     "leaf_sha256": "f9c911720ae1a52692d62637e98049f4e710d94a039acb67abeb2e239816766c"
+    },
+    "bounded": {
+     "loss": 0.15810851008206642,
+     "paid": 100,
+     "retained": 72,
+     "seconds": 3.0131522859446704,
+     "trees": 720,
+     "median": 7,
+     "fraction": 0.8509034015302728,
+     "leaves": 6228,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1037,
+     "leaf_sha256": "681ad321370eb2f32d37ee71f3379a45e6807f2cad206428d0355a152794448b"
+    },
+    "smooth": {
+     "loss": 0.15017014109966423,
+     "paid": 100,
+     "retained": 91,
+     "seconds": 1.5286602000705898,
+     "trees": 910,
+     "median": 3,
+     "fraction": 0.8514823717948719,
+     "leaves": 5482,
+     "maximum": 0.5493375735727482,
+     "over": 1035,
+     "at": 0,
+     "leaf_sha256": "096c3e118b01ec0157e0aff3ee6d4ee3b3cfa660b40cbeae3d6e1fda6e707c79"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 2,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 81.2,
+   "n": 58676,
+   "classes": 100,
+   "split": [
+    [
+     46940,
+     "b0197cd3a479c0d79f9e0ba35df95f7a83f743165f72fc6a8cd3b6d4797698f5"
+    ],
+    [
+     11736,
+     "40d7b181265840c95c95f2da3a9b832354415df3fec233e50e85a19bbdf9117a"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.8083348355099345,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 26.134003363898955,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.8499764923673655,
+     "leaves": 173338,
+     "maximum": 2.49723830585103,
+     "over": 84137,
+     "at": 0,
+     "leaf_sha256": "b4816a87bce88eabefa672e1ea4e49ab6ffb66267c6eef9988b8a1350a57b787"
+    },
+    "bounded": {
+     "loss": 2.680360233079187,
+     "paid": 77,
+     "retained": 47,
+     "seconds": 33.45584323199,
+     "trees": 4700,
+     "median": 64,
+     "fraction": 0.8500534861162733,
+     "leaves": 277515,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 109998,
+     "leaf_sha256": "b0bdef85779d6ab8c57fdec512297bd04636e9dab75f704c4ff378070bd5d7f0"
+    },
+    "smooth": {
+     "loss": 2.7805105405919757,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 29.602460836060345,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.8499764923673655,
+     "leaves": 173790,
+     "maximum": 2.2156355526923743,
+     "over": 70286,
+     "at": 0,
+     "leaf_sha256": "d8449f88bcc2a7ac7a551bdb707d136bc8cb9e9b0ca084d979e562defa6e7180"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 2,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 510.4,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "15f30e08769107407210f0aa5d5a8e1957528f1f1238181bdc7e62d9d829cd54"
+    ],
+    [
+     1800,
+     "2f1c31768f0da5172f7f9c8dad9172ea775b8cdb07b6f1bad0693676acfd62a4"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.3945775024387412,
+     "paid": 100,
+     "retained": 87,
+     "seconds": 190.3424604489701,
+     "trees": 870,
+     "median": 32,
+     "fraction": 0.8502362707535122,
+     "leaves": 26617,
+     "maximum": 0.6916203911906593,
+     "over": 3315,
+     "at": 0,
+     "leaf_sha256": "cfc19d001b242ac0e7b57989a8d681e741e4ac6cf5bb6e0feb7ef684762a4a00"
+    },
+    "bounded": {
+     "loss": 1.3347658321476308,
+     "paid": 100,
+     "retained": 94,
+     "seconds": 221.9456351370318,
+     "trees": 940,
+     "median": 32,
+     "fraction": 0.8502467494089835,
+     "leaves": 29072,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4399,
+     "leaf_sha256": "b79dfabd016338bda33255373b3534b5ad7b6a528bf9583aab62f6cdd2241ed9"
+    },
+    "smooth": {
+     "loss": 1.3480246529419613,
+     "paid": 100,
+     "retained": 93,
+     "seconds": 261.98748227604665,
+     "trees": 930,
+     "median": 32,
+     "fraction": 0.85026284348865,
+     "leaves": 28810,
+     "maximum": 0.605642454926827,
+     "over": 2652,
+     "at": 0,
+     "leaf_sha256": "401a214f6d24eb7c4c4e41184c0b8d1e0f17ed1533726a4c281197e9500524a3"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 4,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 23.6,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "5c157215f964f13dc5f865c5a0c54b901c204afec72db4537b25ae1a20e6d194"
+    ],
+    [
+     360,
+     "74e4b8b9602ce8e0f53faf224be0320c06f3a85ff02cee10c01cbad34487c411"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.14189904903278322,
+     "paid": 100,
+     "retained": 88,
+     "seconds": 3.714990684064105,
+     "trees": 880,
+     "median": 2,
+     "fraction": 0.8514829612717741,
+     "leaves": 5133,
+     "maximum": 0.52574917918205,
+     "over": 1124,
+     "at": 0,
+     "leaf_sha256": "9d5d7fd5d61a10449a75d7bf430a4529bea25fb5e68d0012636eb76b78dcd900"
+    },
+    "bounded": {
+     "loss": 0.13743635330181947,
+     "paid": 100,
+     "retained": 91,
+     "seconds": 3.3694967060582712,
+     "trees": 910,
+     "median": 3,
+     "fraction": 0.8515082318448353,
+     "leaves": 6446,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1003,
+     "leaf_sha256": "d945ff6026a212a2d5205c195b60d8670e084ff57c392917fe49ae789a7e5fa5"
+    },
+    "smooth": {
+     "loss": 0.13624099622696575,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 1.5298396550351754,
+     "trees": 960,
+     "median": 2,
+     "fraction": 0.8516602593095131,
+     "leaves": 5524,
+     "maximum": 0.5291613623757545,
+     "over": 1037,
+     "at": 0,
+     "leaf_sha256": "e9b0851ed43433554e13a9bcae402cc992ea2bd4ee2d2c630decf0faa16e58a0"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 4,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 88.2,
+   "n": 58676,
+   "classes": 100,
+   "split": [
+    [
+     46940,
+     "d59cfdec05be9a82b972489bcb5d6d846073277c201d387fba63c1411e0c9d71"
+    ],
+    [
+     11736,
+     "22424ace7d17dbde94140aada451045042e487a98d5b1dc9964723023f15909c"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.824516086640261,
+     "paid": 55,
+     "retained": 25,
+     "seconds": 26.93906051106751,
+     "trees": 2500,
+     "median": 64,
+     "fraction": 0.850022155943758,
+     "leaves": 149860,
+     "maximum": 3.252403494792163,
+     "over": 74840,
+     "at": 0,
+     "leaf_sha256": "21885092957068096d653168eafde7321adccf3ca2e313721f178dd41b922a69"
+    },
+    "bounded": {
+     "loss": 2.687250163737136,
+     "paid": 78,
+     "retained": 48,
+     "seconds": 40.993580620968714,
+     "trees": 4800,
+     "median": 64,
+     "fraction": 0.8500434952421531,
+     "leaves": 283224,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 112109,
+     "leaf_sha256": "78c6b9a27988ea36f744475388f57f208f3d80e2ca356c9efd26638e347f58f5"
+    },
+    "smooth": {
+     "loss": 2.7869142497650174,
+     "paid": 58,
+     "retained": 28,
+     "seconds": 29.02370473300107,
+     "trees": 2800,
+     "median": 64,
+     "fraction": 0.8499376103232089,
+     "leaves": 167893,
+     "maximum": 3.0871719423330326,
+     "over": 68555,
+     "at": 0,
+     "leaf_sha256": "d5c1356864e887650aa5fd63da5b9ab9b8e1bde429d5482af1cd26eeabb51bb7"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 4,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 492.1,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "a3ce9e762d2fa688189c4be7d3299345acb4fb5e646c1f7dc8430e89fe823ff9"
+    ],
+    [
+     1800,
+     "089fec080a1f89396ed2259de9dbd4b51165f5fa58d8b395202cf4024ba134e7"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.4156904582662748,
+     "paid": 100,
+     "retained": 77,
+     "seconds": 193.21263140707742,
+     "trees": 770,
+     "median": 32,
+     "fraction": 0.8502417027417027,
+     "leaves": 24139,
+     "maximum": 0.7295940372830452,
+     "over": 3266,
+     "at": 0,
+     "leaf_sha256": "82377b78b8277f3c42c2801956bed3e3e554dd59434c16ef80138ab5d3dde17c"
+    },
+    "bounded": {
+     "loss": 1.3886225696367571,
+     "paid": 100,
+     "retained": 83,
+     "seconds": 220.7733889920637,
+     "trees": 830,
+     "median": 32,
+     "fraction": 0.8501706827309237,
+     "leaves": 26157,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4392,
+     "leaf_sha256": "f341184e1b3ea090c11b03621b056bffb862aaab27f191122b94c1baec41de26"
+    },
+    "smooth": {
+     "loss": 1.394463313664388,
+     "paid": 100,
+     "retained": 87,
+     "seconds": 244.44168011890724,
+     "trees": 870,
+     "median": 32,
+     "fraction": 0.8502362707535122,
+     "leaves": 27263,
+     "maximum": 0.6134912453780791,
+     "over": 2638,
+     "at": 0,
+     "leaf_sha256": "b851b746f053718b318cd69383768547c4d102495d56b26df240b86e85d6bf40"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 5,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 21.8,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "aecde6b1d50bf76be6b6907eff404fea1011decfa027249ed9268cbbf2ba3552"
+    ],
+    [
+     360,
+     "fa01d09e0d562692a8ffed93cad42e6f01411ffdd0d898a907a4d2bec0468c7a"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.13515822513023398,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 3.2821699159685522,
+     "trees": 990,
+     "median": 2,
+     "fraction": 0.8515500636739891,
+     "leaves": 5311,
+     "maximum": 0.5532657496980082,
+     "over": 1153,
+     "at": 0,
+     "leaf_sha256": "7435d5aedf22aade0c240dedc1a6af25d16c67d07eeecc9c06f2921bbb931797"
+    },
+    "bounded": {
+     "loss": 0.13390767756442606,
+     "paid": 100,
+     "retained": 98,
+     "seconds": 2.87484315095935,
+     "trees": 980,
+     "median": 3,
+     "fraction": 0.8515706380208333,
+     "leaves": 6583,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1040,
+     "leaf_sha256": "efd8c885aa0bc6f496b5086aad7597ccd98dfd980e6f3c806f3f245263688095"
+    },
+    "smooth": {
+     "loss": 0.12823858202915658,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 1.4722484319936484,
+     "trees": 1000,
+     "median": 2,
+     "fraction": 0.8515699272133096,
+     "leaves": 5588,
+     "maximum": 0.4734970293536298,
+     "over": 1033,
+     "at": 0,
+     "leaf_sha256": "974ea4fd5d51a7812a7cc2e67976e01f5f63dab267eb248c225e2c71d10fc488"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 5,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 89.3,
+   "n": 58676,
+   "classes": 100,
+   "split": [
+    [
+     46940,
+     "60207502fb86b1476571e9d4167100a0def304b990ce6c3428876f9454357774"
+    ],
+    [
+     11736,
+     "9cd2cb833c99488ce3c4a759b492d4df116d964d00f2924c415f9607349571dc"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.817908666142461,
+     "paid": 57,
+     "retained": 27,
+     "seconds": 28.338002788019367,
+     "trees": 2700,
+     "median": 64,
+     "fraction": 0.8499952658239834,
+     "leaves": 161624,
+     "maximum": 2.1115423065678542,
+     "over": 79737,
+     "at": 0,
+     "leaf_sha256": "7623d56a9683d7a5b8ca1c844385ea629c8b45b46ba63866be7e1046cd7edb9f"
+    },
+    "bounded": {
+     "loss": 2.6827334302826715,
+     "paid": 80,
+     "retained": 50,
+     "seconds": 42.066899692988954,
+     "trees": 5000,
+     "median": 64,
+     "fraction": 0.8500302513847464,
+     "leaves": 294834,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 117247,
+     "leaf_sha256": "32cbb37cc907b49c502fd75554d26a8658d9e467a827c46b3ce9d54174c9c497"
+    },
+    "smooth": {
+     "loss": 2.777977199904883,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 29.344419126980938,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.8499764923673655,
+     "leaves": 173825,
+     "maximum": 2.0741386679889344,
+     "over": 70497,
+     "at": 0,
+     "leaf_sha256": "4c47c952c32a8b32e4a6de1ee8dc702f73a34e889dcb4218ed548869e8ee3007"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 5,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 513.5,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "2b72e328d34e0ead62a3d91f1223ee62f55d1117b8e675cd143c96068937afd0"
+    ],
+    [
+     1800,
+     "49738033e45aab117a6d3247cd57aa4b945c9cf80f6220cdbe3dd67d4c4de28b"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.3816573830380108,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 188.5382141500013,
+     "trees": 990,
+     "median": 32,
+     "fraction": 0.8501669472502806,
+     "leaves": 28848,
+     "maximum": 0.766847003603203,
+     "over": 3332,
+     "at": 0,
+     "leaf_sha256": "63ad08362b0cc75be9b91e66e211c0defcd17d963964cae5b25559464e5f44de"
+    },
+    "bounded": {
+     "loss": 1.3549619469179028,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 222.0013121330412,
+     "trees": 990,
+     "median": 32,
+     "fraction": 0.8501669472502806,
+     "leaves": 30154,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4436,
+     "leaf_sha256": "2136ddf3bbc99ec0b6cc09da351de88c117d83d3afd115b6cbc21664ab14f0dc"
+    },
+    "smooth": {
+     "loss": 1.3698026192865271,
+     "paid": 100,
+     "retained": 91,
+     "seconds": 264.9415575109888,
+     "trees": 910,
+     "median": 32,
+     "fraction": 0.8502701465201465,
+     "leaves": 28311,
+     "maximum": 0.6611190012737795,
+     "over": 2648,
+     "at": 0,
+     "leaf_sha256": "3498767631bbd51a4192467181427bd5918af2da32daf17bebb4f70af03f800b"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 6,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 24.2,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "4c3e0d114d6748e15e733d6f87d9b37c5270f5fd1a5bbdaf88bc4a5dc7cd8427"
+    ],
+    [
+     360,
+     "b71c4a2a0f5861db5017b190c6cdd3ede1fd6fc3b9bc1c377de9760eebeb5647"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.12214938576460707,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 3.2130684420699254,
+     "trees": 1000,
+     "median": 2,
+     "fraction": 0.8516020447530864,
+     "leaves": 5354,
+     "maximum": 0.5248364449699783,
+     "over": 1165,
+     "at": 0,
+     "leaf_sha256": "7c213956db3d3bc1946883c377499f76bb9945264b10d2f14c279bd32e185fd4"
+    },
+    "bounded": {
+     "loss": 0.1104025850346844,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 3.4122501160018146,
+     "trees": 1000,
+     "median": 3,
+     "fraction": 0.851610127826942,
+     "leaves": 6672,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1064,
+     "leaf_sha256": "7acfc4d0457ab2e3f4372fde8b335ab6755de7a3b722ec4d1777cb6d6ef5c777"
+    },
+    "smooth": {
+     "loss": 0.11793706935372252,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 1.5339252119883895,
+     "trees": 1000,
+     "median": 2,
+     "fraction": 0.8516586991163262,
+     "leaves": 5623,
+     "maximum": 0.5002233518674651,
+     "over": 1035,
+     "at": 0,
+     "leaf_sha256": "8e61f87b971694f180ad95a43d55d550fe4a248d783db1a4ae11acf9c50d516d"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 6,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 90.9,
+   "n": 58677,
+   "classes": 100,
+   "split": [
+    [
+     46941,
+     "e9872d01ea22b4bf8e99916cff903ea6a610e6877ad41ab5d32392772ccda61a"
+    ],
+    [
+     11736,
+     "7c6ddbb3a098e3217c0abba99e4d68e1d467c13ffd905f5820d6c9cec64199b8"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.7888024189148455,
+     "paid": 56,
+     "retained": 26,
+     "seconds": 26.668979994021356,
+     "trees": 2600,
+     "median": 64,
+     "fraction": 0.8500212214023168,
+     "leaves": 155801,
+     "maximum": 2.694737364108501,
+     "over": 77574,
+     "at": 0,
+     "leaf_sha256": "6b79a6ff8c6841f416f2bbca6cf2e63834dbd716f704d4e776afa55544f81300"
+    },
+    "bounded": {
+     "loss": 2.650397820611883,
+     "paid": 78,
+     "retained": 48,
+     "seconds": 44.134102149051614,
+     "trees": 4800,
+     "median": 64,
+     "fraction": 0.850043139259922,
+     "leaves": 283321,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 112762,
+     "leaf_sha256": "5d76d2179e2ace3238ba3adce54e10d316a3afa6f9b046a198fb1359ad944ad8"
+    },
+    "smooth": {
+     "loss": 2.754558961327417,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 27.52050596603658,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.849976015379541,
+     "leaves": 173809,
+     "maximum": 2.929430669246921,
+     "over": 70378,
+     "at": 0,
+     "leaf_sha256": "c297ae531eb1c51396a24ce58fbf4821abf0d4a21eaea98911f9be941c689fe8"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 6,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 522.2,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "3da533e5018db966f8497fc448e4a1af32e4db7775c8de1cd99814047e2e9229"
+    ],
+    [
+     1800,
+     "ca0c37aefc14c73f29ef42deaa1a107e9955021bf3c1e23e235a3327f905edc7"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.4227089551273842,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 205.96928505098913,
+     "trees": 1000,
+     "median": 32,
+     "fraction": 0.8502375,
+     "leaves": 29005,
+     "maximum": 0.736405040037502,
+     "over": 3316,
+     "at": 0,
+     "leaf_sha256": "99c4ffd7d2d4d78604c6abd992c47b6c8367e0ba8b7a0c8f7b62ee0d4293f5c5"
+    },
+    "bounded": {
+     "loss": 1.382769144982873,
+     "paid": 100,
+     "retained": 97,
+     "seconds": 234.950697574066,
+     "trees": 970,
+     "median": 32,
+     "fraction": 0.8502018900343642,
+     "leaves": 29732,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4444,
+     "leaf_sha256": "aa4fb169736ac8e8894f8ccbb1b7ae4001e972576a4c53aa81a2cf87b5f65b73"
+    },
+    "smooth": {
+     "loss": 1.3884236652725561,
+     "paid": 100,
+     "retained": 98,
+     "seconds": 261.00436810799874,
+     "trees": 980,
+     "median": 32,
+     "fraction": 0.8501799886621315,
+     "leaves": 29968,
+     "maximum": 0.5963199430974826,
+     "over": 2666,
+     "at": 0,
+     "leaf_sha256": "6b2c7a9ab7db236d001bde3572f767647d2f0ce8e523cd843ccd356b3be19c17"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 7,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 21.7,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "7a48dcef253f188e11137d5faeda57533d2c1bf42cf0491beabc6c3fa0eb92f5"
+    ],
+    [
+     360,
+     "c5a3f4ada1b575db07407cc8588d3e16c8928aeecfbcfa01d5884d727fcdde50"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.1109974572792287,
+     "paid": 100,
+     "retained": 98,
+     "seconds": 2.501017392030917,
+     "trees": 980,
+     "median": 2,
+     "fraction": 0.8515413519043122,
+     "leaves": 5335,
+     "maximum": 0.585502826095114,
+     "over": 1146,
+     "at": 0,
+     "leaf_sha256": "8176d4b1ad2ab1b6ee90bd9f994bf74f2aeb1c26173395eafba94e74dae0d2ba"
+    },
+    "bounded": {
+     "loss": 0.10306715965647915,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 3.261804351932369,
+     "trees": 1000,
+     "median": 3,
+     "fraction": 0.851627988748242,
+     "leaves": 6652,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1079,
+     "leaf_sha256": "6e88eb9415c965979b572f2615e9819218364349f24353b5540b5ac20958b76a"
+    },
+    "smooth": {
+     "loss": 0.10571273933494317,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 1.510067522060126,
+     "trees": 1000,
+     "median": 2,
+     "fraction": 0.8516688625384278,
+     "leaves": 5630,
+     "maximum": 0.48312004758385285,
+     "over": 1052,
+     "at": 0,
+     "leaf_sha256": "985ae0703eea1da2b8a982d02140ab33da86c05fb050876563209306fb39bba3"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 7,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 95.7,
+   "n": 58677,
+   "classes": 100,
+   "split": [
+    [
+     46941,
+     "487f6e5e897e5db028db958697e01f3e8bc1e2dc6c199c8a82a6cfbdb7e49b15"
+    ],
+    [
+     11736,
+     "25e2bb01797ef523c1b65523809ba000d9da0e92359595a2fe0d954e73df531d"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.7882057796911313,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 27.946827884064987,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.849976015379541,
+     "leaves": 173394,
+     "maximum": 2.273901610949475,
+     "over": 84458,
+     "at": 0,
+     "leaf_sha256": "43567c7a7a8f48d354657b29b6918aaff19cba541018c6254b4b149c0ce3aca9"
+    },
+    "bounded": {
+     "loss": 2.6566548512927044,
+     "paid": 78,
+     "retained": 48,
+     "seconds": 45.775060364976525,
+     "trees": 4800,
+     "median": 64,
+     "fraction": 0.850043139259922,
+     "leaves": 283141,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 112469,
+     "leaf_sha256": "941626fcbdcf7df138e88aff765d9d6ed5f627e6f9804cbb7ad17a302ac19830"
+    },
+    "smooth": {
+     "loss": 2.755539746425924,
+     "paid": 60,
+     "retained": 30,
+     "seconds": 31.201234179083258,
+     "trees": 3000,
+     "median": 64,
+     "fraction": 0.8499612989355432,
+     "leaves": 179691,
+     "maximum": 2.2519966419101567,
+     "over": 72137,
+     "at": 0,
+     "leaf_sha256": "b10d89c32bb02dd5f3a68e8ae05582ec7fa16a5497653a5fbbf252d0e50206f9"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 7,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 526.1,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "5c81072e9eaa6736e2f90fbc9283cd937375cf3ff6f805c327514f6654949330"
+    ],
+    [
+     1800,
+     "b8490ecdd81bef096aabc708d582142b958459170be9960539d2d62956a27232"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.4146976999214753,
+     "paid": 100,
+     "retained": 85,
+     "seconds": 197.63871251803357,
+     "trees": 850,
+     "median": 32,
+     "fraction": 0.8501454248366013,
+     "leaves": 26191,
+     "maximum": 0.724833712570073,
+     "over": 3328,
+     "at": 0,
+     "leaf_sha256": "c27a1ddcda14373ab06cc8edd271d842991d81dde960efc0884320b4888db994"
+    },
+    "bounded": {
+     "loss": 1.4095278715006323,
+     "paid": 100,
+     "retained": 95,
+     "seconds": 235.5635822879849,
+     "trees": 950,
+     "median": 32,
+     "fraction": 0.8502690058479532,
+     "leaves": 29279,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4346,
+     "leaf_sha256": "b3f5777ee30943ebcd961bd444af7742ba398b9e8ca70b8cc1be35a815ae0e25"
+    },
+    "smooth": {
+     "loss": 1.4002129914812125,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 264.17649252398405,
+     "trees": 990,
+     "median": 32,
+     "fraction": 0.8501669472502806,
+     "leaves": 30120,
+     "maximum": 0.6234602986233251,
+     "over": 2664,
+     "at": 0,
+     "leaf_sha256": "aead013744b6ec73b294309c4f58b7a8d8f46c620aeb11c257ec538e76b135a5"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 8,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 26.7,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "bfeb0d197cc3471e1737110cbc0a9e0365d3037d46707b42433501f01ca68067"
+    ],
+    [
+     360,
+     "ab19a4a7ac170ed3a2a79f90cf07ad21f6e3c97c91819437fade2070b28aa2dd"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.1180611175954042,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 2.863927297061309,
+     "trees": 960,
+     "median": 2,
+     "fraction": 0.8516426660371419,
+     "leaves": 5298,
+     "maximum": 0.5110314855516099,
+     "over": 1186,
+     "at": 0,
+     "leaf_sha256": "3c1c51cf92c70edcb5d74276449b9c87e3f1d3c4c4775cde1df921f0fca61e2a"
+    },
+    "bounded": {
+     "loss": 0.11503729215064416,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 3.492726764990948,
+     "trees": 1000,
+     "median": 3,
+     "fraction": 0.8516405493289055,
+     "leaves": 6651,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1077,
+     "leaf_sha256": "3ab59100144b61486cc8bcfb59a98e30e500489a9791c9ea121a5052111be381"
+    },
+    "smooth": {
+     "loss": 0.10971806820405922,
+     "paid": 100,
+     "retained": 99,
+     "seconds": 1.6579453609883785,
+     "trees": 990,
+     "median": 2,
+     "fraction": 0.8516955029931377,
+     "leaves": 5616,
+     "maximum": 0.5382603109354758,
+     "over": 1066,
+     "at": 0,
+     "leaf_sha256": "48c18e39c573ff7b782ca16671eab2bb901791a0401280f2b5aa79125af05482"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 8,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 92.4,
+   "n": 58677,
+   "classes": 100,
+   "split": [
+    [
+     46941,
+     "f262e9e1a67507a8faee7bc00ca6210ab02f1e22e867bbbe20206c047421e4c6"
+    ],
+    [
+     11736,
+     "54608afe71d67d1837b7a31437b10ca4fcf81ffa9377bec6d01215172d9e6fa4"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.7923251536858467,
+     "paid": 58,
+     "retained": 28,
+     "seconds": 25.883599127060734,
+     "trees": 2800,
+     "median": 64,
+     "fraction": 0.8499370029855107,
+     "leaves": 167564,
+     "maximum": 2.787769272159797,
+     "over": 81900,
+     "at": 0,
+     "leaf_sha256": "70b99cfcf0459ac55ed0c0e77d6348352e79f23f15d10752ca0f7a0c7e6c8b8f"
+    },
+    "bounded": {
+     "loss": 2.659453359753098,
+     "paid": 79,
+     "retained": 49,
+     "seconds": 43.90827900194563,
+     "trees": 4900,
+     "median": 64,
+     "fraction": 0.8500518888452678,
+     "leaves": 289110,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 114786,
+     "leaf_sha256": "f547829a0e85e2aeab2a9adbf54832716d43a24eaacefffc2a1b761d5f18d393"
+    },
+    "smooth": {
+     "loss": 2.7579693951974242,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 29.971541217993945,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.849976015379541,
+     "leaves": 173828,
+     "maximum": 2.648776514935155,
+     "over": 70221,
+     "at": 0,
+     "leaf_sha256": "17012171a9b2813cfba1bbcb4ff5ac17b81aafc5237006359bcb6afefe9254d9"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 8,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 518,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "b8fe1a991f3981d461abc42b6eb7782e5c0df1792926c69c7800716c1bf98615"
+    ],
+    [
+     1800,
+     "f5111986fc3f8adb2818edf9a4160f5ab8a6d79828898089de3cd09cdb35a185"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.4030514843216058,
+     "paid": 100,
+     "retained": 96,
+     "seconds": 199.63999010797124,
+     "trees": 960,
+     "median": 32,
+     "fraction": 0.8502488425925926,
+     "leaves": 28333,
+     "maximum": 0.703019948957501,
+     "over": 3333,
+     "at": 0,
+     "leaf_sha256": "4f164e727c832c3c4f644300971738c54395419e367410b41403cf4077146e10"
+    },
+    "bounded": {
+     "loss": 1.381073228216614,
+     "paid": 100,
+     "retained": 83,
+     "seconds": 239.25597124698106,
+     "trees": 830,
+     "median": 32,
+     "fraction": 0.8501706827309237,
+     "leaves": 26170,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4423,
+     "leaf_sha256": "6b36b70716b3a534e9f52aa6330a57ebe9d524e2f0e6546283167cbab1cf5ddb"
+    },
+    "smooth": {
+     "loss": 1.3748453856638172,
+     "paid": 100,
+     "retained": 87,
+     "seconds": 251.64400877105072,
+     "trees": 870,
+     "median": 32,
+     "fraction": 0.8502362707535122,
+     "leaves": 27282,
+     "maximum": 0.6277735424282236,
+     "over": 2650,
+     "at": 0,
+     "leaf_sha256": "c1fa9357477eefa905242b0f5a2945c21567b425f3256f4652d7676394a8262a"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 9,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 20.9,
+   "n": 1800,
+   "classes": 10,
+   "split": [
+    [
+     1440,
+     "9d38db8c25230afae09b5722cb9b71a2b899cb5e0280ba8a791f8dc7470be274"
+    ],
+    [
+     360,
+     "07b50350fb823e0d5c52c6265d3579b9c20b7c773f0aa0bccc99125bfe188463"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 0.10819263476574138,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 2.5710750949801877,
+     "trees": 1000,
+     "median": 2,
+     "fraction": 0.851629160806376,
+     "leaves": 5353,
+     "maximum": 0.5718217800598143,
+     "over": 1165,
+     "at": 0,
+     "leaf_sha256": "246e8e5cad27d8f8b814d6154fa6ed7683425df60c450176572206d1fcf77073"
+    },
+    "bounded": {
+     "loss": 0.10646357152476149,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 2.9004453129600734,
+     "trees": 1000,
+     "median": 3,
+     "fraction": 0.8515950799771494,
+     "leaves": 6645,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 1084,
+     "leaf_sha256": "ddb02fc6ab359f9f2d88209c6d1e1c5e2dc6f17dc2cea013328232c63c94e5fe"
+    },
+    "smooth": {
+     "loss": 0.10339973818597933,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 1.5292185250436887,
+     "trees": 1000,
+     "median": 2,
+     "fraction": 0.8516537037037036,
+     "leaves": 5607,
+     "maximum": 0.5007907249458485,
+     "over": 1012,
+     "at": 0,
+     "leaf_sha256": "6ab6c2ee70718817ababd78bd32654e5834d2c697260b09702c329880d27d291"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 9,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 82.1,
+   "n": 58677,
+   "classes": 100,
+   "split": [
+    [
+     46941,
+     "789c502c96ca542cc391272935657ad0d54e06f47467d22805cb23f456556027"
+    ],
+    [
+     11736,
+     "8156c06783a7a5703f2f9ba04028b53f96ba8924f64f37c90ab2d8a0c5c14688"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 2.7931469027591853,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 27.61563946993556,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.849976015379541,
+     "leaves": 173248,
+     "maximum": 3.443198096534374,
+     "over": 84338,
+     "at": 0,
+     "leaf_sha256": "48f28d07f8fb0da0ea7adc554d2515c53d33d7ce6feb3fad3833eefed307e63e"
+    },
+    "bounded": {
+     "loss": 2.663125564146998,
+     "paid": 79,
+     "retained": 49,
+     "seconds": 39.3953970100265,
+     "trees": 4900,
+     "median": 64,
+     "fraction": 0.8500518888452678,
+     "leaves": 289100,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 114960,
+     "leaf_sha256": "50d7976f0edf0ab4494ec14d340023a4c1b38b1408de9f2561e11fe2b5befa3e"
+    },
+    "smooth": {
+     "loss": 2.7578534308156173,
+     "paid": 59,
+     "retained": 29,
+     "seconds": 25.950267903972417,
+     "trees": 2900,
+     "median": 64,
+     "fraction": 0.849976015379541,
+     "leaves": 173796,
+     "maximum": 3.3719840793933793,
+     "over": 70570,
+     "at": 0,
+     "leaf_sha256": "87a6ecde1408b851c11914fa7d086b699dcd2f7638bb976b107873b678b67030"
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 9,
+    "side": "stability",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 526.1,
+   "n": 9000,
+   "classes": 10,
+   "split": [
+    [
+     7200,
+     "29e5d16350921e491d75cf105319c6677999f60f1e2d1f0c80afd04a577ea08d"
+    ],
+    [
+     1800,
+     "c65357fb2cc5a5645412c4bd9685ded8e992dae18b033ebeab90aae11be7fa29"
+    ]
+   ],
+   "cells": {
+    "combined": {
+     "loss": 1.418800740048996,
+     "paid": 100,
+     "retained": 95,
+     "seconds": 198.2786559909582,
+     "trees": 950,
+     "median": 32,
+     "fraction": 0.8502690058479532,
+     "leaves": 28170,
+     "maximum": 0.6907503613711808,
+     "over": 3344,
+     "at": 0,
+     "leaf_sha256": "234a2860bee62d72e36ac4a041aac81e2817716c27b99e2f5b6e8e6d7032706b"
+    },
+    "bounded": {
+     "loss": 1.3730849894912067,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 229.27222252299543,
+     "trees": 1000,
+     "median": 32,
+     "fraction": 0.8502375,
+     "leaves": 30341,
+     "maximum": 0.1,
+     "over": 0,
+     "at": 4312,
+     "leaf_sha256": "a995ae1aeb702f33b4ef73e4cacc7c2cbd5bd829b70320648bab1a7cde34cbb1"
+    },
+    "smooth": {
+     "loss": 1.3853509005344793,
+     "paid": 100,
+     "retained": 100,
+     "seconds": 259.7526211289223,
+     "trees": 1000,
+     "median": 32,
+     "fraction": 0.8502375,
+     "leaves": 30335,
+     "maximum": 0.6498554346498158,
+     "over": 2621,
+     "at": 0,
+     "leaf_sha256": "cad3b7592b417f21d2ef4f8f76dc0218fda88871f1b3ed7eb274d23f691fbcf1"
+    }
+   }
+  }
+ ]
+}
