@@ -5391,3 +5391,42 @@ No defaults overlay was active.
 | Ruthenium | 16:09:04 | 39 | 146070 | 17e7afb4c59084e6bb0d2f104d9aa59e34d32bfea7678a575afcae2d70871b3b |
 | Copper | 16:36:57 | 39 | 2410186 | 84bcb4e6f0b0957a5b9d7015a246564d539c57d0674aec2dd5906de8b272e76c |
 | Dysprosium | 16:29:24 | 36 | 134500 | 3370ae3be35d0b6280bac4f32ff13d01870d431f78a2b0e29f31c10b9aa534ec |
+
+## H86 and H87 · prospective 2026-12-22 UTC
+
+The two H80/H81 interventions had different strongest responders among
+the five tasks with at least ten classes. Test complementarity directly.
+A bound limits extreme Newton steps. Smoothing affects all small leaves,
+including updates within the bound. Then test if this combination can
+support the uncapped H72 rate schedule.
+
+[Plan](h86-joint-update-plan.json) SHA256
+243641a8b66260f7cbab86bc4d9b2d941c95ac3354f886ccab4c6a7f3106cf2b.
+Use all five high-class tasks, the three H78 TRAIN assessment parts
+and the exact H80/H81 control artifacts. No change to leaf counts,
+sampling, model seed 104732, patience 30 or the 100-round limit.
+Each new rate gets a pilot and a separate all-development refit at
+its retained horizon. This gives 15 jobs and 54 new fits, including
+one shared rate on all three mfeat-factors parts.
+
+* H86 combines max_delta_step=1 and path_smooth=20 at rate 0.1.
+  Require a pooled assessment ratio ≤0.99 against each single
+  intervention after refit, more wins than losses in both comparisons
+  and neither comparison above 1.02 on any task.
+* H87 keeps both safeguards and restores the unmodified trial 48
+  rate. Compare with H86 on all four changed tasks, requiring the
+  same ratio, win and worst-task thresholds. The density clause
+  precedes the size clause, giving 0.075 on Fashion-MNIST, 0.15 on
+  Robert and 0.2 on Helena and Volkert. No rate search.
+
+Require complete evidence, matched splits and labels, verified model
+settings and post-initial leaf magnitudes within the learning rate.
+Pool held-out TRAIN losses by assessment rows within task and use
+geometric means across tasks. Report stopped results separately.
+No outer selection. Keep the prior 324/3240/3600 s limits and
+3900+5 s parent guard. Use new joint-update-20261222 copies with
+one worker and eight threads per host after the H84 queue finishes
+there, before 08:55 UTC on December 23. The first local test expected
+the size rule to precede density at 42,000 rows. Fixed the test
+expectation and added a separate size case. Both local tests pass
+with one host-only skip. Require host preflight before running.
