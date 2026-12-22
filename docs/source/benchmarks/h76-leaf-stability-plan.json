@@ -1,0 +1,98 @@
+{
+  "hypothesis": "H76",
+  "tasks": [
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331,
+      "host": "copper"
+    }
+  ],
+  "folds": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 40,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "bagging_freq": 1,
+  "bagging_fraction": 0.85,
+  "target": 0.99,
+  "metric": "internal logloss ratio vs H73 combined, equal tasks after folding",
+  "cap": 100,
+  "secondary": "H77",
+  "deadline_utc": "2026-12-23T10:25:00Z",
+  "latest_start_utc": "2026-12-23T08:55:00Z",
+  "h73_manifests": [
+    "7512d23cc322c9a603ca14a5e3e7b8211b5642680d04f68a64b0c73144660d2b",
+    "afd24551cabc6d74a5ee98c208b533d71e327a5bb63882e8c7e2da96eecbecfb",
+    "77718a4088fcebdca4b7c497ea86c3d9c1dfd40a29b21b122878f48daa967f66"
+  ],
+  "rules": {
+    "bounded": {
+      "max_delta_step": 1.0
+    },
+    "smooth": {
+      "path_smooth": 20.0
+    }
+  },
+  "learning_rate": 0.1,
+  "maximum_task_ratio": 1.02,
+  "minimum_wins": 3
+}
