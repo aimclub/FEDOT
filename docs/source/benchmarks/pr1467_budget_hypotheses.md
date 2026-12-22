@@ -5301,3 +5301,51 @@ Keep H78 deadlines, fit and job caps, 8 threads and one worker per
 server. Use new one-pass-20261222 copies after H80/H81 finish on the
 host. Require host preflight. Two local tests passed, two host-only
 tests skipped.
+
+## H84 and H85 · prospective 2026-12-22 UTC
+
+H78 gave an unusually consistent TRAIN assessment signal for a second
+fit at rate 0.1. H79 also showed that changing the development size
+can change the learning-rate rule. Test full-size transfer with a
+fixed two-by-two comparison on the original H73 partitions. The two
+factors are the learning rate (0.1 or frozen H72 trial 48) and using
+all TRAIN rows after early stopping. Preserve the H73 leaf schedule,
+seed, row sampling and 100-round limit per fit.
+
+[Protocol](h84-full-train-transfer-plan.json) SHA256
+41fc4a18aecaeab7433b85ecd73e40ad0e24e06d73acf5a25958756933b8eb1d.
+Use all 38 tasks on the nine folds other than 3. Read the actual
+retained iteration count from the matched H73 pilot for each rate.
+Train one fresh single-node FEDOT model at each distinct rate with
+that horizon and evaluation disabled. Share the fit for the 81
+identical assignments. Expected total 603 new fits over 342 AMLB
+jobs. Charge the corresponding H73 pilot to each procedure. Export
+trial 48 unconditionally. No change to production code.
+
+* **H84** describes the refit effect separately at 0.1 and trial 48.
+* **H85** describes trial 48 versus 0.1 after both models use all
+  TRAIN rows. Also report the total change from stopped 0.1 to
+  refitted trial 48 and the ratio of the two refit effects.
+
+Require all 342 pairs for a complete comparison. Check the original
+commands and stage pins, ordered TRAIN and TEST labels, class order,
+pilot model settings and counts, matched full training fingerprints
+between rates, disabled validation, serialized trees and probability
+exports. Verify each AMLB score against its CSV and saved predictions.
+Retain smaller actual iteration counts if the builder stops splitting.
+Keep partial or failed jobs separate. No restarts or substitutions.
+
+Wait until all three queues finish to compare outer estimates. Use
+sklearn logloss with dtype epsilon, geometric mean of ratios over
+folds then over tasks. Separately report mean binary AUC differences
+and multiclass logloss ratios. Show task and fold variation. These
+are descriptive comparisons on explored data with overlapping TRAIN
+sets. No adaptive decisions, quality gates or promotion using TEST.
+The H73 stopped controls are reused. No additional H73 pilot runs.
+
+Keep one worker, eight threads, 324 s per fit, 3240 s computation,
+3600 s AMLB training and duration, 3900 s parent plus 5 s kill grace.
+Use fresh full-train-transfer-20261222 copies, start after H82 on
+each host and retain the same 08:55 UTC start cutoff on December 23.
+Two local tests passed with two host-only skips. Require host tests
+and independent synthetic transport checks before admission.

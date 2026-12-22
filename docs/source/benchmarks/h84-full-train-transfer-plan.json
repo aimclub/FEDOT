@@ -1,0 +1,324 @@
+{
+  "hypothesis": "H84",
+  "tasks": [
+    {
+      "name": "Australian",
+      "suite": "small",
+      "openml_task_id": 146818,
+      "host": "ruthenium"
+    },
+    {
+      "name": "blood-transfusion",
+      "suite": "small",
+      "openml_task_id": 10101,
+      "host": "copper"
+    },
+    {
+      "name": "car",
+      "suite": "small",
+      "openml_task_id": 146821,
+      "host": "dysprosium"
+    },
+    {
+      "name": "christine",
+      "suite": "small",
+      "openml_task_id": 168908,
+      "host": "ruthenium"
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981,
+      "host": "copper"
+    },
+    {
+      "name": "credit-g",
+      "suite": "small",
+      "openml_task_id": 31,
+      "host": "dysprosium"
+    },
+    {
+      "name": "dilbert",
+      "suite": "small",
+      "openml_task_id": 168909,
+      "host": "ruthenium"
+    },
+    {
+      "name": "fabert",
+      "suite": "small",
+      "openml_task_id": 168910,
+      "host": "copper"
+    },
+    {
+      "name": "jasmine",
+      "suite": "small",
+      "openml_task_id": 168911,
+      "host": "dysprosium"
+    },
+    {
+      "name": "kc1",
+      "suite": "small",
+      "openml_task_id": 3917,
+      "host": "ruthenium"
+    },
+    {
+      "name": "kr-vs-kp",
+      "suite": "small",
+      "openml_task_id": 3,
+      "host": "copper"
+    },
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium"
+    },
+    {
+      "name": "phoneme",
+      "suite": "small",
+      "openml_task_id": 9952,
+      "host": "ruthenium"
+    },
+    {
+      "name": "segment",
+      "suite": "small",
+      "openml_task_id": 146822,
+      "host": "copper"
+    },
+    {
+      "name": "sylvine",
+      "suite": "small",
+      "openml_task_id": 168912,
+      "host": "dysprosium"
+    },
+    {
+      "name": "vehicle",
+      "suite": "small",
+      "openml_task_id": 53,
+      "host": "ruthenium"
+    },
+    {
+      "name": "adult",
+      "suite": "medium",
+      "openml_task_id": 7592,
+      "host": "copper"
+    },
+    {
+      "name": "Amazon_employee_access",
+      "suite": "medium",
+      "openml_task_id": 34539,
+      "host": "dysprosium"
+    },
+    {
+      "name": "APSFailure",
+      "suite": "medium",
+      "openml_task_id": 168868,
+      "host": "ruthenium"
+    },
+    {
+      "name": "bank-marketing",
+      "suite": "medium",
+      "openml_task_id": 14965,
+      "host": "copper"
+    },
+    {
+      "name": "connect-4",
+      "suite": "medium",
+      "openml_task_id": 146195,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium"
+    },
+    {
+      "name": "guillermo",
+      "suite": "medium",
+      "openml_task_id": 168337,
+      "host": "copper"
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium"
+    },
+    {
+      "name": "higgs",
+      "suite": "medium",
+      "openml_task_id": 146606,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Jannis",
+      "suite": "medium",
+      "openml_task_id": 168330,
+      "host": "copper"
+    },
+    {
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "suite": "medium",
+      "openml_task_id": 167119,
+      "host": "dysprosium"
+    },
+    {
+      "name": "KDDCup09_appetency",
+      "suite": "medium",
+      "openml_task_id": 3945,
+      "host": "ruthenium"
+    },
+    {
+      "name": "MiniBooNE",
+      "suite": "medium",
+      "openml_task_id": 168335,
+      "host": "copper"
+    },
+    {
+      "name": "nomao",
+      "suite": "medium",
+      "openml_task_id": 9977,
+      "host": "dysprosium"
+    },
+    {
+      "name": "numerai28.6",
+      "suite": "medium",
+      "openml_task_id": 167120,
+      "host": "ruthenium"
+    },
+    {
+      "name": "riccardo",
+      "suite": "medium",
+      "openml_task_id": 168338,
+      "host": "copper"
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Shuttle",
+      "suite": "medium",
+      "openml_task_id": 146212,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331,
+      "host": "copper"
+    },
+    {
+      "name": "Airlines",
+      "suite": "large",
+      "openml_task_id": 189354,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Albert",
+      "suite": "large",
+      "openml_task_id": 189356,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593,
+      "host": "copper"
+    }
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 342,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "bagging_freq": 1,
+  "bagging_fraction": 0.85,
+  "metric": "descriptive paired outer logloss ratio and binary AUC difference",
+  "cap": 100,
+  "secondary": "H85",
+  "deadline_utc": "2026-12-23T10:25:00Z",
+  "latest_start_utc": "2026-12-23T08:55:00Z",
+  "policy": {
+    "default": "fast",
+    "rules": [
+      [
+        "rows",
+        0,
+        1000,
+        "slow"
+      ],
+      [
+        "rows",
+        1000,
+        5000,
+        "combined"
+      ],
+      [
+        "density",
+        1280,
+        1536,
+        "slow"
+      ],
+      [
+        "rows",
+        20000,
+        50000,
+        "high"
+      ],
+      [
+        "rows",
+        65536,
+        100000,
+        "slow"
+      ]
+    ]
+  },
+  "outer_descriptive_only": true,
+  "h73_manifests": [
+    "7512d23cc322c9a603ca14a5e3e7b8211b5642680d04f68a64b0c73144660d2b",
+    "afd24551cabc6d74a5ee98c208b533d71e327a5bb63882e8c7e2da96eecbecfb",
+    "77718a4088fcebdca4b7c497ea86c3d9c1dfd40a29b21b122878f48daa967f66"
+  ],
+  "expected_fits": 603,
+  "export": "frozen",
+  "horizon": "H73 retained current_iteration for each rate"
+}
