@@ -5504,3 +5504,74 @@ and match pilot budgets and split fingerprints. Extract only counts
 and the 30-round prefix for decisions. No training, new thresholds,
 external estimates or elapsed-time claims. Two local tests passed,
 including prefix length, ties, charging and worst-task rejection.
+
+### H88 and H89 results · 2026-12-22 UTC
+
+Pushed 44472fd7 before reading prefixes. Verified all three H78 pins
+and 1,541 entries per stage, reconstructed all 114 partitions, checked
+split fingerprints and charged every request including shared fits.
+The [Ruthenium](h88-ruthenium.json), [Copper](h88-copper.json) and
+[Dysprosium](h88-dysprosium.json) extracts contain only pilot metadata,
+development counts and the first 30 validation losses. A separate
+implementation confirmed the decisions, budgets and paired log ratios.
+
+| Replay | Switches | Rounds | Saving | Nominal trees | Loss ratio | W/T/L | Worst ratio | Decision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Paid control | 0 | 17,692 | 0% | 90,650 | 1 | — | 1 | Reference |
+| H88 progress | 79 | 13,593 | 23.17% | 73,713 | 1.002725 | 13/17/8 | 1.04887 | Fail |
+| H89 support | 57 | 13,441 | 24.03% | 79,084 | 1.000053 | 8/25/5 | 1.01008 | Pass |
+
+[H88](h88-summary.json) exceeded 2% harm on cnae-9, jasmine, segment
+and vehicle. H89 changed 19 tasks on all three parts each. Its
+largest regression was on christine. Nominal tree savings were
+12.76% for H89 because a multiclass round builds multiple trees.
+This is a post-development replay with no wall-time estimate.
+
+## H90–H92 · prospective 2026-12-22 UTC
+
+[Protocol](h90-support-transfer-plan.json) SHA256
+ed10ec7c144442e80372eaf53c873d6e44b8db44e64c62fc9b806c1277d5de4f.
+Test H89 on new, larger development portions. Also check the two
+quality mechanisms that behaved differently after refitting. Use
+all 38 tasks and nine H73 folds other than 3. Within each TRAIN,
+take the first split of a five-way shuffled stratified partition
+with seed 104890. Reserve one fifth for assessment only. Recompute
+all features of each rule on the other four fifths. Apply the usual
+FEDOT stopping split within development. No score or label from the
+outer test partition enters the hypotheses or their checks.
+
+* H90 uses H89 unchanged. Before fitting, record the development
+  class counts and whether the minimum reaches 1,000. If so, charge
+  one full-development model at rate 0.1 for 100 rounds. Otherwise
+  charge a pilot and its all-development refit. Always measure the
+  paid pair for comparison. Reuse an identical refit. Require at
+  least 10% fewer nominal rounds, ratio ≤1.002 and no task above
+  1.02. Report nominal trees and the sum of observed Pipeline.fit
+  calls per procedure. Execution order puts the control first and
+  shared cells are charged in full. This does not measure isolated
+  end-to-end speed.
+* H91 compares H75 refit to constant 0.1 refit on all tasks. Reuse
+  controls for identical rates. Check whether the prior sensitivity
+  to changing the development size persists.
+* H92 adds H81 path smoothing at 20 to the constant rate only on
+  the five tasks with at least ten classes. Compare with unsmoothed
+  0.1 refit in this group. No other intervention.
+
+For H91 and H92 require a ratio ≤0.99, more wins than losses and
+no task above 1.02. All gates require complete respective cohorts.
+Use geometric means of paired TRAIN assessment logloss ratios over
+folds within task, then equally across tasks. Report effects of
+refitting alone, group and fold variation. TRAIN overlaps, so these
+are sensitivity checks, with no inference of independence.
+
+Each distinct policy uses the same sampling, leaf limits, model
+seed 104732 and 100-round ceiling per fit. Audit recorded decisions,
+ordered TRAIN labels against H73, splits, parameters, trees, timings
+and assessment probabilities. Export constant 0.1 paid refit to
+AMLB and exclude the external scores. One worker and eight threads
+per server, 324 s per fit, 3240 s computation, 3600 s AMLB training
+and duration, 3900+5 s parent guard. No retries. Start new
+support-transfer-20261222 copies only after H86 finishes on that
+host and passes process checks. The December 23 08:55 UTC start
+cutoff and 10:25 deadline remain. Two local tests passed with three
+host-only skips. Require host preflight and synthetic transport.

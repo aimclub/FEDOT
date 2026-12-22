@@ -1,0 +1,391 @@
+{
+  "h88": {
+    "switched": 79,
+    "switches": {
+      "Australian": [],
+      "christine": [],
+      "dilbert": [
+        0,
+        1,
+        2
+      ],
+      "kc1": [],
+      "phoneme": [
+        0,
+        1,
+        2
+      ],
+      "vehicle": [
+        0
+      ],
+      "APSFailure": [
+        1,
+        2
+      ],
+      "Fashion-MNIST": [
+        0,
+        1,
+        2
+      ],
+      "higgs": [
+        0,
+        1,
+        2
+      ],
+      "KDDCup09_appetency": [],
+      "numerai28.6": [],
+      "Shuttle": [
+        0,
+        1,
+        2
+      ],
+      "Albert": [
+        0,
+        1,
+        2
+      ],
+      "blood-transfusion": [],
+      "cnae-9": [
+        0,
+        1,
+        2
+      ],
+      "fabert": [
+        0,
+        1,
+        2
+      ],
+      "kr-vs-kp": [
+        0,
+        1,
+        2
+      ],
+      "segment": [
+        0,
+        1,
+        2
+      ],
+      "adult": [
+        0,
+        1,
+        2
+      ],
+      "bank-marketing": [
+        0,
+        1,
+        2
+      ],
+      "guillermo": [
+        0,
+        1,
+        2
+      ],
+      "Jannis": [
+        0,
+        1,
+        2
+      ],
+      "MiniBooNE": [
+        0,
+        1,
+        2
+      ],
+      "riccardo": [
+        0,
+        1,
+        2
+      ],
+      "Volkert": [
+        0,
+        1,
+        2
+      ],
+      "Covertype": [
+        0,
+        1,
+        2
+      ],
+      "car": [
+        0,
+        1,
+        2
+      ],
+      "credit-g": [],
+      "jasmine": [
+        1
+      ],
+      "mfeat-factors": [
+        0,
+        1,
+        2
+      ],
+      "sylvine": [
+        0,
+        1,
+        2
+      ],
+      "Amazon_employee_access": [],
+      "connect-4": [
+        0,
+        1,
+        2
+      ],
+      "Helena": [],
+      "jungle_chess_2pcs_raw_endgame_complete": [
+        0,
+        1,
+        2
+      ],
+      "nomao": [
+        0,
+        1,
+        2
+      ],
+      "Robert": [
+        0,
+        1,
+        2
+      ],
+      "Airlines": []
+    },
+    "costs": {
+      "base": 17692,
+      "policy": 13593,
+      "base_trees": 90650,
+      "policy_trees": 73713
+    },
+    "savings": 0.23168663802848743,
+    "result": {
+      "pairs": 38,
+      "n": 38,
+      "value": 1.0027246848607438,
+      "median": 1.0,
+      "wins": 13,
+      "ties": 17,
+      "losses": 8,
+      "tasks": {
+        "APSFailure": 0.9969830615369006,
+        "Airlines": 1.0,
+        "Albert": 0.9999707783807378,
+        "Amazon_employee_access": 1.0,
+        "Australian": 1.0,
+        "Covertype": 1.0,
+        "Fashion-MNIST": 0.999271037253196,
+        "Helena": 1.0,
+        "Jannis": 1.002535884594302,
+        "KDDCup09_appetency": 1.0,
+        "MiniBooNE": 1.0,
+        "Robert": 1.0010659077546271,
+        "Shuttle": 0.9899541037129141,
+        "Volkert": 1.0,
+        "adult": 1.00152166110704,
+        "bank-marketing": 0.9995820912879578,
+        "blood-transfusion": 1.0,
+        "car": 1.0025301863184852,
+        "christine": 1.0,
+        "cnae-9": 1.03843067472319,
+        "connect-4": 1.0,
+        "credit-g": 1.0,
+        "dilbert": 0.9975745539969679,
+        "fabert": 0.9986220826979795,
+        "guillermo": 0.993876094306397,
+        "higgs": 0.9989786772713037,
+        "jasmine": 1.025967178019886,
+        "jungle_chess_2pcs_raw_endgame_complete": 1.0,
+        "kc1": 1.0,
+        "kr-vs-kp": 0.9952542876139308,
+        "mfeat-factors": 0.9984224776878773,
+        "nomao": 1.0,
+        "numerai28.6": 1.0,
+        "phoneme": 0.9930487096298364,
+        "riccardo": 1.0,
+        "segment": 1.0488696248306042,
+        "sylvine": 0.9957236827360754,
+        "vehicle": 1.027938791290325
+      },
+      "folds": {
+        "3": 1.0027246848607438
+      }
+    },
+    "passed": false
+  },
+  "h89": {
+    "switched": 57,
+    "switches": {
+      "Australian": [],
+      "christine": [
+        0,
+        1,
+        2
+      ],
+      "dilbert": [
+        0,
+        1,
+        2
+      ],
+      "kc1": [],
+      "phoneme": [],
+      "vehicle": [],
+      "APSFailure": [],
+      "Fashion-MNIST": [
+        0,
+        1,
+        2
+      ],
+      "higgs": [
+        0,
+        1,
+        2
+      ],
+      "KDDCup09_appetency": [],
+      "numerai28.6": [
+        0,
+        1,
+        2
+      ],
+      "Shuttle": [],
+      "Albert": [
+        0,
+        1,
+        2
+      ],
+      "blood-transfusion": [],
+      "cnae-9": [],
+      "fabert": [],
+      "kr-vs-kp": [],
+      "segment": [],
+      "adult": [
+        0,
+        1,
+        2
+      ],
+      "bank-marketing": [
+        0,
+        1,
+        2
+      ],
+      "guillermo": [
+        0,
+        1,
+        2
+      ],
+      "Jannis": [
+        0,
+        1,
+        2
+      ],
+      "MiniBooNE": [
+        0,
+        1,
+        2
+      ],
+      "riccardo": [
+        0,
+        1,
+        2
+      ],
+      "Volkert": [],
+      "Covertype": [
+        0,
+        1,
+        2
+      ],
+      "car": [],
+      "credit-g": [],
+      "jasmine": [],
+      "mfeat-factors": [],
+      "sylvine": [
+        0,
+        1,
+        2
+      ],
+      "Amazon_employee_access": [
+        0,
+        1,
+        2
+      ],
+      "connect-4": [
+        0,
+        1,
+        2
+      ],
+      "Helena": [],
+      "jungle_chess_2pcs_raw_endgame_complete": [
+        0,
+        1,
+        2
+      ],
+      "nomao": [
+        0,
+        1,
+        2
+      ],
+      "Robert": [],
+      "Airlines": [
+        0,
+        1,
+        2
+      ]
+    },
+    "costs": {
+      "base": 17692,
+      "policy": 13441,
+      "base_trees": 90650,
+      "policy_trees": 79084
+    },
+    "savings": 0.24027809179290072,
+    "result": {
+      "pairs": 38,
+      "n": 38,
+      "value": 1.0000529896081514,
+      "median": 1.0,
+      "wins": 8,
+      "ties": 25,
+      "losses": 5,
+      "tasks": {
+        "APSFailure": 1.0,
+        "Airlines": 1.000581949110107,
+        "Albert": 0.9999707783807378,
+        "Amazon_employee_access": 0.9942806416911901,
+        "Australian": 1.0,
+        "Covertype": 1.0,
+        "Fashion-MNIST": 0.999271037253196,
+        "Helena": 1.0,
+        "Jannis": 1.002535884594302,
+        "KDDCup09_appetency": 1.0,
+        "MiniBooNE": 1.0,
+        "Robert": 1.0,
+        "Shuttle": 1.0,
+        "Volkert": 1.0,
+        "adult": 1.00152166110704,
+        "bank-marketing": 0.9995820912879578,
+        "blood-transfusion": 1.0,
+        "car": 1.0,
+        "christine": 1.0100820972376425,
+        "cnae-9": 1.0,
+        "connect-4": 1.0,
+        "credit-g": 1.0,
+        "dilbert": 0.9975745539969679,
+        "fabert": 1.0,
+        "guillermo": 0.993876094306397,
+        "higgs": 0.9989786772713037,
+        "jasmine": 1.0,
+        "jungle_chess_2pcs_raw_endgame_complete": 1.0,
+        "kc1": 1.0,
+        "kr-vs-kp": 1.0,
+        "mfeat-factors": 1.0,
+        "nomao": 1.0,
+        "numerai28.6": 1.0081708620308991,
+        "phoneme": 1.0,
+        "riccardo": 1.0,
+        "segment": 1.0,
+        "sylvine": 0.9957236827360754,
+        "vehicle": 1.0
+      },
+      "folds": {
+        "3": 1.0000529896081514
+      }
+    },
+    "passed": true
+  }
+}
