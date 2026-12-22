@@ -4942,3 +4942,36 @@ import in the isolated child. Copied the verified H72 module into
 the new child directory and retained the original failure logs.
 All three hosts then passed synthetic parent/child transport and
 independent probability, export and curve checks before the main run.
+
+### H73/H74 launch and H75 protocol · 2026-12-22 UTC
+
+Pushed 5f508ab762e1e47b9448913c2fbb5a0871749344 before launch.
+Verified all 1,533 files per new rate-transfer-20261222 copy. The AMLB
+parent used stage vendor, source and harness in that order. The child
+prepended the harness. No defaults overlay was active.
+
+| Host | Start UTC | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | --- |
+| Ruthenium | 10:31:54 | 112729 | 7512d23cc322c9a603ca14a5e3e7b8211b5642680d04f68a64b0c73144660d2b |
+| Copper | 10:31:55 | 2292691 | afd24551cabc6d74a5ee98c208b533d71e327a5bb63882e8c7e2da96eecbecfb |
+| Dysprosium | 10:31:54 | 96614 | 77718a4088fcebdca4b7c497ea86c3d9c1dfd40a29b21b122878f48daa967f66 |
+
+**H75.** H72's four internal regressions above 2% all occurred on
+tasks with at least ten classes at rate 0.15. Multiclass boosting
+builds a tree per class per round and each class has fewer positive
+examples on average as class count grows. Test a single cap using a
+new policy input, the number of classes in TRAIN. When it reaches
+ten, cap the trial 48 rate at 0.1. Leave every other decision alone.
+Use the exact measured H68 and H73 internal losses of each of the
+342 cases. No new fits, external scores or threshold search. This
+idea uses the original development fold. It was registered during
+queue execution before reading any main H73/H74 performance.
+
+Require all 342 cases, at least three tasks with a changed decision,
+a geometric ratio ≤0.99 against trial 48 on changed tasks, more wins
+than losses there at a tolerance of 1e-8, no changed-task ratio over
+1.02 and an overall ratio ≤0.99 against H68. Aggregate folds within
+task as in H73. Also report the full-panel ratio against trial 48.
+Keep the original H73 results unchanged.
+Three local tests passed, including equal task weighting, the class
+boundary, a missing secondary cell and rejection of external inputs.
