@@ -5678,3 +5678,41 @@ parent and child paths matched the isolated copies without overlays.
 | Ruthenium | 19:48:38 | 117 | 169060 | 75292e4aee83f0b18c478961940c5f9d04c76a7595d9b293f81ddb037426812a |
 | Copper | 20:19:26 | 117 | 2484471 | 7500d35e738f56d9c1dbf69501867e0f4a3faf3000362e1d21bc1b0f22bcf14a |
 | Dysprosium | 20:11:41 | 108 | 158678 | 5c9efa867c7e90c46432961a74fd44d842ffb46f2166b98f2638db8f4ae0a225 |
+
+## H93 and H94 · prospective 2026-12-22 UTC
+
+The five H86 tasks all favored the combination of path smoothing
+and bounded updates. H87 provided no support for changing the
+learning rate on this cohort. Test the combination at 0.1 on
+the larger H90 development sets, separating the contribution
+of its own stopping horizon from the effect of the leaf changes.
+
+[Plan](h93-matched-horizon-plan.json) SHA256
+500a2a700c29b139875f221b35f5844545dfd48a13505625c855f16d3012829e.
+Use the same five tasks and all nine H90 folds, including all
+45 development and assessment partitions. No H90 results were
+used in this design.
+
+* H93 sets max_delta_step=1 and path_smooth=20, fits a pilot and
+  refits all development rows at its retained iteration count.
+  Require a geometric ratio ≤0.99 against both H90 plain 0.1
+  and H92 smoothing after refit, more wins than losses in both
+  comparisons and no task above 1.02 in either.
+* H94 holds the requested iteration count fixed at the actual
+  H90 control horizon. Compare both safeguards at that horizon
+  with the plain H90 control refit at the same horizon. Apply
+  the same quality, win and worst-task requirements. Share the
+  H93 refit if horizons coincide. Describe H93 versus H94
+  separately to measure the effect of changing the horizon.
+
+Require all 45 pairs, geometric means over folds then tasks,
+and verify partitions, ordered labels, fitted row fingerprints,
+tree counts, leaf limits and assessment probabilities. Keep the
+original H90 pilot and smoother as controls. Use the H93 refit
+for the mandatory export and exclude external estimates. No new
+boosting ceilings. Use fresh matched-horizon-20261222 copies after
+H90 finishes on each host. One worker, eight threads, 324 s per
+fit, 3240 s computation, 3600 s AMLB training and duration, 3900+5 s
+parent guard. No retries or launches after the December 23 08:55 UTC
+cutoff. Two local tests passed with one host-only skip. Require
+host preflight and independent synthetic transport checks.
