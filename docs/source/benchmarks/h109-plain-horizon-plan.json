@@ -1,0 +1,140 @@
+{
+  "hypothesis": "H109",
+  "tasks": [
+    {
+      "name": "APSFailure",
+      "suite": "medium",
+      "openml_task_id": 168868,
+      "host": "ruthenium"
+    },
+    {
+      "name": "KDDCup09_appetency",
+      "suite": "medium",
+      "openml_task_id": 3945,
+      "host": "ruthenium"
+    }
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 18,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "bagging_freq": 1,
+  "bagging_fraction": 0.85,
+  "target": 0.99,
+  "metric": "geometric mean of within-task geometric mean TRAIN assessment logloss ratios",
+  "cap": 100,
+  "deadline_utc": "2026-12-23T10:25:00Z",
+  "latest_start_utc": "2026-12-23T08:55:00Z",
+  "policy": {
+    "default": "fast",
+    "rules": [
+      [
+        "rows",
+        0,
+        1000,
+        "slow"
+      ],
+      [
+        "rows",
+        1000,
+        5000,
+        "combined"
+      ],
+      [
+        "density",
+        1280,
+        1536,
+        "slow"
+      ],
+      [
+        "rows",
+        20000,
+        50000,
+        "high"
+      ],
+      [
+        "rows",
+        65536,
+        100000,
+        "slow"
+      ]
+    ]
+  },
+  "inner_folds": 5,
+  "split_seed": 104890,
+  "require_more_wins": true,
+  "assess_part": 0,
+  "harm_limit": 1.02,
+  "primary": "plain at joint horizon vs plain at plain horizon",
+  "learning_rate": 0.1,
+  "h90_manifests": [
+    "75292e4aee83f0b18c478961940c5f9d04c76a7595d9b293f81ddb037426812a",
+    "7500d35e738f56d9c1dbf69501867e0f4a3faf3000362e1d21bc1b0f22bcf14a",
+    "5c9efa867c7e90c46432961a74fd44d842ffb46f2166b98f2638db8f4ae0a225"
+  ],
+  "minority_below": 0.05,
+  "require_both_wins": true,
+  "h93_manifest": "7e9dc837cbd785a02165edc456b289f313a35b4c840ef095bf92a4188bfccd63",
+  "h96_manifest": "3f80ae51a7665e2cc3e201089c3bd3421a142e874620b5766c6673a597417842",
+  "h101_manifest": "1bb6a81aaae564f91a735fec96e7ba9560ce72e81b6f9b7c1cb77826f4c3637a",
+  "horizons": {
+    "APSFailure": {
+      "0": 85,
+      "1": 81,
+      "2": 84,
+      "4": 79,
+      "5": 91,
+      "6": 85,
+      "7": 85,
+      "8": 83,
+      "9": 94
+    },
+    "KDDCup09_appetency": {
+      "0": 21,
+      "1": 24,
+      "2": 24,
+      "4": 19,
+      "5": 26,
+      "6": 16,
+      "7": 19,
+      "8": 21,
+      "9": 22
+    }
+  }
+}
