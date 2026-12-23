@@ -1,0 +1,2814 @@
+{
+ "host": "dysprosium",
+ "sha": "77718a4088fcebdca4b7c497ea86c3d9c1dfd40a29b21b122878f48daa967f66",
+ "rows": [
+  {
+   "task": "car",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 53,
+     "rate": 0.1,
+     "validation": 0.4165144114090863,
+     "budget": 83
+    }
+   },
+   "split": [
+    [
+     1244,
+     "e20c3a671496664ce8b901a427fd1d9dca5ea7757c5ef84aa5503b89c7533df2"
+    ],
+    [
+     311,
+     "f9f98ef7d5fecf8a3e8622e2cb9c680f824c761439cd7b41eae3815055dd6770"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 32,
+     "rate": 0.1,
+     "validation": 0.533815826380374,
+     "budget": 62
+    },
+    "frozen": {
+     "retained": 47,
+     "rate": 0.075,
+     "validation": 0.544958636797614,
+     "budget": 77
+    }
+   },
+   "split": [
+    [
+     720,
+     "8aa5708018fbab940ec44351d6292828688ca22fe9a3b3d2197cf3d5736fcf5d"
+    ],
+    [
+     180,
+     "c695476d9cf0fe780ea728cf177ec3d9e76b65bc582443d311c133647630677f"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 48,
+     "rate": 0.1,
+     "validation": 0.41336497701127445,
+     "budget": 78
+    }
+   },
+   "split": [
+    [
+     2148,
+     "87dc7dbdf78530c689d5328b9982e5244eb7c6ff87942e95dc37c19facd1d695"
+    ],
+    [
+     537,
+     "205ea1b8c174b0e5dcd43b524745ef04804329fbdd0a70bc582db4d1a2102d10"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.12756221990629152,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "f53dfb467bb26405d41e3f63f215a75ef8bfab3db0234ebd3420e0ebfecf7d21"
+    ],
+    [
+     360,
+     "91e00c7e32332ac32b4e01bb5e236d097ca7f8958a7255a499127975464529a2"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 83,
+     "rate": 0.1,
+     "validation": 0.1463422751615996,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3688,
+     "c464fd29a707d0688b1c065ff8a7fea68dfaa609d0738381b24f4fe7abbcacb7"
+    ],
+    [
+     923,
+     "069785b0652376cad93cf00b56965dada3a0177c82942af15fd7e01f855182c2"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.16519003117285416,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 88,
+     "rate": 0.2,
+     "validation": 0.16116575579977555,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "15ff727455e376b7b245c48d2a6bb5d2d9119790c96497a93944d16c9e7c6e25"
+    ],
+    [
+     5899,
+     "94733a9c17edb7ecbab10bb42bdd5858bfc42942006409e7b9143c98e3c36ff5"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.431546654435653,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.4058081966257112,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48640,
+     "9fe1c889008badabdf5e83c7adc34b0b766a4e683543a76bcbfe2b395f022b43"
+    ],
+    [
+     12161,
+     "8a1b6039da7d81b16f47fa5caa981c2def36dac8e5d4005d135c477d73052dd6"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 29,
+     "rate": 0.1,
+     "validation": 2.8370713017150337,
+     "budget": 59
+    },
+    "frozen": {
+     "retained": 17,
+     "rate": 0.15,
+     "validation": 2.975210002159778,
+     "budget": 47
+    }
+   },
+   "split": [
+    [
+     46940,
+     "49feb87dffaa70f4ac7f5ca3a64e6e2d8338e64586aaeb403305164e9173ac98"
+    ],
+    [
+     11736,
+     "61c3d7e1eb1eb0c9a23c559f8d8272958b73e951a0923b17663031edf9ffeb65"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2730341056969385,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.2223888454031033,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "1cdda4ede8ef80c79ae76043729416a8e165ffdcfc4ea8cc637d4a5ae8f268c2"
+    ],
+    [
+     8068,
+     "5ceabc0936148a106865c80abd19a44a135d083c85f90ced66dceee9df9f9b62"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.0792387933682795,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 94,
+     "rate": 0.2,
+     "validation": 0.07813862800113658,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24814,
+     "fb3eba2ffb4d3d6b01090475387067c31eaee152b65052dac37300eda87d6d7d"
+    ],
+    [
+     6204,
+     "61516b3232735e947d68b7b9947d5ff9ba70fc860e77daffc2b14b194f71df3b"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 75,
+     "rate": 0.1,
+     "validation": 1.4234630243289899,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 65,
+     "rate": 0.15,
+     "validation": 1.5016152909445848,
+     "budget": 95
+    }
+   },
+   "split": [
+    [
+     7200,
+     "0b0f199afa49a2a06457176caddc69c55986addf613447cd93c4c316d28788b8"
+    ],
+    [
+     1800,
+     "45b0c8e0c281ea831b32d40178e2efe91b4ffee045df438c797624d5573f4a4e"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 71,
+     "rate": 0.1,
+     "validation": 0.6053205121233998,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 42,
+     "rate": 0.15,
+     "validation": 0.6062818431673234,
+     "budget": 72
+    }
+   },
+   "split": [
+    [
+     388355,
+     "3803f5673e7fd6cfac66da325a27c0ae997618551db518757a5c01b1c8b2c391"
+    ],
+    [
+     97089,
+     "b44797195340b9a636c5ea581c845d3515d52edefb6ddf31c38228f974feecdc"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 53,
+     "rate": 0.1,
+     "validation": 0.4237381952335663,
+     "budget": 83
+    }
+   },
+   "split": [
+    [
+     1244,
+     "606d7262ce173de5dc0fe3499ae50313c43d4fb4191d427af3a1e40cf9ccf9ef"
+    ],
+    [
+     311,
+     "452a6c89800f1d90b03219ee54fb1b05ba435e74c1c5eb6071ec42ad3451556b"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 15,
+     "rate": 0.1,
+     "validation": 0.5215912202446807,
+     "budget": 45
+    },
+    "frozen": {
+     "retained": 58,
+     "rate": 0.075,
+     "validation": 0.5211793323592364,
+     "budget": 88
+    }
+   },
+   "split": [
+    [
+     720,
+     "24c7427a84681221159b2451146d12ba86f82a9cd58376df60f261144e313c6c"
+    ],
+    [
+     180,
+     "fdd12c237fdaecfe227919d493ad73ca22b088ce35d4973abc12c85676fb156b"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 42,
+     "rate": 0.1,
+     "validation": 0.4116410181210195,
+     "budget": 72
+    }
+   },
+   "split": [
+    [
+     2148,
+     "43621f6b9c9830aff280fe56bbc98a63b8b946d638f979248e1b3ade1241e64c"
+    ],
+    [
+     537,
+     "ee45c79424aeceba7f40d1c4672aad1b3afa3172f20ac94ecaff56ca6d5ac904"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 60,
+     "rate": 0.1,
+     "validation": 0.14490499541628377,
+     "budget": 90
+    }
+   },
+   "split": [
+    [
+     1440,
+     "29021ad1babdb6a07bab3dfd0d25b626a14b5f4583f04ea21519b397c13825d2"
+    ],
+    [
+     360,
+     "13e16385c27e5f22f458f9e59cb029aef190ac7c6acce564a60478ba184cc38e"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 78,
+     "rate": 0.1,
+     "validation": 0.15412071929750784,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3688,
+     "bd7d1f2bcc3d620c7ed4551d67b6b5ffd2e61bf55982ee4fb02269b4728b3e28"
+    ],
+    [
+     923,
+     "c04550f4d72ad772d4512b6bc896ec9802aa3993e19e814c1ae0235792c55bb9"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.16498321659289023,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.2,
+     "validation": 0.1601112786773941,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "6f739842f81de5377a2dd03c2b352be42bfe5ef6aa18f0db78d37154df9c7b88"
+    ],
+    [
+     5899,
+     "517c1f7c2ff3ede42ef87734bdcc4b8b01e03b9eb090f311ced114513d8b2f0c"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.42990120248833,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.4025578567978573,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48640,
+     "74b85164bbac59a75e8d020ab77f80375ab4faccbc6cdb6bf12ffca3bd90c52c"
+    ],
+    [
+     12161,
+     "3efd2b9a2cae2230916ab543af6d585f1eac3fd4f34ab85950c8416aaa8b43b5"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 27,
+     "rate": 0.1,
+     "validation": 2.8323356470100967,
+     "budget": 57
+    },
+    "frozen": {
+     "retained": 17,
+     "rate": 0.15,
+     "validation": 2.9540168118381485,
+     "budget": 47
+    }
+   },
+   "split": [
+    [
+     46940,
+     "53ffb56403d767d3841d12e142be02f74f351574e9f5caec32cf0b1c5df2643f"
+    ],
+    [
+     11736,
+     "2f0b3ef904fec299f0403609816fe0040978d5265c3f823df5d91c8776aeead1"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2747161894704003,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.22237529366717496,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "3037a12b9d460feebef6d6910cf28423eced5d18558b8dd5e08659a53fff210c"
+    ],
+    [
+     8068,
+     "f5c9921b0841933bfd0863997dc4332f8d715b09886a92a4775af4923ce466c5"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.07152081384700971,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.06620258190348456,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24814,
+     "d34a980b250674e0fef3bb6006fe8534cdf8c59952e621d3927b913bd6850133"
+    ],
+    [
+     6204,
+     "083d44013886f974eb7197a87894b44b76610cbd9594ff06774cef2383665090"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 80,
+     "rate": 0.1,
+     "validation": 1.4390690953183096,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 61,
+     "rate": 0.15,
+     "validation": 1.498761775252915,
+     "budget": 91
+    }
+   },
+   "split": [
+    [
+     7200,
+     "29055782d7844449619582b24f701172e4fba7b7bd99f2de111f12aa2a10346e"
+    ],
+    [
+     1800,
+     "8b161e1f02740246ce094882a3bfc49b7ab47638684bcadca09c991db88907ec"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 67,
+     "rate": 0.1,
+     "validation": 0.6041768585498557,
+     "budget": 97
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.15,
+     "validation": 0.6051404952563773,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     388355,
+     "a9a232554d78a28a80143188ca2ba4484c192c9f84ed28fdecc34000e1f5916c"
+    ],
+    [
+     97089,
+     "97e596533408667cb0b15271848f1824d912ecc910b59cc07375fb85e40ec369"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 52,
+     "rate": 0.1,
+     "validation": 0.4074491754005559,
+     "budget": 82
+    }
+   },
+   "split": [
+    [
+     1244,
+     "4bb1b43343d7eace8fc1e3b080462f3f59427154f183062fc56b18a02c38f7ff"
+    ],
+    [
+     311,
+     "2c7ea79d1fd8344f515b898aa6ebbb89c7074f21b7077c0c3aeceef68f7d4b70"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.47762580365520324,
+     "budget": 68
+    },
+    "frozen": {
+     "retained": 39,
+     "rate": 0.075,
+     "validation": 0.4939068493939293,
+     "budget": 69
+    }
+   },
+   "split": [
+    [
+     720,
+     "51b5021fc4b241f8825918202a9508efac8c92119322cfd1667a6bfaeebc8b71"
+    ],
+    [
+     180,
+     "634477aa6f0914a58444fda63d20154bb7f79e2b7087459264b41de90f5c709a"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.37738571073133653,
+     "budget": 68
+    }
+   },
+   "split": [
+    [
+     2148,
+     "2f870d1d72c168506057acae1875890c4f000505872d0fdc2a1062d3aa3514a3"
+    ],
+    [
+     537,
+     "d77aef5d920a5d789d12785632e8f63cc1c18d4007535a70a1fe3a5c0064cb9d"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 63,
+     "rate": 0.1,
+     "validation": 0.1559652971038024,
+     "budget": 93
+    }
+   },
+   "split": [
+    [
+     1440,
+     "ea0444393afdd62defa43eea0adebdb960c9d94d55cc6dd7818aad8a1b52af1e"
+    ],
+    [
+     360,
+     "c6d111881a1f48f9a741c66ba678a1f95a5d9602f165391acf3bcb0838710f03"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 82,
+     "rate": 0.1,
+     "validation": 0.18112031546264737,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3688,
+     "41d69e43ddcc6773dce4ce1d13a8ec442a49bb9c91c0a5f5ef20ff89f56c51ac"
+    ],
+    [
+     923,
+     "fb1b56793c460078ac0435064d28b7872cd444e9e83576bff663400ee00edfa5"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.16108103293953566,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 80,
+     "rate": 0.2,
+     "validation": 0.1571992750595935,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "dd2b7e5973881e52d636ec0ed764087c155ca862c2e7a4c58091f3ab95e5c4cb"
+    ],
+    [
+     5899,
+     "72109b091293f2adf5817da164c1d2ef894255b0b6090117267d8c5982dfa266"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.43315763322558787,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.406872388497792,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48640,
+     "2468381b11051347d15bd2f03ffdc5b105b7c902caea115e2277a1f3320a7b56"
+    ],
+    [
+     12161,
+     "52389e139f64398391fd15ae85a6db1232539938e237db16731bb030abaf10d6"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 29,
+     "rate": 0.1,
+     "validation": 2.808334835509935,
+     "budget": 59
+    },
+    "frozen": {
+     "retained": 17,
+     "rate": 0.15,
+     "validation": 2.959403995318211,
+     "budget": 47
+    }
+   },
+   "split": [
+    [
+     46940,
+     "b0197cd3a479c0d79f9e0ba35df95f7a83f743165f72fc6a8cd3b6d4797698f5"
+    ],
+    [
+     11736,
+     "40d7b181265840c95c95f2da3a9b832354415df3fec233e50e85a19bbdf9117a"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2695024620895933,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.22550869679265145,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "49071da9a6140104a08def023335aa5d7ba08e0c60597e41d1501a7cbecbc459"
+    ],
+    [
+     8068,
+     "f8f03361035ed24617ca353319a10d5895813b1f48e4f1543bd80e6f2b002802"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.07246730487842169,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.2,
+     "validation": 0.06649110487823003,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24814,
+     "c6561c4cff3ae147e9897fd322dbbff6f6807f067b6438f4cbce24ab92562554"
+    ],
+    [
+     6204,
+     "ac6a4e2047fd99a3d764440b0c00f8c51f9de0f2b0eebe8aeecaea79b34010d5"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 87,
+     "rate": 0.1,
+     "validation": 1.3945775024387412,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 50,
+     "rate": 0.15,
+     "validation": 1.4384832269207688,
+     "budget": 80
+    }
+   },
+   "split": [
+    [
+     7200,
+     "15f30e08769107407210f0aa5d5a8e1957528f1f1238181bdc7e62d9d829cd54"
+    ],
+    [
+     1800,
+     "2f1c31768f0da5172f7f9c8dad9172ea775b8cdb07b6f1bad0693676acfd62a4"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 69,
+     "rate": 0.1,
+     "validation": 0.6043086437431991,
+     "budget": 99
+    },
+    "frozen": {
+     "retained": 57,
+     "rate": 0.15,
+     "validation": 0.604852682407858,
+     "budget": 87
+    }
+   },
+   "split": [
+    [
+     388355,
+     "f511f8b78a319eff1bed42e73c450d11e049e5dacc176761d7b7a05aef0a07ff"
+    ],
+    [
+     97089,
+     "d0340fd48f87ea592fddd8e70084f202ca345d4c3a195454b87df320b9682c26"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.4080661175835586,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1244,
+     "76011f45c04aa62e10da1d3790921387085316d9b266d900bc8964487d973bac"
+    ],
+    [
+     311,
+     "ebe2b4f867c5c0334a5cce806f8b8c68fac76340f413635160d40894dd1b3845"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 40,
+     "rate": 0.1,
+     "validation": 0.522834825937469,
+     "budget": 70
+    },
+    "frozen": {
+     "retained": 43,
+     "rate": 0.075,
+     "validation": 0.526574319168531,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     720,
+     "aa8347bf1dd5c381aa4e08cac126b34aeb34006f9cd02d33ebd37c5dc285981e"
+    ],
+    [
+     180,
+     "92eb7013125dea2057baf973c62e605e14e52c871b69715d4c068fc7eb4c84f8"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 47,
+     "rate": 0.1,
+     "validation": 0.4036864859970707,
+     "budget": 77
+    }
+   },
+   "split": [
+    [
+     2148,
+     "c3969fc173c57fcf3cf36ef67793707a697637c129ea10bccd1d4fcaec1f8d5b"
+    ],
+    [
+     538,
+     "9aaef210f27078c1d0b13709da0f7ea5ca5eba470ad84508ba52b9075ce19da8"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 88,
+     "rate": 0.1,
+     "validation": 0.14189904903278322,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "5c157215f964f13dc5f865c5a0c54b901c204afec72db4537b25ae1a20e6d194"
+    ],
+    [
+     360,
+     "74e4b8b9602ce8e0f53faf224be0320c06f3a85ff02cee10c01cbad34487c411"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 90,
+     "rate": 0.1,
+     "validation": 0.15870672328819296,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3689,
+     "88e3c70126c47190354d9211950ee07c6a71e60922246074b6fe42b93cfc5ddd"
+    ],
+    [
+     923,
+     "5e31b276dd44130968f6a8517b2e2c08bda91f520443e80f397852f92991e4b9"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15942264618257343,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 77,
+     "rate": 0.2,
+     "validation": 0.1586999829398391,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "847a277b930f4fbebf0bccec5d7a3fdb4c9726c06a987fbf8b82e12d28d8cbdb"
+    ],
+    [
+     5899,
+     "8a36978f68d65f2761c9e7ba834b2f8273f29f755fc297c669ca3b1c07d1ec4c"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.43210340230876587,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.4023102292953906,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48640,
+     "a9afa97cd4b23235667dd2637f248192f77f6f8455b4d445b8e16cc799b86683"
+    ],
+    [
+     12161,
+     "268c02c5afe7511005db1659652a8b6d849aa462598fdae70ffcfa033c1d8ce4"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 25,
+     "rate": 0.1,
+     "validation": 2.8245160866402603,
+     "budget": 55
+    },
+    "frozen": {
+     "retained": 16,
+     "rate": 0.15,
+     "validation": 2.9512510226300948,
+     "budget": 46
+    }
+   },
+   "split": [
+    [
+     46940,
+     "d59cfdec05be9a82b972489bcb5d6d846073277c201d387fba63c1411e0c9d71"
+    ],
+    [
+     11736,
+     "22424ace7d17dbde94140aada451045042e487a98d5b1dc9964723023f15909c"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2759450388969468,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.22696793054230316,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "ed44ae98f1161b27ce8380e144757a32d7ad55315d38faf3a0893c003a3ce8fa"
+    ],
+    [
+     8068,
+     "4fba161b989606c6cb614558f545639b6a739b0d62a0d95b13cea96f53bd108b"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.07539412428116085,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.0690452346759579,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24814,
+     "312a5f30c7f01329eae5977c8a0be5a3068a62bc0dedddbbe2fe3fd621065683"
+    ],
+    [
+     6204,
+     "37cf4831fde2d19977553321492fe4ba7e7581833b34e93468e6742c5b2ff740"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 77,
+     "rate": 0.1,
+     "validation": 1.4156904582662748,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 72,
+     "rate": 0.15,
+     "validation": 1.450417538890259,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "a3ce9e762d2fa688189c4be7d3299345acb4fb5e646c1f7dc8430e89fe823ff9"
+    ],
+    [
+     1800,
+     "089fec080a1f89396ed2259de9dbd4b51165f5fa58d8b395202cf4024ba134e7"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 68,
+     "rate": 0.1,
+     "validation": 0.6042565086368425,
+     "budget": 98
+    },
+    "frozen": {
+     "retained": 55,
+     "rate": 0.15,
+     "validation": 0.6046389022454641,
+     "budget": 85
+    }
+   },
+   "split": [
+    [
+     388356,
+     "03238578117866be18a7f520973c149177c7d4db8640f3bbce9f57468c79632c"
+    ],
+    [
+     97089,
+     "bb0307f0a771165c9e44f300da2df9a9503e06352363fbe8789bb9195bf97c53"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 64,
+     "rate": 0.1,
+     "validation": 0.42425649099386925,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     1244,
+     "02b1f98ae7bbad21d54d68fc8106928d465761fcc69e8f30bd12ab6b3dab0641"
+    ],
+    [
+     311,
+     "cd90b3eddf1f84a2ba561844a2b8e275e5a944e9cfd90d6588298b8759024cb2"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 20,
+     "rate": 0.1,
+     "validation": 0.5282320782976436,
+     "budget": 50
+    },
+    "frozen": {
+     "retained": 24,
+     "rate": 0.075,
+     "validation": 0.532177071285189,
+     "budget": 54
+    }
+   },
+   "split": [
+    [
+     720,
+     "c65e5cf8278bc997965ef88b9c50e3019e84feff16456178ff286a30c90580b8"
+    ],
+    [
+     180,
+     "6a5d808d6142f9793c6e954a97a6d3f92d3de9b056641f8438a50c0862aefef6"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 43,
+     "rate": 0.1,
+     "validation": 0.40925881843702255,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     2148,
+     "3989c3aa251280afcae40dcc9b60fce4cc7d27f5bd9b1dfe2fc691641caf78e9"
+    ],
+    [
+     538,
+     "63ff25116ef293d30bd89239dfa4b8fadb9a1fc7ff39a49dbe6769c0c15576d1"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.13515822513023396,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "aecde6b1d50bf76be6b6907eff404fea1011decfa027249ed9268cbbf2ba3552"
+    ],
+    [
+     360,
+     "fa01d09e0d562692a8ffed93cad42e6f01411ffdd0d898a907a4d2bec0468c7a"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.13723495290911777,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3689,
+     "0e4be7e615e454df9b47ebc79731fb7e07ebb3d1e975ea93c5525afa4fbbd417"
+    ],
+    [
+     923,
+     "5b5f57a3b6a114fcf308597d56d03792a05b36eb364045aace46802a57335e29"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15826475633892345,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 91,
+     "rate": 0.2,
+     "validation": 0.15540014014868175,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "672e4ae2c71f5d74f12560e9636bacf90aa971ccb354dd3f9c30aa81a04649ab"
+    ],
+    [
+     5899,
+     "0d3c9b3019fccce7beb6d17eb90faca2e658d5bf018d06b0220edb9a73951ce6"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.4305866365013578,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.40290126001818133,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48640,
+     "0174742d8cf305483b077e148002b7fac4241cefb85efaef02f8fa1e599b3046"
+    ],
+    [
+     12161,
+     "3c6c1ba616851e16eb2ce597f3fde5aad113266c46d51e5db4aac919babc502f"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 27,
+     "rate": 0.1,
+     "validation": 2.817908666142463,
+     "budget": 57
+    },
+    "frozen": {
+     "retained": 16,
+     "rate": 0.15,
+     "validation": 2.9455903441139295,
+     "budget": 46
+    }
+   },
+   "split": [
+    [
+     46940,
+     "60207502fb86b1476571e9d4167100a0def304b990ce6c3428876f9454357774"
+    ],
+    [
+     11736,
+     "9cd2cb833c99488ce3c4a759b492d4df116d964d00f2924c415f9607349571dc"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.273379517888906,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.22671609350597263,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "fa3a58304f3f87153367bf729d1aef6340ac1083e18c431643a55d254ae9aa5f"
+    ],
+    [
+     8068,
+     "8a815d9f3cf76a23c33ad944876a211122438c06e320883ec97dce618ca69c09"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.07470976015567005,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 97,
+     "rate": 0.2,
+     "validation": 0.07100593182379157,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24815,
+     "f156ffa7bbc356a3defff13ef10ca658b40095b584cabfb08a88fa42aee1bda3"
+    ],
+    [
+     6204,
+     "0cb335f36de0c7c2e94324e44588d2c8c4af88d0f71cdaee30c8b7736610959d"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 1.3816573830380108,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 57,
+     "rate": 0.15,
+     "validation": 1.4597814559868745,
+     "budget": 87
+    }
+   },
+   "split": [
+    [
+     7200,
+     "2b72e328d34e0ead62a3d91f1223ee62f55d1117b8e675cd143c96068937afd0"
+    ],
+    [
+     1800,
+     "49738033e45aab117a6d3247cd57aa4b945c9cf80f6220cdbe3dd67d4c4de28b"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 76,
+     "rate": 0.1,
+     "validation": 0.6044179081004722,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.15,
+     "validation": 0.6054369321901678,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     388356,
+     "4095e5c5023ee7abe97592133bd56bc1e29294b56d0335eddecc4b4b5231414a"
+    ],
+    [
+     97089,
+     "0729f3eada345e1b021d3d0c5f972c5562f1a4f66776117c6d1bb90dde1ff32d"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 46,
+     "rate": 0.1,
+     "validation": 0.4120908618689828,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     1244,
+     "54f44409015b2e301992c350317a82c9bbff17368cc85e3f6d0219fc8f34eae6"
+    ],
+    [
+     311,
+     "7306d25cbc7171668cbcd42db6f4d28c6a778bd817e06aab9d9a9513b35399e5"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 29,
+     "rate": 0.1,
+     "validation": 0.508860890576959,
+     "budget": 59
+    },
+    "frozen": {
+     "retained": 41,
+     "rate": 0.075,
+     "validation": 0.5150508059146998,
+     "budget": 71
+    }
+   },
+   "split": [
+    [
+     720,
+     "45b852ec609ec997d3741756bd4c10448657484867e2db07804628e87212ec02"
+    ],
+    [
+     180,
+     "921eb5ce49c42b55282fbcf04bd87fef94911add7a8cac4d7aad423c06ec8384"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 31,
+     "rate": 0.1,
+     "validation": 0.433903099274466,
+     "budget": 61
+    }
+   },
+   "split": [
+    [
+     2148,
+     "378fca5ea86b3c99a8915a1c344cf44bd4360f78906e44559767d55ddadcacdc"
+    ],
+    [
+     538,
+     "b59665196c02274770f8e1e34cef828b006472a8ba9a417a9e7759a2e9d7d12a"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.12214938576460709,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "4c3e0d114d6748e15e733d6f87d9b37c5270f5fd1a5bbdaf88bc4a5dc7cd8427"
+    ],
+    [
+     360,
+     "b71c4a2a0f5861db5017b190c6cdd3ede1fd6fc3b9bc1c377de9760eebeb5647"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.13800857950945508,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3689,
+     "5609b15bfaadd38e5d4ab225e5907a91802bf304fe31fb5620dbf0d063a9276d"
+    ],
+    [
+     923,
+     "4320dfeb75a7615463466ce8fb72c98cbe15c7e1b6054dd856b968332220b7a0"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.1575317645007983,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 92,
+     "rate": 0.2,
+     "validation": 0.1567073886972038,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "2966aeb4aff6ddfa3bf1536fa1186f662fdff721c0fb1594a69f50e9982a7da1"
+    ],
+    [
+     5899,
+     "04db9bd6d526f5ebbd6504780896a1fee8d8a910aec7a58a39e262a1bea3bae6"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.429777498487191,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.4052345632087527,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48640,
+     "cebdd63ed52a74a5de5a4c437433af9a4907606b0ad7341cc5a40f54a2770b4e"
+    ],
+    [
+     12161,
+     "105e366b539a23716466b684bb944a4a4e4f32117729269995f950bc5ebd2fbb"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 26,
+     "rate": 0.1,
+     "validation": 2.7888024189148464,
+     "budget": 56
+    },
+    "frozen": {
+     "retained": 17,
+     "rate": 0.15,
+     "validation": 2.9170908350670137,
+     "budget": 47
+    }
+   },
+   "split": [
+    [
+     46941,
+     "e9872d01ea22b4bf8e99916cff903ea6a610e6877ad41ab5d32392772ccda61a"
+    ],
+    [
+     11736,
+     "7c6ddbb3a098e3217c0abba99e4d68e1d467c13ffd905f5820d6c9cec64199b8"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.27282208119917517,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.230210021419924,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "9d8de617bca0a21d208718dc230a6cea3b0ef89eebfe2f22d03afd8bd372fa65"
+    ],
+    [
+     8068,
+     "7445f9386c1a15a1049cc5092c5d18806b670369e9ae0cb399928cb8bbfb6e7f"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.08250551157475348,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 91,
+     "rate": 0.2,
+     "validation": 0.07699150155243008,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24815,
+     "a00355ccf988c645a640e43256c85e570e5ad66a1224411844ceb4189b466da6"
+    ],
+    [
+     6204,
+     "969ade64e7266bf69bbc977395ef1a6443e74a27f70a6082f83bbb08bfc37919"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 1.4227089551273844,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 64,
+     "rate": 0.15,
+     "validation": 1.496761650596255,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     7200,
+     "3da533e5018db966f8497fc448e4a1af32e4db7775c8de1cd99814047e2e9229"
+    ],
+    [
+     1800,
+     "ca0c37aefc14c73f29ef42deaa1a107e9955021bf3c1e23e235a3327f905edc7"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 77,
+     "rate": 0.1,
+     "validation": 0.6050095943200933,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 51,
+     "rate": 0.15,
+     "validation": 0.6056299588544268,
+     "budget": 81
+    }
+   },
+   "split": [
+    [
+     388356,
+     "3328ab4efa9da7ae24fa18c4a8a22cbbad1058b80cb224616953c7cda690c516"
+    ],
+    [
+     97089,
+     "d573d1d846fbb5c2f1ec157fc88894475bac6443745f2075ca020d571094a54b"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.4180346869655411,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1244,
+     "568a07c324f9a161cd8196791bd305778e08c688b346fe2452788f61bc577d5d"
+    ],
+    [
+     311,
+     "10ef524329ef9a6c2de1eaea51fc743ac41b5129816f70854af2a313719793ce"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 29,
+     "rate": 0.1,
+     "validation": 0.5249386201759432,
+     "budget": 59
+    },
+    "frozen": {
+     "retained": 30,
+     "rate": 0.075,
+     "validation": 0.5254833390126741,
+     "budget": 60
+    }
+   },
+   "split": [
+    [
+     720,
+     "504b4feabbc9c6169f2327c4bcecd9b149bda75f6d135ccb7144c26b99c2f090"
+    ],
+    [
+     180,
+     "ee64e89f5f0809d75e2d5307dc4e9968460b572a876a1ee58d320f49f84dcb76"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 55,
+     "rate": 0.1,
+     "validation": 0.406450009950552,
+     "budget": 85
+    }
+   },
+   "split": [
+    [
+     2148,
+     "e88830da7dda5346d87d2f37e86a3fa1b05c73aa45021ff59c3a477c0ea906e6"
+    ],
+    [
+     538,
+     "bc85e373f2698b9c8b197c23e76c496cdcdc16311e2ba6b7c0647c2f252a1c55"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.1109974572792287,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "7a48dcef253f188e11137d5faeda57533d2c1bf42cf0491beabc6c3fa0eb92f5"
+    ],
+    [
+     360,
+     "c5a3f4ada1b575db07407cc8588d3e16c8928aeecfbcfa01d5884d727fcdde50"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.1289291072988626,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3689,
+     "a55d2d77cf6ae60dc54648965e758845f6bd3faee5cff14b083fbb7f5523dc8b"
+    ],
+    [
+     923,
+     "bd4f5ec4ca7511a9fb9ea72e11fcf112404ed62afa9e4c8fd33b3f396451ec66"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15924343948198985,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 91,
+     "rate": 0.2,
+     "validation": 0.15710271877153512,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "6179ae1ede894a150bc201f1491403c8e9a9c3d2a7efbf97193f35b307ef6704"
+    ],
+    [
+     5899,
+     "e60e787c8b40cbf0b97e69a8d749264050fbc99de02cd46486762fc4575bf004"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.42585424847713094,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.4018545129765058,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48641,
+     "0c9abffb8a5fe8cb58c60c94dc331528080a2a5fbc7812d41bd13a1f3d44e178"
+    ],
+    [
+     12161,
+     "43579ad8ea8eddb9d2bc1027dcfe8865587820242317dd7695d36204f5817c7a"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 29,
+     "rate": 0.1,
+     "validation": 2.7882057796911313,
+     "budget": 59
+    },
+    "frozen": {
+     "retained": 19,
+     "rate": 0.15,
+     "validation": 2.9293421427988178,
+     "budget": 49
+    }
+   },
+   "split": [
+    [
+     46941,
+     "487f6e5e897e5db028db958697e01f3e8bc1e2dc6c199c8a82a6cfbdb7e49b15"
+    ],
+    [
+     11736,
+     "25e2bb01797ef523c1b65523809ba000d9da0e92359595a2fe0d954e73df531d"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2705217684117908,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.21691734509426072,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "358258ac45cdc4043580718bcea58716ff4d0016e57afa797682f3719bf2bad9"
+    ],
+    [
+     8068,
+     "26b8bf057b3b159256db6aa5cc66e1b650678622d7d258435ff8ebf0ffffc08b"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.0837798062417973,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.08168744991732133,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24815,
+     "3a4adf79416f4ccc7dc8493af11c53fabe7aa203d559602e2f547a1fc2e8f235"
+    ],
+    [
+     6204,
+     "8f691340c6e62d29b4daf5b7cba47a43db31394468d2d80d5958dca381acfdba"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 85,
+     "rate": 0.1,
+     "validation": 1.4146976999214758,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 60,
+     "rate": 0.15,
+     "validation": 1.4814833276642667,
+     "budget": 90
+    }
+   },
+   "split": [
+    [
+     7200,
+     "5c81072e9eaa6736e2f90fbc9283cd937375cf3ff6f805c327514f6654949330"
+    ],
+    [
+     1800,
+     "b8490ecdd81bef096aabc708d582142b958459170be9960539d2d62956a27232"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.6048180577459285,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.15,
+     "validation": 0.6052907525033681,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     388356,
+     "3589bbad858eaaf9902c9ceff992b58220af2239080bfaa5dc0864f79deeb6ec"
+    ],
+    [
+     97089,
+     "2da75d83eb6e535084eaea75f7660356bf71e0dc5e07f69aa72a862beab92c8c"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.4204853321854483,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1244,
+     "1dd2474dacfee927703a93c355a241353f1d5e1ced48680137e9fe1c804eb8bf"
+    ],
+    [
+     312,
+     "48c49464219fafe6a70d26a8f4e54ea0dd4807b59a725e3ae8f0f1f9c3f615b5"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 28,
+     "rate": 0.1,
+     "validation": 0.5219261516199485,
+     "budget": 58
+    },
+    "frozen": {
+     "retained": 43,
+     "rate": 0.075,
+     "validation": 0.5168991504903412,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     720,
+     "baf7d5ce7dce959ed8c6c35c444532c0892e042b0b9dc69d1b9811709853a574"
+    ],
+    [
+     180,
+     "0016d7e81986dd9ade882c3447d06eef8dfa2441719508d148692ce716020195"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 43,
+     "rate": 0.1,
+     "validation": 0.42517971515708264,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     2148,
+     "481cdd6828b85884ca15652016ae6dccabd3847b1ca92dd48dd12609faecca07"
+    ],
+    [
+     538,
+     "408eaaec2f5e350c6229125b4ed5a4e9e732b367b5edd8ee1d6494045b384b07"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.1180611175954042,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "bfeb0d197cc3471e1737110cbc0a9e0365d3037d46707b42433501f01ca68067"
+    ],
+    [
+     360,
+     "ab19a4a7ac170ed3a2a79f90cf07ad21f6e3c97c91819437fade2070b28aa2dd"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.14348224923147485,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3689,
+     "edb529e062d998e06c3be134f8fed2876d01936d81207558bd12428466253351"
+    ],
+    [
+     923,
+     "5a4d5c287c02bfee86774907e566cb5ba08e1619c49c1ea4000bfea15be12ece"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15781573511717975,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 98,
+     "rate": 0.2,
+     "validation": 0.15667560390359783,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23593,
+     "80e0c6a6f8bff4ff9ab06c3f184679c2b9883a76663baedd981d4770daf537cb"
+    ],
+    [
+     5899,
+     "37351f93a8613409c2920b6f51fb485b51867676d38fb9f742339ef5220d047c"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.42914431308570195,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.40593783894979096,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48641,
+     "2613522a2eb69992ea9527698f825e7d17dce920c5cef827f1eb95ed32a6dffb"
+    ],
+    [
+     12161,
+     "3cfe3eee87ffef1da728885f2a97823fe25c9060f50069ff6ed236938ca9eca4"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 28,
+     "rate": 0.1,
+     "validation": 2.792325153685848,
+     "budget": 58
+    },
+    "frozen": {
+     "retained": 16,
+     "rate": 0.15,
+     "validation": 2.912687065861381,
+     "budget": 46
+    }
+   },
+   "split": [
+    [
+     46941,
+     "f262e9e1a67507a8faee7bc00ca6210ab02f1e22e867bbbe20206c047421e4c6"
+    ],
+    [
+     11736,
+     "54608afe71d67d1837b7a31437b10ca4fcf81ffa9377bec6d01215172d9e6fa4"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.27526354667552855,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.2239916068751544,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32269,
+     "72cca5aff6a7f8f27c9348032a3e2c0089a25d617dc39314edbb2b9c23953dc7"
+    ],
+    [
+     8068,
+     "a4e726257b9298f9712a68402f20571bca414505d82ed09ba984177eb1be6016"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.08278304231497961,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 96,
+     "rate": 0.2,
+     "validation": 0.07723363134261789,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24815,
+     "6a60cabc6d8fa30cde0c86b4b0655bd70acf4389c9efb2e5513e3b776b26ade0"
+    ],
+    [
+     6204,
+     "ab8c2fc995715dfebcfd9124f5fbeff80c27f9bb4828668c39d259ab78adc50d"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 1.403051484321606,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 56,
+     "rate": 0.15,
+     "validation": 1.4607960521428411,
+     "budget": 86
+    }
+   },
+   "split": [
+    [
+     7200,
+     "b8fe1a991f3981d461abc42b6eb7782e5c0df1792926c69c7800716c1bf98615"
+    ],
+    [
+     1800,
+     "f5111986fc3f8adb2818edf9a4160f5ab8a6d79828898089de3cd09cdb35a185"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 70,
+     "rate": 0.1,
+     "validation": 0.6047904892748504,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 39,
+     "rate": 0.15,
+     "validation": 0.6059245628266274,
+     "budget": 69
+    }
+   },
+   "split": [
+    [
+     388356,
+     "c0145ecf5751e37641ce5d4d696fa2085fae04b62328015101d54726253601c5"
+    ],
+    [
+     97089,
+     "ad90b483d41b32bd9cf0e40a851228678ed6393ebc90303307871252a9a9da14"
+    ]
+   ]
+  },
+  {
+   "task": "car",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 91,
+     "rate": 0.1,
+     "validation": 0.41357628443618766,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1244,
+     "5930a7e915e140b708b16277ec052421b567cc8035a2b61da3139f70a2fa668a"
+    ],
+    [
+     312,
+     "4dc9520bb9613609d2b6644d0c00b82ba1d3b192802188acbda28f6598da8416"
+    ]
+   ]
+  },
+  {
+   "task": "credit-g",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 31,
+     "rate": 0.1,
+     "validation": 0.4899060327316227,
+     "budget": 61
+    },
+    "frozen": {
+     "retained": 61,
+     "rate": 0.075,
+     "validation": 0.49230891794738046,
+     "budget": 91
+    }
+   },
+   "split": [
+    [
+     720,
+     "a38f609321637325726a07bf868d6033e8ee91dc7332ef37c516b5f09b7c4c51"
+    ],
+    [
+     180,
+     "9e03158d4930577108776ef3fd72da9c56d73a92b705633755455bc698cacb9a"
+    ]
+   ]
+  },
+  {
+   "task": "jasmine",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 51,
+     "rate": 0.1,
+     "validation": 0.42078363004491504,
+     "budget": 81
+    }
+   },
+   "split": [
+    [
+     2148,
+     "0f46f185adaf7950c92cd0c8ebddbadda27c222983faa19253f91712246cdceb"
+    ],
+    [
+     538,
+     "cd01abbe9c5d11a257d0ce102ba121eef4480bd4f8be0a37f84eb8877ae72e9a"
+    ]
+   ]
+  },
+  {
+   "task": "mfeat-factors",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.10819263476574142,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1440,
+     "9d38db8c25230afae09b5722cb9b71a2b899cb5e0280ba8a791f8dc7470be274"
+    ],
+    [
+     360,
+     "07b50350fb823e0d5c52c6265d3579b9c20b7c773f0aa0bccc99125bfe188463"
+    ]
+   ]
+  },
+  {
+   "task": "sylvine",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 97,
+     "rate": 0.1,
+     "validation": 0.12887875934209306,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3689,
+     "ce3aff22b86e2c2759558ac907c47e70e8327d4020238e2ae8b68e1cb8358e63"
+    ],
+    [
+     923,
+     "5fefd195894e305ed2836bd41780cadf1d539aee0e036d6e1bd2e2805a779d44"
+    ]
+   ]
+  },
+  {
+   "task": "Amazon_employee_access",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.16351903340919602,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 73,
+     "rate": 0.2,
+     "validation": 0.16073466736948958,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     23594,
+     "dcdae1ef15abaa61f53ed05d2bf1156671318f103fe3588b9f2c7c92e001a357"
+    ],
+    [
+     5899,
+     "de6698b1c9191deeced2da1c73e48da7c10e46577b0e71de2ab01e2c9fced2ad"
+    ]
+   ]
+  },
+  {
+   "task": "connect-4",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.42897851013229593,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.40153751241606617,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     48641,
+     "2a40d9e387ec04a97a2e3411261a987b0abdca1daf928b57424865b166b2dc44"
+    ],
+    [
+     12161,
+     "c20c2a2ce2fd27d9a830ee314820619209f687430396e438f2158c715c554fd2"
+    ]
+   ]
+  },
+  {
+   "task": "Helena",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 29,
+     "rate": 0.1,
+     "validation": 2.793146902759185,
+     "budget": 59
+    },
+    "frozen": {
+     "retained": 16,
+     "rate": 0.15,
+     "validation": 2.933373576074274,
+     "budget": 46
+    }
+   },
+   "split": [
+    [
+     46941,
+     "789c502c96ca542cc391272935657ad0d54e06f47467d22805cb23f456556027"
+    ],
+    [
+     11736,
+     "8156c06783a7a5703f2f9ba04028b53f96ba8924f64f37c90ab2d8a0c5c14688"
+    ]
+   ]
+  },
+  {
+   "task": "jungle_chess_2pcs_raw_endgame_complete",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2792938618160091,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.2,
+     "validation": 0.22490047976683467,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     32270,
+     "1d29580c2699b518db67f24f43120d4060db6dda24a53fcefa5179526d1f2491"
+    ],
+    [
+     8068,
+     "9d818c4e9d86ffad481743b1394a33fec63d0b31c34c06454de53f49b2544d72"
+    ]
+   ]
+  },
+  {
+   "task": "nomao",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.08186809170319488,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.2,
+     "validation": 0.07977254568024772,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     24815,
+     "50c6d25495dd92b4ebca4427d7dc34e4b3c545f42b7f199c6397f6f9d5d3df8f"
+    ],
+    [
+     6204,
+     "d429772252e0337100016af1219e77386bfe08754b92e58d8c4b75982dec473a"
+    ]
+   ]
+  },
+  {
+   "task": "Robert",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 95,
+     "rate": 0.1,
+     "validation": 1.4188007400489961,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 81,
+     "rate": 0.15,
+     "validation": 1.490176250593547,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "29e5d16350921e491d75cf105319c6677999f60f1e2d1f0c80afd04a577ea08d"
+    ],
+    [
+     1800,
+     "c65357fb2cc5a5645412c4bd9685ded8e992dae18b033ebeab90aae11be7fa29"
+    ]
+   ]
+  },
+  {
+   "task": "Airlines",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 78,
+     "rate": 0.1,
+     "validation": 0.6048177826247997,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 40,
+     "rate": 0.15,
+     "validation": 0.6058977440568334,
+     "budget": 70
+    }
+   },
+   "split": [
+    [
+     388356,
+     "e6358413808448a7c1762926d5cfa574a4b4d30720597b00c02f851787ce90d1"
+    ],
+    [
+     97089,
+     "1561c64ca7bc3220cae402cfeed01c6ca55c35a68270a4b9e71ae4be8859c3fc"
+    ]
+   ]
+  }
+ ]
+}

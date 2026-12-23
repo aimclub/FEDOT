@@ -1,0 +1,2406 @@
+{
+  "costs": {
+    "extra_pilots": 171,
+    "selected": 115,
+    "baseline_rounds": 54709,
+    "baseline_trees": 265290,
+    "choice_rounds": 70098,
+    "choice_trees": 305608
+  },
+  "rows": [
+    {
+      "task": "Australian",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 224
+    },
+    {
+      "task": "christine",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 130
+    },
+    {
+      "task": "dilbert",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "kc1",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 82
+    },
+    {
+      "task": "phoneme",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "vehicle",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 250
+    },
+    {
+      "task": "APSFailure",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 239
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 191
+    },
+    {
+      "task": "higgs",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 91
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 111
+    },
+    {
+      "task": "Shuttle",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 184
+    },
+    {
+      "task": "Albert",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "Australian",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 231
+    },
+    {
+      "task": "christine",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 108
+    },
+    {
+      "task": "dilbert",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 296
+    },
+    {
+      "task": "kc1",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 104
+    },
+    {
+      "task": "phoneme",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "vehicle",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 279
+    },
+    {
+      "task": "APSFailure",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 230
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 188
+    },
+    {
+      "task": "higgs",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 87
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 96
+    },
+    {
+      "task": "Shuttle",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 142
+    },
+    {
+      "task": "Albert",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 188
+    },
+    {
+      "task": "Australian",
+      "fold": 2,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 259
+    },
+    {
+      "task": "christine",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 110
+    },
+    {
+      "task": "dilbert",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "kc1",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 116
+    },
+    {
+      "task": "phoneme",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 193
+    },
+    {
+      "task": "vehicle",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 270
+    },
+    {
+      "task": "APSFailure",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 230
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "higgs",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 95
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 133
+    },
+    {
+      "task": "Shuttle",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 162
+    },
+    {
+      "task": "Albert",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 197
+    },
+    {
+      "task": "Australian",
+      "fold": 4,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 197
+    },
+    {
+      "task": "christine",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 178
+    },
+    {
+      "task": "dilbert",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "kc1",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 162
+    },
+    {
+      "task": "phoneme",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "vehicle",
+      "fold": 4,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 258
+    },
+    {
+      "task": "APSFailure",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 212
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 186
+    },
+    {
+      "task": "higgs",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 81
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 4,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 89
+    },
+    {
+      "task": "Shuttle",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 166
+    },
+    {
+      "task": "Albert",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Australian",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 175
+    },
+    {
+      "task": "christine",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 140
+    },
+    {
+      "task": "dilbert",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "kc1",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 78
+    },
+    {
+      "task": "phoneme",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "vehicle",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 230
+    },
+    {
+      "task": "APSFailure",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 230
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 195
+    },
+    {
+      "task": "higgs",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 290
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 101
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 127
+    },
+    {
+      "task": "Shuttle",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 178
+    },
+    {
+      "task": "Albert",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Australian",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 159
+    },
+    {
+      "task": "christine",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 106
+    },
+    {
+      "task": "dilbert",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 297
+    },
+    {
+      "task": "kc1",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 80
+    },
+    {
+      "task": "phoneme",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "vehicle",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 228
+    },
+    {
+      "task": "APSFailure",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 205
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 185
+    },
+    {
+      "task": "higgs",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 92
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 6,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 101
+    },
+    {
+      "task": "Shuttle",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 192
+    },
+    {
+      "task": "Albert",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Australian",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 176
+    },
+    {
+      "task": "christine",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 94
+    },
+    {
+      "task": "dilbert",
+      "fold": 7,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "kc1",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 112
+    },
+    {
+      "task": "phoneme",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "vehicle",
+      "fold": 7,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 232
+    },
+    {
+      "task": "APSFailure",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 225
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 184
+    },
+    {
+      "task": "higgs",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 93
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 97
+    },
+    {
+      "task": "Shuttle",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 194
+    },
+    {
+      "task": "Albert",
+      "fold": 7,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 286
+    },
+    {
+      "task": "Australian",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 137
+    },
+    {
+      "task": "christine",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 120
+    },
+    {
+      "task": "dilbert",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "kc1",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 128
+    },
+    {
+      "task": "phoneme",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "vehicle",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 242
+    },
+    {
+      "task": "APSFailure",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 221
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 194
+    },
+    {
+      "task": "higgs",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 100
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 106
+    },
+    {
+      "task": "Shuttle",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 150
+    },
+    {
+      "task": "Albert",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "Australian",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 159
+    },
+    {
+      "task": "christine",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 106
+    },
+    {
+      "task": "dilbert",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "kc1",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 106
+    },
+    {
+      "task": "phoneme",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "vehicle",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 246
+    },
+    {
+      "task": "APSFailure",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 242
+    },
+    {
+      "task": "Fashion-MNIST",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 181
+    },
+    {
+      "task": "higgs",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "KDDCup09_appetency",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 108
+    },
+    {
+      "task": "numerai28.6",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 96
+    },
+    {
+      "task": "Shuttle",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "Albert",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 289
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 117
+    },
+    {
+      "task": "cnae-9",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 198
+    },
+    {
+      "task": "fabert",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 158
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 192
+    },
+    {
+      "task": "segment",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 134
+    },
+    {
+      "task": "adult",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "guillermo",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 197
+    },
+    {
+      "task": "Jannis",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 262
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "riccardo",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 287
+    },
+    {
+      "task": "Volkert",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Covertype",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 1,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 121
+    },
+    {
+      "task": "cnae-9",
+      "fold": 1,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 212
+    },
+    {
+      "task": "fabert",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 152
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "segment",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 144
+    },
+    {
+      "task": "adult",
+      "fold": 1,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 282
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "guillermo",
+      "fold": 1,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Jannis",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "riccardo",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 282
+    },
+    {
+      "task": "Volkert",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 197
+    },
+    {
+      "task": "Covertype",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 2,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 126
+    },
+    {
+      "task": "cnae-9",
+      "fold": 2,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 189
+    },
+    {
+      "task": "fabert",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 152
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "segment",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 122
+    },
+    {
+      "task": "adult",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 2,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 270
+    },
+    {
+      "task": "guillermo",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Jannis",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 298
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "riccardo",
+      "fold": 2,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Volkert",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Covertype",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 4,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 109
+    },
+    {
+      "task": "cnae-9",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 190
+    },
+    {
+      "task": "fabert",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 168
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "segment",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 120
+    },
+    {
+      "task": "adult",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 191
+    },
+    {
+      "task": "guillermo",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Jannis",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 4,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "riccardo",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 282
+    },
+    {
+      "task": "Volkert",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Covertype",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 122
+    },
+    {
+      "task": "cnae-9",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 187
+    },
+    {
+      "task": "fabert",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 160
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "segment",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 106
+    },
+    {
+      "task": "adult",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 289
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 189
+    },
+    {
+      "task": "guillermo",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Jannis",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 292
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 287
+    },
+    {
+      "task": "riccardo",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 289
+    },
+    {
+      "task": "Volkert",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "Covertype",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 6,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 99
+    },
+    {
+      "task": "cnae-9",
+      "fold": 6,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 279
+    },
+    {
+      "task": "fabert",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 158
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 184
+    },
+    {
+      "task": "segment",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 174
+    },
+    {
+      "task": "adult",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 284
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 189
+    },
+    {
+      "task": "guillermo",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 194
+    },
+    {
+      "task": "Jannis",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 6,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "riccardo",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "Volkert",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Covertype",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 95
+    },
+    {
+      "task": "cnae-9",
+      "fold": 7,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 203
+    },
+    {
+      "task": "fabert",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 170
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "segment",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "adult",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 193
+    },
+    {
+      "task": "guillermo",
+      "fold": 7,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Jannis",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 296
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "riccardo",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "Volkert",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Covertype",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 109
+    },
+    {
+      "task": "cnae-9",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 224
+    },
+    {
+      "task": "fabert",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 152
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "segment",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 124
+    },
+    {
+      "task": "adult",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 268
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 181
+    },
+    {
+      "task": "guillermo",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Jannis",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 8,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "riccardo",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 292
+    },
+    {
+      "task": "Volkert",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Covertype",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "blood-transfusion",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 123
+    },
+    {
+      "task": "cnae-9",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 187
+    },
+    {
+      "task": "fabert",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 158
+    },
+    {
+      "task": "kr-vs-kp",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "segment",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 190
+    },
+    {
+      "task": "adult",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 286
+    },
+    {
+      "task": "bank-marketing",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "guillermo",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Jannis",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "MiniBooNE",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "riccardo",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 288
+    },
+    {
+      "task": "Volkert",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Covertype",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "car",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 136
+    },
+    {
+      "task": "credit-g",
+      "fold": 0,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 171
+    },
+    {
+      "task": "jasmine",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 126
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "sylvine",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 183
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 288
+    },
+    {
+      "task": "connect-4",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 88
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 0,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 294
+    },
+    {
+      "task": "Robert",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 175
+    },
+    {
+      "task": "Airlines",
+      "fold": 0,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 171
+    },
+    {
+      "task": "car",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 136
+    },
+    {
+      "task": "credit-g",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 191
+    },
+    {
+      "task": "jasmine",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 114
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 150
+    },
+    {
+      "task": "sylvine",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 178
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "connect-4",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 84
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 1,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Robert",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 180
+    },
+    {
+      "task": "Airlines",
+      "fold": 1,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 164
+    },
+    {
+      "task": "car",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 134
+    },
+    {
+      "task": "credit-g",
+      "fold": 2,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 175
+    },
+    {
+      "task": "jasmine",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 106
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 156
+    },
+    {
+      "task": "sylvine",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 182
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 280
+    },
+    {
+      "task": "connect-4",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 88
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 2,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "Robert",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 187
+    },
+    {
+      "task": "Airlines",
+      "fold": 2,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 168
+    },
+    {
+      "task": "car",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "credit-g",
+      "fold": 4,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 183
+    },
+    {
+      "task": "jasmine",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 124
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 188
+    },
+    {
+      "task": "sylvine",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 190
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 277
+    },
+    {
+      "task": "connect-4",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 80
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 4,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Robert",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 177
+    },
+    {
+      "task": "Airlines",
+      "fold": 4,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 166
+    },
+    {
+      "task": "car",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 158
+    },
+    {
+      "task": "credit-g",
+      "fold": 5,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 124
+    },
+    {
+      "task": "jasmine",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 116
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "sylvine",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "connect-4",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 84
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 5,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 297
+    },
+    {
+      "task": "Robert",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Airlines",
+      "fold": 5,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 176
+    },
+    {
+      "task": "car",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 122
+    },
+    {
+      "task": "credit-g",
+      "fold": 6,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 159
+    },
+    {
+      "task": "jasmine",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 92
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "sylvine",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 292
+    },
+    {
+      "task": "connect-4",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 82
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 6,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "Robert",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "Airlines",
+      "fold": 6,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 177
+    },
+    {
+      "task": "car",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "credit-g",
+      "fold": 7,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 148
+    },
+    {
+      "task": "jasmine",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 140
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "sylvine",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 291
+    },
+    {
+      "task": "connect-4",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 88
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 7,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Robert",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 185
+    },
+    {
+      "task": "Airlines",
+      "fold": 7,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 198
+    },
+    {
+      "task": "car",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "credit-g",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 174
+    },
+    {
+      "task": "jasmine",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 116
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "sylvine",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 298
+    },
+    {
+      "task": "connect-4",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 86
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 8,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 199
+    },
+    {
+      "task": "Robert",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 196
+    },
+    {
+      "task": "Airlines",
+      "fold": 8,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 170
+    },
+    {
+      "task": "car",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 191
+    },
+    {
+      "task": "credit-g",
+      "fold": 9,
+      "selected": "combined",
+      "extra": true,
+      "rounds": 183
+    },
+    {
+      "task": "jasmine",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 132
+    },
+    {
+      "task": "mfeat-factors",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 200
+    },
+    {
+      "task": "sylvine",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 197
+    },
+    {
+      "task": "Amazon_employee_access",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 273
+    },
+    {
+      "task": "connect-4",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "Helena",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 88
+    },
+    {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 300
+    },
+    {
+      "task": "nomao",
+      "fold": 9,
+      "selected": "frozen",
+      "extra": true,
+      "rounds": 299
+    },
+    {
+      "task": "Robert",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 195
+    },
+    {
+      "task": "Airlines",
+      "fold": 9,
+      "selected": "combined",
+      "extra": false,
+      "rounds": 178
+    }
+  ]
+}

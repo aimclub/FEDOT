@@ -1,0 +1,3120 @@
+{
+ "host": "ruthenium",
+ "sha": "7512d23cc322c9a603ca14a5e3e7b8211b5642680d04f68a64b0c73144660d2b",
+ "rows": [
+  {
+   "task": "Australian",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 47,
+     "rate": 0.1,
+     "validation": 0.2544844686266383,
+     "budget": 77
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.259714485918154,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     496,
+     "38b17e2e954788ef11999bf567a14538bb800a5a5bbc22749d0af2b23d8ab686"
+    ],
+    [
+     125,
+     "7feb8e64d9da5ea56486bb9c78ac65b3487a02edbcadc26ec747ffd33c8911d3"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 50,
+     "rate": 0.1,
+     "validation": 0.5280784188877491,
+     "budget": 80
+    }
+   },
+   "split": [
+    [
+     3900,
+     "755a0d1efd74553d772337c783e8f8750f372fb886b964c0fc49a52750475877"
+    ],
+    [
+     976,
+     "1f1fddf46dfe499004d60b4c4959dcf59ad55749e0756b04910016aae4d3c7b6"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.05038503816011072,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.04777224466106571,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "c4236311d683ac4e2dcde8bfc183108800cb340c447e03d6232df918969f146d"
+    ],
+    [
+     1800,
+     "3fc713527d4c3c7dab86e1bbf06d0ccce3282b4bbc38150dd9e1d27a3157fca8"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 26,
+     "rate": 0.1,
+     "validation": 0.3232196751547626,
+     "budget": 56
+    }
+   },
+   "split": [
+    [
+     1518,
+     "78c5cf816b62679a9a3104aaba7a86689fe5e84400120a3bfe51ab845b9b87e3"
+    ],
+    [
+     380,
+     "657c191cb35e0028c6918cbf05896479ea5a0797be7f24b974c8eb9fa31793ba"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2832540779259009,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3890,
+     "3fcce376dc584e16065525d66f9238ba1e720703f6e04b240724f9577d65f706"
+    ],
+    [
+     973,
+     "80d9a77fd4e6ea03e635a80ad042a97f47d4abae7f9af6ec62db6725be65bcfe"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 63,
+     "rate": 0.1,
+     "validation": 0.414474381886541,
+     "budget": 93
+    },
+    "frozen": {
+     "retained": 64,
+     "rate": 0.075,
+     "validation": 0.41498550339976503,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     608,
+     "5c8216bfd2c7772749a0562ffbdac18864cd1a895747d72b87dd58521f436c79"
+    ],
+    [
+     153,
+     "1d7d4f72b0dc875a439c83e40e66effb8c2a7798b332892f535f98ba4361fd20"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 51,
+     "rate": 0.1,
+     "validation": 0.023703023097697527,
+     "budget": 81
+    },
+    "frozen": {
+     "retained": 64,
+     "rate": 0.075,
+     "validation": 0.022393069864237374,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     54720,
+     "725f874e806f301162611d2da9b9b5f6f2122d930547bf9ae1b31fe451fb3b57"
+    ],
+    [
+     13680,
+     "fbff1dff72b50fceaa8dbbd3fea6800b54fc5babc0b33e9b1485c23438905ee2"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 91,
+     "rate": 0.1,
+     "validation": 0.2777147998987255,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 63,
+     "rate": 0.15,
+     "validation": 0.28523534775483045,
+     "budget": 93
+    }
+   },
+   "split": [
+    [
+     50400,
+     "91df48fbc9936b7eb8a2c2cbc6c547262036f0bd82101f32d02f07d237406f1a"
+    ],
+    [
+     12600,
+     "22d011d30c10214854066ec512543a16423daca23e582fda409687ee1d5a3fef"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.5486921203419072,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5482613369229493,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "b1b7eb3564282350ad75a703e425e83999c94aacb1086b39a48be9e0d948535c"
+    ],
+    [
+     17649,
+     "519c7c3d8cd152cb4cfc8c2ea5d89231e6896877394151c1961bfb66de7eac86"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 7,
+     "rate": 0.1,
+     "validation": 0.08259587455821377,
+     "budget": 37
+    },
+    "frozen": {
+     "retained": 12,
+     "rate": 0.075,
+     "validation": 0.08154877515833604,
+     "budget": 42
+    }
+   },
+   "split": [
+    [
+     36000,
+     "5b30756cb3710e41d108352e7c6e45ffe2d55077f1ad3c83f075a608df08492d"
+    ],
+    [
+     9000,
+     "2a7088e09dbcdc5743f6ed50f763553a5b9cd2e39f34f15e5b1bf6152721c393"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 5,
+     "rate": 0.1,
+     "validation": 0.6924270223072898,
+     "budget": 35
+    },
+    "frozen": {
+     "retained": 23,
+     "rate": 0.075,
+     "validation": 0.6919954673534997,
+     "budget": 53
+    }
+   },
+   "split": [
+    [
+     69350,
+     "7532c7c48f921ad35a4bba1b495bc37cfffb2758723a509d37f63f266fda0022"
+    ],
+    [
+     17338,
+     "a121ffba30ea560b6d2a464aa3cce3afac7b2a76bc346d09807d238decf2b1ea"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 84,
+     "rate": 0.1,
+     "validation": 0.0011525909890462975,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 78,
+     "rate": 0.15,
+     "validation": 0.0011780919342748494,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     41760,
+     "6ca462496e772cefd05a2daf6dce4e2fb64148c1ed6bbc05e23c7f5cfd13bd25"
+    ],
+    [
+     10440,
+     "af996171f33c292ec2dbbe0b0b1746c2150aed2bfb31f967a62895241f4b5d80"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.5854780149892903,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 66,
+     "rate": 0.15,
+     "validation": 0.5875913119755223,
+     "budget": 96
+    }
+   },
+   "split": [
+    [
+     306172,
+     "b6a393be57a22a00c740aecf838200b91654137e393a88c7a51e63a9d75f544d"
+    ],
+    [
+     76544,
+     "789fb871f4b335355e051d5614110c4acad8f959a11ec881a33679bbc773a140"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 49,
+     "rate": 0.1,
+     "validation": 0.2987259005916453,
+     "budget": 79
+    },
+    "frozen": {
+     "retained": 61,
+     "rate": 0.075,
+     "validation": 0.2964427906668444,
+     "budget": 91
+    }
+   },
+   "split": [
+    [
+     496,
+     "00ce01d03256233016218da61836dbe509c122947f209285b68bf29f3060a926"
+    ],
+    [
+     125,
+     "7f24ee63bdde09f92aeae5f6ffa2f3c072c513724977b9e9d8ad7f4298abe8dc"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 39,
+     "rate": 0.1,
+     "validation": 0.5304195621271667,
+     "budget": 69
+    }
+   },
+   "split": [
+    [
+     3900,
+     "41846ea2bddecd6eaf82ce76f7ff580e6322ad22a18c93dd77be1766554022a8"
+    ],
+    [
+     976,
+     "0e64c4aa5d3b10664ecc03eb114350f753e2611514e354b79df42fbc42d06903"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.05611279782566552,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 96,
+     "rate": 0.15,
+     "validation": 0.05367240984375684,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "f52dbcf752765837bc310edf0c8cac7964da1a709e56844282f749165bec43a4"
+    ],
+    [
+     1800,
+     "9193da0e3f0bfa4a5aaeb88a9330af64f70d96be626ada14447718d2a3aa58c7"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 37,
+     "rate": 0.1,
+     "validation": 0.3283443143642914,
+     "budget": 67
+    }
+   },
+   "split": [
+    [
+     1518,
+     "2c3700ccd27309dd236644f9c7a72bdc920fcf53c6ee121c9514a35b8b644c92"
+    ],
+    [
+     380,
+     "a60cbbcaf1ce12d065ff38801c178e61fa723e3e3d529795cf5a2beef2d9610e"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.2987680023829721,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3890,
+     "dd3b20f5713db76d29749fe4ee78994c8b7322ba4644e9e631cc0d2b05a685ae"
+    ],
+    [
+     973,
+     "8c5c2f5294c12c47d953aa143dd054ed576ecb087f3d31e8287cf2d8f6108d06"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 70,
+     "rate": 0.1,
+     "validation": 0.4310707112513682,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 79,
+     "rate": 0.075,
+     "validation": 0.42157977299151594,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     608,
+     "3e7e79437ad94b60e0b017c876e6e7a1c77fd03f81d82652053fa108a9968649"
+    ],
+    [
+     153,
+     "fcde126004b2431555b98e7daa8191efe3b2934caf96e6d15746dff457d14e8e"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 44,
+     "rate": 0.1,
+     "validation": 0.021825793365454392,
+     "budget": 74
+    },
+    "frozen": {
+     "retained": 63,
+     "rate": 0.075,
+     "validation": 0.020111035836621632,
+     "budget": 93
+    }
+   },
+   "split": [
+    [
+     54720,
+     "21cbefd9b919a8a081f0267b4dfa81b55afa99de91506baa3a1e87a4ecbfddf5"
+    ],
+    [
+     13680,
+     "0336ddfe6895e7adda367849e7ac8e6adbbe591f1e4bb35bc6391443e295de4d"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 88,
+     "rate": 0.1,
+     "validation": 0.28181913169669365,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 65,
+     "rate": 0.15,
+     "validation": 0.2883116611502943,
+     "budget": 95
+    }
+   },
+   "split": [
+    [
+     50400,
+     "cc7727da49c39a40efee735f68cb1651f934d227e6f22531ae79da98acee72c3"
+    ],
+    [
+     12600,
+     "ea9f87169dcc6d25bee05dd2edad67074650fe55e9348933447932e1ae5724ba"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.5469639132493943,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5457492299140764,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "90a1d2406d2c4bd548166106868da4dd18dbd295b1ea79934b19a179aaf2c4ff"
+    ],
+    [
+     17649,
+     "3aeafdf182e19dbda188fc9fa15dacd81413da39a27c53c10607f5bd11f296bd"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 9,
+     "rate": 0.1,
+     "validation": 0.08237119304616988,
+     "budget": 39
+    },
+    "frozen": {
+     "retained": 9,
+     "rate": 0.075,
+     "validation": 0.08061731285906766,
+     "budget": 39
+    }
+   },
+   "split": [
+    [
+     36000,
+     "851d2bed5d0473b38433141c10d958da9fad75ea8f94c4d14379980de0e3d3fb"
+    ],
+    [
+     9000,
+     "070f2472e8ea5844ef6782f7178f91c2e90d8e2b8da275e673b76e1bf5c0fb6f"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 4,
+     "rate": 0.1,
+     "validation": 0.6927610303854277,
+     "budget": 34
+    },
+    "frozen": {
+     "retained": 16,
+     "rate": 0.075,
+     "validation": 0.6924000304400698,
+     "budget": 46
+    }
+   },
+   "split": [
+    [
+     69350,
+     "3fb499c1db126e4358448fed8e53e6a338e50c84dc4254f42542f9318cf2062c"
+    ],
+    [
+     17338,
+     "70a91673bbcbe859c1cf3c1bd6c2b119287677443d7c5460d8b97fe0a97042ca"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 56,
+     "rate": 0.1,
+     "validation": 0.0012827361881850255,
+     "budget": 86
+    },
+    "frozen": {
+     "retained": 45,
+     "rate": 0.15,
+     "validation": 0.0015852587168531638,
+     "budget": 75
+    }
+   },
+   "split": [
+    [
+     41760,
+     "2f6859b7048f70626df5902224efc349037dd5018d9d8a4671ad651e366960e8"
+    ],
+    [
+     10440,
+     "cac978597483d49b510125e6f49b224aea7ebf4f7c7c5281b9e82fc6435597fc"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 88,
+     "rate": 0.1,
+     "validation": 0.5846046336060561,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 71,
+     "rate": 0.15,
+     "validation": 0.5874947153595681,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     306172,
+     "3b86d4f27b80a6516365a3556b9578c75f2ece63867fa7902d4d0b44ef8654f8"
+    ],
+    [
+     76544,
+     "b8ae9bd4dfc246f23b19fa2da7cd1ae290e09a479f6bedab81d7a0f7fc533f7c"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 71,
+     "rate": 0.1,
+     "validation": 0.3047850252782679,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 58,
+     "rate": 0.075,
+     "validation": 0.30769852474645376,
+     "budget": 88
+    }
+   },
+   "split": [
+    [
+     496,
+     "2b30b403f027ccf8c0b366eef5603e76c696fd1898be0e52030a81b68ea9f279"
+    ],
+    [
+     125,
+     "f4c63fe27e4a3cceba6c1c36ebe978345dabc3dda9a3a5e5f947462543190496"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 40,
+     "rate": 0.1,
+     "validation": 0.5464329269902833,
+     "budget": 70
+    }
+   },
+   "split": [
+    [
+     3900,
+     "5a27bf22cc960a621731f87b5a544edefb4cf9d26205710ed18d428dfb5b1e56"
+    ],
+    [
+     976,
+     "56568b436fb612853132e8be342932db244b09b2d5827742826d28c0be7fdd85"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.056753889331902514,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.0558415788109373,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "1947f3b608909f63ce008a3734e3ccabf5202b32140631efca183331c2d6e911"
+    ],
+    [
+     1800,
+     "0b3e30dc22993646b422154a2f257b674f992f658913b78ed7d7f1ee25feb23d"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 43,
+     "rate": 0.1,
+     "validation": 0.3165141923706922,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     1518,
+     "fc4d80c366bb3e7e565c441d092c7b09f0d174ecb119d9e2782cb0288651c1d4"
+    ],
+    [
+     380,
+     "faed90f691be9966b5a470fd9965f70d0031ccc79ec4040af0231dd00e7d9c04"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 93,
+     "rate": 0.1,
+     "validation": 0.2939161131859168,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3890,
+     "4475f1ec66f6ea59b593988b7604536a47aeececb183700f0f03e7a9a8e553f8"
+    ],
+    [
+     973,
+     "1f78618932763d32296cccf4bfd9d5b67515885aafdccc7dcc01f58780ca62f4"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 59,
+     "rate": 0.1,
+     "validation": 0.4235063701280766,
+     "budget": 89
+    },
+    "frozen": {
+     "retained": 81,
+     "rate": 0.075,
+     "validation": 0.41113842885734825,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     608,
+     "1ada84528ad5ec494eb2ee1020014de8fae8ea69e5e0c3c3ff2943e19cdd3414"
+    ],
+    [
+     153,
+     "8ff4dafabde5349fef4cf4cb42bc7b9d8b46bce83e3a251193d9211f08f137c6"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 44,
+     "rate": 0.1,
+     "validation": 0.021504282596196158,
+     "budget": 74
+    },
+    "frozen": {
+     "retained": 63,
+     "rate": 0.075,
+     "validation": 0.020309153934466053,
+     "budget": 93
+    }
+   },
+   "split": [
+    [
+     54720,
+     "406ca3dfa7daf25ebb8d4b9206819bf07efebf35caf4f8ea9c0d72165aee796b"
+    ],
+    [
+     13680,
+     "8cfb8993e95962487456502fb1579430efe8550991a74ca41619aaddf9189f5f"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.2773539653308593,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 51,
+     "rate": 0.15,
+     "validation": 0.2807546200487585,
+     "budget": 81
+    }
+   },
+   "split": [
+    [
+     50400,
+     "f2495ee6a376de8dd95aa2618d037f54d71f3ebc35a2829aa3eeba4719895876"
+    ],
+    [
+     12600,
+     "6f4d038419c1d9dd3ded7cdc57075f7bfcfd3a68848c2e638e695140cac9b395"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.5490631574505029,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5488814182931002,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "bdd6e458e972de092e3dcdc3dd8224d76e6f15bdc982c729139ba45304e49bc7"
+    ],
+    [
+     17649,
+     "c457afc96a1641641ee4bc4c3bc3fc172ce2d8031e5715ff4fdbae81577ed982"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 9,
+     "rate": 0.1,
+     "validation": 0.08346232843811952,
+     "budget": 39
+    },
+    "frozen": {
+     "retained": 13,
+     "rate": 0.075,
+     "validation": 0.08060354414743057,
+     "budget": 43
+    }
+   },
+   "split": [
+    [
+     36000,
+     "7f6aacc00af26794d37ce6430ebc1bf5d5cf02c2ab96458541df405304368e0e"
+    ],
+    [
+     9000,
+     "2a352fc790539b4d4e0922b6304b4c23929a3aa8ccebef056cdd116e46809b13"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 9,
+     "rate": 0.1,
+     "validation": 0.6922977823203794,
+     "budget": 39
+    },
+    "frozen": {
+     "retained": 32,
+     "rate": 0.075,
+     "validation": 0.6920499104509127,
+     "budget": 62
+    }
+   },
+   "split": [
+    [
+     69350,
+     "e7e98a311704f9c8184e2af323a91ac8d8fe7351334729915ab993e06d2d962c"
+    ],
+    [
+     17338,
+     "2a2fe16a2469569d8987debd9b2e43c2f6b238e1acf56eb770605f37c3a8d6c8"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 66,
+     "rate": 0.1,
+     "validation": 0.0015458162104738033,
+     "budget": 96
+    },
+    "frozen": {
+     "retained": 51,
+     "rate": 0.15,
+     "validation": 0.0017058488286167143,
+     "budget": 81
+    }
+   },
+   "split": [
+    [
+     41760,
+     "3bf7306f616a6fbde1fa53b7c6e5256662eb68f4e6ef3383916f996d3a5dedf3"
+    ],
+    [
+     10440,
+     "afb0930bbecefb9e168b5dc0d15f45b368b6bc136da7902907f7818b164366f7"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 97,
+     "rate": 0.1,
+     "validation": 0.5846371860215105,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 67,
+     "rate": 0.15,
+     "validation": 0.586511718188627,
+     "budget": 97
+    }
+   },
+   "split": [
+    [
+     306172,
+     "4e2adf1dfb58e99aebc08018364158b5df6bce657159cce2c8e5cdfb22dab2d9"
+    ],
+    [
+     76544,
+     "d5a346ffc0fe0d5f42f17e8762c317e72c116e12bc7847dd66ad9fb0f57746d3"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 46,
+     "rate": 0.1,
+     "validation": 0.32530396703543313,
+     "budget": 76
+    },
+    "frozen": {
+     "retained": 45,
+     "rate": 0.075,
+     "validation": 0.32764101555881425,
+     "budget": 75
+    }
+   },
+   "split": [
+    [
+     496,
+     "7261c7d7183e8c709a5ff0d947e30fc5cb05cfe15590d19498b62e51530e6306"
+    ],
+    [
+     125,
+     "9116fff62416970e0747d46aef8ebeb10e627ce9595346945d2f0f98b747631e"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 78,
+     "rate": 0.1,
+     "validation": 0.5326516841168594,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3900,
+     "ae176d747dbc5566c01f50e7b8657bf846a5d8bdb2a3835bdb940a8590a7ba1d"
+    ],
+    [
+     976,
+     "0e9d6d0f5210e803361b33b37baa6a30d70c30c7efaf7a065d160fdc08b3d778"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.056958508945907003,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.15,
+     "validation": 0.052056505289785324,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "33123b2708b590cf4f051b21fd1c695fa619a86055ff19d2f49e47edc581cae3"
+    ],
+    [
+     1800,
+     "8d414fcc419165c76ea81b5f497f17c3e8e01130da3410bd49ab1b107a8c83cc"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 66,
+     "rate": 0.1,
+     "validation": 0.3215686826421374,
+     "budget": 96
+    }
+   },
+   "split": [
+    [
+     1518,
+     "d9b859fb5738288054fb6251d8dc03eb5e5a8fecf2c1a788d073e864ac885a2a"
+    ],
+    [
+     380,
+     "c254086770bb84270cc995019448d6e6a3ee31274539f36ce45ef4fb5be34e0b"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.2668858395062411,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3891,
+     "e5da5ab156d7a7b424204eccfb75535602103f461965dc1c12901571fa99af36"
+    ],
+    [
+     973,
+     "f189ffe2e4fbd1a11483e7f276602c54cead03dab5992ab05463f904df01349d"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 66,
+     "rate": 0.1,
+     "validation": 0.43113637575529157,
+     "budget": 96
+    },
+    "frozen": {
+     "retained": 66,
+     "rate": 0.075,
+     "validation": 0.46605946858649044,
+     "budget": 96
+    }
+   },
+   "split": [
+    [
+     608,
+     "24a4cf349b33005290e697aa17c49cca82c50f3cfb4f50c15eb17472c64196a4"
+    ],
+    [
+     153,
+     "0f85c69188826d8a377fec0576e8337a2fe56b05303ca7d49fc70d7b28839697"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 48,
+     "rate": 0.1,
+     "validation": 0.025168745939399106,
+     "budget": 78
+    },
+    "frozen": {
+     "retained": 52,
+     "rate": 0.075,
+     "validation": 0.022387343758034996,
+     "budget": 82
+    }
+   },
+   "split": [
+    [
+     54720,
+     "db7e3d7b4537c2379c8095ac1f81393d2ba843aaffa314a9494c8912e6a741d5"
+    ],
+    [
+     13680,
+     "f6d7114d311c515fc1e8efc8bc0abd5820d44441bd6dc02a0e778298acca68d2"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 86,
+     "rate": 0.1,
+     "validation": 0.272656274601139,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 59,
+     "rate": 0.15,
+     "validation": 0.2765427420008432,
+     "budget": 89
+    }
+   },
+   "split": [
+    [
+     50400,
+     "6f32f9e9efb7b408786978844bd21e8af95f5b9a388368eafe3e03854f167880"
+    ],
+    [
+     12600,
+     "8667f6adfb8e8a814f9925514867894f25d0279f18cfe56b589b75e10913a8c9"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.5455229392961163,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5447752527765465,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "2b280ed1c8045bce41b3d175bd5124111dc093fe370680c3307e2e6a5799d0da"
+    ],
+    [
+     17649,
+     "db2a70f5cd8d019567a74621ff1287bd634fff79f85c56c46910b4420ccef3b7"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 7,
+     "rate": 0.1,
+     "validation": 0.08364178893719554,
+     "budget": 37
+    },
+    "frozen": {
+     "retained": 7,
+     "rate": 0.075,
+     "validation": 0.0822671173736739,
+     "budget": 37
+    }
+   },
+   "split": [
+    [
+     36000,
+     "2036a9753aa53cd8f1c47f8497cf4eb6e7dfb4b327de0ede7854d3a1f7ebeb0b"
+    ],
+    [
+     9000,
+     "d38d41816fe34c08c1c3837447604bb9596c6342f879da7291064c2242b18e2d"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 9,
+     "rate": 0.1,
+     "validation": 0.6924740817085047,
+     "budget": 39
+    },
+    "frozen": {
+     "retained": 11,
+     "rate": 0.075,
+     "validation": 0.6924907322880364,
+     "budget": 41
+    }
+   },
+   "split": [
+    [
+     69350,
+     "ae7984d22299073a687155116c9fc4bbec468b83c06e563d6204cec643e9b83b"
+    ],
+    [
+     17338,
+     "28b6ec659693253d3aee04e780e788e696085dd8dca15136814a257a6412d013"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 68,
+     "rate": 0.1,
+     "validation": 0.001318689584699523,
+     "budget": 98
+    },
+    "frozen": {
+     "retained": 41,
+     "rate": 0.15,
+     "validation": 0.0011377166035548385,
+     "budget": 71
+    }
+   },
+   "split": [
+    [
+     41760,
+     "9a3025372939b5d22c050cdb5eb3a66e33d1f59dedcb95f6488a8dfdaaf139cf"
+    ],
+    [
+     10440,
+     "39e88f94b9fcb05bf812e51ff761f0603e8b4832fef72d199ec527d11ea3eb59"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.5849176998714893,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 66,
+     "rate": 0.15,
+     "validation": 0.5869886401731496,
+     "budget": 96
+    }
+   },
+   "split": [
+    [
+     306172,
+     "a07e13768455cfbaef4e36c74ea8ac14c0dce80132a882bd83c4002cba07f762"
+    ],
+    [
+     76544,
+     "77bcd3cbc51812c034cdb0af24d3e7d07d21971c7cf478ee893887dadc7ec282"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 36,
+     "rate": 0.1,
+     "validation": 0.34525725881189057,
+     "budget": 66
+    },
+    "frozen": {
+     "retained": 43,
+     "rate": 0.075,
+     "validation": 0.357764337784297,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     496,
+     "196cd8f3c105d89d309bd43a6ca4fa6b87eefb28f5a428d731f0d5cb3e19aea8"
+    ],
+    [
+     125,
+     "b8a898c69540a98fa947d3ce27c455de88df5831742d9f195927e57c55ca00cc"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 55,
+     "rate": 0.1,
+     "validation": 0.5235248285305226,
+     "budget": 85
+    }
+   },
+   "split": [
+    [
+     3900,
+     "be710b221ce27bb5e9f31f368764a06b81437c45865832ef8a78ff59b97311b7"
+    ],
+    [
+     976,
+     "1dfd52ff6d2752d636bc64af99621425fbfefd2d820c9380ee2666ab32b1ee9f"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.056656500775610956,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.05850110123505691,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "83fc2151b53be134e116df363b10c89114fade02759cf33feaf394ed3954d873"
+    ],
+    [
+     1800,
+     "4ef10806513d277f8a8cc850e40a47a9814c98d610b13e939b9bb2ec7f706bda"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 24,
+     "rate": 0.1,
+     "validation": 0.3353135605130053,
+     "budget": 54
+    }
+   },
+   "split": [
+    [
+     1518,
+     "8a0b8a610f11fb0801d37c75d02fd37e5ed24c85cb89aabe925abf2025f8f22e"
+    ],
+    [
+     380,
+     "0c1ad552151840397b29b03dca0d341474a87ca7be7ebd0b8837373ebc6d0f4f"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.26854544770547156,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3891,
+     "70dbd4e67bc5931a3182d20c6fda7717c81bec95183a41e0f9839e9744027186"
+    ],
+    [
+     973,
+     "a3b19a951872af130de6b47002bd70663231910da352ccd533c7dd4a131be37f"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 53,
+     "rate": 0.1,
+     "validation": 0.42746090052761543,
+     "budget": 83
+    },
+    "frozen": {
+     "retained": 64,
+     "rate": 0.075,
+     "validation": 0.4352896461455063,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     608,
+     "5a3fb4a11d207298a4731e3b6b3cb973e31f793ea4aa3a2bfcd4f9cabda3ce4d"
+    ],
+    [
+     153,
+     "4c00c483e37d1ae349395d2fb5ef50a026831463efc572c1a65cb775983f705b"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 42,
+     "rate": 0.1,
+     "validation": 0.02375415338620972,
+     "budget": 72
+    },
+    "frozen": {
+     "retained": 64,
+     "rate": 0.075,
+     "validation": 0.022570716778205695,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     54720,
+     "12c5ef852f7622bd82c3716d52134ab5d9c97cc3c3becc4f000688a15c061b50"
+    ],
+    [
+     13680,
+     "565f75979eac24106e16962010d7f0a8f0d4c76cfaf2fc437c7bf95a93b94ae6"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 95,
+     "rate": 0.1,
+     "validation": 0.26891416599596324,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 59,
+     "rate": 0.15,
+     "validation": 0.27650363683545315,
+     "budget": 89
+    }
+   },
+   "split": [
+    [
+     50400,
+     "806cc108fb8124598b49eeb99e18ecfe8e46ce316c678362068e0e514f245c9d"
+    ],
+    [
+     12600,
+     "8836e3978445c7916ea22c3e25c0660fa3861bfa83046aff24e4ba31b93365bd"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 90,
+     "rate": 0.1,
+     "validation": 0.5485007571041878,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5486202509394617,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "8a7ae63db461acac3ca9e1869957b5a026ca835fd6a19f4926e8875fd1a88ef1"
+    ],
+    [
+     17649,
+     "ec1ab27d7e0cb1c9f0bb497999dba917e4635957002aafe53e0c336d3eda42ba"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 11,
+     "rate": 0.1,
+     "validation": 0.082725221131949,
+     "budget": 41
+    },
+    "frozen": {
+     "retained": 15,
+     "rate": 0.075,
+     "validation": 0.08109204881421299,
+     "budget": 45
+    }
+   },
+   "split": [
+    [
+     36000,
+     "cd0d744ecfabcfb6aa0acba43de2da39548567c01e19799dfe94ddd75162fdee"
+    ],
+    [
+     9000,
+     "cf4cf6b75ebc0e743eb806a103251755222d18328a246d5e73e43887752c9d03"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 17,
+     "rate": 0.1,
+     "validation": 0.6920709858255248,
+     "budget": 47
+    },
+    "frozen": {
+     "retained": 25,
+     "rate": 0.075,
+     "validation": 0.6918887288609327,
+     "budget": 55
+    }
+   },
+   "split": [
+    [
+     69350,
+     "52a7f0dc01582d5e8b3103117b014deede712629cba5f012eda5ae0c2bb35df6"
+    ],
+    [
+     17338,
+     "40ed2182c4e3ff8a8a57d083d61d6f699b10f88f68b09de6e61db5deb99771a4"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 78,
+     "rate": 0.1,
+     "validation": 0.0008950650108779283,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 45,
+     "rate": 0.15,
+     "validation": 0.0010705216500543164,
+     "budget": 75
+    }
+   },
+   "split": [
+    [
+     41760,
+     "445e57d5b15b34e9166feae17ee4e2047bdc6e1773607b19b061449246d74711"
+    ],
+    [
+     10440,
+     "02d50951fcf596965e86fe55f5b470b41c80990c85711d60034fd03a655bb83a"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.5842568320452013,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 53,
+     "rate": 0.15,
+     "validation": 0.5875408746293257,
+     "budget": 83
+    }
+   },
+   "split": [
+    [
+     306172,
+     "843964e5cd24126366397b7008508c89f329a2495ff0a5c41bc7dde47b74a120"
+    ],
+    [
+     76544,
+     "86a62643455f6d1f72f041c96b5df1e68c22d1ffa6795159945692e190d9ec28"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 25,
+     "rate": 0.1,
+     "validation": 0.3375432002232623,
+     "budget": 55
+    },
+    "frozen": {
+     "retained": 37,
+     "rate": 0.075,
+     "validation": 0.33446818677297463,
+     "budget": 67
+    }
+   },
+   "split": [
+    [
+     496,
+     "da9e42a6f911a90feef975013901032dd98e898e364ddade7a36e014114cf60e"
+    ],
+    [
+     125,
+     "f38966c4679862b2ced652db5e49652df3613f64e10ef58b9bd62f06a03eb10d"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.535309323001662,
+     "budget": 68
+    }
+   },
+   "split": [
+    [
+     3900,
+     "9159fd97a1747b84553770fe001d9ae4e3954cdd7434764dafccd55b98f69714"
+    ],
+    [
+     976,
+     "87af9e1426307fd7d87d83208204cabdb833c22100a0d5df39b847cd1fb10fa3"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.059670936383538674,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 97,
+     "rate": 0.15,
+     "validation": 0.055092898239465074,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "5220f27fdb565e1da9b05eb5f90861d9a543fc6b990719a051afe2e7111c2a3e"
+    ],
+    [
+     1800,
+     "0afbfdc9ce5983a5049822377cb5bcf7a904590bf702eb4cc4b9f2d97d012430"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 25,
+     "rate": 0.1,
+     "validation": 0.346411104481749,
+     "budget": 55
+    }
+   },
+   "split": [
+    [
+     1518,
+     "e300796cac95656fd54344cd0ecfe9dbc9e8d8d223f2db02bc798bb212cb3d4a"
+    ],
+    [
+     380,
+     "b20bb685f601308abc97332ded1b56c455b98f2a4b7268cc64ef5253c3787faf"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.272294148817834,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3891,
+     "fc4c8ada5b6820665e2036f20bf1ffff5b1cf88a7d9469cf55ce7ffbe8aaa11c"
+    ],
+    [
+     973,
+     "487a4019628eadbf8186c5d7232a0ac49c5bc4b0347e37734ea379cab5f07dba"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 46,
+     "rate": 0.1,
+     "validation": 0.49953648899915565,
+     "budget": 76
+    },
+    "frozen": {
+     "retained": 61,
+     "rate": 0.075,
+     "validation": 0.49830283526518576,
+     "budget": 91
+    }
+   },
+   "split": [
+    [
+     609,
+     "e8ed3a455849a2f14e5ab2b117814ee2fe41f2538c493b6721ad64020828fec1"
+    ],
+    [
+     153,
+     "74599c7ca56e0c511d014587586385d1473cda60885b0211d6c3fc4a35a9b547"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 41,
+     "rate": 0.1,
+     "validation": 0.0249559641369365,
+     "budget": 71
+    },
+    "frozen": {
+     "retained": 52,
+     "rate": 0.075,
+     "validation": 0.023479623622740763,
+     "budget": 82
+    }
+   },
+   "split": [
+    [
+     54720,
+     "82f4b2567153c857e0db48321e37c6cc1b87064375ee2689d3260e0d32b1dd71"
+    ],
+    [
+     13680,
+     "789410d8b3e3cb2788df2d71cec998437903078f70b19df8f5b19641e9240a33"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 85,
+     "rate": 0.1,
+     "validation": 0.27457978023369267,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 53,
+     "rate": 0.15,
+     "validation": 0.2827271648455341,
+     "budget": 83
+    }
+   },
+   "split": [
+    [
+     50400,
+     "70e4e749bcbd3eae1759c0da37dac665e75231988fa1dc25545fde4de7aa62e1"
+    ],
+    [
+     12600,
+     "dc7c11d36e48502debd4ac1ff56f6db0fc4a86a56149e5b6887efa11030c155b"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.5486491767431296,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5479155009896178,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "94b5f4dd7c1586bda38ea8d606aba1ecbc2f0d4529f7cc438d10e80c21a0ecc8"
+    ],
+    [
+     17649,
+     "3f3d7ecbec4e606d16f55d464416afb9438c70869f917bc46f7f338870af918a"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 8,
+     "rate": 0.1,
+     "validation": 0.08302318528449934,
+     "budget": 38
+    },
+    "frozen": {
+     "retained": 12,
+     "rate": 0.075,
+     "validation": 0.08235919875238175,
+     "budget": 42
+    }
+   },
+   "split": [
+    [
+     36000,
+     "34da6d30e5ed37b69b96233cdbed8a8fdf696f71a31d3d87049dce1870c1ccc5"
+    ],
+    [
+     9000,
+     "fce50a9606f5c2e40bf582681f49788abf0f4583b31027762088aac7aee7cfef"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 14,
+     "rate": 0.1,
+     "validation": 0.6916965851742649,
+     "budget": 44
+    },
+    "frozen": {
+     "retained": 13,
+     "rate": 0.075,
+     "validation": 0.6918350651441584,
+     "budget": 43
+    }
+   },
+   "split": [
+    [
+     69350,
+     "ca7c1e9b85af11234be5d6e253d3b925c3ae0426530fce86ff1ed2f7cdc35320"
+    ],
+    [
+     17338,
+     "f30b1bd9c6b0243dca520625382469c6b4331bc045de7ef882e50d44450c5aa9"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 92,
+     "rate": 0.1,
+     "validation": 0.000991651490844788,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 67,
+     "rate": 0.15,
+     "validation": 0.0009733050495460713,
+     "budget": 97
+    }
+   },
+   "split": [
+    [
+     41760,
+     "66540e09f79ee0221f16f3ee388a5889e18561f8c7c7397145dbbdd2fdac7729"
+    ],
+    [
+     10440,
+     "6a52a0e1b5176545c864f79b15d58bfc8730e00220b519484523dce863a2c834"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.5829403060013749,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 65,
+     "rate": 0.15,
+     "validation": 0.5855885481492452,
+     "budget": 95
+    }
+   },
+   "split": [
+    [
+     306172,
+     "d87069aa95681c644da8a68cc178c60d6852297347df365941cd3b11749ae304"
+    ],
+    [
+     76544,
+     "230ee63d11f08360ef2551ee986fde6fd94e247340606cbede6ef06c46141e8a"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 28,
+     "rate": 0.1,
+     "validation": 0.3437026250341488,
+     "budget": 58
+    },
+    "frozen": {
+     "retained": 44,
+     "rate": 0.075,
+     "validation": 0.33807332399907,
+     "budget": 74
+    }
+   },
+   "split": [
+    [
+     496,
+     "c3ac8884f7c5a6a7cc58135618f971fa0a124f519244de199534d316d4f4b2a8"
+    ],
+    [
+     125,
+     "4d7e2373481b7857f16889a92b0fce2a8d55212165b6c3ecdfcdcf70273a2b21"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 32,
+     "rate": 0.1,
+     "validation": 0.5429049881182743,
+     "budget": 62
+    }
+   },
+   "split": [
+    [
+     3900,
+     "814afdbdca65f91bf612f444443df598ef3de2b595429a8b822bd6ad2dcfe0fa"
+    ],
+    [
+     976,
+     "e398b9ec8b538f927fd0048c06ebd17ee762005b2da682876755f14f0d541897"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.056652707105910055,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.05767192649397833,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "4951bfcfcf2ed5600bd18ceed3538a73ef16c0ff32b0b481d9640ba61493d291"
+    ],
+    [
+     1800,
+     "829959fd57191f915a0f2a13ef86fd463e13f95be81a5c5b9b31f1ca83c56b56"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 41,
+     "rate": 0.1,
+     "validation": 0.3311449036598746,
+     "budget": 71
+    }
+   },
+   "split": [
+    [
+     1518,
+     "088076290a2f57359c8abbd448d4ee9480ceceef95c23e4bcf2235d8419e5f82"
+    ],
+    [
+     380,
+     "50ad36917178a4ca1038b29afb3654f97860e9fd920cb3ae3f761656f18a83d8"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.2527192718780493,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3891,
+     "27288e400ead4c0659bca2623e9b1a1c8aa40b89e5c3eaf98ed1a68009d9aeab"
+    ],
+    [
+     973,
+     "d563dde7bbe2b3124dae1593964500a40abcfb863bc6ea0e451106cb2cf169db"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 57,
+     "rate": 0.1,
+     "validation": 0.484868624721354,
+     "budget": 87
+    },
+    "frozen": {
+     "retained": 58,
+     "rate": 0.075,
+     "validation": 0.4904400471717936,
+     "budget": 88
+    }
+   },
+   "split": [
+    [
+     609,
+     "9440378df17271142f6e21192e09b68b0eb5fa802fae93a6c98aa940dd883983"
+    ],
+    [
+     153,
+     "7be225b09db3909358e826c12dc7d6fbdc320779a903fef2f3b0fd614b924765"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 49,
+     "rate": 0.1,
+     "validation": 0.022082290317244242,
+     "budget": 79
+    },
+    "frozen": {
+     "retained": 58,
+     "rate": 0.075,
+     "validation": 0.021012134601360977,
+     "budget": 88
+    }
+   },
+   "split": [
+    [
+     54720,
+     "e74f056f778d9d5033b55f0ce6cd24955f8f106d1fad58785ce6170fdb4c36f4"
+    ],
+    [
+     13680,
+     "7b2098b759032b7ae65f1d55aa9e56539175803b45ded7a6112baf9bd2788f03"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 84,
+     "rate": 0.1,
+     "validation": 0.27005774440350877,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 61,
+     "rate": 0.15,
+     "validation": 0.2804812743704552,
+     "budget": 91
+    }
+   },
+   "split": [
+    [
+     50400,
+     "5b220d733f8485a9372c5835885b9f05b314f0c346bf1fe888a9599485fa92d5"
+    ],
+    [
+     12600,
+     "7c23c36bb23743fd89c26364790a878c5e67da2a584cc25929d50e4e4104fb13"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 97,
+     "rate": 0.1,
+     "validation": 0.5471338043680837,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5459371082611748,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "44d0cb684298b8594ee21dd0a03154da0ed79ca0e0b4388df085fb2809b059f4"
+    ],
+    [
+     17649,
+     "eac903b6c95e1c797b99167fc747991b1b78708304b4a12e89c1bfedf3c3704e"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 9,
+     "rate": 0.1,
+     "validation": 0.0815776588260319,
+     "budget": 39
+    },
+    "frozen": {
+     "retained": 12,
+     "rate": 0.075,
+     "validation": 0.08137243605019444,
+     "budget": 42
+    }
+   },
+   "split": [
+    [
+     36000,
+     "d83c5d481e231183132dc5ad531c0653ea09d00ca8259dc54853589939601ad0"
+    ],
+    [
+     9000,
+     "b934e1bade1dbbfb5b34cc0b14f45372a1068e15651e3e93ff24951a83ca1ecf"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 11,
+     "rate": 0.1,
+     "validation": 0.6919027511382901,
+     "budget": 41
+    },
+    "frozen": {
+     "retained": 13,
+     "rate": 0.075,
+     "validation": 0.6918504839038104,
+     "budget": 43
+    }
+   },
+   "split": [
+    [
+     69350,
+     "97c90ce44e96719e2837dd064ca9d77c36841ca78ae7115bc8cd1dff0388d19f"
+    ],
+    [
+     17338,
+     "0575809c53797202b3ada33b8cbd250897e9f81849da6201dca7ecc7795ecc08"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 94,
+     "rate": 0.1,
+     "validation": 0.0009585039573776629,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.0010926970973386672,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     41760,
+     "3c3751ee963b47bb0099099231ea51e6263a3ba793741a454c493a26c79fa6e1"
+    ],
+    [
+     10440,
+     "75161e986e3500cd729359e3db095a730d3e0bb60c3681ec4132fdaf7a59ca5f"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.5835069949737521,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 56,
+     "rate": 0.15,
+     "validation": 0.5853774715172368,
+     "budget": 86
+    }
+   },
+   "split": [
+    [
+     306172,
+     "a0963c5bdaed21bb4ab417bf61a9609bd4a031e9a194442ebacb41a7e281b21f"
+    ],
+    [
+     76544,
+     "c2c1b17356fb80d92f6d67095b0e6712b8b08332115a5922e546e6e03fab5b86"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 22,
+     "rate": 0.1,
+     "validation": 0.3497244941098954,
+     "budget": 52
+    },
+    "frozen": {
+     "retained": 33,
+     "rate": 0.075,
+     "validation": 0.35374352785333896,
+     "budget": 63
+    }
+   },
+   "split": [
+    [
+     496,
+     "f79665e031bfc4319858854c7aad462e6cc2f9ae2f927ff0dd0845b52f89a35e"
+    ],
+    [
+     125,
+     "c3d5095fc79ef952186d41e45a87e742c4700e466608cd51ae857f3961203b27"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 45,
+     "rate": 0.1,
+     "validation": 0.5343572459881268,
+     "budget": 75
+    }
+   },
+   "split": [
+    [
+     3901,
+     "58cc3410afaf29445f09af4b9626e95e4289cfd0f6faab67db4c498322966988"
+    ],
+    [
+     976,
+     "ae9bad0c8c11ff90bef526d6f9c833ecfb69771edb2f60e5f59c019b9aaac477"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.05374597453350711,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.04963942371950866,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "88b448fb135a5c8a0f95f4416751e7a5579ba7bff073db37d54b7a96d8030396"
+    ],
+    [
+     1800,
+     "fd4e9194293fae10121b6fb974968e5d05fd960a5151dbeb411e65eb4be95930"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 49,
+     "rate": 0.1,
+     "validation": 0.3432272144137655,
+     "budget": 79
+    }
+   },
+   "split": [
+    [
+     1518,
+     "14931b854910b8fbb355108bf69edb7b557e18e1e1e22350fa1a0771bbfcac47"
+    ],
+    [
+     380,
+     "1aecba556c84501581b330f43d820735e2872bde7ce2ca894dcb2eff117fcc34"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.23949385391445302,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3891,
+     "19fc95cbc4e0e647d4a730853e496d53eb60cf33e125234fd6e8067baf4492b6"
+    ],
+    [
+     973,
+     "e9e3489ca48d843ab1561291ded679de784b48a6aaefd181428e4fd06301dad6"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 54,
+     "rate": 0.1,
+     "validation": 0.47896973768445483,
+     "budget": 84
+    },
+    "frozen": {
+     "retained": 64,
+     "rate": 0.075,
+     "validation": 0.4650891410112464,
+     "budget": 94
+    }
+   },
+   "split": [
+    [
+     609,
+     "3fc575a8c84276f7e92108095daa89e5ee9cdd26828b49c30c27416ed4633901"
+    ],
+    [
+     153,
+     "3eb547777e2b7055c35e9441c9eda672922d154c264786c597a0c4ef876ed175"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 43,
+     "rate": 0.1,
+     "validation": 0.0238556011001361,
+     "budget": 73
+    },
+    "frozen": {
+     "retained": 59,
+     "rate": 0.075,
+     "validation": 0.022477559477814296,
+     "budget": 89
+    }
+   },
+   "split": [
+    [
+     54720,
+     "a3d1d714021c5fe8fb75fedac07bd58baece12797cea42da788dde66627a65b5"
+    ],
+    [
+     13680,
+     "9393121c6008459118d0bed3f1842c5b371504760b8a1927679ee4bcc881a8d0"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 94,
+     "rate": 0.1,
+     "validation": 0.2645870027781123,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 58,
+     "rate": 0.15,
+     "validation": 0.2751036478856153,
+     "budget": 88
+    }
+   },
+   "split": [
+    [
+     50400,
+     "dfbce1c7c2ff8f482e7e7609a9d4380a14d71859dc3eba7fa5252882688caef0"
+    ],
+    [
+     12600,
+     "198d09ed1dacba52a68110da4092fb563bafdc134b06c76804487f37b48feb03"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 83,
+     "rate": 0.1,
+     "validation": 0.5466879926013907,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5461344149872103,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "654a6b36bf988a96efd00b5f0596857951c61fc62fdf8afdde3ba4c4a1d54c1a"
+    ],
+    [
+     17649,
+     "bd016f339f5c83e8d1885eb231f1452ec99865eccf75b3c1118f372e49a09961"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 10,
+     "rate": 0.1,
+     "validation": 0.08149098777978343,
+     "budget": 40
+    },
+    "frozen": {
+     "retained": 15,
+     "rate": 0.075,
+     "validation": 0.07971552592469046,
+     "budget": 45
+    }
+   },
+   "split": [
+    [
+     36000,
+     "9884a0f6fc8e8e2117a580917825db1316f0ff9c4a397f7a16b9d579771f6f70"
+    ],
+    [
+     9000,
+     "dba82b8521ac689a825d66e81186cb895f3895e93073114537055b5e49d39c0c"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 10,
+     "rate": 0.1,
+     "validation": 0.6922591824008039,
+     "budget": 40
+    },
+    "frozen": {
+     "retained": 26,
+     "rate": 0.075,
+     "validation": 0.6923199908308999,
+     "budget": 56
+    }
+   },
+   "split": [
+    [
+     69350,
+     "96675039f0f91aa672f2c6a2e2d4bd90354e3dbaa8e65805e5c737618a4813db"
+    ],
+    [
+     17338,
+     "f838fd9c9730fdf2790d6ce7e2ee5f1db0e0b11812a4acaae1facd30c8e62980"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 60,
+     "rate": 0.1,
+     "validation": 0.001036995616146877,
+     "budget": 90
+    },
+    "frozen": {
+     "retained": 41,
+     "rate": 0.15,
+     "validation": 0.0012710353979995118,
+     "budget": 71
+    }
+   },
+   "split": [
+    [
+     41760,
+     "4a8e88471e6352b2650c9ef645b9ae2155db5c21197cdc4ac787bb72cc1cae98"
+    ],
+    [
+     10440,
+     "c80afcf6ce9b230d6de0a79c95496e8a8a0a062e5703403fa264966656f883f9"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.5818538900784176,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 61,
+     "rate": 0.15,
+     "validation": 0.5838005952862573,
+     "budget": 91
+    }
+   },
+   "split": [
+    [
+     306172,
+     "a0c5e779f400ab0bbfc288593888ae67e895a24c590b30013a940e62b90ce10c"
+    ],
+    [
+     76544,
+     "b5ca8092a4bc79a57fe81f5f21aa6a7c51cc8ac4cc3f59facdbfb31f6d3b540e"
+    ]
+   ]
+  },
+  {
+   "task": "Australian",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 27,
+     "rate": 0.1,
+     "validation": 0.33656213444698163,
+     "budget": 57
+    },
+    "frozen": {
+     "retained": 36,
+     "rate": 0.075,
+     "validation": 0.336482814870385,
+     "budget": 66
+    }
+   },
+   "split": [
+    [
+     496,
+     "0bdef6754685347629d43e59b95583268971ec12556cca62d12e61a323b43d53"
+    ],
+    [
+     125,
+     "31dab1ccedf36644c9fab16bbcc4164e1f159be7440bbc7534ebbc1e64310734"
+    ]
+   ]
+  },
+  {
+   "task": "christine",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.5288412897708953,
+     "budget": 68
+    }
+   },
+   "split": [
+    [
+     3901,
+     "861b1487ab31cc368494291dd955093cf46440994adc33cb1f1d9320b68a08ed"
+    ],
+    [
+     976,
+     "7e53faa76d4ee3967e518e011a7ce6541701853b5f2eda012bbe5e6e7a829e34"
+    ]
+   ]
+  },
+  {
+   "task": "dilbert",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.05647513022841406,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 96,
+     "rate": 0.15,
+     "validation": 0.05668615041568684,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     7200,
+     "305d73aac537e6f817071d0c7857757a3e9209426bc5a29082c6f0eb0bfa9cea"
+    ],
+    [
+     1800,
+     "cdcffc3822d0bda623496a838435d7d1c539a16c36e11147a6151914890bd3a0"
+    ]
+   ]
+  },
+  {
+   "task": "kc1",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.3256182794864823,
+     "budget": 68
+    }
+   },
+   "split": [
+    [
+     1519,
+     "b30f320e65cabcac5d41643089007570b4c560b04955e009734e174644a63cc7"
+    ],
+    [
+     380,
+     "9aa38be431857b44720f40dd4d07bbddf4d4c74680563946a65442a69a64e7e2"
+    ]
+   ]
+  },
+  {
+   "task": "phoneme",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 96,
+     "rate": 0.1,
+     "validation": 0.2523344999813729,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     3891,
+     "54aa4a28d88d8a8940d3585cb4b27e5eaca1b25b79893236e7bb0c7c2caa322b"
+    ],
+    [
+     973,
+     "969f9604227164234eba33b97185b423fa04fa45a1372b8a0ce126c436b72490"
+    ]
+   ]
+  },
+  {
+   "task": "vehicle",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 43,
+     "rate": 0.1,
+     "validation": 0.44243635613271515,
+     "budget": 73
+    },
+    "frozen": {
+     "retained": 73,
+     "rate": 0.075,
+     "validation": 0.41128354943084267,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     609,
+     "2501a56734984f617bee521991034fecc3c18370631854f682e7653e6b3f4ffd"
+    ],
+    [
+     153,
+     "3dfed2501e2b6ade01bb7a6b708ca74f75ef55b1dbc0061cbf03d29bf305a93f"
+    ]
+   ]
+  },
+  {
+   "task": "APSFailure",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 52,
+     "rate": 0.1,
+     "validation": 0.022622834663240575,
+     "budget": 82
+    },
+    "frozen": {
+     "retained": 65,
+     "rate": 0.075,
+     "validation": 0.02092490892936806,
+     "budget": 95
+    }
+   },
+   "split": [
+    [
+     54720,
+     "5dcc9cd2cd87dfc8141e07d054c9183c083d23414f66d58263fb4bfc4bc52766"
+    ],
+    [
+     13680,
+     "6e460c4d696245fe4d09d8e0bc998d7cd252de83884aeb0b17d35074d68d98f3"
+    ]
+   ]
+  },
+  {
+   "task": "Fashion-MNIST",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 81,
+     "rate": 0.1,
+     "validation": 0.2663859846747562,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 58,
+     "rate": 0.15,
+     "validation": 0.27651756272750244,
+     "budget": 88
+    }
+   },
+   "split": [
+    [
+     50400,
+     "7ec6607c7e96a86314fcd864501a630a2abf4783d0e2ac1fd3ba82defa12fac4"
+    ],
+    [
+     12600,
+     "a5340539282a475beb5e8fc9b65025fcce1a68f5e21853ace9e0de0fdab5e522"
+    ]
+   ]
+  },
+  {
+   "task": "higgs",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.5482265248761694,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.5484556685691567,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     70596,
+     "7d1e499ec0f347d6203e95efe76c8540a422d3fa015fb155f4cf895610dac25b"
+    ],
+    [
+     17649,
+     "3b43babd1419420012db9b50d4170f57575d7ac03db5abbe01454f1d2e879388"
+    ]
+   ]
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 12,
+     "rate": 0.1,
+     "validation": 0.08106136776518942,
+     "budget": 42
+    },
+    "frozen": {
+     "retained": 18,
+     "rate": 0.075,
+     "validation": 0.07962604849983516,
+     "budget": 48
+    }
+   },
+   "split": [
+    [
+     36000,
+     "151158d1b566a6bd2aefb595275032fac07b29dc2872c2b5066372707652fdf5"
+    ],
+    [
+     9000,
+     "006777cab4c828d95446de9d51cefc71267030afa26c252ab4192ce7f746aa03"
+    ]
+   ]
+  },
+  {
+   "task": "numerai28.6",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 6,
+     "rate": 0.1,
+     "validation": 0.692431298472062,
+     "budget": 36
+    },
+    "frozen": {
+     "retained": 15,
+     "rate": 0.075,
+     "validation": 0.6921482284473796,
+     "budget": 45
+    }
+   },
+   "split": [
+    [
+     69350,
+     "e058ef32fb25f070aefb19664aea80b7deb905daa591eb85f488a42f2e9ce80c"
+    ],
+    [
+     17338,
+     "6091ab8a5b57892eec4908cb8721cac5b0c0cbef2b6f6402026c9f1266960d07"
+    ]
+   ]
+  },
+  {
+   "task": "Shuttle",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.0007392972911483417,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 98,
+     "rate": 0.15,
+     "validation": 0.0008304566342490231,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     41760,
+     "004859963fba92808cc35d788810e79bac8c23bad195d75346c344455c20f70e"
+    ],
+    [
+     10440,
+     "72828c84df2df48248b63a5913dcb8ebeb275fe2d40551bd05015f66d53d19f1"
+    ]
+   ]
+  },
+  {
+   "task": "Albert",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.5824536967550153,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 59,
+     "rate": 0.15,
+     "validation": 0.5848818668928629,
+     "budget": 89
+    }
+   },
+   "split": [
+    [
+     306172,
+     "ef73847fa2533adf52733a81e1e8fdecb58b1f4c4805cfd5db6e4d48272eda75"
+    ],
+    [
+     76544,
+     "63c15581358c46d41a0d45ba3fa3edb07e4282ddd1dc953b74bda444dc879f38"
+    ]
+   ]
+  }
+ ]
+}

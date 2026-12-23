@@ -4928,3 +4928,26 @@ round budget.
 Both use fold geometric means then equal task weights, with
 binary mean AUC differences reported separately for external
 scores. Charge all pilots used in each procedure. No new fits.
+
+### H105 result and H106 choices · 2026-12-23 UTC
+
+Pushed cad52865558a128d435308bbbcce0e31f781cd57 before evaluation.
+[H105](h105-summary.json) failed the 1% improvement gate. All 342
+TRAIN pairs gave ratio 0.995561, 17/14/7, worst task christine
+at +1.77%. The marginal ratio against the H98 procedure on part 0
+was 0.999667. H105 used 45 joint pairs, 162 single fits and 135
+plain-first decisions, with 51 extra pilots and 24 adaptive choices.
+Of the original 80 H104 changes, 47 fell into the one-fit group and
+nine into the joint group. Relative to plain, rounds decreased
+14.04% (45,879 vs 53,375), nominal trees increased 12.22%
+(302,861 vs 269,883). Independent checks confirmed all decisions,
+task ratios and costs. H105 receives no external comparison.
+
+H106 passed both local checks. Verified each H73 manifest and
+1,533 entries before extracting TRAIN stopping signals from
+[Ruthenium](h106-ruthenium.json), [Copper](h106-copper.json) and
+[Dysprosium](h106-dysprosium.json). All [342 choices](h106-choices.json)
+matched an independent calculation using H73 validation predictions.
+H106 charged 171 second pilots and selected 115 changes, with 70,098
+rounds and 305,608 nominal trees against 54,709 and 265,290 for plain.
+External aggregation remains pending.

@@ -1,0 +1,3174 @@
+{
+ "host": "copper",
+ "sha": "afd24551cabc6d74a5ee98c208b533d71e327a5bb63882e8c7e2da96eecbecfb",
+ "rows": [
+  {
+   "task": "blood-transfusion",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 14,
+     "rate": 0.1,
+     "validation": 0.4794413544855237,
+     "budget": 44
+    },
+    "frozen": {
+     "retained": 29,
+     "rate": 0.075,
+     "validation": 0.4795510320998118,
+     "budget": 59
+    }
+   },
+   "split": [
+    [
+     538,
+     "1a591f360ffef3d8ec036e768b629c369fb30b602986bef07fa826d23b5c8415"
+    ],
+    [
+     135,
+     "7880babb7b65ce1478f8f64e6d52e02fe4b403953d99495a77a706b0f8eeb294"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 45,
+     "rate": 0.1,
+     "validation": 0.4325761639832348,
+     "budget": 75
+    },
+    "frozen": {
+     "retained": 48,
+     "rate": 0.075,
+     "validation": 0.4346187108504633,
+     "budget": 78
+    }
+   },
+   "split": [
+    [
+     777,
+     "48d9b14d4696dc9f29455d701342f95e6bfac6976cb5e061a4161eba09cefbac"
+    ],
+    [
+     195,
+     "86981c3a7408f68a410d35c9b724be52e3abace58392d5c45e1dbce279dcddd1"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 64,
+     "rate": 0.1,
+     "validation": 0.8532274957113896,
+     "budget": 94
+    },
+    "frozen": {
+     "retained": 47,
+     "rate": 0.15,
+     "validation": 0.8629651162459909,
+     "budget": 77
+    }
+   },
+   "split": [
+    [
+     5930,
+     "15de9f8e4f6ba15f3a592bdf2a7bcb70b15b848a305e68278a412ed450f89193"
+    ],
+    [
+     1483,
+     "b4c1c49ba6cae09c4ca5dc0a176d2548465fdae601bdc579616a061543dfcf86"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 92,
+     "rate": 0.1,
+     "validation": 0.03274980655498119,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2300,
+     "05e5d239875b68a91f68791f27d2e8271a8d3d028cfd1593ae9b2ac467b8eff1"
+    ],
+    [
+     576,
+     "eb75fbbcac6e8aa59b9aeee00e356b88bde501b690f72f03acae3a63b0cf7f3d"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 52,
+     "rate": 0.1,
+     "validation": 0.10987995941037809,
+     "budget": 82
+    }
+   },
+   "split": [
+    [
+     1663,
+     "d949476e1da8475d4ea01fefc5f852c06c072386d29533681f406b0a71845040"
+    ],
+    [
+     416,
+     "734a0dcac1cdbad3a137defd4336479c8afea39d42edede7a429636269d8c46c"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 91,
+     "rate": 0.1,
+     "validation": 0.29480573559762685,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 87,
+     "rate": 0.075,
+     "validation": 0.29510912345728324,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35165,
+     "dda818e04cc1c63529bb7564384581f696541bd08fc63cdee3607b54b1c7e9af"
+    ],
+    [
+     8792,
+     "79b260296dff473f9ff6f40201973e45e07a6f635b41658883840b36f9d90e48"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.19714566211362142,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 43,
+     "rate": 0.2,
+     "validation": 0.19974047613535542,
+     "budget": 73
+    }
+   },
+   "split": [
+    [
+     32551,
+     "d242821618fc37165f6e16c24e6033b814e120869f2756d76df4988d474dbfce"
+    ],
+    [
+     8138,
+     "cb9d81f3bf71f23c182109b8a91f6f3a07f72b8c4e36f2cb0a7fda8f800c66a5"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 97,
+     "rate": 0.1,
+     "validation": 0.40118745905909703,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 62,
+     "rate": 0.15,
+     "validation": 0.40630012415038624,
+     "budget": 92
+    }
+   },
+   "split": [
+    [
+     14400,
+     "d5455be1f19711c89e974cc9c1be66371653981aff684f58a33b0b74cf3dd93a"
+    ],
+    [
+     3600,
+     "ba8e40974b0ff707ae73c1273eb9c0c4167306065ba90a2eba2df2385f27b3de"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 66,
+     "rate": 0.1,
+     "validation": 0.6971439288610332,
+     "budget": 96
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.6976456512399429,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60287,
+     "4173f945e1bb3cc0bcc128d886ba4560bb5f3e9c9fc882eb70179580a8bfedf1"
+    ],
+    [
+     15072,
+     "8162b25084287edf425ebf9b52be4bfbb8c2d6889c86cc5941a08ad56e5751cf"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.13569874379175695,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.15,
+     "validation": 0.13723939318734707,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93645,
+     "31a3847cb0b2dfa1bc7c3f8217c71a92fb6836298a1fffbfd13b2bc866b51d9d"
+    ],
+    [
+     23412,
+     "017b0e3af2677ff108a23dab92defdb0e55ecfdaf675b2da4cede31981d8ec10"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.014718723678720737,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 87,
+     "rate": 0.15,
+     "validation": 0.013388011790644591,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "e2682f93e14c8ffcf8693fb18349efedfc0c20ef110b5609765b828058d6d477"
+    ],
+    [
+     3600,
+     "f0a3dd886d7d6b5233b4fbbd12c7683cf99c08132232445946ed5f35119023ca"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.86623986319726,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 68,
+     "rate": 0.15,
+     "validation": 0.8942543218686321,
+     "budget": 98
+    }
+   },
+   "split": [
+    [
+     41983,
+     "c1cf3524905735d549110296304892dd05ffec88abb39e268538c1c3089f0614"
+    ],
+    [
+     10496,
+     "8553c56b19c3a9ee0ed3da527325f833ad82fa4a00f736f4a7f367eee7aec15d"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 0,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15212296480972715,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.12724314291036265,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "9c52971440182da74e20a40b116ad538f8276ece606ee340422567cf983681c4"
+    ],
+    [
+     104582,
+     "5a6c496fa42edee1ed06deb8f43a2f7437108b839a8598d5b72701a1d6adbb65"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 16,
+     "rate": 0.1,
+     "validation": 0.4577873075035643,
+     "budget": 46
+    },
+    "frozen": {
+     "retained": 29,
+     "rate": 0.075,
+     "validation": 0.46476418817042503,
+     "budget": 59
+    }
+   },
+   "split": [
+    [
+     538,
+     "73b6688dea30d363196e4101f57ca133598abb51899869b7c1691f2d502212ce"
+    ],
+    [
+     135,
+     "d798677a9737aa39e180aa2a37c73b86e46b30bf0255e270e8842b26ae21f898"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 41,
+     "rate": 0.1,
+     "validation": 0.3943922644181278,
+     "budget": 71
+    },
+    "frozen": {
+     "retained": 71,
+     "rate": 0.075,
+     "validation": 0.39586956087944275,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     777,
+     "f28c1b85e7884ff071acfad63b6aa612cc3208c21a05381b41d683b88f694c2d"
+    ],
+    [
+     195,
+     "5c48d50fbe76a6db4ba814250f3dffdf21945ebec78d8854500566378438567a"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 61,
+     "rate": 0.1,
+     "validation": 0.8590296576139547,
+     "budget": 91
+    },
+    "frozen": {
+     "retained": 44,
+     "rate": 0.15,
+     "validation": 0.863116795657721,
+     "budget": 74
+    }
+   },
+   "split": [
+    [
+     5930,
+     "9871e2003404c23a8d41d7c67c28a8e7ebe17561239b22d3f43354af86723145"
+    ],
+    [
+     1483,
+     "967b6e2cd23a25788ce2ad6ca4aa13e91173b95f3a259c830aa2a38efbcd9b99"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.03863559139425165,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2300,
+     "6db8b523f26a462ce48e2231138226d68bbbad8e8d1750fc41f5c57bcec67fd5"
+    ],
+    [
+     576,
+     "a3f6e0f67532830f02ee2e551563d437be520f2f36e9b37475b251e4f9621440"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 57,
+     "rate": 0.1,
+     "validation": 0.11801650793691082,
+     "budget": 87
+    }
+   },
+   "split": [
+    [
+     1663,
+     "474180dec59c10c4055e2b7fe2af56f25e4b444e1dae6dc6520d7335bfe981eb"
+    ],
+    [
+     416,
+     "32b7b9a677b1afafd0625389d81a15d1d7775353978db71882876a9a89c06b3c"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 82,
+     "rate": 0.1,
+     "validation": 0.2946940791498911,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.075,
+     "validation": 0.2948528122686229,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35165,
+     "bac8e3b37358efef068ed7fff6c880942deb9ba1969fa93cebf6380902076682"
+    ],
+    [
+     8792,
+     "22123963befa98512b4d9116ebc387e5e8663cf4639f87269d7026708b072d30"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.1965054230812002,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 60,
+     "rate": 0.2,
+     "validation": 0.19886580376051952,
+     "budget": 90
+    }
+   },
+   "split": [
+    [
+     32552,
+     "7b6dc007fc41034bd5c09fd27a507202c1b3ac3b43a554472d9d80679bfd14dd"
+    ],
+    [
+     8138,
+     "0fc5d2481b9e57d434acf50c2aa854e2ef4d7889e71bf9dd7df80524cfc6362a"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.3985090384234989,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 82,
+     "rate": 0.15,
+     "validation": 0.4040905998464496,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "487d72011a5f2d0d759f079e59b45865603b7715bac1e24333d2eb52ed23dd94"
+    ],
+    [
+     3600,
+     "5c65313a40801998174a089ebe46beb75a2967a1b9fb65519696515224ef90c7"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 86,
+     "rate": 0.1,
+     "validation": 0.6948393840250917,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.6933184731650912,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60287,
+     "56c466f23349fd2787d96d97f1943c7844cd10fccaca177e683d0c23fc028a68"
+    ],
+    [
+     15072,
+     "b1bb41b6b2900453d9a90cec076db57f26f45d375d98bf4707359fc9cc5e37a7"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.13548461939056503,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 92,
+     "rate": 0.15,
+     "validation": 0.1371636792195876,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93645,
+     "cc8b46dd516e9ece9dd0744a581d5ceb8e6bb5f341e5a8aca3ee7cbdc6cc4208"
+    ],
+    [
+     23412,
+     "020b8b8a7d5d0256c173ae7174bb2c113bff52ecf66decccd321eecedbef23a6"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.014080649526363426,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 82,
+     "rate": 0.15,
+     "validation": 0.013307416339047988,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "dd0cf51864fa3a73c52b9bc2be50f83790f1f8b4c6fd32a2290058b512b6e14c"
+    ],
+    [
+     3600,
+     "a51ebdcfa2354838e9d124a499650c7193f55d5263a784d9fe4c8cb5f31e523c"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 97,
+     "rate": 0.1,
+     "validation": 0.8627722213218497,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 65,
+     "rate": 0.15,
+     "validation": 0.891425312011303,
+     "budget": 95
+    }
+   },
+   "split": [
+    [
+     41983,
+     "c1a7be961877ae16c4963ebc0bce989584b2189755084c767f2b461505524eca"
+    ],
+    [
+     10496,
+     "1083de3381126b2b9e84192184c8fa8136453ccf9ad32228ac993861605ce185"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 1,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15156026159260386,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.1298207466685794,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "e7ea79a2a07715c352148ae5329e8c571918d9e9806085f7b507fc67e43c7787"
+    ],
+    [
+     104582,
+     "f63cd8294c340316d5c5c0c7ba7e998d5245435e383c2bcb7c3aebe7ca7eab03"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 22,
+     "rate": 0.1,
+     "validation": 0.44911567779671446,
+     "budget": 52
+    },
+    "frozen": {
+     "retained": 22,
+     "rate": 0.075,
+     "validation": 0.45356202820382613,
+     "budget": 52
+    }
+   },
+   "split": [
+    [
+     538,
+     "959f62ffbd38c8495e5fdacdfd7c8dcedba000562916ee439df1f418e1fc9b0a"
+    ],
+    [
+     135,
+     "19411af2ece278f157568c6fb61230cc1e62216c82f1dac3e25ee37b31f4857f"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 40,
+     "rate": 0.1,
+     "validation": 0.417542144529504,
+     "budget": 70
+    },
+    "frozen": {
+     "retained": 49,
+     "rate": 0.075,
+     "validation": 0.42786908613586444,
+     "budget": 79
+    }
+   },
+   "split": [
+    [
+     777,
+     "e9fb06d3467c7ce7db95c0db46007fd14d3afa2fef6a0a6134ef2888f9f0fb1e"
+    ],
+    [
+     195,
+     "7f247c06687ec6f630fa2ac75b3b480bc56673fb24c6612fdacdbd0ef1d8d2d6"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 61,
+     "rate": 0.1,
+     "validation": 0.8686313236542395,
+     "budget": 91
+    },
+    "frozen": {
+     "retained": 37,
+     "rate": 0.15,
+     "validation": 0.8716009571755632,
+     "budget": 67
+    }
+   },
+   "split": [
+    [
+     5930,
+     "3591d94be4e47cfeaf5e3bea1323535fb3726e038142704bc235d2be5f97a88e"
+    ],
+    [
+     1483,
+     "721de08a0f5a7a3c1cae270a03e10b8c9d9c7566e8a07862909834022a7e8f86"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.02975173788302973,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2300,
+     "539ff1008e06106c2662876dea454825f68566b125534f4ca043eb96313f71f4"
+    ],
+    [
+     576,
+     "d493f6e4651c9b1bb1a793e37ab5570ae3d8659c7ee23a3f1c1312d9a5dfc405"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 46,
+     "rate": 0.1,
+     "validation": 0.1390494906057032,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     1663,
+     "6ac6a083af6a67929ddd2cf87d065d998c1ead336939284f957b725e15b44ca0"
+    ],
+    [
+     416,
+     "9dd43709a17630b2cc7d063720658ca36cb72bd4dc8d1f42abf4cd76c7112e35"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 83,
+     "rate": 0.1,
+     "validation": 0.294552110003425,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 91,
+     "rate": 0.075,
+     "validation": 0.2940930643384987,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "b3c9de72766072eb642224def7664f14ca9cbd58fbb453331287835862130cf4"
+    ],
+    [
+     8792,
+     "80bd61f0313d0f319193c3609162ed9724197d307c95727a4f7085b581d6dd4f"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.1993627093886477,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 40,
+     "rate": 0.2,
+     "validation": 0.20285412577188977,
+     "budget": 70
+    }
+   },
+   "split": [
+    [
+     32552,
+     "6232ff8db90ebea1c68c33659640db36e35aa27f803a8a2a365a4f0f95b3d764"
+    ],
+    [
+     8138,
+     "5f1f2985edb29a82e6247ba093195fd70e419b3d6cb8a5c7cdb2e72521c20ad2"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.4054156325806105,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 68,
+     "rate": 0.15,
+     "validation": 0.4186614641181853,
+     "budget": 98
+    }
+   },
+   "split": [
+    [
+     14400,
+     "20781b7d339d3791609ddeb30b6ae43aa5314d982d0d4b27d7e718601dc68928"
+    ],
+    [
+     3600,
+     "bef5a27bd0a37afb125f626ff7944e4c9b7415ab60e51657836d619bc08f6137"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 74,
+     "rate": 0.1,
+     "validation": 0.6985279072462768,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 98,
+     "rate": 0.075,
+     "validation": 0.6953638041046563,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60287,
+     "c98728441f71df601ac93227fe88c20f39c4db886b272ebc879e3f5df990ca19"
+    ],
+    [
+     15072,
+     "f38fae9681309ef8228491e863e5eb6a8b963046c1b326e0712fb40cfbac2789"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.13575933899587536,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.1364068833954188,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93645,
+     "03fc809893515468ebc4de78443fe76968b6aa268e64695922b165a781610d9a"
+    ],
+    [
+     23412,
+     "7ffde9c308b3a51922628779c4ff92b52a2b41a4e3114e5b579e39ce6210189d"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.014790029354757605,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 80,
+     "rate": 0.15,
+     "validation": 0.015350377978840089,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "8e23dc9426a62dfcc25957561e62a7a5cd8b0971a404f56a9c1cfa4f1363e1c6"
+    ],
+    [
+     3600,
+     "b36df8260cff40df87561c194a44a4bbae96e066d6e7b158e67431cde9b50d6d"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.8685680336530589,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 68,
+     "rate": 0.15,
+     "validation": 0.896278476612719,
+     "budget": 98
+    }
+   },
+   "split": [
+    [
+     41983,
+     "5ad4ff060c9e7a1eede151d82574700d8b5b2b3955576355629df90e7c42927d"
+    ],
+    [
+     10496,
+     "847bc60e61d84d979d3af81d07f089b8c8bb64be96ddda90413a63c3aa99d5bb"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 2,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.1501143864729888,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.12718576217834252,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "9475902fe20a57de34a0da420a23a09116b4f07d49dd2b5fb0eff484758f17df"
+    ],
+    [
+     104583,
+     "ff72f78565d6061547f3f324756b36af4a3a028bc72fc6e406d31431cb2eb1b5"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 17,
+     "rate": 0.1,
+     "validation": 0.4797841731943665,
+     "budget": 47
+    },
+    "frozen": {
+     "retained": 15,
+     "rate": 0.075,
+     "validation": 0.48173363179639983,
+     "budget": 45
+    }
+   },
+   "split": [
+    [
+     538,
+     "c624cd09cb4352ecf94d9029198cff2ba6f3da52b56b5da95c2ba24683c45e6d"
+    ],
+    [
+     135,
+     "4b14bc6b3e978240b52788428608c4678ad655d91c00286b97e16b2ceaeb7222"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.434881258413495,
+     "budget": 68
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.075,
+     "validation": 0.4253632889110766,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     777,
+     "06d658f05b298bfe367f8ca1e9f140a0a897de83162d6ed3f0127919924d77ec"
+    ],
+    [
+     195,
+     "209420381f2fafdb5b98b55aa85ba1c04e211edc23ade147219931504080919c"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 69,
+     "rate": 0.1,
+     "validation": 0.8780488053598418,
+     "budget": 99
+    },
+    "frozen": {
+     "retained": 44,
+     "rate": 0.15,
+     "validation": 0.8822892706265775,
+     "budget": 74
+    }
+   },
+   "split": [
+    [
+     5930,
+     "09dd0d363a65714639a5608b91b88a79d2f88010622ea6e1e2a04d9e67cbaf2e"
+    ],
+    [
+     1483,
+     "239b41e3139fbf74140c48e3bbdbf5eaeb8a709852e30ddad7aa5b18f69e9db6"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.03383923806295383,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2300,
+     "b959102e4b8877a8357fef648eb16fe41b43294b759dc58b13ccd360dc5daf0b"
+    ],
+    [
+     576,
+     "fd78c9ba0dbf58e8180f2246ce5f9178f8fee70712bb7dadc40c2a1faa92f95e"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 45,
+     "rate": 0.1,
+     "validation": 0.13906825273346513,
+     "budget": 75
+    }
+   },
+   "split": [
+    [
+     1663,
+     "cdbe4335d73f95d97fca3174056d68ac5d00c6a7490cbfb8c2ef7c8cdaf6bd52"
+    ],
+    [
+     416,
+     "bd777a7472e2aba90d2a6f01d0609d63bc42d9503620462886002b8dd7344969"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 81,
+     "rate": 0.1,
+     "validation": 0.2929998365835014,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.29251818025262577,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "15a814d47e851cb701f55e6d15a574a8aebffc61193a01de73536dd2f5c5d1e1"
+    ],
+    [
+     8792,
+     "13cbeb3551cec52b1796f5cc3ea20d8091db89f2ff5c894d9d58020bbd1608e5"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 91,
+     "rate": 0.1,
+     "validation": 0.20116596670267461,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 30,
+     "rate": 0.2,
+     "validation": 0.20408383159211196,
+     "budget": 60
+    }
+   },
+   "split": [
+    [
+     32552,
+     "b62ad2e6756ced8ca69ac4f9d6410fc7922a400dee946f8b4d39f2f8eb372e77"
+    ],
+    [
+     8138,
+     "003b6280f7875128430afc20e05272b2497c25e28e3ff946ce52997d2feaf15a"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.38538057756789335,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 97,
+     "rate": 0.15,
+     "validation": 0.3870462279747903,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "b1f5ea87385b9a515599985810ed32b7131e5135ac7b7e76f5e8671bbeb12d6a"
+    ],
+    [
+     3600,
+     "8c56be896255509a9cdb8aa1e66af18b9f41687f0a05a60e086ee5f540823f33"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 81,
+     "rate": 0.1,
+     "validation": 0.6940090305657636,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.6928151607899159,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60288,
+     "19f3324494e67a8bd945b824728cb00f5b5331e3fce1c18ab66ca3e06b4a1b2c"
+    ],
+    [
+     15072,
+     "a5af87c42af0e54637600ab43a4d7960792de54dc4ff36c21b5961a954df45b7"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.13542599243979098,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 98,
+     "rate": 0.15,
+     "validation": 0.13785127897234348,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93646,
+     "6edf1267e5c8c1f730ac6c00c5f0d44271701311c0444d98fd917870179dddec"
+    ],
+    [
+     23412,
+     "2f15ba0e3f7619fc2df8c753dbd113131b6a77b53fa9e6957b32c3ef51feff4e"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.015274935499432577,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 82,
+     "rate": 0.15,
+     "validation": 0.014296094692224391,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "5113386b3a012615608b52bfab8a439617c88b266d7ffda0d7170fd13a1240b6"
+    ],
+    [
+     3600,
+     "3c817f74f284308a63cb3dc9ef2fe70ad6c45d1753fff40bcd9749282e771456"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.8703573247297421,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 55,
+     "rate": 0.15,
+     "validation": 0.894053114408543,
+     "budget": 85
+    }
+   },
+   "split": [
+    [
+     41983,
+     "090aa91d83ad5ed909f00df9bd09433d48efe3992ce0cc97eef392760d3275a6"
+    ],
+    [
+     10496,
+     "29146187c59db3ab63b0daf935cad61cb64d0123e580fc6d43e3dd5a26535a26"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 4,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.1494029829758776,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.1273855280692951,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "5024f6395a575103a8f00cfb191ccecc3d797fdb81235d693afa0da8f5d09188"
+    ],
+    [
+     104583,
+     "2b84e6b80be48ec1c6cbf6f0365ab31910616af9124ffc2556f07b30fc75fbd9"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 18,
+     "rate": 0.1,
+     "validation": 0.4512990407504101,
+     "budget": 48
+    },
+    "frozen": {
+     "retained": 26,
+     "rate": 0.075,
+     "validation": 0.4531384446649282,
+     "budget": 56
+    }
+   },
+   "split": [
+    [
+     538,
+     "c836e844bcee11a2512a8309a1acecd3a1e61081efe018b8669cdcd27f9af6fd"
+    ],
+    [
+     135,
+     "ffc746e31a88c9d960c1befd742109c87178a32224eeb5dd6b69a2147ba466ce"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 35,
+     "rate": 0.1,
+     "validation": 0.40713218734576956,
+     "budget": 65
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.075,
+     "validation": 0.3995302023035378,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     777,
+     "9ff068b9f0405e689ba95e8654ac2da6c0dd5dfb62661df186068dd900b8d550"
+    ],
+    [
+     195,
+     "95ceca5c9de90e22bb3a4070af95f317b0a036450050984ed61fa900c8ccb7be"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 65,
+     "rate": 0.1,
+     "validation": 0.8690675661846856,
+     "budget": 95
+    },
+    "frozen": {
+     "retained": 40,
+     "rate": 0.15,
+     "validation": 0.8815833945551909,
+     "budget": 70
+    }
+   },
+   "split": [
+    [
+     5930,
+     "d3b6ac5e8de707cebb86a99665ff04a6e3288c43da7d8f663945932f3e73a804"
+    ],
+    [
+     1483,
+     "b70130b6b2ecf562cd28771159634cd1ae0308faa1f919febd15cbe3f7b0c15f"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.0367771172746933,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2300,
+     "799a554b76490d6afa3e447aa0bdcf3962b7f408dbec2703dcd27cb54674c18a"
+    ],
+    [
+     576,
+     "5ffef55c82c060dad83d99983adf733e7cb16df62ee172523ee2c62342343975"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 38,
+     "rate": 0.1,
+     "validation": 0.1186266321180933,
+     "budget": 68
+    }
+   },
+   "split": [
+    [
+     1663,
+     "f9faabff9f5d0132f930a0a5f9b90817d84dcf9598fb9e3f8440c4f209cf13c3"
+    ],
+    [
+     416,
+     "6543306d37c22884f728bc384b11a8a4f7a895bd4f0c1df644308300cb27df9f"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 89,
+     "rate": 0.1,
+     "validation": 0.29318428465245594,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 93,
+     "rate": 0.075,
+     "validation": 0.2935757045846241,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "82f25d4ff52f37dc346ca5675f581ef331341c42b3534799b1ecfeadb9b1a0f1"
+    ],
+    [
+     8792,
+     "550d483207c38234c0e100c84b5720bde46a5c3526c715c60306694fb9d8f08a"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 89,
+     "rate": 0.1,
+     "validation": 0.19693039782316102,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 36,
+     "rate": 0.2,
+     "validation": 0.1970985575617092,
+     "budget": 66
+    }
+   },
+   "split": [
+    [
+     32552,
+     "9a2dcbb63e83d52fb26904bde6326e589389a388d4811fbfd6fa0104090bbc16"
+    ],
+    [
+     8138,
+     "306399d612a74d45c2823c58561cfe81544d6103471b5531ad9545a4a606e86a"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.3853976121922213,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 78,
+     "rate": 0.15,
+     "validation": 0.3936190224151679,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "42a71c54176cf49aeb75218f8f9a72e0ef57c5d2c71539754b54d2e97c25e382"
+    ],
+    [
+     3600,
+     "e7a81b63aa60d9408e7a28e49024d1cc1d648ad1472dd144f36b21e122902db4"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 62,
+     "rate": 0.1,
+     "validation": 0.6965096370140078,
+     "budget": 92
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.6954287149993729,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60288,
+     "424fe2e5c4ad56dd64f0150789affeec9d82723a1144a00edb252f936ddef79a"
+    ],
+    [
+     15072,
+     "b43d111066f710aa28875cec66fa2f1197ed1bc4d60d56bc8b8ad0f474df48a5"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.13582392608422134,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 87,
+     "rate": 0.15,
+     "validation": 0.13539805778260047,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93646,
+     "8839d7add97e8a3e98826c8093c0fdce2a1bbec8bbca7d09bae29ae5dbb42549"
+    ],
+    [
+     23412,
+     "4c74b606b2c2882a1626c3ca88a294ce3d7457aa0a53601fe380686ba8b37781"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.011414935908117742,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 89,
+     "rate": 0.15,
+     "validation": 0.011060588230332513,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "d877a5a174395d6e4300db36ae7b8e65d7052ebf5d83e402bcc456c3b7fa0652"
+    ],
+    [
+     3600,
+     "ecc2596ba6263049f871efc356e2c2661b1c78d042600e706efd883ce02a4d99"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.8568432783072897,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 70,
+     "rate": 0.15,
+     "validation": 0.8879094579335791,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     41983,
+     "69c6f232ba462d95f63412ba1550a6788b499a476dc0a81aaa88d8ee586c24f2"
+    ],
+    [
+     10496,
+     "87781e9314e1ee438d7bbd0143ab902aa4fdb6f011a6f88108ebffe4e3c3cf8e"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 5,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.1478251049359617,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.13043951591655703,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "1cc7d7808578e7567341a073643f748ecc334c82db0f2ebd5bacacc67cf19fd0"
+    ],
+    [
+     104583,
+     "45818cb486037905cc4fdf54f2fae901fabdefbfbb6fd6e192823de9fc9dd571"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 13,
+     "rate": 0.1,
+     "validation": 0.48024867040883373,
+     "budget": 43
+    },
+    "frozen": {
+     "retained": 13,
+     "rate": 0.075,
+     "validation": 0.48478888808236975,
+     "budget": 43
+    }
+   },
+   "split": [
+    [
+     538,
+     "c033389829dd6d8c7147278a68cd784bb3209f3b250ccfc7507fd4aeb7ebbe2a"
+    ],
+    [
+     135,
+     "7fce423e871a4ffc42c6c3e2e366fe644176e3fa3d2008378ac3fac3e252b7a1"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 79,
+     "rate": 0.1,
+     "validation": 0.41586834226661906,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 79,
+     "rate": 0.075,
+     "validation": 0.4170493882419314,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     777,
+     "23c901a233198eaabeb5062a2cb7a09f34708b9f2a93b58e197f9946834d8e8f"
+    ],
+    [
+     195,
+     "ed6a0b55be839d54617ccbd0cd63ea2851735253d94dc44c955b5c84aeac6625"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 64,
+     "rate": 0.1,
+     "validation": 0.8932176278999948,
+     "budget": 94
+    },
+    "frozen": {
+     "retained": 33,
+     "rate": 0.15,
+     "validation": 0.9032022365800346,
+     "budget": 63
+    }
+   },
+   "split": [
+    [
+     5930,
+     "7153b231680ba93c1b291726dff65d9e4b79822dbe9658b53f8015195f3556de"
+    ],
+    [
+     1483,
+     "e38338ce7f6653d3c3e3e587b30437d974daab00f569002d1a4103d1dced3165"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 84,
+     "rate": 0.1,
+     "validation": 0.02966394829052457,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2301,
+     "c71e70d8192ca53eab37e3cd4ffbd2eb6a69e1a74e0215b36d78e81b8bb9f9c2"
+    ],
+    [
+     576,
+     "60448854785688efa15784da58f88b01bee903ae9252aca72201f3dd362279e9"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 74,
+     "rate": 0.1,
+     "validation": 0.12005096603576138,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1663,
+     "67d1680735d6778df53ae4b66e37fe68f8d058a4a5614cbd5b79a48d0bac475a"
+    ],
+    [
+     416,
+     "eca643573221b312543a1a7eb536028cb441dadff4240b8679b77b674421c8e3"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 72,
+     "rate": 0.1,
+     "validation": 0.2961830855878551,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 84,
+     "rate": 0.075,
+     "validation": 0.29610388771478896,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "4623767075cd717b20bb83fc6b31fa17705096a58f282e4d8fef45fae439ed2c"
+    ],
+    [
+     8792,
+     "c63e1c5e634877cbedb93fec03e5e50c79bd7b7fe453e713dc4eff866898a522"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 89,
+     "rate": 0.1,
+     "validation": 0.19525546572058936,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.2,
+     "validation": 0.19794494107899224,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     32552,
+     "0643b668bdd75c9d2787912433784d5093093f25f43152f5d3424e321cbc36e4"
+    ],
+    [
+     8138,
+     "665cc96934be06113aba2c0201a3f917d9aa0460bb6d9c02b4e4ab9fc4589018"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 94,
+     "rate": 0.1,
+     "validation": 0.3845552154108874,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 77,
+     "rate": 0.15,
+     "validation": 0.3888656030146226,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "0ee855983bdb266bfb45eeab970146113aa771ac8d438c2ee25aeb942e3aa7f7"
+    ],
+    [
+     3600,
+     "171934ed64aaa39b1556ff4407a0a9394bd9837bdff90707fa1ee7bc2b53774f"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 90,
+     "rate": 0.1,
+     "validation": 0.6986223726330995,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.075,
+     "validation": 0.6964172744078833,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60288,
+     "2062c948df1abfac7491b3cea2388f0826c666ef5d495ccac4409582cc7435b6"
+    ],
+    [
+     15072,
+     "39359064a970b9ec374d7ff3605996db6a3998f4ceaec6377f0b8c1db971566e"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.13925913081354713,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 98,
+     "rate": 0.15,
+     "validation": 0.14036608923719593,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93646,
+     "ad32d2730db6beb6fe1f0e483db7cc735bdf6973f7ee97bd6ce65db16f6dbadd"
+    ],
+    [
+     23412,
+     "1b90de28b09b26d9463c24157be8efbea4972765ba2d8770227b91bd0f2f8d39"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.012021289325729307,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 91,
+     "rate": 0.15,
+     "validation": 0.010396592728852506,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "e23687776af088d6c2025a9756116600eca74b51017085f50de6ad6e97909eb0"
+    ],
+    [
+     3600,
+     "8d249090f385cf1be9154b6a49a517db36e02f6646cd0c96506c494e37d66d4c"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.8575534844580829,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 69,
+     "rate": 0.15,
+     "validation": 0.8753974867645327,
+     "budget": 99
+    }
+   },
+   "split": [
+    [
+     41983,
+     "78370aed8825006d0c70a79e00fc5a9572368584e6b5463f7114c0fca08f9f3c"
+    ],
+    [
+     10496,
+     "511c81aa7302a615e8f77096cf7108f13352fb2b894584d80c614a29fb9ab10a"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 6,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.14920032605438824,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.1258770147308884,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "da526e0114e162730460227b9ebfe2c743bbfe0514fd1a181b2b26bec881c93d"
+    ],
+    [
+     104583,
+     "f5623709ca4712f59229dfac388c1c10b21dbb25d77fdb7837b686b8c291f13c"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 9,
+     "rate": 0.1,
+     "validation": 0.5110094127396421,
+     "budget": 39
+    },
+    "frozen": {
+     "retained": 13,
+     "rate": 0.075,
+     "validation": 0.507665347523379,
+     "budget": 43
+    }
+   },
+   "split": [
+    [
+     538,
+     "9e1d251635091ac7b73bbc201f3c3b05e2beed60fe996409f246aca4d9ea38a4"
+    ],
+    [
+     135,
+     "2d7843dd6ae0ffdf7c92498a1517387c88b609974d9666de0e9cfe92efb7f8a5"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 46,
+     "rate": 0.1,
+     "validation": 0.3713845121303646,
+     "budget": 76
+    },
+    "frozen": {
+     "retained": 51,
+     "rate": 0.075,
+     "validation": 0.37182339579848317,
+     "budget": 81
+    }
+   },
+   "split": [
+    [
+     777,
+     "c236969db5d1af3f0040e7fb2db9197c1e9a37d1efba295ee07917e550063cdc"
+    ],
+    [
+     195,
+     "a1a6c0413826ed064f01a4aa498043b41fa8f0de081398023eeefd0563555693"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 70,
+     "rate": 0.1,
+     "validation": 0.9022452446484066,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 42,
+     "rate": 0.15,
+     "validation": 0.9099185740166743,
+     "budget": 72
+    }
+   },
+   "split": [
+    [
+     5931,
+     "59dd72dbbb3ddc0d81ad0396e3b3301a141ebfe358c2c212e7ebce4d6c4f17ae"
+    ],
+    [
+     1483,
+     "4d8399414fc44080afa4ef860edb8eda52a7be8c7e419ad2af2c8a260947f374"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.02524294162561217,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2301,
+     "5ad8643800182f732879ae54d8ffb3915ceceaeac6e7575d5f32ad5aa66b460b"
+    ],
+    [
+     576,
+     "480b897c27610306ed68f78a584e5cc584e802753bcb40274694645502337b06"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 98,
+     "rate": 0.1,
+     "validation": 0.10797527964441445,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1663,
+     "e178fcab15a5cca386cbcd6ff594418c49ba801efd5fb2c6a0873d9c343bd585"
+    ],
+    [
+     416,
+     "8ccbad485408993de0c937417bd9ff82f70324c3621fe99822b41ba25a83b038"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 84,
+     "rate": 0.1,
+     "validation": 0.2961031241173063,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.296018274088444,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "9acd4d1fe0a5a86ab8bc467a15213d85f469c964262ca714c350268493e83f93"
+    ],
+    [
+     8792,
+     "15082689b968644f52f3375c5ded93df37b0d5c18810e91e8e652432ed06116c"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 93,
+     "rate": 0.1,
+     "validation": 0.19357507230811694,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 45,
+     "rate": 0.2,
+     "validation": 0.19540671615141053,
+     "budget": 75
+    }
+   },
+   "split": [
+    [
+     32552,
+     "c0d114b463a6beeb0de49ddbfbb4c16a35907d12f60e04f7de531382eddd3baf"
+    ],
+    [
+     8138,
+     "b3145a58c52333bb02d2da1504c5981f1a5f13ecea5f086bc4ee9e29e9e9732b"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.3716012630185292,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 97,
+     "rate": 0.15,
+     "validation": 0.37873095905506127,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "4202dc4bcaf9d5d3a747addd190954da89025008867cb931c12c54c1144016e8"
+    ],
+    [
+     3600,
+     "b57c691d288e06254ce3e56f568cd297eee47d9fb1b073c513b682542dd4e6f7"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 77,
+     "rate": 0.1,
+     "validation": 0.6962031743233607,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 96,
+     "rate": 0.075,
+     "validation": 0.6953794015675816,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60288,
+     "1365af963742f8fc630ea1927dc926d6e3354f6c480341cd3fbdcca7e44397d9"
+    ],
+    [
+     15072,
+     "81014b6d58127c87700c32f3f7c9dddd7de721cd6d7d8baddbad795f81884f03"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.13841720934479795,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 97,
+     "rate": 0.15,
+     "validation": 0.137480790532322,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93646,
+     "ee1f8851a439be3b38587db37a091c2ea749e413cb20261bfc3cfc397feddf94"
+    ],
+    [
+     23412,
+     "a5916a8476a93927a0efb36e7dec00c581df1e672f8d583d9ded33f7b3afc7ab"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.010576316796057748,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.15,
+     "validation": 0.00808515126270963,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "2d3cbf4bf638a40d5f616d2df903ff4b3e09a82f632a396c47656e84c25dfb87"
+    ],
+    [
+     3600,
+     "6b424fedac0442f7cdcd8b4b7113d9b2c662e5611fd29b52eff6214de52504f3"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.8650491368052765,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 76,
+     "rate": 0.15,
+     "validation": 0.8911027522175098,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     41983,
+     "477a31339e3e1ab5aef0a58c6de2678c2451987b15fa8b03a384aca0b94f3428"
+    ],
+    [
+     10496,
+     "35eed7f1d85beec27bdff3001255ec43c768e342d2bc328816337e968048c7a8"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 7,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.14918914288542415,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.127546247373221,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "00a11535b546af805d66135de3aee47be7b6432109c1e5b131085e300c9b5bd5"
+    ],
+    [
+     104583,
+     "fdb4ed61e43425e4dc80500b8e07e4c29dcb0b5306593fc862682b1bef5c1bc3"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 11,
+     "rate": 0.1,
+     "validation": 0.4937709539194302,
+     "budget": 41
+    },
+    "frozen": {
+     "retained": 19,
+     "rate": 0.075,
+     "validation": 0.49001192844571617,
+     "budget": 49
+    }
+   },
+   "split": [
+    [
+     539,
+     "adfa7fe3e6c2075685e0d3f7c2ead657ce71a6218b6872580b736f2d39ea971c"
+    ],
+    [
+     135,
+     "7b4d94089e7818e39f2c1d1f6db7c287c2c03e42dfe1d2e166f1e612e892bcb4"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 47,
+     "rate": 0.1,
+     "validation": 0.34903093499188353,
+     "budget": 77
+    },
+    "frozen": {
+     "retained": 81,
+     "rate": 0.075,
+     "validation": 0.35418206786243567,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     777,
+     "21ce54aa706b59e9236f127dcd2b44431ab407d1708a4515f1b24e5508e7e4f4"
+    ],
+    [
+     195,
+     "43abd54ab0fd7b4bcc68ef5e3c93bca42657bf05f04ab8e344472932c5806299"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 61,
+     "rate": 0.1,
+     "validation": 0.9013159969021182,
+     "budget": 91
+    },
+    "frozen": {
+     "retained": 41,
+     "rate": 0.15,
+     "validation": 0.9081246874085315,
+     "budget": 71
+    }
+   },
+   "split": [
+    [
+     5931,
+     "7fd4d441cde581b389f37a31a0c9e49187f8fe2087baeae771747cc25af6432a"
+    ],
+    [
+     1483,
+     "2f094dea6484c19d2194937715251dd98edffe280ea4d18116caa1e8affd29ba"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.02778128339557208,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2301,
+     "38677a08d4cdb8878fa052df903e26943eb2161daede02e10becf91fef5408ae"
+    ],
+    [
+     576,
+     "07bb4a6725a78661014d561125d719c6880ed7be68a5cc42a827a2ed56a9e93b"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 47,
+     "rate": 0.1,
+     "validation": 0.10873637862000383,
+     "budget": 77
+    }
+   },
+   "split": [
+    [
+     1663,
+     "0469bf6a91dac83d038b299ce645c05748cb0c2115b97476cfbbe4fd27b334a1"
+    ],
+    [
+     416,
+     "20aca3293360373c6ffc74445ea1b667ac49c4d2ea6b1c9b8867f5d866c3c8ee"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 69,
+     "rate": 0.1,
+     "validation": 0.2895011074919307,
+     "budget": 99
+    },
+    "frozen": {
+     "retained": 84,
+     "rate": 0.075,
+     "validation": 0.29020634928909905,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "26d238092912870643265689234939b02158a5422ebe42ed684d6cee1365cb5d"
+    ],
+    [
+     8792,
+     "6e553c5439e4f46bb2c8ff7cda9494d580c7cf5f98103884b87ca50bf1e439da"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 81,
+     "rate": 0.1,
+     "validation": 0.18984746585754053,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 46,
+     "rate": 0.2,
+     "validation": 0.19281048161493755,
+     "budget": 76
+    }
+   },
+   "split": [
+    [
+     32552,
+     "fb71cb9f2bd12f6b2425d59a810e64d446f4617cf5d2504b4149b46b5d2813f2"
+    ],
+    [
+     8138,
+     "c2a7696b8dbb2d28d37d0e4bc695dbddb482287f3f901fd61c85080aa0a463bb"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.37872587555133186,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 81,
+     "rate": 0.15,
+     "validation": 0.3839432922723769,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "d597ce28968f517e1b5cfd7173fdf84f7a53abfbc157f22a4c36c851f101da2f"
+    ],
+    [
+     3600,
+     "07a23deec4df0081cd253b2025e1fb04cbe0799df154b86e82d28aaa2bff1349"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 75,
+     "rate": 0.1,
+     "validation": 0.6924202730602249,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.075,
+     "validation": 0.6917590048427908,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60288,
+     "084e071b987b695126db6f34674846ae9b85605a28fc46327e09e321d1581db0"
+    ],
+    [
+     15072,
+     "4db0039579b5c968ac3412b588c6bc4bb6282b40cbefeeead53641bf3dd3faa6"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.1370019906833501,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 97,
+     "rate": 0.15,
+     "validation": 0.13811345869554037,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93646,
+     "e8365b785b85c0d0f0cfa52ef2a6850352377d4e1ccef13b311667f7951defeb"
+    ],
+    [
+     23412,
+     "c64bba6a075807d90d0b90aa5ec7e4f9d1ef19cee3600d2e17ad90c735b6d5f2"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.01093551257883464,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 92,
+     "rate": 0.15,
+     "validation": 0.009182033258990814,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "f1dbe1c73e8dc0223778586cf4fe11beb97b69b513158e054310b1eee680ed1e"
+    ],
+    [
+     3600,
+     "5d08ffd866623c5b380686e94aad978322b23aa8d906bbaa35aac490ccb54456"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.8595529261085813,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 63,
+     "rate": 0.15,
+     "validation": 0.8820323061161687,
+     "budget": 93
+    }
+   },
+   "split": [
+    [
+     41983,
+     "27c2e74c06d2c1b253751172c62c2392f0d5216eb28e2385b81038c559c0e5da"
+    ],
+    [
+     10496,
+     "390752db817501fcc08b4b629d3b9e92f973f2ce6762dce0a1980ad5b410355d"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 8,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.15038127583351382,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.12685522670594157,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "bcd1607649a0fa28ce5a3c714dc9536d6fb1682d4de25c43d393c28f0f6f5eb2"
+    ],
+    [
+     104583,
+     "4de203abef56bef32e0f9d07aea13dd67b724c35db9e13c32c8e718212940849"
+    ]
+   ]
+  },
+  {
+   "task": "blood-transfusion",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 17,
+     "rate": 0.1,
+     "validation": 0.4804703050700863,
+     "budget": 47
+    },
+    "frozen": {
+     "retained": 23,
+     "rate": 0.075,
+     "validation": 0.47752576809697944,
+     "budget": 53
+    }
+   },
+   "split": [
+    [
+     539,
+     "b1c6e6034f28e9e56e154f1ea4bb35f726d95cc3d3ec430572b25193762761f4"
+    ],
+    [
+     135,
+     "c8e4b535aeb0f04ff10dfbc239bfd6169fe0a3da709444949db84b4c9ad3ff9b"
+    ]
+   ]
+  },
+  {
+   "task": "cnae-9",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 39,
+     "rate": 0.1,
+     "validation": 0.3507571663159681,
+     "budget": 69
+    },
+    "frozen": {
+     "retained": 49,
+     "rate": 0.075,
+     "validation": 0.3533984369588054,
+     "budget": 79
+    }
+   },
+   "split": [
+    [
+     777,
+     "ff9a34ab810f7480e8011d9def22150940ae963ab1826ffbeb8863aeeb45bfc1"
+    ],
+    [
+     195,
+     "939869ad0680871df1f5443e2cb752c8cd90205ba2d3b7b20bfac9f7c3110f50"
+    ]
+   ]
+  },
+  {
+   "task": "fabert",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 64,
+     "rate": 0.1,
+     "validation": 0.9044325113017276,
+     "budget": 94
+    },
+    "frozen": {
+     "retained": 40,
+     "rate": 0.15,
+     "validation": 0.9174086904144043,
+     "budget": 70
+    }
+   },
+   "split": [
+    [
+     5931,
+     "e944234bd70c271ad90a3e3681a7e4f61a5e59def75fdb1202d4ad19e9a5eac8"
+    ],
+    [
+     1483,
+     "3ea159555471d9eb511723cd9709ae4a181faa014a938f962a7d9dd723ab3c5f"
+    ]
+   ]
+  },
+  {
+   "task": "kr-vs-kp",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.036097982214061325,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     2301,
+     "a8f07c2ee5ff5556e9e60375ec04df7378c8d62f122a0c468b5d04694ea7877a"
+    ],
+    [
+     576,
+     "5dbf0062b793686164db8b817c1f15f7a6dc4945ba75f4086f3d360d2886bad4"
+    ]
+   ]
+  },
+  {
+   "task": "segment",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 90,
+     "rate": 0.1,
+     "validation": 0.08716497700031062,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     1663,
+     "486cb6dc676195f56637da8e12dc85437ca35fed5d95b3aebfa3113de316bafb"
+    ],
+    [
+     416,
+     "c89fba9033b46e05ab57f2553bedc1de96e9b1a3a32f19dd01bf3a2381b61c20"
+    ]
+   ]
+  },
+  {
+   "task": "adult",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 86,
+     "rate": 0.1,
+     "validation": 0.29425271686619897,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 99,
+     "rate": 0.075,
+     "validation": 0.2949907922122147,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     35166,
+     "5deefa26587532e8357ab669dd0041f1cb3b765dfa0ae6a12a19b5030936b6bc"
+    ],
+    [
+     8792,
+     "d58636d24b439fa3636c98114a2e87878a06609f7992e4fc1e95d19db9783165"
+    ]
+   ]
+  },
+  {
+   "task": "bank-marketing",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.191418003314338,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 36,
+     "rate": 0.2,
+     "validation": 0.19374055536442042,
+     "budget": 66
+    }
+   },
+   "split": [
+    [
+     32552,
+     "8124f485519cdaf699f522222fbf5bda85471b7a62b20cfb3c528e88d69dc444"
+    ],
+    [
+     8138,
+     "f74e9ae96a3e1afff6846dcebc90096568180b9eff92ff93c4c8d09517d11114"
+    ]
+   ]
+  },
+  {
+   "task": "guillermo",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.3891073863728415,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 75,
+     "rate": 0.15,
+     "validation": 0.3913972632901292,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "5f97aeef8db7e1b10624d34be18eb8053dfdcb47494c7d0431b86ae5695420ae"
+    ],
+    [
+     3600,
+     "2e604b3f0899656c03ae529c197b11f288a412f6bd630ec2fd9b93af1fc2635f"
+    ]
+   ]
+  },
+  {
+   "task": "Jannis",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 71,
+     "rate": 0.1,
+     "validation": 0.6901648790763684,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.075,
+     "validation": 0.6900460060490572,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     60288,
+     "4b923cfca0b055c0607a26895dbb79bd2df544df65d6361cac6c8ee734b9234a"
+    ],
+    [
+     15072,
+     "46a9a510400e06123a8055e66da384e39b1b10cc8a7723b03273f7f49fccbce3"
+    ]
+   ]
+  },
+  {
+   "task": "MiniBooNE",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 99,
+     "rate": 0.1,
+     "validation": 0.13853687553582775,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 84,
+     "rate": 0.15,
+     "validation": 0.14174385894795988,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     93646,
+     "8b4fb78474d316595561d6b3550796e9ac5a3041a14a9f12c2a46256f00d675c"
+    ],
+    [
+     23412,
+     "c28e1f8ff465d170b190dd1932a95956a4fac0d9b04f6ff92a32829dee62c6ba"
+    ]
+   ]
+  },
+  {
+   "task": "riccardo",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.011080689602630492,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 88,
+     "rate": 0.15,
+     "validation": 0.008480838956547951,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     14400,
+     "3ba9eef909c187151647133fb37271e05880052ced9ec9de6f430c73b948a964"
+    ],
+    [
+     3600,
+     "686621fe274bf6d62ecb88a4f8d64d7dff5d678f073964bc0c3175c3b88c5e34"
+    ]
+   ]
+  },
+  {
+   "task": "Volkert",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.861667155521968,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 80,
+     "rate": 0.15,
+     "validation": 0.8874328496039903,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     41983,
+     "7b2b766e1a31a175726b4f26833f474fb7e37957b6be848353cda4008b4ee086"
+    ],
+    [
+     10496,
+     "e12e6425d85d51d25fbced5b0ca2400c293bc6cace6048094dd9ba2c34a3f9df"
+    ]
+   ]
+  },
+  {
+   "task": "Covertype",
+   "fold": 9,
+   "pilots": {
+    "combined": {
+     "retained": 100,
+     "rate": 0.1,
+     "validation": 0.14970743896848648,
+     "budget": 100
+    },
+    "frozen": {
+     "retained": 100,
+     "rate": 0.15,
+     "validation": 0.12962321384500222,
+     "budget": 100
+    }
+   },
+   "split": [
+    [
+     418328,
+     "e0264b99384224883f632c005e9d097f1e1ba65fb49f42bbae8f18cb29ee1173"
+    ],
+    [
+     104583,
+     "f8853a97c0a73c58eabc21c00f948c2284a06992cd00964bdbaf1fa3a5dad8f7"
+    ]
+   ]
+  }
+ ]
+}
