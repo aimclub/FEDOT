@@ -6065,3 +6065,31 @@ Australian at +0.27%. On the H78 sensitivity panel it was cnae-9
 at +0.75%. As a further sensitivity check, dropping the same three
 tasks as in H73 leaves an H104 ratio of 0.992449 on H90 and
 0.991874 on H78. Gains concentrate on a few explored tasks.
+
+## H105 and H106 · prospective replays 2026-12-23 UTC
+
+H104 improved TRAIN assessment loss at an additional cost. Test
+whether allocating extra pilots to the cases that still require a
+pilot under H98 can retain a one-percent gain below the original
+round budget.
+
+* H105 uses H93 joint with its own horizon for ten or more classes,
+  the H95 single 100-round fit if expected support reaches 1,000
+  elsewhere, and H104 on the remainder. Require all 342 H90 cases,
+  ratio ≤0.99 against plain paid refit, more wins than losses, no
+  task ratio above 1.02 and fewer total rounds than plain. Report
+  nominal trees and the marginal effect against H98 on part 0.
+  Two local checks passed. This uses explored TRAIN evidence.
+* H106 checks the transfer of H104 alone with the H73 paid pilots
+  and H84 refits on full TRAIN. Freeze the choices using stopping
+  validation logloss at the retained iteration, applying the H75
+  class cap. Cross-check choices using the H73 validation predictions.
+  Use the H84 matched refits for a descriptive comparison against
+  constant 0.1 and trial 48. Include H105 separately only if its
+  TRAIN gate passes and the H99 panel is complete. Wait for all
+  H99 queues before comparing external scores. No quality gate,
+  optimization or selection using the external outcomes.
+
+Both use fold geometric means then equal task weights, with
+binary mean AUC differences reported separately for external
+scores. Charge all pilots used in each procedure. No new fits.
