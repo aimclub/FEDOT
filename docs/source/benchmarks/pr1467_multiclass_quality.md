@@ -5253,3 +5253,28 @@ shifts across halves can affect pooled rankings. Comparing both
 calibrated procedures gave ratio 0.920605. Plain calibration alone
 had ratio 0.995030 vs H90. These estimates depend on extra labels
 from the opposite half and on the class distribution.
+
+## H113 and H114 · prospective TRAIN diagnostics 2026-12-23 UTC
+
+H112 used labels from a separate calibration half. Every fitted
+joint intercept was positive. Test whether the minority frequency
+from the actual model development rows can replace those labels.
+
+* H113 uses the H112 partition and raw H101 joint predictions.
+  For each half solve the logit shift on the opposite unlabeled
+  batch to match the development prevalence. Apply it only to the
+  held-out half. Use the same gate as H112 and compare to labeled
+  calibration. Require identical inputs, counts and assignments.
+* H114 checks the sensitivity of H112 and H113 to a change in
+  class composition after calibration. Hold predictions fixed.
+  Reweight class-conditional losses with half, unchanged or double
+  the empirical evaluation odds of the rare class. Compare each
+  method against unadjusted H101 under identical weights. For each
+  method require ratio ≤1.002 and no task above 1.02 in all three
+  scenarios. This is a hypothetical label shift with unchanged
+  conditional errors.
+
+Require all 18 pairs and use fold geometric means then equal task
+weights. No fitted tree, external prediction, score or threshold
+search. The stratified split favors a stable prior. A separate
+unlabeled batch is still required. Two local tests passed.
