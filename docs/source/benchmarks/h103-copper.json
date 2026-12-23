@@ -1,0 +1,4509 @@
+{
+ "host": "copper",
+ "pins": [
+  "5ffa6df8c69ffc114dd059f748bcdc307c5077a4897c09f084059a11f2606938",
+  "7500d35e738f56d9c1dbf69501867e0f4a3faf3000362e1d21bc1b0f22bcf14a"
+ ],
+ "rows": [
+  {
+   "panel": 78,
+   "task": "blood-transfusion",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     358,
+     "66394681392dd2bbbd46f47023facf8b175fb27499db33b8b9bf9766344015ee"
+    ],
+    [
+     90,
+     "bc20e1fea1841a2962296b4af0e9438850bc5d30e6094c56b62e10debf08ba67"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 13,
+     "budget": 43,
+     "validation": 0.4698387911659871
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 38,
+     "budget": 68,
+     "validation": 0.46353842133522266
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "blood-transfusion",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     359,
+     "7fefdd4cac16a397ebd4fb8860363173c8045ede1cf93d8ba8c48545df933cd2"
+    ],
+    [
+     90,
+     "cf6076203d18473aac687ea470cacdfd90536af31f5507b67d264ac958804aa0"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 8,
+     "budget": 38,
+     "validation": 0.48611263478484673
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 14,
+     "budget": 44,
+     "validation": 0.48359799499258255
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "blood-transfusion",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     359,
+     "586f04fe63106228c0ecde79f8020513a9164e2dd9edf9ddfcd5bf53951b28c8"
+    ],
+    [
+     90,
+     "bfe4a8de3fc9755772b6ab3afdeec7d533c426f32dbb430fd307ffcca566100b"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 24,
+     "budget": 54,
+     "validation": 0.41823676171246105
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 27,
+     "budget": 57,
+     "validation": 0.4217180286986851
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "cnae-9",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     518,
+     "9198de3dbfd0b6c0caf54ae93b0efd49f1090bdd167f55d87b084e8d9bfbe1e8"
+    ],
+    [
+     130,
+     "547607636f2bd499df5d21bbd7d7a27f247a7067b8f8d1b5284f25a9843c6ad2"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 43,
+     "budget": 73,
+     "validation": 0.4345015303046819
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 55,
+     "budget": 85,
+     "validation": 0.43519303098674944
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "cnae-9",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     518,
+     "8be7c2b44a174fc3e53e452ad6a3235cf1a5af4bbbf7318ff26476b756e5a644"
+    ],
+    [
+     130,
+     "1ccc96cefe50943a39fd9d67fa8b48374ae5bb745f03ce22a971431958360940"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 57,
+     "budget": 87,
+     "validation": 0.6683969892596716
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 46,
+     "budget": 76,
+     "validation": 0.667846871626067
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "cnae-9",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     518,
+     "8c61fa992d1ec250f34db15cc01174b461d1ceb24c98d0b3ea29e2d465ae0a6f"
+    ],
+    [
+     130,
+     "596ec62fd2672be466e426a2aa338bb144a6f3bae7eefc78d4ff9e02ac399451"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 38,
+     "budget": 68,
+     "validation": 0.5041691286677122
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 50,
+     "budget": 80,
+     "validation": 0.5061590776189674
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "fabert",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     3953,
+     "47475f92abe7d256406613f41767cbb7b098d99055773ec4489b8049fd83ff7d"
+    ],
+    [
+     989,
+     "673994bba604befdc4b9f99701c1a3367aa4d82dc0c039dde55e6ddc474f7f71"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 93,
+     "budget": 100,
+     "validation": 0.9929136974540287
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "fabert",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     3953,
+     "57a097ff6cb35409d300d2c0144e85b28ffb8173dcef81c0535cb5dd04ee717a"
+    ],
+    [
+     989,
+     "723600dfdcab4526032dcc1efacc23c503eb9439627261e5155cee30d13fcdbe"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.978199332990522
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "fabert",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     3953,
+     "0ceada2f8fb5cb827436e3373ab1912bb174b4605af9cb64ce2af5ea2ec132c6"
+    ],
+    [
+     989,
+     "dcfc2ceaf1d382619bcf3627d87dae201a147e80a31d654f0ec78a4c7a0f2e60"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.9991904206468519
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "kr-vs-kp",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     1533,
+     "9ca6a17b6bc3c2dadb0114ffb89b0c8f90e101c6b28795ad0d097723af9cf6eb"
+    ],
+    [
+     384,
+     "d5c1a1b03cabcc5b33e54d8471503d25dbaf43c01c10352abea797c626bbac8a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.04088244278384621
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "kr-vs-kp",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     1533,
+     "4d1b7d3da85740705087d49f0c45ce269801cb381c3af0bd77c9e12120275ae7"
+    ],
+    [
+     384,
+     "be829633c509fecbb2420c24cfdfe83fda5514ac12abcc12bde2315a5f71c8f3"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 83,
+     "budget": 100,
+     "validation": 0.042051378298740706
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "kr-vs-kp",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     1534,
+     "c5e74a691611588966f401e1462ea57d81eb50d25e0879243feaf4a6081d17be"
+    ],
+    [
+     384,
+     "071cb93f77332dab9f9ab5518284a8f90e02995a5811e0f1ddcc991412a2f41c"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 93,
+     "budget": 100,
+     "validation": 0.02959688209990538
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "segment",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     1108,
+     "f5fa34e00efb34538a58d6aaa7b4c4628db87542abb3c95e240308592ae3d16d"
+    ],
+    [
+     278,
+     "ef7fa4ccaf32f34758b0bab30fdf652d763d6893e18e6324014d6db05ff55c68"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 50,
+     "budget": 80,
+     "validation": 0.12323681602030152
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "segment",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     1108,
+     "f400366aa8ff9aac5da0005a95b7704012f94b936d11faf172df0ffb19073f4b"
+    ],
+    [
+     278,
+     "4caa31c53ea3c37db08f9215083ac1b8cff2145785c16c5fc31caa197d9aeca8"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 51,
+     "budget": 81,
+     "validation": 0.1047812476039296
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "segment",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     1108,
+     "4c3a18c2c9c019bc9150ed5a4671444b3cecd9a63edc2f7d5a93796e79a6804c"
+    ],
+    [
+     278,
+     "8587dcb0086fbd502a0e3689f11e7900132ca145b524ea08699fd993bd7f8cb7"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 85,
+     "budget": 100,
+     "validation": 0.10655802404037648
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "adult",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     23444,
+     "2ce73fb92babaa4a3b07e8d667875e029fca0828ff9d8727b958aa845a7f421d"
+    ],
+    [
+     5861,
+     "7f3ca22cea755e2242bb45a7e543c9cc6b596b69ecfeb8c9a6510e28fbfe207f"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 57,
+     "budget": 87,
+     "validation": 0.30239229863267625
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 29,
+     "budget": 59,
+     "validation": 0.30294410894537943
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "adult",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     23444,
+     "cbd846807cb66af2673b1dad62b68e782bb515a775632eec6133c1f00bd776f3"
+    ],
+    [
+     5861,
+     "c61d29ba0a63e9c0e4991b49947b1cd0135dd07f5b20382f7d12413ff6ba55c1"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 90,
+     "budget": 100,
+     "validation": 0.30181076487073566
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 28,
+     "budget": 58,
+     "validation": 0.3023607745351336
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "adult",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     23444,
+     "28709e088b27e4e67ee2b5cc536ca07baed8b593f141c9d7113d5943bdadf8bd"
+    ],
+    [
+     5862,
+     "b4b7dd7f92fd85b0af1841916293bc11656cd1f143872afda58e640041062fbb"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 79,
+     "budget": 100,
+     "validation": 0.29841781710000054
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 30,
+     "budget": 60,
+     "validation": 0.29832641578302493
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "bank-marketing",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     21700,
+     "c47f3ac1044a97764d21b042ffa53fcb8faf2919efd9914bb25b80c74e935b39"
+    ],
+    [
+     5426,
+     "27f7e101977ff405ea96e213186cbb6bb57e24d292f5a5669630ba28e27c8dd4"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.19468082047625457
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 50,
+     "budget": 80,
+     "validation": 0.1964859067853713
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "bank-marketing",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     21701,
+     "038a195c8274f6e35bfe852cf7c29e01932195968d56200885a927f020fee890"
+    ],
+    [
+     5426,
+     "1e320b85b6006180523a7d51811cf9262415d24f071ef3e2a03bd9d8cba69c14"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 84,
+     "budget": 100,
+     "validation": 0.19766801691286362
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 45,
+     "budget": 75,
+     "validation": 0.19930191711147735
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "bank-marketing",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     21701,
+     "df5766b8b1a17b6cd15554f9d1255fb259d60aa24f9ac50627a27b54d6b2277a"
+    ],
+    [
+     5426,
+     "229d62ae59a69bef689d1837f2e347b8fe826b6d41111128a5d0e9edfb87aeb9"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.1982387212458494
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 43,
+     "budget": 73,
+     "validation": 0.20238685540056772
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "guillermo",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     9600,
+     "20efba1449310b576c32293d77782c779e0791d4bbeb24165a5c49e21626f4c2"
+    ],
+    [
+     2400,
+     "ddc78ac95ec2ce2e46a2b86c863bdc93ebf6dc8c40792f7982928bd6ea4d19a9"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 80,
+     "budget": 100,
+     "validation": 0.4121974480843195
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 60,
+     "budget": 90,
+     "validation": 0.4234943276158706
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "guillermo",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     9600,
+     "a077f4d4e5620b31838cffcbe9569e85d4d273ce00ccbc451074c42d6ef7bf77"
+    ],
+    [
+     2400,
+     "78f0059ed13c69d27bc37b1ed33ab8f7d1223f03e4c834e0a017caf467b621d7"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 78,
+     "budget": 100,
+     "validation": 0.41557954500782546
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 58,
+     "budget": 88,
+     "validation": 0.42653734146679223
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "guillermo",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     9600,
+     "a6bce541a4a4ceabee7e7681b98cb699006417fb6dc2458e8c6d5959b8db8e94"
+    ],
+    [
+     2400,
+     "cbcb8c768a5ef9e675b27622beb2c066341b0047b066c73606437ae867d151ea"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 92,
+     "budget": 100,
+     "validation": 0.3980447367288327
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 52,
+     "budget": 82,
+     "validation": 0.41489289320641554
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Jannis",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     40192,
+     "f5e17770537cc261447e54c79ae319fe244dd1435ca16a8de54e6e417d32ba94"
+    ],
+    [
+     10048,
+     "9f4f4980fa7dab876cc8c4bf24a156fa6aa74be1a8860164318f713d1ff7b052"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 61,
+     "budget": 91,
+     "validation": 0.703249484970288
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 36,
+     "budget": 66,
+     "validation": 0.7084802783781943
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Jannis",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     40192,
+     "ded1cc07a369832b567ccfefc750346e10253490752573c7a81ff79f683dd7f8"
+    ],
+    [
+     10048,
+     "1add7fac0a1a0f77f459988bc7b1d075ef28eadeb51a768e6ddc51b01fe7df62"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 58,
+     "budget": 88,
+     "validation": 0.7075886659173706
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 36,
+     "budget": 66,
+     "validation": 0.7141660039505311
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Jannis",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     40192,
+     "2bf12737f4551530907d29f3675683f54c2c7e3ec26dafdf5e3e92a8c5b70075"
+    ],
+    [
+     10048,
+     "bcb567545b5353072b92d52ef1c049caaa510fa37ffeacba6ba035dfa73a36bc"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 67,
+     "budget": 97,
+     "validation": 0.6923018528862437
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.70165348476509
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "MiniBooNE",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     62430,
+     "3ca0c3c89b2c2bf189e923b386ad7c8bc5d4c236cd528c43875a753ef5552f22"
+    ],
+    [
+     15608,
+     "0d4d9e18e63cb774c24907775246cd50695f49b673964dab841cc3972b3dd192"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14810440387816548
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14929524394747992
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "MiniBooNE",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     62430,
+     "bbaa3485d8a11a2620e0c3e6c10f0366186426e63aa4d4c1816025faa3a3de6a"
+    ],
+    [
+     15608,
+     "58b812958c964ea020f7bd8b0a8a9f351b1113e0b69b76106b72cced820cdffd"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14526357926839675
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14807127978200074
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "MiniBooNE",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     62430,
+     "af020bd3562b9a0bb4892d808a7f06733abfce8468b710da5f63c787dafa28b4"
+    ],
+    [
+     15608,
+     "a2e6e6cd9bef330b88e8d3874a6beff302e8d9e6b4b2392253076f1835ffe376"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13955351963533885
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14185094954809088
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "riccardo",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     9600,
+     "d53535ca6d9b5a70c780b7d1fda9f487ef9b6fe66d317da43230598ebbf663fb"
+    ],
+    [
+     2400,
+     "320f956caaa7731299759cd1b105404595d5ed06e49c7f1381d4239e86b4fd29"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.016831962365480627
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 91,
+     "budget": 100,
+     "validation": 0.015171649168173287
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "riccardo",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     9600,
+     "16e64b6a6f8739d46717114b906b4c3b47f341c7a3f16f944873ba0878f19622"
+    ],
+    [
+     2400,
+     "ee31dc7db310b4261d19310a9b9b0302e9e59903339e0f648bc00e398a168d7b"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.017107951463719726
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 84,
+     "budget": 100,
+     "validation": 0.015475418148842865
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "riccardo",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     9600,
+     "3053644c7ac9e935595557113773bec09d5ae606e29474bdd6fded79df4a3c65"
+    ],
+    [
+     2400,
+     "7923f3343398c0e636064fdc92791761b74369055b6996048483da031f24e739"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.015050849227890085
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.009363726565824291
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Volkert",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     27988,
+     "29e241754f179c5bae76a24b810735ba484bd4c95d7309c19b591a975a0d69bd"
+    ],
+    [
+     6998,
+     "c7e307f04f428e5c6a6f60c0d0027a0fcd9531f077c115a455cce8f07f8b7a22"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9376341030285077
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Volkert",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     27988,
+     "3e95191b9ef35849da6effc024ed9740303af85a9769930b02b3403b9ab41542"
+    ],
+    [
+     6998,
+     "032f6b6a943454f7c06a4010c5aee49a56f32a81a6c3bf1456637ef71536606d"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9360374685907232
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Volkert",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     27988,
+     "67c28ae269ba7eff0640dc8f443eaf42c7b992e72558fff3318f7835ce823e71"
+    ],
+    [
+     6998,
+     "04f5fc70b8c2fc194801dc19c726642cc9018041d3dedcb15bbbe951b4774444"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9358781904832856
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Covertype",
+   "fold": 3,
+   "part": 0,
+   "split": [
+    [
+     278885,
+     "15874bc81813db6349c2738f8c09637d83f590c0b9d0953fc8757d4369965141"
+    ],
+    [
+     69722,
+     "c1a57ff983e66b607b9c9d22529e70f9888d58ddc1434093dee8bd02ff595994"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15740204315575423
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1769150640115195
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Covertype",
+   "fold": 3,
+   "part": 1,
+   "split": [
+    [
+     278885,
+     "f7d86fa4ac69e1a04543964569166148490a98af9a05858ade373f473c13b6af"
+    ],
+    [
+     69722,
+     "b78b66c8952cf37c8285f0812bde0ab2d1295622acf3f3fbf56fd3f73bf620fe"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15826772474789974
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.17748585611188178
+    }
+   }
+  },
+  {
+   "panel": 78,
+   "task": "Covertype",
+   "fold": 3,
+   "part": 2,
+   "split": [
+    [
+     278886,
+     "e458338e1d5ae5d4d389e31e0aa92b661d2cffe62895f8c141fa5dc0a189bdc2"
+    ],
+    [
+     69722,
+     "e24bfa459cfc974a8f07a84d0f0b615931737858790f63d06e1639fc1f4da484"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15521672627700628
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1738277862378225
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "cb1ae0e73abe9524a501b01ee78af47e61b7d6725277b28cb162c1e52df82b09"
+    ],
+    [
+     108,
+     "e1df754575d63911bfdce526204ef7e2b6c4e7e81ecc30271a5fa586e93d6fa1"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 13,
+     "budget": 43,
+     "validation": 0.4874359329181188
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 16,
+     "budget": 46,
+     "validation": 0.48692965685160905
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "1dcf031b5c2ad718e3da893d799b02ea8522e187b46e26bb13730dbba823ddf0"
+    ],
+    [
+     108,
+     "2b03187b0c6073c1b0534ec07872c559908f9f2507f28845d85097e13b294426"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 12,
+     "budget": 42,
+     "validation": 0.49210709916061973
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 17,
+     "budget": 47,
+     "validation": 0.48997358608273633
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "06363326dd0acccafc1cf3921741d9b280b217a123fc6520c99c64c08a5562d9"
+    ],
+    [
+     108,
+     "1221c4cd92a31b08adc0542f748b45d854ad0e92a99ff416de4e627f9dc4d5f7"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 14,
+     "budget": 44,
+     "validation": 0.44624309156459985
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 15,
+     "budget": 45,
+     "validation": 0.45121320286801203
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "75ce6900dd6cdd1afc65352ba4af5b44f4a1d834992ab0e72dcff98d14511d52"
+    ],
+    [
+     108,
+     "ba0dd974bc8cf446e0d6d5baf416c8f77d1e7d9734733ae816961ba4defc1f3e"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 26,
+     "budget": 56,
+     "validation": 0.45429943326944683
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 27,
+     "budget": 57,
+     "validation": 0.45384692648627906
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "d8cea25985a81e6b937ae5f3f834736fc02e47f0c368dee602f008f5d3bd4b51"
+    ],
+    [
+     108,
+     "35303120107aead2caf6b55b17eabcc463045f4952cc36ee1828b6e961e60ddb"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 24,
+     "budget": 54,
+     "validation": 0.42636715849621704
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 28,
+     "budget": 58,
+     "validation": 0.4279442888777351
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "97b17b3126c4d1f9fe73aa57aab6056c33d1cafae6f23c27773e1b438acec67d"
+    ],
+    [
+     108,
+     "043f89ff1c44d840f1b1477ac2cb091c55f09569f12c9e374d19cad98516f710"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 25,
+     "budget": 55,
+     "validation": 0.4179918473995799
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 25,
+     "budget": 55,
+     "validation": 0.42667837862907326
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     430,
+     "dfe7d07acf62ff1f22456bcc85bcb15d84f67ce347faa3030f8b5b26672d9cd7"
+    ],
+    [
+     108,
+     "ea3f29957e0d09e8f3e0f5f87bb217616ed575394cfeb5c7827332e3c9733bab"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 33,
+     "budget": 63,
+     "validation": 0.4037971886439087
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 40,
+     "budget": 70,
+     "validation": 0.40063930877442205
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     431,
+     "9b46a0badc1b48c11a4c43330145b98cec7eb1d3a5e302d91856f5b71730b8f5"
+    ],
+    [
+     108,
+     "f547f19d7dd4188986a79c6850c60dd6ab8103ae6dafd238ee59e8080b716fda"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.43074544077639393
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 66,
+     "budget": 96,
+     "validation": 0.42467233754592887
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "blood-transfusion",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     431,
+     "a988b2b457b7134b09a397d782c51c37e42a266a6c51d037bbc451351f21c7d0"
+    ],
+    [
+     108,
+     "646095e2cafc3f7afa9b9277a85fcdeb7708b9f4044f238c32d84d65c0c471da"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 18,
+     "budget": 48,
+     "validation": 0.46432937711171723
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 23,
+     "budget": 53,
+     "validation": 0.46640719701727645
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "cfaeb6586c3b3ba3c7503b0e9f758a4c0458d904f8adaca8975372cf741f06c3"
+    ],
+    [
+     156,
+     "f86b9e9b71a1a26e4efe856510718882ca8d7212337753d294c9c0fa1abe54c1"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 47,
+     "budget": 77,
+     "validation": 0.4375408337895074
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 71,
+     "budget": 100,
+     "validation": 0.4356679922656257
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "f7efb575f3a0ed6d40e806abefd6c817d4b3f5fcd45e5c338957053b70258d69"
+    ],
+    [
+     156,
+     "9eaea260fd55016cc6418f5def3a102eac2b84cd8df07476ef05713780ee35a4"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 43,
+     "budget": 73,
+     "validation": 0.44742964698790644
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 85,
+     "budget": 100,
+     "validation": 0.44659023142895404
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "51d16c11f64cedf3d76fbb129ba42534de304dbcfa515e7637f833813877e53d"
+    ],
+    [
+     156,
+     "5a8d5e9e38bec6a133fa870cc3f8154b712ea6c5aab749b31415471775f4277f"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 42,
+     "budget": 72,
+     "validation": 0.41135310835761674
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 64,
+     "budget": 94,
+     "validation": 0.4149356690657157
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "ac6ade8b9d651a8c033f689fcaaf7d27bfea363a700db816ff69de7e6089ad83"
+    ],
+    [
+     156,
+     "ca0de4c7153934c0c498b7549d3aac383039b8c7143c9ba647b7a5a620ec0d69"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 35,
+     "budget": 65,
+     "validation": 0.5149304550973846
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 47,
+     "budget": 77,
+     "validation": 0.5134491581805611
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "b3e630d37b553a87ccdc5325ddccc2043d1e6d8c57e79137b21456c1e4bfb753"
+    ],
+    [
+     156,
+     "d88345d5b4c2295f8a60f04df93fd0c9f4580db326484d040bc0024ab41bcbf9"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 31,
+     "budget": 61,
+     "validation": 0.5468368065075733
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 39,
+     "budget": 69,
+     "validation": 0.542903010863345
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "ecdbc6a37a896360dcb9673efb28afb716baf92ac2e160406e1c9035ecbf31bb"
+    ],
+    [
+     156,
+     "e838e62dfc25acf5906f014b7d9995a479fe3ef6325448ed08997bdd0fd868b6"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 39,
+     "budget": 69,
+     "validation": 0.48252550865645216
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 48,
+     "budget": 78,
+     "validation": 0.4852717969082948
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "7b050d9884c18a7c1e04514b5600e43ea6c3c3cc8b05d997eebeb5a60468777c"
+    ],
+    [
+     156,
+     "ed04c58eab50e04586cd6673d2e9cc202530d673c4675e5182154517bd9d65e2"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 61,
+     "budget": 91,
+     "validation": 0.5294136719721464
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 61,
+     "budget": 91,
+     "validation": 0.5251631917440319
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "037c531924a8c79e18ef0a8e34848621afcb1f92610f6b1b47fa1e451efc2ea7"
+    ],
+    [
+     156,
+     "7d27b291a1d20dbe828317c80bcbd78662ebcefbd43e19eb61978aacb43f1d30"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 43,
+     "budget": 73,
+     "validation": 0.5489292901851837
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 61,
+     "budget": 91,
+     "validation": 0.5340359940272935
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "cnae-9",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     621,
+     "8fc3126d21bfdd296543ad70b61dab90f95ed2cc718ed4bbbd89ab4c2a3cf414"
+    ],
+    [
+     156,
+     "812e62a2e52892c207bd0518d70205fd5b30525dbc083aaa66157c2ac467f9b5"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 60,
+     "budget": 90,
+     "validation": 0.5848692419657668
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 60,
+     "budget": 90,
+     "validation": 0.5873231745802387
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "8e8d0a72ac129d79faa586cbba0c00f2cd8d0c2e04330afe92b096bd36c072f7"
+    ],
+    [
+     1186,
+     "3e8d3d15a298e25a3dc9c89302dccff3fe335bcb7488e7fdab810132ac63e5ba"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 56,
+     "budget": 86,
+     "validation": 0.9023818487565533
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.9106578228864088
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "4fb7a6ff1b327b036d10fba7d2bd4730927b805bc5bda9ed0532388c5ab665dc"
+    ],
+    [
+     1186,
+     "c7a810db4417ec5455bfa4d9953eccd59b8a398e9d29207c25bd49056f06aa45"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 51,
+     "budget": 81,
+     "validation": 0.9371476049809646
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 32,
+     "budget": 62,
+     "validation": 0.9429891890410192
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "51a58847c5c01a49e0bdbb2fc10e26a67c56d755e402b5878979273960e00336"
+    ],
+    [
+     1186,
+     "6ed930509c090899cd726e37758a65667f5cf1f0b6c8de8b4f14383f9e991778"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 53,
+     "budget": 83,
+     "validation": 0.9365954906256405
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.936102584466852
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "db2ecd69cd0ef53042d9297cae239a92710c92c94b8ab76accd8dccbac4d0363"
+    ],
+    [
+     1186,
+     "52a765730bc6d403df64c7a2ca4ae4aede463080280cc9b20438f754af018c52"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 48,
+     "budget": 78,
+     "validation": 0.9481170651896159
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 36,
+     "budget": 66,
+     "validation": 0.9586645426218421
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "ebad9f5c9940fdb8054b07cf06ac171bcd869a0ac6674e17ee4297b259f6432f"
+    ],
+    [
+     1186,
+     "baef783e4b16416288bd59cb304a881f7b4cde1834ddaf7ccb49f367e64a0898"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 51,
+     "budget": 81,
+     "validation": 0.9574077541600008
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 39,
+     "budget": 69,
+     "validation": 0.964782900903388
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "69b258933fdd8dd7403c68f5481dfded9c290f7e55fecd56564438956245d78c"
+    ],
+    [
+     1186,
+     "b43dc3206f95853e8197ee423b8e7c4fc3831233128e19d7ace719e27e62e912"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 49,
+     "budget": 79,
+     "validation": 0.9602819958756457
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 29,
+     "budget": 59,
+     "validation": 0.9632625342065975
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "72891d396639da95432c4b49a13a3d55c8f5217ac3c333869cd45c377f5742f5"
+    ],
+    [
+     1187,
+     "518e0a84b4e5bc29280870703c4705e4890bc343f5f6281f075ebaee2e32dd75"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 46,
+     "budget": 76,
+     "validation": 0.9589157157127117
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.9679588493302841
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "9eb5ea356f5c81a3f31c5eeaa3cfb812ac8ef13c6802d9142d4cf404d03a844c"
+    ],
+    [
+     1187,
+     "7ccabee72026ff840ce9c1007ad6994b0796ccc73d94649215b70c7b9e989111"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 53,
+     "budget": 83,
+     "validation": 0.9543988973906421
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.9640850799001239
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "fabert",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     4744,
+     "bb7612b9001fac3a262e7e0e4af10ca657144e632b2dd3931567c652405352ed"
+    ],
+    [
+     1187,
+     "d6005f00296479eef7438fd60f67fc140af61fa8d0e14fd8c0f303e2d963ef40"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 63,
+     "budget": 93,
+     "validation": 0.9826170702159757
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 36,
+     "budget": 66,
+     "validation": 1.0058458109207793
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "c149f290fc922025c3c9028361d9b271914577ac95d508242f0feff1eaa4f123"
+    ],
+    [
+     460,
+     "9316f4756a893fd0177cec6063476de599452cbf5ef5e521c0b2ebebe723af97"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 86,
+     "budget": 100,
+     "validation": 0.04361323514016827
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "8f3ce948027b16fb8c939767d8739ac9e9b6e5f71fff5138d6b874e895e54b6f"
+    ],
+    [
+     460,
+     "ee4a0777695b4ba8d18cc6bf146afd51a1119e981bcf32f56b9efd826dfb0957"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 84,
+     "budget": 100,
+     "validation": 0.039295694735647466
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "37d268caaf338626b0cb5fdb4682ee5b1808a1da1b41a2e07b816ea0a8641a76"
+    ],
+    [
+     460,
+     "f476e34e77dbb438bcef827d3657d646136bceb430a75e96b600b68ea7f6d993"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 77,
+     "budget": 100,
+     "validation": 0.04321026646777344
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "628914d3262407f7eb888e20efe37eb748bc9453e9958e2cdd8b947a8a5c4954"
+    ],
+    [
+     460,
+     "d58e7f95ec4c71400f34ffa472e9d35fe18cdf8a53c2c9eadcf38ede74a5fb2e"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 75,
+     "budget": 100,
+     "validation": 0.03745085692971822
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "be5115407077644adab58bd3608918b0b6c5fb80414bc722b0f0e388c4be7ce0"
+    ],
+    [
+     460,
+     "5997465edfb56ee1125c24e510be3f3c91ecbc99a16452bb73845ca20897003d"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 75,
+     "budget": 100,
+     "validation": 0.03599892867142182
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "5d012909b374b2a2d6e3f6ed072815785ff4341d503328bdbb27ee1eae98b5f5"
+    ],
+    [
+     461,
+     "ae8ba7d533f1ddd10755f9afe9b9fecc70c6f070ed63dfa5086e700a3df3dee8"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.033776343959634164
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "098d34fee78bae4d2ead95d644c0d0b7f7e224fbfd4bef8770c23279f3ec3518"
+    ],
+    [
+     461,
+     "359ef6966ae81c426b6bacfbf3983fa351ccdc03e6cc475a70f703371c634d4c"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.022313182336936462
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "ade5089622c65c7eb27f82febfb688fd59310eee016eec87218ae2a93aaab4e9"
+    ],
+    [
+     461,
+     "0306025a0870ef879cb63732d8cf30e18776ae7deccc9999043cf20baf102bba"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.02860875107445483
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "kr-vs-kp",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     1840,
+     "fcc882c3c0da96bc7b7e4bbb32119c69bedfdf0ad08d3e954f6bcd724da9132b"
+    ],
+    [
+     461,
+     "4533e485de77eb00caa5bbe2a149c807c1bde1a2fec68877041caec85874b83b"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.022557461034550662
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "8087e0dfb25e1d2e8ab8304cacf8efa6b6400f43c61e0c8af3485eb225f70cb2"
+    ],
+    [
+     333,
+     "fc35af793ce2238cf011d5ea6f476ff0eb05bfa140a7f26f3e99b85101e96b6e"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.0919160539037208
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "017c81087d372f8eb227183d6332769f426aa740cda1c4589f3940483b4d11d7"
+    ],
+    [
+     333,
+     "0030da6403b30eacbe1589c4e4852c160483fe20cb21593fca0366aef1fca277"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.0788906282856186
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "f8793855c2d525f271f6249ae2fe7cdecc09782920d1a5d6cff343886f940029"
+    ],
+    [
+     333,
+     "2f797ae99664c38ff864992bbc471a4130025f4be81605e9ecbdd03a1cbfb7fe"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 83,
+     "budget": 100,
+     "validation": 0.10155956036437096
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "8a13d08c83492bdd50300a0921e197e7082d9d98e95f41fcab132462301cfcac"
+    ],
+    [
+     333,
+     "a30bdae706e52b027ffb55f2c645d8257f7db2813b04eb0dc63e5dc3f7391dff"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 83,
+     "budget": 100,
+     "validation": 0.08195565017988772
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "52fdb420b20fac26eb83989323294f1be19bfea971847409c053390690695b07"
+    ],
+    [
+     333,
+     "f5290bb88841bd6d1c7e6ecb6b1476356681a3ee6bc3dff1c8e30b3f40da17f1"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.06357353473495063
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "46f07a8fe89b17a78fd90dccc0b301826486d3230a93ab786a88693abfe6b8f6"
+    ],
+    [
+     333,
+     "12e85de055263b31e8dccc2e6d2c55a4b87e190a120a6a217e7c0143b0eb4959"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.0663451318692947
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "a50c8967a40af9d16bde073593725477bc0c7c1c334c996518c4397506962b65"
+    ],
+    [
+     333,
+     "07289caad882dfb1f09a26677b82d05fc0de59708db1a82ceaad4c98da974462"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 95,
+     "budget": 100,
+     "validation": 0.06953199265252617
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "f58128a6a81e1d85387b4739faf620779ccf7bf3f72f0db9a703fcb981fdeaa9"
+    ],
+    [
+     333,
+     "81d61f977dbe9e208f27e92ed024569443f701f6c61558ff38fdb65a70a73bed"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 76,
+     "budget": 100,
+     "validation": 0.07566032465549496
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "segment",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     1330,
+     "821afa01d893833a17b66ea7ef03e4b71d940d69e30ea45970c87310e3f4e195"
+    ],
+    [
+     333,
+     "d77585d0293cb9c85e64ca0bbabaf4137bc761fdfbffb408e23728bed353785c"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.04410281250119565
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "d500b7d8d693375af7e9b03e28f7c06397c67dc7d353b6824fca405c05f2bf6d"
+    ],
+    [
+     7033,
+     "141ffa7c8f18680aa10a57fe101f6fef2cb85b78c8e7c1cbc598cb581bdd159a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 71,
+     "budget": 100,
+     "validation": 0.30883258504883215
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 31,
+     "budget": 61,
+     "validation": 0.3077802439634584
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "71b39306487686553ead111dee4ec46d1d4b15ba013a89f4c4375db4c9840ad5"
+    ],
+    [
+     7033,
+     "58b79e2bd2a81ea896834d75b5625e6931482962ae585359d6934565e5770428"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 76,
+     "budget": 100,
+     "validation": 0.3060239635451176
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 49,
+     "budget": 79,
+     "validation": 0.30654048960607216
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "e18ab55a4e0e6fd1001d2aae3abeb78a8885265c2143ff5d31f62824e4f32ea6"
+    ],
+    [
+     7034,
+     "8d37a79ef72c183fb3040334680d4e4799256a6a33214a4ed438ea259a936eb6"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 92,
+     "budget": 100,
+     "validation": 0.3035026875354542
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 43,
+     "budget": 73,
+     "validation": 0.30545732648451235
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "9145c286c17ad522039dde6c3a295e851d0d3de89efdc0b0cb92270643c15d34"
+    ],
+    [
+     7034,
+     "79923ae5be54a462835b5c869070eea7c404d22cdd5238f8369875a7529b838a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 77,
+     "budget": 100,
+     "validation": 0.3022264147862694
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 47,
+     "budget": 77,
+     "validation": 0.3007560261897669
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "b67e8fb3dabd249d0b74b88b0bb6beaa400d681ef5694e23bc9b5251bd94270f"
+    ],
+    [
+     7034,
+     "ba60d96c57177ecab5ed270b248d398ad7329f7911da46db9f18b57fdbf504a5"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 60,
+     "budget": 90,
+     "validation": 0.30384023501201
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 39,
+     "budget": 69,
+     "validation": 0.30397826349188795
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "a78eef3aa790dc6e28a5ab0f37a0eceac26e31e1e3d9f271cd97ad75ddf1c39d"
+    ],
+    [
+     7034,
+     "1ad2d92f8f901aee1a55d064855c7dfce68face4847ad129d0d65eaee8c1a2a5"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 60,
+     "budget": 90,
+     "validation": 0.3002864522193927
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 36,
+     "budget": 66,
+     "validation": 0.3009135307426648
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "13a8eb80c056a307b1a0aaa6a9e6a6bf2b1220cfc07d94ecd811e8068afa7d52"
+    ],
+    [
+     7034,
+     "9bab1a2ee815eef83500c06df2daf89ece161185de83511d6c9c1731e05b914d"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.30001103671103646
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 52,
+     "budget": 82,
+     "validation": 0.29993878848759153
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "451b45f728402015a0343750827630215c99f02b4d17c7132958d5e7e6e94bf0"
+    ],
+    [
+     7034,
+     "f7cf7b24c54b74ddab9e13f9f58d957aff83f9ff5ef033e545866ef5963fa77c"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 69,
+     "budget": 99,
+     "validation": 0.3016855561755989
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 24,
+     "budget": 54,
+     "validation": 0.3041511920682305
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "adult",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     28132,
+     "73c4a66bec9120a589b6e5b3a8769cbceee1b704d1678cc3e1216d4688a23c26"
+    ],
+    [
+     7034,
+     "63765d52fdf9374e5ffab1796c67d718f82f2014ebba6590bdb9d2d6b5ff497e"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 71,
+     "budget": 100,
+     "validation": 0.29638559635493184
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 31,
+     "budget": 61,
+     "validation": 0.2988851852131267
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     26040,
+     "880cc848d49f986d45e079ac37374111f9e11a5b6c12c1b250aee99399bc2f6d"
+    ],
+    [
+     6511,
+     "def9bcd50bfdf94ecafdc87dd86d9b48513cd62e2331535fd921a8b00f554829"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 76,
+     "budget": 100,
+     "validation": 0.19969184322795142
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 60,
+     "budget": 90,
+     "validation": 0.20014985069205327
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "ff876b0c64ac75c4a5505be2f12fcead537b12d22797cb0d8a177a09de87c3c5"
+    ],
+    [
+     6511,
+     "7c0281ef52d221e3715c67ac70dad8242c2b06006110573309994df2543bcb27"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 86,
+     "budget": 100,
+     "validation": 0.20151431671181944
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 51,
+     "budget": 81,
+     "validation": 0.20078747482933612
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "0b3b38c30a26f1fe034bac0ccf1a2ac2d3010757a094447d48d77a49749b397b"
+    ],
+    [
+     6511,
+     "b87a05d5bf23eaa4550a8dbc7616872b8793a4dc1ba25376d9243c013b63d02c"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 86,
+     "budget": 100,
+     "validation": 0.2071238199979238
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 38,
+     "budget": 68,
+     "validation": 0.20792421774876454
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "63c2d35fac1937b91595b08944c0f0994f451303da6be5dbd6dd8d0aebfa5054"
+    ],
+    [
+     6511,
+     "461ef2c0002d72869b80a19fce0cbee1df51515de8168949be61c45830e1e246"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 94,
+     "budget": 100,
+     "validation": 0.2020526716443391
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 26,
+     "budget": 56,
+     "validation": 0.20575474423661216
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "f3fd378fa78009cded5ca8f93c4c8ef5e646e040fe266b59d147b74153b8b60f"
+    ],
+    [
+     6511,
+     "2d6939fe60e50e660d36cf94d779336b4c30966939e8d6dbb0a02f5fdc6a7efd"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1984739865115745
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 63,
+     "budget": 93,
+     "validation": 0.19883135371013533
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "5d88a8cb12c840fc8642ff0ce9eace3961e704ad314db622ddb540592ec64c94"
+    ],
+    [
+     6511,
+     "110cd8c55a87ed20aa145a2be2ef550d6e7386b4bd1fb57528760053ab464345"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 93,
+     "budget": 100,
+     "validation": 0.19643427510344402
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 49,
+     "budget": 79,
+     "validation": 0.19818715870585854
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "b24eb738ef70aa9ecc37cfbb15cf4955c27c89998de910e0e3c7371206030884"
+    ],
+    [
+     6511,
+     "6d7c8b3d7b68ff12aeda8d2ace09cdb6087af8ecf159db05c43ccddfdb25b698"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.20324972759914142
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 41,
+     "budget": 71,
+     "validation": 0.20476786247842826
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "092b05a5bd9e998b415296ca81df5d793c6ad1b938e3521bb95b5b0b3fb90bb4"
+    ],
+    [
+     6511,
+     "8e95f0af04e1b067651a5b9d2ba5c4a23f6a8e836c1273d17fcab9a50fd40322"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 73,
+     "budget": 100,
+     "validation": 0.2010006166812592
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 37,
+     "budget": 67,
+     "validation": 0.20427744354507651
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "bank-marketing",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     26041,
+     "9dfba70c5d2d2ae8720b0123175577878a4205a764a9918b3f0ff97a955c1831"
+    ],
+    [
+     6511,
+     "9b978a4e4a40f1e944269d148ede78eced99019dbc335d4368ce3344cd11aa30"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 98,
+     "budget": 100,
+     "validation": 0.20060527429272176
+    },
+    "adaptive": {
+     "rate": 0.2,
+     "retained": 32,
+     "budget": 62,
+     "validation": 0.20611252096425411
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "292bbc27926d1fb71d477291f933078b999339516577b60bf50749180c4041d1"
+    ],
+    [
+     2880,
+     "d625cc83e0eff25d717c3131e536d38089786f94b9282b6de01f2a1722f99707"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.3948776060781265
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 74,
+     "budget": 100,
+     "validation": 0.40098901907260853
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "acd1e59ec51e8b018e318895b8efae9d4d87c2afd9b10ef42300485c37554655"
+    ],
+    [
+     2880,
+     "6cc2d1e0d5dc85f99ee3ab879c18832a3222645762115606db71f546ae1a0003"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.39339903740693133
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 71,
+     "budget": 100,
+     "validation": 0.39574215073392166
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "1b3495ee4f80dd47901caf83e4588ab2598ccc64abedf59450a3fb4e02b50e01"
+    ],
+    [
+     2880,
+     "f9eb87a64010f33dd67694ca4719bedbcf91d86ea4bc3cc20839e93600e3f3c0"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.39795882576438407
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 74,
+     "budget": 100,
+     "validation": 0.4082214097026197
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "b5cfae6583e843fef4c37ac222998858065af71ace755968fb983c5ed61b7ccd"
+    ],
+    [
+     2880,
+     "4a20809aaf4a5cf10e362b68d9fd38f9c5b1216e4fbf20c7c8dff47d060b467a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.39707791379990115
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 79,
+     "budget": 100,
+     "validation": 0.40061494305931933
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "7a4d6e9258fe2bd6db2ed7c9d10e4302750e406b82d6a206f60dfefdde30edb4"
+    ],
+    [
+     2880,
+     "465bcd6e430dfdf46e0d4bd4c6cd9464dcdceb1d5ebd7595dae70bf246bf2a9f"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.39718404667529866
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 71,
+     "budget": 100,
+     "validation": 0.4153577647998864
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "05bf4cf77df0bb59d8b1fe71c653bedc426f42178c2ac647548de950b3407848"
+    ],
+    [
+     2880,
+     "e670045d3dc9b10b623ed44673a4143c9ba83b29c5d9d321b1c76092da4605c0"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.39675373565578137
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 63,
+     "budget": 93,
+     "validation": 0.40847829970309196
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "a2175e4203adc1d181120186ea888e55e3a98138904b3362182e5e3dc5fb3520"
+    ],
+    [
+     2880,
+     "98748f84ba22fb70e02f77bec31e34569f2532a22a0c2f6a7ac681b5c6857843"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.37522130567058853
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 94,
+     "budget": 100,
+     "validation": 0.3825416614092669
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "241a041eccf64a4c0e1b03950f9b08fb91d3c7065405d8ad59c2deed37783907"
+    ],
+    [
+     2880,
+     "fe930c6113ad3d698ed873fd08f20142ae094df88626f9c065b8844f2c5660f6"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 96,
+     "budget": 100,
+     "validation": 0.3755640923630421
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 80,
+     "budget": 100,
+     "validation": 0.3717777246543403
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "guillermo",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "312f01528e4b4ce3986dc5f5056a2e5f7cded27967be36c967de8756bedc0ae7"
+    ],
+    [
+     2880,
+     "162fb6b03a4e70ae34ebb396e260878651e89e42404eafbab94d1c485f1dc1b4"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.3769890346039848
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 56,
+     "budget": 86,
+     "validation": 0.38472257278586297
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     48229,
+     "587af31feaaf0798dfc4cf8115d834e2606b6dd5c70963f65801f4727720ac8d"
+    ],
+    [
+     12058,
+     "9092a02e7f4d9bf9ad3524c0a37255fadf7f9c391ff44d6caa65722c729fd53b"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 74,
+     "budget": 100,
+     "validation": 0.7070305363449876
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.7142646789146102
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     48229,
+     "e39e1a5a8a53520b51e1a42391d692686fec62bc7f639cc7c68c20575d52aa77"
+    ],
+    [
+     12058,
+     "9c0d74d9a38f684ee3eb49ac5337821fc97d9a32afdbb8174b46ee187542621d"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 70,
+     "budget": 100,
+     "validation": 0.7099244834361289
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 35,
+     "budget": 65,
+     "validation": 0.7170430922730857
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     48229,
+     "66b3b8f955a4a82e881940b5058d93e16f7db53a990752cc43d9be87ecd6cf2a"
+    ],
+    [
+     12058,
+     "6577700cf4aed601f5d201ee028df3f45fd39b30ba3c80bc20738965716b3aab"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 70,
+     "budget": 100,
+     "validation": 0.7082981924854412
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 40,
+     "budget": 70,
+     "validation": 0.7140377313613717
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     48230,
+     "6f0b2834b84d17a85d5bdd5a8fecaebc015d4e37dae44838fed55e9452da5f83"
+    ],
+    [
+     12058,
+     "0204b41f4c3a433bc483e392009958c86379669693cc7c9bd407216a3b6b8146"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 74,
+     "budget": 100,
+     "validation": 0.6920896663205318
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 34,
+     "budget": 64,
+     "validation": 0.6989719695339724
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     48230,
+     "0120349cebd5aae8aee28e63297550b5ed672318aa13174c501b587bd58f1074"
+    ],
+    [
+     12058,
+     "d47e21bd4b26a0db1832569278f7a447b3079d6aade5a110856a87907e7aad04"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 73,
+     "budget": 100,
+     "validation": 0.6891438724894937
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 38,
+     "budget": 68,
+     "validation": 0.6977908511228154
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     48230,
+     "773db6adc4b80ede2cd36daf708a412edb9444ff622ff7245f49a116308a046e"
+    ],
+    [
+     12058,
+     "55227aa9031cab631296eff8b9ba5b75738b137e2972d15c410889fabc7f7627"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 61,
+     "budget": 91,
+     "validation": 0.7039706127621718
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 38,
+     "budget": 68,
+     "validation": 0.7130316017490147
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     48230,
+     "e1f2b017057db18eca3156b33ccfa3db3ae7cb3ffb041a299606d23e8313bf8a"
+    ],
+    [
+     12058,
+     "9db21c32a87133cddca1e9832d0c5ffb68a8504d2ccab05ff49652db7c7dc036"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 71,
+     "budget": 100,
+     "validation": 0.7016703802668642
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 35,
+     "budget": 65,
+     "validation": 0.7073482964410618
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     48230,
+     "9e0ac37bce74320a8800ed88174059e1524407513242badcc2aa29aab82b3722"
+    ],
+    [
+     12058,
+     "d45350dc3d4331c2366c0e2c0be98a74120d023ca197ff40d5062c5621f15601"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 84,
+     "budget": 100,
+     "validation": 0.7000782720149628
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 41,
+     "budget": 71,
+     "validation": 0.7044570344358033
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Jannis",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     48230,
+     "af002f92c34636cc9358216b210e15ea32ce4f0f84ec95059d44e6f5970339ef"
+    ],
+    [
+     12058,
+     "ec86801d868c09436a67a5cc2baf099a6c58787db8db2c9efa66540afde32df7"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 73,
+     "budget": 100,
+     "validation": 0.6953482587484381
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 45,
+     "budget": 75,
+     "validation": 0.7037424186514657
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "c75f9af0e83db620476ba4a521ee4bc9c1dd961d7cc9af419dfe85a9ea313d7a"
+    ],
+    [
+     18729,
+     "12e10493ce10ee1cce01d97ae82c1d087363f42b050032180915e3840bacb21a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14499293280346687
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14826661822521375
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "21dfa496979510c12039211d8549f67161b935408828367ca197719ef9031a10"
+    ],
+    [
+     18729,
+     "e572a2399e7a93375f292f15c3429c8fc3114a9258c732f4d6b1c1f97dd69dc8"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1435042384391889
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14770617291140495
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "8c4e134ae2512a34190001b8756d1cb9cce586caa6bd84be146e7f95c29bb651"
+    ],
+    [
+     18729,
+     "03b5b4a172c0adcca5cee7b448c5739657bb7d10f78a458214a87f79d36bc9de"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14419033719650112
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14812443649568516
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "5b5ac32007bb19532aa9f737f24fbd7bcf310d1cd94d57114094afd5cfcce874"
+    ],
+    [
+     18730,
+     "724d409467cdcecaaaf5d579b5010cd8f5e5f537fe6f1271effe273138a26460"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14645683946520305
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15050032935351756
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "30338e33f99df86f59783272d8c4bba23792b1b59b35fea227a9cbf6d513dd46"
+    ],
+    [
+     18730,
+     "ce38f263fc38fc667e14d1e7e8845dff5a03ecd08700b3c3016fbbd078c305d6"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14242984545416668
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14596867319407153
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "1145101b1783d8183ce2a0d3f4c976f8c9f29a7ba3ca80392a161a158eb115bd"
+    ],
+    [
+     18730,
+     "fa7727cdd4ca739c638f8d57b84cedf78709ed4cb939b6307446cae2b1d86f01"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.1447952657602563
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1476703612989965
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "1331fbb2e681a204b3ea3df545f7ca02724943c68d5c4f4443472ccd61d6cb0e"
+    ],
+    [
+     18730,
+     "a0b4046cdb95755a7c79fb60dfd3458609d68c2a86e880b9721290681cee3575"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14219079265447318
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1443085699320443
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "53f06c32581c33c8c64667daad86eabb2317189c1eac5d31aca49ac4e857801a"
+    ],
+    [
+     18730,
+     "80653d453084504467e0e9a27d6b4d2b86d561ca10202aa23ed1d2655941ce32"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14232631916063201
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14612663144569174
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "MiniBooNE",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     74916,
+     "107bc8861fb9e30a5f348376c1a3d63766c0b30a02d7bf53f7832adf65d9ca10"
+    ],
+    [
+     18730,
+     "913d391eb02e32aa28d2cda122668a6b56e2f0d493119d37b8d62d478c9f4f3a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14344979002011166
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.14750047203910285
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "06c9fed7062a7b31d2583a1e86b6d8e30b55ee781f45d0453bdff8d9d8cd82b2"
+    ],
+    [
+     2880,
+     "e36287f3ec1e7be0dfbdb03bb3cf1e32b1fb64966d1998b41b731b8037df474a"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.012324949686486694
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.00897767694415115
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "00ec599d1382c5d55e060e7120c1ee18d86c9c17e0fd0492e9fc5c1c27c7d19b"
+    ],
+    [
+     2880,
+     "1a088691f4ae512b5464da58bf122e3155ef81e08335c242951dafdf69f5e454"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.013946244229802196
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.01038757813128889
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "4aeffe4915b8a7750ea69bd9aa10cd67c1ce37b1bc41e66b4137bea561613bc5"
+    ],
+    [
+     2880,
+     "0c4d37c387920bf9d5e0552a192c5d294ec6419ad5d33fec68b315b05a36c735"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.01283575662363392
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.009778488564797022
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "56af372c73a7e05fcf05f7c1c5eaeab34a4b2075ed586a279a4d5ee835213072"
+    ],
+    [
+     2880,
+     "4ad90874fa15c3f2e7772031b2d766ec4e473a8142c031407736ec7b37977818"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.013080460455104295
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.010076905825930967
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "b540b98e76f2e1fe2be252e4197fea497e6d314ca67f3c20388d02cab47343d2"
+    ],
+    [
+     2880,
+     "fa606260c87180682de618d24b92b8fb9d3ddbc5e9fc098ee533a10395ff4ade"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.01430561837573719
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.009705146529175477
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "f04df11c3fa144ac9ab555f214654069aa5fa66dabc4e3678309ca163d9667db"
+    ],
+    [
+     2880,
+     "e0435553dec9145cbb18b542f5c6290592aa7cb474c9d81dc9795358ed133fdc"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.015665335653640082
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 97,
+     "budget": 100,
+     "validation": 0.013831281743207599
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "b5ea9c85d6b6672f1ec3538515d77ae9284898e13ccf81ef8b8ecba99f2440e9"
+    ],
+    [
+     2880,
+     "3f39a769364275427b232184e1b31851ec152b97d036677b340b873e91c1578e"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.013057548055149673
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.010830540578013746
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "4ad144d8e63088f0c5db72ba9e69f7ae570d8f09f66ab33d48b32e88403dd1fd"
+    ],
+    [
+     2880,
+     "bbdd2bba8e9a0998881426a9e6082c0accd60bc806368df2f7f3dd2a0b8a00b5"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.014286752162776637
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.00995675584003667
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "riccardo",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     11520,
+     "080e823d177905fe0426fa6d7d00ab3df603a42a6e6888f52a7906ce95b5f1b6"
+    ],
+    [
+     2880,
+     "a82f6ad90650ba9e064074e71bf54f942994a89cd615913fec51277dd27bec97"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.01273519643588658
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.008417750110869138
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "2c8c9d88d48e20c519c6c2e73b71bd4be05a5d604857081a45f2a3b8f0f62c68"
+    ],
+    [
+     8397,
+     "11a38756b785aea433b6a5d31930ef09181679574916c22631bc65253ecc2725"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.9100484019962803
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9156103712987044
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "8dd388e9e9f978d3cbe33660a58ec1b38dd6d2771bf03b34b919295615ae5586"
+    ],
+    [
+     8397,
+     "2ac16714bdbebc7114abc7ab9cf862c0db185bf661ceab31ba7e85467b8f31de"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9065658486970828
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9096938440634702
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "1fd54bedef1506d76c86619390eb775e063951aecd373532e63fcbb07d1c42e9"
+    ],
+    [
+     8397,
+     "8e1bc1a0857994e4409000667e082ea7684f4e842c6c6c0ac470c1f08cf72f4e"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9055571780012486
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.914740234176025
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "36f8df0a6adab90a5184fb2251e3291850353f84a8ec19fb930aa2416d2209de"
+    ],
+    [
+     8397,
+     "eb33f073d7262517f5ba19b69c2c09ac8877cec78452b30da2168f3d679596ee"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9015568572607069
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9060673632072163
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "0b9ef0c948df9b08791ab6401ed8255821f5fe6afa07cca3a865b84b6afca936"
+    ],
+    [
+     8397,
+     "d1407ba76ecf90bfcc8bb981677e426f69a9f57ae4fcac5b36784151ad1b9ac7"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8926413869618779
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.9045557771861312
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "e558ba7d4ba71758690870c659035a1aa423665bf2bdc2a6ae8e15641ff07893"
+    ],
+    [
+     8397,
+     "4b68f2a3ac23ad24daa8f3c1d356b5760446e23e86194c76baad328faa248713"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8960479621027022
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8996438201825109
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "6d2bc34c18fab094b638bdcbf7860e267bef4c8a8fb3599bbb43244d868ec01c"
+    ],
+    [
+     8397,
+     "d0d033fba25155c8469ffbf150b6b55ee81a784bb9ede051bdd4ca2897985ffa"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 99,
+     "budget": 100,
+     "validation": 0.8891045849361082
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8936687319148151
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "4bee3b45e8e75d7fdfa4e4b79b3680dea16a32a492668912db689fb1c9c30f80"
+    ],
+    [
+     8397,
+     "e80c21e835cd69eab6e9487c0f7cffded72d591748990baf06639cd7a98ef4df"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8885986845948903
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8934345008923954
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Volkert",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     33586,
+     "2d2a250038b9ca9379b8ed33b833281e195488fbb483333d8f02cd90d3d07500"
+    ],
+    [
+     8397,
+     "eb2bfc32e0656a803a93138e9d9c4226ca63145385d0b0a19f819e22c49cd3f8"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8799681977474793
+    },
+    "adaptive": {
+     "rate": 0.075,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.8863988872033802
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 0,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "0dcf96874de2e761008e388b29ec5f06bcefbecfcfd8584a799fd6bf423a692b"
+    ],
+    [
+     83666,
+     "ef7f69454d7652c7696557e80cba70e6d6bc8943aed8c12ed025c863e729b764"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15100982270000415
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13760730693595208
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 1,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "298c50e42a2390e6a04db317ba3e8144fc1725c12140b0ec0dea6d933737f8a3"
+    ],
+    [
+     83666,
+     "36b4a801116c155f739c99adffd94a65b3f91276f6c4eaa7e8d451630606ecd9"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1507376814945377
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.12782366431953357
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 2,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "6f19b2a2db55972a763d9888d4f1768791ab7d399ddae26d17e9b4f9741d5dd9"
+    ],
+    [
+     83666,
+     "66b071685362c437dcac5888b606cf45dde24082483a645568ae74fc7c68d124"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1536580592825243
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13016210356857377
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 4,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "1ab6bb8a26d9a469e9bb8f5c8b4d6cbc90b003a892b7430dfb9e078af01b1935"
+    ],
+    [
+     83666,
+     "e9865f92137849876572993bd28fda309b977e4589e3125cf67dbf8fc7cea839"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.153086722057907
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13431769029293622
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 5,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "754a26e7d71474e09c1e12bb06b8742517871d7a6ed17f31125889091ce1df83"
+    ],
+    [
+     83666,
+     "ec4be5367fcebbad85078cb2dfe027ffd63cd304e9586b48e0a21c21c68c9b64"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1553563880343007
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13806559905382323
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 6,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "513660b4af3aa6a23a50f8775230ce13762faa6cbbf9bb1a00a5b4ae1c1b094b"
+    ],
+    [
+     83666,
+     "07d299c999fbb4e63be83f0fbb6d2c83f50c175cf7ccf3642d8490718a0462f9"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1527624006976108
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13224593744139973
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 7,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "c001b5ab959d4901e4fef3e838542d2029c971990bab6d23baf87fbcc7258439"
+    ],
+    [
+     83666,
+     "7ca2a49363c1ad8e4720266194df00d0c51a188e9aafbd7d0b6750c421508377"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15315305706424254
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13623312134504723
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 8,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "ed646cce15ddf2e0dff257e6c57476de66ba0776456dafa6ede3949aca99b70c"
+    ],
+    [
+     83666,
+     "50450b869abe6f961f97865af91e951f64d68eff49527095dc62641d580f7c77"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15162638285552035
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.13191987767920083
+    }
+   }
+  },
+  {
+   "panel": 90,
+   "task": "Covertype",
+   "fold": 9,
+   "part": 0,
+   "split": [
+    [
+     334662,
+     "261d5534e4de563118af7afcadcd6f36a01c94e2692d6b11df4c3aa0d893f27b"
+    ],
+    [
+     83666,
+     "09be2522f785dbe930ea1f692fd717b23b1c2878ee9516ffa828d70bb6cb4530"
+    ]
+   ],
+   "pilots": {
+    "control": {
+     "rate": 0.1,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.15211731226761882
+    },
+    "adaptive": {
+     "rate": 0.15,
+     "retained": 100,
+     "budget": 100,
+     "validation": 0.1336796271092353
+    }
+   }
+  }
+ ]
+}

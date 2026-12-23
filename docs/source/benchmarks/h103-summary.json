@@ -1,0 +1,1448 @@
+{
+  "78": {
+    "h103": {
+      "extra_pilots": 75,
+      "choices": 32,
+      "improved_choices": 23,
+      "costs": {
+        "base_rounds": 17692,
+        "base_trees": 90650,
+        "choice_rounds": 23865,
+        "choice_trees": 108973
+      },
+      "switches": [
+        [
+          "Australian",
+          3,
+          0
+        ],
+        [
+          "dilbert",
+          3,
+          1
+        ],
+        [
+          "vehicle",
+          3,
+          0
+        ],
+        [
+          "vehicle",
+          3,
+          2
+        ],
+        [
+          "APSFailure",
+          3,
+          0
+        ],
+        [
+          "APSFailure",
+          3,
+          1
+        ],
+        [
+          "APSFailure",
+          3,
+          2
+        ],
+        [
+          "Fashion-MNIST",
+          3,
+          0
+        ],
+        [
+          "Fashion-MNIST",
+          3,
+          1
+        ],
+        [
+          "Fashion-MNIST",
+          3,
+          2
+        ],
+        [
+          "higgs",
+          3,
+          1
+        ],
+        [
+          "numerai28.6",
+          3,
+          2
+        ],
+        [
+          "blood-transfusion",
+          3,
+          0
+        ],
+        [
+          "blood-transfusion",
+          3,
+          1
+        ],
+        [
+          "cnae-9",
+          3,
+          1
+        ],
+        [
+          "adult",
+          3,
+          2
+        ],
+        [
+          "riccardo",
+          3,
+          0
+        ],
+        [
+          "riccardo",
+          3,
+          1
+        ],
+        [
+          "riccardo",
+          3,
+          2
+        ],
+        [
+          "credit-g",
+          3,
+          0
+        ],
+        [
+          "Amazon_employee_access",
+          3,
+          2
+        ],
+        [
+          "connect-4",
+          3,
+          0
+        ],
+        [
+          "connect-4",
+          3,
+          1
+        ],
+        [
+          "connect-4",
+          3,
+          2
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          3,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          3,
+          1
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          3,
+          2
+        ],
+        [
+          "nomao",
+          3,
+          1
+        ],
+        [
+          "nomao",
+          3,
+          2
+        ],
+        [
+          "Airlines",
+          3,
+          0
+        ],
+        [
+          "Airlines",
+          3,
+          1
+        ],
+        [
+          "Airlines",
+          3,
+          2
+        ]
+      ],
+      "result": {
+        "pairs": 38,
+        "n": 38,
+        "value": 0.9882484339382843,
+        "median": 1.0,
+        "wins": 10,
+        "ties": 21,
+        "losses": 7,
+        "tasks": {
+          "APSFailure": 0.9264870019185286,
+          "Airlines": 0.9991140196425516,
+          "Albert": 1.0,
+          "Amazon_employee_access": 1.010315231048438,
+          "Australian": 0.9990078494615475,
+          "Covertype": 1.0,
+          "Fashion-MNIST": 1.0019092253520183,
+          "Helena": 1.0,
+          "Jannis": 1.0,
+          "KDDCup09_appetency": 1.0,
+          "MiniBooNE": 1.0,
+          "Robert": 1.0,
+          "Shuttle": 1.0,
+          "Volkert": 1.0,
+          "adult": 1.0019985770634583,
+          "bank-marketing": 1.0,
+          "blood-transfusion": 1.0028167384971258,
+          "car": 1.0,
+          "christine": 1.0,
+          "cnae-9": 1.0075097550558287,
+          "connect-4": 0.9026614030574953,
+          "credit-g": 0.9997471850916645,
+          "dilbert": 0.9781270260943923,
+          "fabert": 1.0,
+          "guillermo": 1.0,
+          "higgs": 1.001826197989979,
+          "jasmine": 1.0,
+          "jungle_chess_2pcs_raw_endgame_complete": 0.8369584752813962,
+          "kc1": 1.0,
+          "kr-vs-kp": 1.0,
+          "mfeat-factors": 1.0,
+          "nomao": 0.9912613131196271,
+          "numerai28.6": 1.0002774401736563,
+          "phoneme": 1.0,
+          "riccardo": 0.9215073817014665,
+          "segment": 1.0,
+          "sylvine": 1.0,
+          "vehicle": 0.9957551381343731
+        },
+        "folds": {
+          "3": 0.9882484339382843
+        }
+      },
+      "quality": true
+    },
+    "h104": {
+      "extra_pilots": 38,
+      "choices": 28,
+      "improved_choices": 23,
+      "costs": {
+        "base_rounds": 17692,
+        "base_trees": 90650,
+        "choice_rounds": 21183,
+        "choice_trees": 101333
+      },
+      "switches": [
+        [
+          "Australian",
+          3,
+          0
+        ],
+        [
+          "dilbert",
+          3,
+          1
+        ],
+        [
+          "vehicle",
+          3,
+          0
+        ],
+        [
+          "vehicle",
+          3,
+          2
+        ],
+        [
+          "APSFailure",
+          3,
+          0
+        ],
+        [
+          "APSFailure",
+          3,
+          1
+        ],
+        [
+          "APSFailure",
+          3,
+          2
+        ],
+        [
+          "Fashion-MNIST",
+          3,
+          0
+        ],
+        [
+          "Fashion-MNIST",
+          3,
+          1
+        ],
+        [
+          "Fashion-MNIST",
+          3,
+          2
+        ],
+        [
+          "blood-transfusion",
+          3,
+          0
+        ],
+        [
+          "blood-transfusion",
+          3,
+          1
+        ],
+        [
+          "cnae-9",
+          3,
+          1
+        ],
+        [
+          "riccardo",
+          3,
+          0
+        ],
+        [
+          "riccardo",
+          3,
+          1
+        ],
+        [
+          "riccardo",
+          3,
+          2
+        ],
+        [
+          "credit-g",
+          3,
+          0
+        ],
+        [
+          "connect-4",
+          3,
+          0
+        ],
+        [
+          "connect-4",
+          3,
+          1
+        ],
+        [
+          "connect-4",
+          3,
+          2
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          3,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          3,
+          1
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          3,
+          2
+        ],
+        [
+          "nomao",
+          3,
+          1
+        ],
+        [
+          "nomao",
+          3,
+          2
+        ],
+        [
+          "Airlines",
+          3,
+          0
+        ],
+        [
+          "Airlines",
+          3,
+          1
+        ],
+        [
+          "Airlines",
+          3,
+          2
+        ]
+      ],
+      "result": {
+        "pairs": 38,
+        "n": 38,
+        "value": 0.9878750269826707,
+        "median": 1.0,
+        "wins": 10,
+        "ties": 25,
+        "losses": 3,
+        "tasks": {
+          "APSFailure": 0.9264870019185286,
+          "Airlines": 0.9991140196425516,
+          "Albert": 1.0,
+          "Amazon_employee_access": 1.0,
+          "Australian": 0.9990078494615475,
+          "Covertype": 1.0,
+          "Fashion-MNIST": 1.0019092253520183,
+          "Helena": 1.0,
+          "Jannis": 1.0,
+          "KDDCup09_appetency": 1.0,
+          "MiniBooNE": 1.0,
+          "Robert": 1.0,
+          "Shuttle": 1.0,
+          "Volkert": 1.0,
+          "adult": 1.0,
+          "bank-marketing": 1.0,
+          "blood-transfusion": 1.0028167384971258,
+          "car": 1.0,
+          "christine": 1.0,
+          "cnae-9": 1.0075097550558287,
+          "connect-4": 0.9026614030574953,
+          "credit-g": 0.9997471850916645,
+          "dilbert": 0.9781270260943923,
+          "fabert": 1.0,
+          "guillermo": 1.0,
+          "higgs": 1.0,
+          "jasmine": 1.0,
+          "jungle_chess_2pcs_raw_endgame_complete": 0.8369584752813962,
+          "kc1": 1.0,
+          "kr-vs-kp": 1.0,
+          "mfeat-factors": 1.0,
+          "nomao": 0.9912613131196271,
+          "numerai28.6": 1.0,
+          "phoneme": 1.0,
+          "riccardo": 0.9215073817014665,
+          "segment": 1.0,
+          "sylvine": 1.0,
+          "vehicle": 0.9957551381343731
+        },
+        "folds": {
+          "3": 0.9878750269826707
+        }
+      },
+      "quality": true,
+      "fewer_rounds": true
+    }
+  },
+  "90": {
+    "h103": {
+      "extra_pilots": 243,
+      "choices": 92,
+      "improved_choices": 68,
+      "costs": {
+        "base_rounds": 53375,
+        "base_trees": 269883,
+        "choice_rounds": 73410,
+        "choice_trees": 408035
+      },
+      "switches": [
+        [
+          "Australian",
+          0,
+          0
+        ],
+        [
+          "Australian",
+          1,
+          0
+        ],
+        [
+          "Australian",
+          7,
+          0
+        ],
+        [
+          "dilbert",
+          0,
+          0
+        ],
+        [
+          "dilbert",
+          2,
+          0
+        ],
+        [
+          "dilbert",
+          4,
+          0
+        ],
+        [
+          "dilbert",
+          5,
+          0
+        ],
+        [
+          "dilbert",
+          6,
+          0
+        ],
+        [
+          "dilbert",
+          9,
+          0
+        ],
+        [
+          "vehicle",
+          0,
+          0
+        ],
+        [
+          "vehicle",
+          5,
+          0
+        ],
+        [
+          "vehicle",
+          6,
+          0
+        ],
+        [
+          "vehicle",
+          7,
+          0
+        ],
+        [
+          "vehicle",
+          8,
+          0
+        ],
+        [
+          "higgs",
+          1,
+          0
+        ],
+        [
+          "higgs",
+          5,
+          0
+        ],
+        [
+          "higgs",
+          6,
+          0
+        ],
+        [
+          "higgs",
+          7,
+          0
+        ],
+        [
+          "higgs",
+          8,
+          0
+        ],
+        [
+          "numerai28.6",
+          1,
+          0
+        ],
+        [
+          "numerai28.6",
+          2,
+          0
+        ],
+        [
+          "numerai28.6",
+          5,
+          0
+        ],
+        [
+          "numerai28.6",
+          7,
+          0
+        ],
+        [
+          "blood-transfusion",
+          0,
+          0
+        ],
+        [
+          "blood-transfusion",
+          1,
+          0
+        ],
+        [
+          "blood-transfusion",
+          4,
+          0
+        ],
+        [
+          "blood-transfusion",
+          7,
+          0
+        ],
+        [
+          "blood-transfusion",
+          8,
+          0
+        ],
+        [
+          "cnae-9",
+          0,
+          0
+        ],
+        [
+          "cnae-9",
+          1,
+          0
+        ],
+        [
+          "cnae-9",
+          4,
+          0
+        ],
+        [
+          "cnae-9",
+          5,
+          0
+        ],
+        [
+          "cnae-9",
+          7,
+          0
+        ],
+        [
+          "cnae-9",
+          8,
+          0
+        ],
+        [
+          "fabert",
+          2,
+          0
+        ],
+        [
+          "adult",
+          0,
+          0
+        ],
+        [
+          "adult",
+          4,
+          0
+        ],
+        [
+          "adult",
+          7,
+          0
+        ],
+        [
+          "bank-marketing",
+          1,
+          0
+        ],
+        [
+          "guillermo",
+          8,
+          0
+        ],
+        [
+          "riccardo",
+          0,
+          0
+        ],
+        [
+          "riccardo",
+          1,
+          0
+        ],
+        [
+          "riccardo",
+          2,
+          0
+        ],
+        [
+          "riccardo",
+          4,
+          0
+        ],
+        [
+          "riccardo",
+          5,
+          0
+        ],
+        [
+          "riccardo",
+          6,
+          0
+        ],
+        [
+          "riccardo",
+          7,
+          0
+        ],
+        [
+          "riccardo",
+          8,
+          0
+        ],
+        [
+          "riccardo",
+          9,
+          0
+        ],
+        [
+          "Covertype",
+          0,
+          0
+        ],
+        [
+          "Covertype",
+          1,
+          0
+        ],
+        [
+          "Covertype",
+          2,
+          0
+        ],
+        [
+          "Covertype",
+          4,
+          0
+        ],
+        [
+          "Covertype",
+          5,
+          0
+        ],
+        [
+          "Covertype",
+          6,
+          0
+        ],
+        [
+          "Covertype",
+          7,
+          0
+        ],
+        [
+          "Covertype",
+          8,
+          0
+        ],
+        [
+          "Covertype",
+          9,
+          0
+        ],
+        [
+          "credit-g",
+          1,
+          0
+        ],
+        [
+          "credit-g",
+          2,
+          0
+        ],
+        [
+          "credit-g",
+          6,
+          0
+        ],
+        [
+          "credit-g",
+          7,
+          0
+        ],
+        [
+          "credit-g",
+          8,
+          0
+        ],
+        [
+          "Amazon_employee_access",
+          2,
+          0
+        ],
+        [
+          "Amazon_employee_access",
+          5,
+          0
+        ],
+        [
+          "Amazon_employee_access",
+          7,
+          0
+        ],
+        [
+          "Amazon_employee_access",
+          8,
+          0
+        ],
+        [
+          "Helena",
+          0,
+          0
+        ],
+        [
+          "Helena",
+          1,
+          0
+        ],
+        [
+          "Helena",
+          2,
+          0
+        ],
+        [
+          "Helena",
+          4,
+          0
+        ],
+        [
+          "Helena",
+          5,
+          0
+        ],
+        [
+          "Helena",
+          6,
+          0
+        ],
+        [
+          "Helena",
+          7,
+          0
+        ],
+        [
+          "Helena",
+          8,
+          0
+        ],
+        [
+          "Helena",
+          9,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          0,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          1,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          2,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          4,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          5,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          6,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          7,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          8,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          9,
+          0
+        ],
+        [
+          "nomao",
+          0,
+          0
+        ],
+        [
+          "nomao",
+          1,
+          0
+        ],
+        [
+          "nomao",
+          2,
+          0
+        ],
+        [
+          "nomao",
+          5,
+          0
+        ],
+        [
+          "nomao",
+          6,
+          0
+        ],
+        [
+          "nomao",
+          7,
+          0
+        ],
+        [
+          "nomao",
+          9,
+          0
+        ]
+      ],
+      "result": {
+        "pairs": 342,
+        "n": 38,
+        "value": 0.983934572563365,
+        "median": 1.0,
+        "wins": 10,
+        "ties": 20,
+        "losses": 8,
+        "tasks": {
+          "APSFailure": 1.0,
+          "Airlines": 1.0,
+          "Albert": 1.0,
+          "Amazon_employee_access": 1.0041362801491427,
+          "Australian": 1.0027494709730251,
+          "Covertype": 0.8505970014432616,
+          "Fashion-MNIST": 1.0,
+          "Helena": 0.9826684257747044,
+          "Jannis": 1.0,
+          "KDDCup09_appetency": 1.0,
+          "MiniBooNE": 1.0,
+          "Robert": 1.0,
+          "Shuttle": 1.0,
+          "Volkert": 1.0,
+          "adult": 1.0020426242357512,
+          "bank-marketing": 1.0024782324220674,
+          "blood-transfusion": 1.0023611226822176,
+          "car": 1.0,
+          "christine": 1.0,
+          "cnae-9": 0.9992441637021293,
+          "connect-4": 1.0,
+          "credit-g": 0.9903778835428733,
+          "dilbert": 0.9465657229563044,
+          "fabert": 1.0018873155147332,
+          "guillermo": 1.0012163063928838,
+          "higgs": 1.0004636556801418,
+          "jasmine": 1.0,
+          "jungle_chess_2pcs_raw_endgame_complete": 0.8239506900067998,
+          "kc1": 1.0,
+          "kr-vs-kp": 1.0,
+          "mfeat-factors": 1.0,
+          "nomao": 0.9574301339667463,
+          "numerai28.6": 0.9997793191985126,
+          "phoneme": 1.0,
+          "riccardo": 0.8663983582598733,
+          "segment": 1.0,
+          "sylvine": 1.0,
+          "vehicle": 0.9926897898910966
+        },
+        "folds": {
+          "0": 0.9866967085933174,
+          "1": 0.9785758021853745,
+          "2": 0.9796983376249803,
+          "4": 0.9872207618671046,
+          "5": 0.9849149115890351,
+          "6": 0.9792657025279675,
+          "7": 0.9836252384955538,
+          "8": 0.9883057952814018,
+          "9": 0.9871676618733054
+        }
+      },
+      "quality": true
+    },
+    "h104": {
+      "extra_pilots": 133,
+      "choices": 80,
+      "improved_choices": 66,
+      "costs": {
+        "base_rounds": 53375,
+        "base_trees": 269883,
+        "choice_rounds": 65139,
+        "choice_trees": 384280
+      },
+      "switches": [
+        [
+          "Australian",
+          0,
+          0
+        ],
+        [
+          "Australian",
+          1,
+          0
+        ],
+        [
+          "Australian",
+          7,
+          0
+        ],
+        [
+          "dilbert",
+          0,
+          0
+        ],
+        [
+          "dilbert",
+          2,
+          0
+        ],
+        [
+          "dilbert",
+          4,
+          0
+        ],
+        [
+          "dilbert",
+          5,
+          0
+        ],
+        [
+          "dilbert",
+          6,
+          0
+        ],
+        [
+          "dilbert",
+          9,
+          0
+        ],
+        [
+          "vehicle",
+          0,
+          0
+        ],
+        [
+          "vehicle",
+          5,
+          0
+        ],
+        [
+          "vehicle",
+          6,
+          0
+        ],
+        [
+          "vehicle",
+          7,
+          0
+        ],
+        [
+          "vehicle",
+          8,
+          0
+        ],
+        [
+          "higgs",
+          5,
+          0
+        ],
+        [
+          "higgs",
+          6,
+          0
+        ],
+        [
+          "higgs",
+          7,
+          0
+        ],
+        [
+          "higgs",
+          8,
+          0
+        ],
+        [
+          "numerai28.6",
+          1,
+          0
+        ],
+        [
+          "numerai28.6",
+          2,
+          0
+        ],
+        [
+          "numerai28.6",
+          5,
+          0
+        ],
+        [
+          "numerai28.6",
+          7,
+          0
+        ],
+        [
+          "blood-transfusion",
+          0,
+          0
+        ],
+        [
+          "blood-transfusion",
+          1,
+          0
+        ],
+        [
+          "blood-transfusion",
+          4,
+          0
+        ],
+        [
+          "blood-transfusion",
+          7,
+          0
+        ],
+        [
+          "blood-transfusion",
+          8,
+          0
+        ],
+        [
+          "cnae-9",
+          0,
+          0
+        ],
+        [
+          "cnae-9",
+          1,
+          0
+        ],
+        [
+          "cnae-9",
+          4,
+          0
+        ],
+        [
+          "cnae-9",
+          5,
+          0
+        ],
+        [
+          "cnae-9",
+          7,
+          0
+        ],
+        [
+          "cnae-9",
+          8,
+          0
+        ],
+        [
+          "riccardo",
+          0,
+          0
+        ],
+        [
+          "riccardo",
+          1,
+          0
+        ],
+        [
+          "riccardo",
+          2,
+          0
+        ],
+        [
+          "riccardo",
+          4,
+          0
+        ],
+        [
+          "riccardo",
+          5,
+          0
+        ],
+        [
+          "riccardo",
+          6,
+          0
+        ],
+        [
+          "riccardo",
+          7,
+          0
+        ],
+        [
+          "riccardo",
+          8,
+          0
+        ],
+        [
+          "riccardo",
+          9,
+          0
+        ],
+        [
+          "Covertype",
+          0,
+          0
+        ],
+        [
+          "Covertype",
+          1,
+          0
+        ],
+        [
+          "Covertype",
+          2,
+          0
+        ],
+        [
+          "Covertype",
+          4,
+          0
+        ],
+        [
+          "Covertype",
+          5,
+          0
+        ],
+        [
+          "Covertype",
+          6,
+          0
+        ],
+        [
+          "Covertype",
+          7,
+          0
+        ],
+        [
+          "Covertype",
+          8,
+          0
+        ],
+        [
+          "Covertype",
+          9,
+          0
+        ],
+        [
+          "credit-g",
+          1,
+          0
+        ],
+        [
+          "credit-g",
+          2,
+          0
+        ],
+        [
+          "credit-g",
+          6,
+          0
+        ],
+        [
+          "credit-g",
+          7,
+          0
+        ],
+        [
+          "credit-g",
+          8,
+          0
+        ],
+        [
+          "Amazon_employee_access",
+          2,
+          0
+        ],
+        [
+          "Helena",
+          0,
+          0
+        ],
+        [
+          "Helena",
+          1,
+          0
+        ],
+        [
+          "Helena",
+          2,
+          0
+        ],
+        [
+          "Helena",
+          4,
+          0
+        ],
+        [
+          "Helena",
+          5,
+          0
+        ],
+        [
+          "Helena",
+          6,
+          0
+        ],
+        [
+          "Helena",
+          7,
+          0
+        ],
+        [
+          "Helena",
+          8,
+          0
+        ],
+        [
+          "Helena",
+          9,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          0,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          1,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          2,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          4,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          5,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          6,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          7,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          8,
+          0
+        ],
+        [
+          "jungle_chess_2pcs_raw_endgame_complete",
+          9,
+          0
+        ],
+        [
+          "nomao",
+          0,
+          0
+        ],
+        [
+          "nomao",
+          1,
+          0
+        ],
+        [
+          "nomao",
+          5,
+          0
+        ],
+        [
+          "nomao",
+          6,
+          0
+        ],
+        [
+          "nomao",
+          7,
+          0
+        ]
+      ],
+      "result": {
+        "pairs": 342,
+        "n": 38,
+        "value": 0.9837970623747948,
+        "median": 1.0,
+        "wins": 10,
+        "ties": 24,
+        "losses": 4,
+        "tasks": {
+          "APSFailure": 1.0,
+          "Airlines": 1.0,
+          "Albert": 1.0,
+          "Amazon_employee_access": 1.00053124564657,
+          "Australian": 1.0027494709730251,
+          "Covertype": 0.8505970014432616,
+          "Fashion-MNIST": 1.0,
+          "Helena": 0.9826684257747044,
+          "Jannis": 1.0,
+          "KDDCup09_appetency": 1.0,
+          "MiniBooNE": 1.0,
+          "Robert": 1.0,
+          "Shuttle": 1.0,
+          "Volkert": 1.0,
+          "adult": 1.0,
+          "bank-marketing": 1.0,
+          "blood-transfusion": 1.0023611226822176,
+          "car": 1.0,
+          "christine": 1.0,
+          "cnae-9": 0.9992441637021293,
+          "connect-4": 1.0,
+          "credit-g": 0.9903778835428733,
+          "dilbert": 0.9465657229563044,
+          "fabert": 1.0,
+          "guillermo": 1.0,
+          "higgs": 1.0003714882777046,
+          "jasmine": 1.0,
+          "jungle_chess_2pcs_raw_endgame_complete": 0.8239506900067998,
+          "kc1": 1.0,
+          "kr-vs-kp": 1.0,
+          "mfeat-factors": 1.0,
+          "nomao": 0.9631866933808084,
+          "numerai28.6": 0.9997793191985126,
+          "phoneme": 1.0,
+          "riccardo": 0.8663983582598733,
+          "segment": 1.0,
+          "sylvine": 1.0,
+          "vehicle": 0.9926897898910966
+        },
+        "folds": {
+          "0": 0.986658257737757,
+          "1": 0.97798096620045,
+          "2": 0.9801587785475698,
+          "4": 0.9870274207382879,
+          "5": 0.9846558120861694,
+          "6": 0.9792657025279675,
+          "7": 0.9831365210582281,
+          "8": 0.9876852273555439,
+          "9": 0.9876646338437484
+        }
+      },
+      "quality": true,
+      "fewer_rounds": true
+    }
+  }
+}

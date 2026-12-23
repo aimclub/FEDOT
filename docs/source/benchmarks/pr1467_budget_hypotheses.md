@@ -6033,3 +6033,35 @@ and charge requested rounds for the selected refit. Verify source
 manifests, split identities, rate assignments, budgets and complete
 coverage. Keep the decision function separate from TRAIN assessment
 outcomes. No external scores or time claims. Three tests passed.
+
+### H103 and H104 results · 2026-12-23 UTC
+
+Pushed c2ce215a132fff2ff253985c7f8eeb0cbb82396c before extracting
+the stopping signals. [Ruthenium](h103-ruthenium.json), [Copper](h103-copper.json)
+and [Dysprosium](h103-dysprosium.json) checks covered all pinned H78
+and H90 files and all 456 partitions. The first long stdout record
+failed JSON parsing. Transferred the read-only extracts compressed
+and excluded a host login warning from decoding. No model was rerun.
+Independent aggregation reproduced every choice, task ratio and cost.
+
+[TRAIN results](h103-summary.json) for one selected refit versus
+the plain refit. W/T/L counts tasks. Choices show the number of
+adaptive selections and how many subsequently improved assessment
+loss. No assessment rows entered the decisions.
+
+| Panel | Rule | Extra pilots | Choices / improved | Ratio | W/T/L | Rounds | Nominal trees |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H90 | Plain | 0 | — | 1 | — | 53,375 | 269,883 |
+| H90 | H103 | 243 | 92 / 68 | 0.983935 | 10/20/8 | 73,410 | 408,035 |
+| H90 | H104 | 133 | 80 / 66 | 0.983797 | 10/24/4 | 65,139 | 384,280 |
+| H78 | Plain | 0 | — | 1 | — | 17,692 | 90,650 |
+| H78 | H103 | 75 | 32 / 23 | 0.988248 | 10/21/7 | 23,865 | 108,973 |
+| H78 | H104 | 38 | 28 / 23 | 0.987875 | 10/25/3 | 21,183 | 101,333 |
+
+Both gates passed. On H90 both improved the nine aggregate folds.
+H104 cut 11.27% of H103 rounds while costing 22.04% more rounds
+and 42.39% more nominal trees than plain. Its worst task was
+Australian at +0.27%. On the H78 sensitivity panel it was cnae-9
+at +0.75%. As a further sensitivity check, dropping the same three
+tasks as in H73 leaves an H104 ratio of 0.992449 on H90 and
+0.991874 on H78. Gains concentrate on a few explored tasks.
