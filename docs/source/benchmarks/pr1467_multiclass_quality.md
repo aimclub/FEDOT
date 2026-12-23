@@ -4551,3 +4551,67 @@ fit, 3240 s computation, 3600 s AMLB training and duration, 3900+5 s
 parent guard. No retries or launches after the December 23 08:55 UTC
 cutoff. Two local tests passed with one host-only skip. Require
 host preflight and independent synthetic transport checks.
+
+### H90–H92 results and H93 launch · 2026-12-23 UTC
+
+All 342 jobs with 1,383 real fits completed on [Ruthenium](h90-ruthenium.json),
+[Copper](h90-copper.json) and [Dysprosium](h90-dysprosium.json).
+Dysprosium finished on December 22 at 23:54:09 UTC. Ruthenium and
+Copper finished on December 23 at 00:29:03 and 01:11:06. All workers
+exited. Median AMLB time was 47.15 s, maximum 805.8 s. Separate
+audits verified 1,551 entries per stage, original H73 TRAIN label
+order, split membership, decisions, models, timings and predictions.
+A second calculation reproduced task ratios, charged rounds, nominal
+tree counts and elapsed fit times.
+
+[TRAIN assessment](h90-summary.json) uses the geometric mean across
+nine folds per task, then across tasks. Counts denote wins, ties
+and losses. The rightmost column is the highest task ratio.
+
+| Comparison | Ratio | W/T/L | Winning folds | Worst ratio |
+| --- | ---: | ---: | ---: | ---: |
+| H90 support rule vs paid 0.1 refit | 0.997473 | 12/20/6 | 9/9 | 1.021875 |
+| H91 capped H75 refit vs 0.1 refit | 0.991539 | 12/11/15 | 8/9 | 1.203835 |
+| H92 smooth vs plain refit, ≥10 classes | 0.986990 | 5/0/0 | 9/9 | 0.999538 |
+| Plain 0.1 refit vs stopped | 0.965974 | 34/0/4 | 9/9 | 1.110421 |
+
+H90 failed the 2% harm check on jasmine. It omitted 198 pilots,
+reducing nominal rounds from 53,375 to 38,552 (27.77%) and nominal
+trees from 269,883 to 234,106 (13.26%). Summed observed Pipeline.fit
+times fell from 11,208.39 to 7,660.38 s (31.65%). These are charged
+calls from the same diagnostic with control first, no parent,
+prediction or serialization time. Individual workloads can cost more.
+
+H91 failed its aggregate, win and worst-task checks. The binary
+ratio was 1.00642 and multiclass ratio 0.97144. The two largest
+regressions were APSFailure (+20.38%) and KDDCup09_appetency
+(+8.28%). H92 passed on all five tasks. The plain refit benefit
+again held on average but segment regressed 11.04%.
+
+H93/H94 started after 6cdda31c918f514b09592e58db1d0e2884b5e6fb.
+Each host completed its H90 audit before running three tests,
+synthetic AMLB transport and a separate matched-horizon audit.
+Verified all 1,559 pinned entries and the active parent and child
+paths without overlays.
+
+| Host | Start UTC | Jobs | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | ---: | --- |
+| Ruthenium | 00:37:39 | 9 | 187616 | 7e9dc837cbd785a02165edc456b289f313a35b4c840ef095bf92a4188bfccd63 |
+| Copper | 01:25:07 | 9 | 2573573 | 878aa6456c3b561b6cc09f7b7a80acf6480d809fe409a1f54aabe78678ec9c49 |
+| Dysprosium | 00:10:39 | 27 | 177141 | 6bd9ea8a0fea8a9e4b87c0ca90628306d0caf5af05b53fddf4368353a5040318 |
+
+## H95 · prospective replay 2026-12-23 UTC
+
+On jasmine, 1,073 examples of the minority class in the first H90
+development portion pass the 1,000-row check. An 85% row sample
+contains only about 912 such examples in expectation. Count expected
+support per tree by multiplying the smallest development class
+count by 0.85. Keep the 1,000 threshold and H90 decision unchanged
+otherwise. This can only withdraw skips. Every required fit is in
+the audited H90 evidence. No threshold scan or new training.
+
+Check all 342 pairs using the H90 protocol. Require at least 10%
+fewer nominal rounds, ratio ≤1.002 and no task above 1.02. Report
+charged timings and nominal tree counts separately. This proposal
+uses H90 outcomes for development, so success requires a new
+replication before drawing a conclusion. One boundary test passed.
