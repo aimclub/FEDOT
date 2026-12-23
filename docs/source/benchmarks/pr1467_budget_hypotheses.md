@@ -6310,3 +6310,30 @@ The median task ratio was 1. Charging every required pilot and
 selected refit increased rounds by 28.13% and nominal trees by
 15.20% over refitted 0.1. All external comparisons are descriptive
 on previously explored tasks. None determined later interventions.
+
+## H110 and H111 · prospective 2026-12-23 UTC
+
+H101 and H109 identified an interaction on TRAIN at the same
+longer horizon, while H101 increased minority-class loss on one
+task. Separate the two contributions on the identical 18 TRAIN
+assessments. Retain the joint pilot horizons in every case. Only
+two cells are missing per pair. H110 sets max_delta_step=1 alone.
+H111 sets path_smooth=20 alone. Keep 0.1 and all other settings.
+
+[Plan](h110-rare-components-plan.json) SHA256
+cddbd0c9cc8155e0819f3689dfd7bc40934de191d3b2d2f0178193328c9ee96a.
+Compare each against H109 plain at identical requested counts.
+Require all pairs, both tasks improved, ratio ≤0.99 over folds
+then tasks, and minority-class conditional logloss no more than
+2% above the original H90 plain refit on either task. This last
+guard checks whether either isolated setting avoids the H101
+problem. Also report both against H101 and H90, minority AP,
+AUC and the joint vs multiplicative single effects at matched
+counts. Charge the H101 pilot for each intervention. All choices
+use the earlier TRAIN evidence. No external comparison.
+
+After H109 exit on Ruthenium, use a fresh copy, one worker, eight
+threads, 100 rounds maximum, 324 s per fit, 3240 s computation,
+3600 s AMLB and 3900+5 s parent guard. No new job after 08:55 UTC
+or retries. Two local tests passed with one host-only skip.
+Require real synthetic fits, transport and a separate audit.
