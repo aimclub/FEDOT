@@ -6116,3 +6116,31 @@ matched an independent calculation using H73 validation predictions.
 H106 charged 171 second pilots and selected 115 changes, with 70,098
 rounds and 305,608 nominal trees against 54,709 and 265,290 for plain.
 External aggregation remains pending.
+
+## H107 and H108 · prospective TRAIN replays 2026-12-23 UTC
+
+H104 charged a second pilot in 133 cases. H105 dropped most rate
+changes. Test a one-pilot rate choice before fitting, using evidence
+from other tasks. Hold out the entire destination task across all
+folds and partitions before reading donor losses. Use H78 donors
+for the 342 H90 targets. Reverse panels for a sensitivity check on
+114 H78 cases. Only the two measured H75 and plain actions are
+available. No new fits or tuning of the similarity rule.
+
+For each distinct H75 proposal rate, give each donor task one vote.
+Use its median log ratio of adaptive to plain TRAIN assessment
+refit loss and coordinate medians of log2 development rows per leaf,
+log2 minority rows per leaf and log2 class count. Use the configured
+leaf cap. For H107 take the three nearest tasks by Euclidean
+distance, breaking ties by task name. For H108 include all donors
+at that rate. Use adaptive only if the median donor log ratio is
+negative. With fewer than three donors or identical rates, use plain.
+
+Charge the selected pilot and refit in full. Donor outcomes come
+from historical runs. Report acquisition costs separately from
+rounds at decision time. Require complete H90 coverage, ratio ≤0.99
+against paid plain, more task wins than losses, no task above 1.02
+and no increase in rounds. Use the H103 aggregation. The original
+rate menu and method design used these explored datasets. Holding a
+task out of the donor set cannot establish independent generalization.
+Three tests passed, including repeated donor rows and self-exclusion.
