@@ -1,0 +1,834 @@
+{
+ "host": "ruthenium",
+ "verified": 1559,
+ "results": [
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 0,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 337.8,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.2837254574519288,
+     "rounds": 92,
+     "budget": 100,
+     "seconds": 102.96699054900091,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.27246781540450504,
+     "rounds": 92,
+     "budget": 92,
+     "seconds": 110.89200379699469,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.2743353110722044,
+     "rounds": 81,
+     "budget": 81,
+     "seconds": 100.24235127901193,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.2932543047751937,
+     "rounds": 81,
+     "budget": 100,
+     "seconds": 95.9090702580288,
+     "rate": 0.1,
+     "fit_seconds": 83.96438022202346
+    },
+    "control_refit": {
+     "loss": 0.2802367462081486,
+     "rounds": 81,
+     "budget": 81,
+     "seconds": 100.32327756192535,
+     "rate": 0.1,
+     "fit_seconds": 84.4694402689347
+    },
+    "smooth": {
+     "loss": 0.28581577767472144,
+     "rounds": 76,
+     "budget": 100,
+     "seconds": 109.84838948200922,
+     "rate": 0.1,
+     "fit_seconds": 99.69070940092206
+    },
+    "smooth_refit": {
+     "loss": 0.27856078973543485,
+     "rounds": 76,
+     "budget": 76,
+     "seconds": 96.53833368897904,
+     "rate": 0.1,
+     "fit_seconds": 86.30844016605988
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "e3489471b1f85468c4f93acc6d0463a824ce8f48f40d4b05ef74921908bef694"
+     ],
+     [
+      10080,
+      "4da50bb37323da11b839e8e75652d3f3f94639f4efcaf1d75f065b733838a374"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "77ca3cdc192ce29698a905453eb12a8432848813e260da7f0fa51f03697ea5de"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 1,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 340.5,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.2845979565229469,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 104.75796568905935,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.27291638121602724,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 110.0567160109058,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.27455273334137964,
+     "rounds": 77,
+     "budget": 77,
+     "seconds": 98.19558398798108,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.291367323035997,
+     "rounds": 77,
+     "budget": 100,
+     "seconds": 99.01686003804207,
+     "rate": 0.1,
+     "fit_seconds": 86.95119579706807
+    },
+    "control_refit": {
+     "loss": 0.2802174702980723,
+     "rounds": 77,
+     "budget": 77,
+     "seconds": 98.08788160397671,
+     "rate": 0.1,
+     "fit_seconds": 82.36510720301885
+    },
+    "smooth": {
+     "loss": 0.2860095191149635,
+     "rounds": 94,
+     "budget": 100,
+     "seconds": 109.6870613170322,
+     "rate": 0.1,
+     "fit_seconds": 99.49441847298294
+    },
+    "smooth_refit": {
+     "loss": 0.27622945004136984,
+     "rounds": 94,
+     "budget": 94,
+     "seconds": 106.07529106503353,
+     "rate": 0.1,
+     "fit_seconds": 95.70839524792973
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "9fcb8392b977c6d42ad90964448b244224b744c28a65cd5e3d453390cfae3d57"
+     ],
+     [
+      10080,
+      "d9853c892e93e80bde9256fb12c49bef87a6fc69ecb88a4d17b34d22725de640"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "4d51b40b355c6cbb1f1263397540dd254a415ecf8be560d4499f4b9d7a930a82"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 2,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 342.7,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.28138971330017315,
+     "rounds": 84,
+     "budget": 100,
+     "seconds": 103.02560603793245,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.27179387117792375,
+     "rounds": 84,
+     "budget": 84,
+     "seconds": 110.55617177707609,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.27196018120618554,
+     "rounds": 82,
+     "budget": 82,
+     "seconds": 103.47727660508826,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.29237522037037095,
+     "rounds": 82,
+     "budget": 100,
+     "seconds": 92.38843090098817,
+     "rate": 0.1,
+     "fit_seconds": 80.51755484007299
+    },
+    "control_refit": {
+     "loss": 0.27901438775682574,
+     "rounds": 82,
+     "budget": 82,
+     "seconds": 97.5672657530522,
+     "rate": 0.1,
+     "fit_seconds": 81.7060742470203
+    },
+    "smooth": {
+     "loss": 0.28602538032599867,
+     "rounds": 84,
+     "budget": 100,
+     "seconds": 105.97971790994052,
+     "rate": 0.1,
+     "fit_seconds": 95.16930752701592
+    },
+    "smooth_refit": {
+     "loss": 0.2726768775992779,
+     "rounds": 84,
+     "budget": 84,
+     "seconds": 97.7508075479418,
+     "rate": 0.1,
+     "fit_seconds": 87.6152525569778
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "aa9a2587f4343b11e5a5214674c6945bf31834b0bc0b8ec74608ade69b99a173"
+     ],
+     [
+      10080,
+      "73b440731da443780564644423eab80c84cbf934670ff541a51ece4e42a122fc"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "34d353ae72a20e955246a2b80005791bbb2ead0aa8d266deef52d344a3ed0874"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 4,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 357.2,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.27933518829280096,
+     "rounds": 99,
+     "budget": 100,
+     "seconds": 108.20092241209932,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.2662383125479712,
+     "rounds": 99,
+     "budget": 99,
+     "seconds": 115.72087966103572,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.2688756999009049,
+     "rounds": 84,
+     "budget": 84,
+     "seconds": 103.45073447504546,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.28890440091441755,
+     "rounds": 84,
+     "budget": 100,
+     "seconds": 93.95547289296519,
+     "rate": 0.1,
+     "fit_seconds": 81.21231758198701
+    },
+    "control_refit": {
+     "loss": 0.2739460514506262,
+     "rounds": 84,
+     "budget": 84,
+     "seconds": 100.75196075602435,
+     "rate": 0.1,
+     "fit_seconds": 85.18488148890901
+    },
+    "smooth": {
+     "loss": 0.28131134335837954,
+     "rounds": 81,
+     "budget": 100,
+     "seconds": 106.88691311702132,
+     "rate": 0.1,
+     "fit_seconds": 96.5268184649758
+    },
+    "smooth_refit": {
+     "loss": 0.27102505422050577,
+     "rounds": 81,
+     "budget": 81,
+     "seconds": 99.99575945793185,
+     "rate": 0.1,
+     "fit_seconds": 89.73139425599948
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "865747721620fcbf5f69f8f252767696acfddebfdaa06e5d397e548e3af46239"
+     ],
+     [
+      10080,
+      "a046e5d3303a529cb2fab3ca309f2a8437962df4c24eb2423b547d9ecacb365b"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "e3ce954b5e32e60c60820b99d5cc6942ae2b839d89b8265c89f472b2645ffdcb"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 5,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 383,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.2821557838321912,
+     "rounds": 94,
+     "budget": 100,
+     "seconds": 112.07623391598463,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.2680747813439546,
+     "rounds": 94,
+     "budget": 94,
+     "seconds": 111.04494706296828,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.26874461859443766,
+     "rounds": 87,
+     "budget": 87,
+     "seconds": 102.92499918106478,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.2879078968625256,
+     "rounds": 87,
+     "budget": 100,
+     "seconds": 89.95981841499452,
+     "rate": 0.1,
+     "fit_seconds": 78.32895617000759
+    },
+    "control_refit": {
+     "loss": 0.2764611892574521,
+     "rounds": 87,
+     "budget": 87,
+     "seconds": 97.15860895998776,
+     "rate": 0.1,
+     "fit_seconds": 81.29826729604974
+    },
+    "smooth": {
+     "loss": 0.28391080701111937,
+     "rounds": 84,
+     "budget": 100,
+     "seconds": 111.94759937701747,
+     "rate": 0.1,
+     "fit_seconds": 101.48932832095306
+    },
+    "smooth_refit": {
+     "loss": 0.27520517603972905,
+     "rounds": 84,
+     "budget": 84,
+     "seconds": 99.8217282310361,
+     "rate": 0.1,
+     "fit_seconds": 89.58799514605198
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "0be24c5764aec3c882ca0f923000193ec6c5d52e35ea8012d2a5eec5a3661da8"
+     ],
+     [
+      10080,
+      "de04dfb52a3b89ea97537fbce69d533ea06de3607542fc44df8d0c7237ed4bcb"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "79b265585696e867b996d79080efa9eb48a4cf38734114ea1c79cce6dfc60052"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 6,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 357.4,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.28258529221304285,
+     "rounds": 98,
+     "budget": 100,
+     "seconds": 108.61175651301164,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.26935651484673423,
+     "rounds": 98,
+     "budget": 98,
+     "seconds": 123.60875736107118,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.2748507500612001,
+     "rounds": 71,
+     "budget": 71,
+     "seconds": 95.87620399298612,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.2915226044974655,
+     "rounds": 71,
+     "budget": 100,
+     "seconds": 94.78265953296795,
+     "rate": 0.1,
+     "fit_seconds": 80.72050616692286
+    },
+    "control_refit": {
+     "loss": 0.28067135604164417,
+     "rounds": 71,
+     "budget": 71,
+     "seconds": 94.39411412598565,
+     "rate": 0.1,
+     "fit_seconds": 78.67112367297523
+    },
+    "smooth": {
+     "loss": 0.2871433618836637,
+     "rounds": 79,
+     "budget": 100,
+     "seconds": 107.24425736209378,
+     "rate": 0.1,
+     "fit_seconds": 96.77714341401588
+    },
+    "smooth_refit": {
+     "loss": 0.27798285296556563,
+     "rounds": 79,
+     "budget": 79,
+     "seconds": 99.1226135030156,
+     "rate": 0.1,
+     "fit_seconds": 89.02020644198637
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "6704e47b527617f429d8cc9660e7bbd06549a581e61306f8825179ca9c4fc1a3"
+     ],
+     [
+      10080,
+      "4906fab4091af9096c14da35fcbd8939ab85e0ebe7fd10ba110485d95c9e1d41"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "40b9a028e2109eb5bc9fbef76a8517ff845a3476906e680638abee50ae49cde6"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 7,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 525,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.2764740007751039,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 126.0319130680291,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.26620937712907294,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 111.73966502898838,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.26824635821945836,
+     "rounds": 78,
+     "budget": 78,
+     "seconds": 106.89348616101779,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.2876426151517601,
+     "rounds": 78,
+     "budget": 100,
+     "seconds": 92.21929401194211,
+     "rate": 0.1,
+     "fit_seconds": 80.83894278807566
+    },
+    "control_refit": {
+     "loss": 0.27260376904916384,
+     "rounds": 78,
+     "budget": 78,
+     "seconds": 100.71579230204225,
+     "rate": 0.1,
+     "fit_seconds": 84.94823950901628
+    },
+    "smooth": {
+     "loss": 0.27989402055726986,
+     "rounds": 81,
+     "budget": 100,
+     "seconds": 109.74774550099391,
+     "rate": 0.1,
+     "fit_seconds": 99.29005043394864
+    },
+    "smooth_refit": {
+     "loss": 0.2698152776404356,
+     "rounds": 81,
+     "budget": 81,
+     "seconds": 104.48127791797742,
+     "rate": 0.1,
+     "fit_seconds": 94.13927036197856
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "8982271ced57644bfb2691557c3b1f59b441384e0dbd35335dcf26a4f098d6e9"
+     ],
+     [
+      10080,
+      "72d31dfbfe812883acfff2426dd1323b3578d3f54fa78329bfc6a6a2c17dcc25"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "0000dad4d69eb50e15e3439cff905c60650fa65ec15f15b4620bb212c99b724f"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 8,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 347.6,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.2760376446369239,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 105.22573265095707,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.26584327531749685,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 109.06535436597187,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.26733188599633756,
+     "rounds": 78,
+     "budget": 78,
+     "seconds": 101.2784433409106,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.2835912384583963,
+     "rounds": 78,
+     "budget": 100,
+     "seconds": 97.31238860101439,
+     "rate": 0.1,
+     "fit_seconds": 86.03288552095182
+    },
+    "control_refit": {
+     "loss": 0.2714044792052161,
+     "rounds": 78,
+     "budget": 78,
+     "seconds": 105.52968178607989,
+     "rate": 0.1,
+     "fit_seconds": 89.20050946099218
+    },
+    "smooth": {
+     "loss": 0.2797661344953354,
+     "rounds": 83,
+     "budget": 100,
+     "seconds": 107.67727982299402,
+     "rate": 0.1,
+     "fit_seconds": 97.29526993003674
+    },
+    "smooth_refit": {
+     "loss": 0.2692800518790551,
+     "rounds": 83,
+     "budget": 83,
+     "seconds": 101.87280242494307,
+     "rate": 0.1,
+     "fit_seconds": 91.47494643600658
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "ccb9d531ae0a2fa06ede2c3205796cf10bb8bef6bfc78c04a938e33ef6363335"
+     ],
+     [
+      10080,
+      "a0ff16e3c5682c0b891c8df5d1cf2e2c2048ed6b660a556c145cfe5dddbea5dc"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "3056d18b80cb7604f891d7a39fed9140aa21216f116cd4a5823e579770c2e071"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 9,
+    "side": "matched",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 372.2,
+   "n": 50400,
+   "k": 10,
+   "assess": 12600,
+   "cells": {
+    "joint": {
+     "loss": 0.26536389649472847,
+     "rounds": 98,
+     "budget": 100,
+     "seconds": 114.11843906797003,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.25635138513827105,
+     "rounds": 98,
+     "budget": 98,
+     "seconds": 114.3770826200489,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.25944838714993107,
+     "rounds": 77,
+     "budget": 77,
+     "seconds": 101.47417932702228,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.2732809123974972,
+     "rounds": 77,
+     "budget": 100,
+     "seconds": 93.05432188208215,
+     "rate": 0.1,
+     "fit_seconds": 80.81201335194055
+    },
+    "control_refit": {
+     "loss": 0.26334836316462346,
+     "rounds": 77,
+     "budget": 77,
+     "seconds": 97.30775363894645,
+     "rate": 0.1,
+     "fit_seconds": 81.43053508992307
+    },
+    "smooth": {
+     "loss": 0.266840850389148,
+     "rounds": 93,
+     "budget": 100,
+     "seconds": 107.82194113591686,
+     "rate": 0.1,
+     "fit_seconds": 97.58163699496072
+    },
+    "smooth_refit": {
+     "loss": 0.2564180966557124,
+     "rounds": 93,
+     "budget": 93,
+     "seconds": 105.96615214110352,
+     "rate": 0.1,
+     "fit_seconds": 95.22146472195163
+    }
+   },
+   "splits": {
+    "": [
+     [
+      40320,
+      "efb96473e26b77af66572684d58af7da3ea40834cc2c3c29e0ca88382e44c31c"
+     ],
+     [
+      10080,
+      "f032d2b2938efcca8c8a9ad021adae35e88950333063d2f13b239518d42be33b"
+     ]
+    ],
+    "_refit": [
+     [
+      50400,
+      "6163b029912548eae2e47940fbfbdd1232219a661ec52547592d7537ac328016"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  }
+ ]
+}

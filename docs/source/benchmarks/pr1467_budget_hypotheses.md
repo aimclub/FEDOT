@@ -5845,3 +5845,81 @@ policy-first-20261223 copies, only after H93 completes there. Stop
 new admissions by 08:55 UTC with the deadline at 10:25. No retries
 or extensions. Two local tests passed with three host-only skips.
 Require synthetic training, transport and audit before admission.
+
+### H93 and H94 results · 2026-12-23 UTC
+
+All 45 jobs passed. [Ruthenium](h93-ruthenium.json), [Copper](h93-copper.json)
+and [Dysprosium](h93-dysprosium.json) finished at 01:36:33, 01:40:11
+and 02:15:44 UTC. All workers exited. Independent checks verified
+1,559 files per host, matched H90 data and models, leaf bounds and
+all TRAIN assessment probabilities. Seven equal horizons shared
+the refit, giving 128 actual fits. Median AMLB time was 93.2 s and
+maximum 712.3 s. Independent calculations reproduced the task ratios.
+
+[TRAIN results](h93-summary.json) on the five high-class tasks.
+
+| Comparison | Ratio | W/T/L | Winning folds | Worst ratio |
+| --- | ---: | ---: | ---: | ---: |
+| H93 own horizon vs plain | 0.976186 | 5/0/0 | 9/9 | 0.99837 |
+| H93 own horizon vs smooth | 0.989054 | 4/0/1 | 8/9 | 1.01095 |
+| H94 matched horizon vs plain | 0.985261 | 5/0/0 | 8/9 | 0.99855 |
+| H93 own vs H94 matched horizon | 0.990789 | 5/0/0 | 9/9 | 0.99982 |
+
+Both hypotheses passed. Holding the requested horizon fixed still
+reduced loss by 1.47%. Using the safeguarded pilot's own horizon
+reduced it by another 0.92% relative to the matched count. Versus
+smoothing alone, the sole regression was on mfeat-factors.
+These comparisons use overlapping TRAIN partitions on five tasks.
+
+H96–H98 started after 68c60942e95ed3e6443e3b2d1a7b443618f2e48a.
+All hosts completed their H93 audits before passing five tests,
+synthetic AMLB transport and a separate decision and timing audit.
+Verified 1,559 entries per new copy, with expected isolated paths
+in the real parent and child processes and no overlay.
+
+| Host | Start UTC | Jobs | Queue PID | Manifest SHA256 |
+| --- | --- | ---: | ---: | --- |
+| Ruthenium | 01:44:43 | 117 | 190713 | 3f80ae51a7665e2cc3e201089c3bd3421a142e874620b5766c6673a597417842 |
+| Copper | 01:45:14 | 117 | 2580551 | 7b183419431e12e8e4b8da8f2614c2f229c603e73120cb1af71c4be7765692ec |
+| Dysprosium | 02:34:16 | 108 | 183759 | 4bfa63d75f6666264bce2d77624479c76bb19c74ae57ee5d5d445b178f404158 |
+
+## H99 and H100 · prospective 2026-12-23 UTC
+
+H93 and H94 support both leaf interventions on the five high-class
+tasks. Measure the external behavior of the already specified H98
+procedure on all TRAIN rows of each H73 fold. This is a fixed
+descriptive transfer check. No H96–H98 results, TEST scores or
+external labels enter routing or model choices.
+
+[Plan](h99-full-policy-transfer-plan.json) SHA256
+4c0278d9f88b8ceb9ccbdaf4b83d957edddc7fa87984bd390eb430ae2750270d.
+Reconstructed class support from H73 TRAIN labels and the actual
+pilot horizon after checking all 1,533 pinned files per host.
+
+* H99 uses path_smooth=20 and max_delta_step=1 on the 45 cases
+  with at least ten classes, rate 0.1, own pilot and full refit.
+  Compare against the matched H84 plain refit.
+* H100 covers 342 pairs including H99. On other tasks apply H95,
+  using one fit for 100 rounds when the smallest expected class
+  count at 85% sampling reaches 1,000. Otherwise use the H84 paid
+  plain procedure. Report the 198 eligible cases separately.
+
+Reuse the 99 unchanged paid cases and 85 H84 refits already requested
+at 100 rounds. Train only the missing 113 fixed models plus the
+45 pilot and refit pairs. This gives 158 new jobs and 203 fits.
+The charged rounds include shared models and pilots when required.
+On each host schedule H99 before the remaining fixed fits. Require
+all prescribed pairs for a complete comparison. Verify H73 and H84
+pins and evidence, class order, labels, full-row fingerprints,
+tree parameters, bounds, probabilities, AMLB exports and budgets.
+After all queues finish, report external sklearn logloss ratios
+aggregated over folds then tasks, binary mean AUC differences,
+multiclass results and task variation. No external selection,
+threshold tuning, generalization claims or default changes.
+
+Use fresh full-policy-transfer-20261223 copies after H96 on the
+host. Keep 8 threads, one worker, 324 s per fit, 3240 s computation,
+3600 s AMLB training and duration, 3900+5 s parent guard. No new
+job after 08:55 UTC. Stop with incomplete coverage if needed.
+Two local tests passed with two host-only skips. Require preflight
+and independent synthetic transport checks.
