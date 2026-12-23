@@ -1,0 +1,8177 @@
+[
+ {
+  "host": "dysprosium",
+  "fold": 0,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 18,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      276,
+      50,
+      871,
+      47
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.38240269292314677,
+      "rounds": 59,
+      "budget": 89,
+      "fit_seconds": 0.38554747705347836
+     },
+     "control_refit": {
+      "loss": 0.37281565382279175,
+      "rounds": 59,
+      "budget": 59,
+      "fit_seconds": 0.17062427394557744
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "596c07e8028753f58622e07a755f8c8324a2c20f2423be5a7f696b6914ddc780"
+      ],
+      [
+       249,
+       "824f56941eb40d58b96673b91b91b59b4970f51fe89c4c2926aa6e55ee9457c5"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "eacb3321982a5cc5d875f6b5a42caed649e6fd7f13a055c3ecacab2a4041dede"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 23.1,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5164407114852971,
+      "rounds": 40,
+      "budget": 70,
+      "fit_seconds": 0.3230552520835772
+     },
+     "control_refit": {
+      "loss": 0.49771245398913705,
+      "rounds": 40,
+      "budget": 40,
+      "fit_seconds": 0.20442191394977272
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "7977f82ff9460da4f0244f1fa79426e66d826ad7ec9faff44fbbcc5fc6650979"
+      ],
+      [
+       144,
+       "7e8a8adf83389b8f4d5c364785def2cc4c1fbde0debbbea164c17eb114a0bd66"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "0d065e92ada61a5ed8af106d5c182f5cbf17439ed8c4d98225dbad18fed436ac"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 16.8,
+    "n": 2148,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1073
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.3907535001144814,
+      "rounds": 37,
+      "budget": 67,
+      "fit_seconds": 1.2483592999633402
+     },
+     "control_refit": {
+      "loss": 0.39063496822245397,
+      "rounds": 37,
+      "budget": 37,
+      "fit_seconds": 0.9563385170185938
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1718,
+       "806ba220103bbfc8023cd7367cd0fabf907bb4b88d5f912df746e8b76aaab221"
+      ],
+      [
+       430,
+       "19635ce15d34640e8de605d17df7533412f2fbd05fd3075ca4cfd242573759e9"
+      ]
+     ],
+     "_refit": [
+      [
+       2148,
+       "25f8d3491eb7e7a4146eb3fdea27358738690d663105d33075d50a4fb125761b"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 38.1,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.1538459251066926,
+      "rounds": 68,
+      "budget": 98,
+      "fit_seconds": 1.6608597439480945
+     },
+     "joint_refit": {
+      "loss": 0.14306708942353935,
+      "rounds": 68,
+      "budget": 68,
+      "fit_seconds": 1.017804347909987
+     },
+     "control": {
+      "loss": 0.15574500137372116,
+      "rounds": 75,
+      "budget": 100,
+      "fit_seconds": 0.8392387779895216
+     },
+     "control_refit": {
+      "loss": 0.14696001921217308,
+      "rounds": 75,
+      "budget": 75,
+      "fit_seconds": 0.8140749830054119
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "e0e1e9f9546e8ebcf35c574ed9527a0db1149f3428046911dec0ced64a6e6395"
+      ],
+      [
+       288,
+       "f242c2063a547fe703447cddfecc6ecf70d7dac219ca57067c6e8b8eb893ca6f"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "5b5962a9f8af709a5b17d74c24fe5e4c37e08bbca2c643452e77c92aedba1348"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 16.7,
+    "n": 3689,
+    "k": 2,
+    "assess": 922,
+    "decision": {
+     "counts": [
+      1845,
+      1844
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.13047881343150122,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.25217189104296267
+     },
+     "control": {
+      "loss": 0.1424430356992494,
+      "rounds": 61,
+      "budget": 91,
+      "fit_seconds": 0.245025229989551
+     },
+     "control_refit": {
+      "loss": 0.13455861978963227,
+      "rounds": 61,
+      "budget": 61,
+      "fit_seconds": 0.14063315407838672
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "69873c37d0e6646763754ca1f1d3d457484dfbe13c85b9de8d7b5e9e70b86805"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "d754441eb4e8a759a4a67a116ed9fba2b926c00751bf00df1e61bc921afe5a2b"
+      ],
+      [
+       738,
+       "edd6ad8ad74f2d07595a54e95ca1016e592c66d992a0269c375b4efa13739692"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 26,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1366,
+      22227
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16375181431358085,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8302072170190513
+     },
+     "control": {
+      "loss": 0.1701326428377956,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.0729544650530443
+     },
+     "control_refit": {
+      "loss": 0.16375181431358085,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8302072170190513
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "80bc3a1674e418e003bfa89f18e30a499a573124b24c2c745b9c40eac95fb062"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "4c258921d1c40ba5c6055c038b88d4abe380d8124b4a33ce559546fba7bb8a80"
+      ],
+      [
+       4719,
+       "9448095731786024ce6145012f9e1ec6037dc5511ca1589c7fc0a99a365d06af"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 31.4,
+    "n": 48641,
+    "k": 3,
+    "assess": 12160,
+    "decision": {
+     "counts": [
+      4644,
+      11977,
+      32020
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.47584781071870946,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.466869645053521
+     },
+     "control": {
+      "loss": 0.4786085467196277,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.871423864969984
+     },
+     "control_refit": {
+      "loss": 0.47584781071870946,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.466869645053521
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "28cbf4aaf5109f140542f7a9861a2253ab29c92ab697dd6dc1c9665ea808ef7c"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "f25fcddf4d38b9f925b87ce3c7d7aa85933ff9bf0b4f1a25c689d895cc8a8522"
+      ],
+      [
+       9729,
+       "d7cb8a2a34b90054e042dff23dedd0d2720631496aaf213c1d9e9793541405b0"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 97.7,
+    "n": 46941,
+    "k": 100,
+    "assess": 11735,
+    "decision": {
+     "counts": [
+      335,
+      209,
+      80,
+      345,
+      313,
+      277,
+      231,
+      389,
+      258,
+      1592,
+      161,
+      95,
+      102,
+      609,
+      223,
+      189,
+      367,
+      164,
+      517,
+      531,
+      236,
+      191,
+      609,
+      186,
+      418,
+      165,
+      86,
+      88,
+      84,
+      93,
+      131,
+      244,
+      1595,
+      1888,
+      316,
+      2154,
+      129,
+      104,
+      432,
+      227,
+      243,
+      424,
+      141,
+      592,
+      152,
+      196,
+      137,
+      286,
+      397,
+      105,
+      96,
+      2204,
+      87,
+      1292,
+      152,
+      938,
+      789,
+      276,
+      326,
+      137,
+      685,
+      489,
+      122,
+      316,
+      385,
+      169,
+      1563,
+      360,
+      214,
+      234,
+      408,
+      216,
+      102,
+      88,
+      392,
+      1316,
+      2884,
+      917,
+      135,
+      154,
+      119,
+      270,
+      167,
+      127,
+      550,
+      319,
+      722,
+      1336,
+      253,
+      575,
+      92,
+      1396,
+      1304,
+      296,
+      130,
+      117,
+      855,
+      1311,
+      220,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.6675239493547642,
+      "rounds": 51,
+      "budget": 81,
+      "fit_seconds": 26.679730947013013
+     },
+     "joint_refit": {
+      "loss": 2.6382965301355985,
+      "rounds": 51,
+      "budget": 51,
+      "fit_seconds": 17.63082634098828
+     },
+     "control": {
+      "loss": 2.7938642187962306,
+      "rounds": 28,
+      "budget": 58,
+      "fit_seconds": 15.75328121590428
+     },
+     "control_refit": {
+      "loss": 2.763636405156036,
+      "rounds": 28,
+      "budget": 28,
+      "fit_seconds": 8.23722580994945
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "be5e6dc073253cb41585519bcb6364062a2544d87ccc571cab4f1aac28c0db3a"
+      ],
+      [
+       9389,
+       "b9d899ba2874a0351b9751f75d62e98ab66f63224e98726fb9907a6db0cf784b"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "d70a9488ff260635b8f25fb7be3e9e66252d54c249d2d8bdee47dd8a5f1b3732"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 28.5,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3121,
+      16604
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.27147127551758127,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.295860245008953
+     },
+     "control": {
+      "loss": 0.2804014416426085,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.578267875011079
+     },
+     "control_refit": {
+      "loss": 0.27147127551758127,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.295860245008953
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "be0dfabdc28f6532268f42fc43002786fcedd26b7322779626adab161344df4c"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "db0c0ef3eaf6a6bb4b65fafb9b9cc54ee84a7ca13874625f53fe940a60c9fea7"
+      ],
+      [
+       6454,
+       "02f95809795e74e5a9ecc4df7f3a5f2adbe61e97574b0fb00b6396841bd14dd1"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 40.8,
+    "n": 24814,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7088,
+      17726
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.0801091146742504,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.828246739925817
+     },
+     "control": {
+      "loss": 0.0814517414219515,
+      "rounds": 97,
+      "budget": 100,
+      "fit_seconds": 6.090168418944813
+     },
+     "control_refit": {
+      "loss": 0.08050029775204375,
+      "rounds": 97,
+      "budget": 97,
+      "fit_seconds": 5.658468882902525
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       24814,
+       "b98c0f92e80030885f7d5cf2b4c7a407e5b3a08c0852305ab173e57a1f9b9c05"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19851,
+       "a38dbbb06febdaea51f2467cb20032dbc8edf675b060f06028ef41bf330db032"
+      ],
+      [
+       4963,
+       "43ff2887797483ae57de60d8881a8d5aaa3f1b353b7b9dc23e21aa89f218db7d"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 813.3,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      714,
+      690,
+      705,
+      717,
+      751,
+      741,
+      711,
+      722,
+      704,
+      745
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.4248522315316023,
+      "rounds": 88,
+      "budget": 100,
+      "fit_seconds": 219.3307402129285
+     },
+     "joint_refit": {
+      "loss": 1.4204455017868196,
+      "rounds": 88,
+      "budget": 88,
+      "fit_seconds": 221.47691907000262
+     },
+     "control": {
+      "loss": 1.4749398402882825,
+      "rounds": 73,
+      "budget": 100,
+      "fit_seconds": 153.16265399404801
+     },
+     "control_refit": {
+      "loss": 1.426249255884009,
+      "rounds": 73,
+      "budget": 73,
+      "fit_seconds": 136.66484895301983
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "3345475b2eeb61384017901e65550c9110c7c9054bed26f4d68d5e6f70c83433"
+      ],
+      [
+       1440,
+       "7542299a2971478967c516314596f9011104a3ed74607e89bdb9358f34764e97"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "4b207719422b0546f42a7e73a3b419ed70cab18464d7a645ff315b94f4166b80"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 75,
+    "n": 388355,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172990
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6041940801999414,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.7384946399834
+     },
+     "control": {
+      "loss": 0.6065725734297784,
+      "rounds": 58,
+      "budget": 88,
+      "fit_seconds": 14.998387789935805
+     },
+     "control_refit": {
+      "loss": 0.6044831994589762,
+      "rounds": 58,
+      "budget": 58,
+      "fit_seconds": 9.714732896070927
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388355,
+       "972f4e25b076e7438cb5f8f95b04de8a1aa45e7604c5e7a33e9b4b5aa924926a"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "3c0e84921de4fa8c8ef6e3863af60b760551e25bb1b76456dbafedbca0ecda65"
+      ],
+      [
+       77671,
+       "7c6192a0a7f9aab135bc2bfa4f137453eca4603212dd1ee5e299d9e7c00a98ea"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 1,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 28.4,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      276,
+      50,
+      871,
+      47
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4002282049142727,
+      "rounds": 59,
+      "budget": 89,
+      "fit_seconds": 0.36500817409250885
+     },
+     "control_refit": {
+      "loss": 0.38600956967831995,
+      "rounds": 59,
+      "budget": 59,
+      "fit_seconds": 0.21127084002364427
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "32bd4804527fefe9e8cebd6d44f4721217cda5e75cbfa66d603907b27fad39ad"
+      ],
+      [
+       249,
+       "38bf02831c1de736c612a66f2bbc4ed5eccc281c372d805f0a32fb3e15d50317"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "6dc7e358a3824e2a4da6b2477fe82029bf0bbb1bc84815563ba4a8ac017b1f93"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 16.7,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.49325466663690365,
+      "rounds": 29,
+      "budget": 59,
+      "fit_seconds": 0.31234009203035384
+     },
+     "control_refit": {
+      "loss": 0.48759266756279557,
+      "rounds": 29,
+      "budget": 29,
+      "fit_seconds": 0.18063212104607373
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "d796620405a1de7cedce80de1850e43a25720838a539c269b2b2cd1acfe12f32"
+      ],
+      [
+       144,
+       "253f8d54efb4f41199701bc4e6809650fd38809761828af265397a10c49b67c9"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "77d10b15afd17c9e3457e5cd70a43a984577d0316dfc164f96beb424bcbf3b73"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 17.9,
+    "n": 2148,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1073
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4125586990992282,
+      "rounds": 24,
+      "budget": 54,
+      "fit_seconds": 1.2758496820461005
+     },
+     "control_refit": {
+      "loss": 0.407384591017118,
+      "rounds": 24,
+      "budget": 24,
+      "fit_seconds": 0.9644699780037627
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1718,
+       "d5506bf4969d9abaf7e5bde70910b78421e326db0873cb862ec7a0fc695f1c14"
+      ],
+      [
+       430,
+       "dc229970e3ff47773a76b795b3f796a2709277dc650adab371f4be8a9c17bd89"
+      ]
+     ],
+     "_refit": [
+      [
+       2148,
+       "56f141eddd953b5563b469e0bfbf6651a5304bf2eba655c6982ddfa9e4251567"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 22,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.1215671969452303,
+      "rounds": 76,
+      "budget": 100,
+      "fit_seconds": 1.3608058539684862
+     },
+     "joint_refit": {
+      "loss": 0.10521466286395142,
+      "rounds": 76,
+      "budget": 76,
+      "fit_seconds": 1.070547602022998
+     },
+     "control": {
+      "loss": 0.12374475104515441,
+      "rounds": 56,
+      "budget": 86,
+      "fit_seconds": 0.8908075209474191
+     },
+     "control_refit": {
+      "loss": 0.11498586799517639,
+      "rounds": 56,
+      "budget": 56,
+      "fit_seconds": 0.7040841589914635
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "13c96278f9de922f3d2faf33628d37436e88f8b6934305ce7f6e94e418da3fa5"
+      ],
+      [
+       288,
+       "cdb4b6627c279b3fcde37d241771b067fbdd2e0deb3169800e2339dc89551c6e"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "a9db8dac57f4b6800b6203b6ea44a627e18d1da93a0dcab750805a0094622328"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 18.5,
+    "n": 3689,
+    "k": 2,
+    "assess": 922,
+    "decision": {
+     "counts": [
+      1845,
+      1844
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.135237248586719,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.2445412640227005
+     },
+     "control": {
+      "loss": 0.1398880005452009,
+      "rounds": 73,
+      "budget": 100,
+      "fit_seconds": 0.25533767603337765
+     },
+     "control_refit": {
+      "loss": 0.13858678038293198,
+      "rounds": 73,
+      "budget": 73,
+      "fit_seconds": 0.15520463103894144
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "c0df1e56934a28388b6dcaf5c8e0340ec49e89c9d0dd508df94f67a0608655c2"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "6f731d5197ed78660ef13e23dfc382988c4feae546123b386101a345982b5cb3"
+      ],
+      [
+       738,
+       "742e0ab44e98d37292b61e65cde1df57ffe9745ba8e376847de7d433d3191453"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 26.2,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1366,
+      22227
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16335369280962417,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.7585605441126972
+     },
+     "control": {
+      "loss": 0.16755684468228493,
+      "rounds": 99,
+      "budget": 100,
+      "fit_seconds": 0.9014163579558954
+     },
+     "control_refit": {
+      "loss": 0.16368515038672854,
+      "rounds": 99,
+      "budget": 99,
+      "fit_seconds": 0.6835441360017285
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "c9022918ab04d28e97d095f29a31776a31731cbd3587730764d4b40aff100729"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "5bbc0d6a054f5abf842f6d75921de5bac8d81b1f6331aa19dbe5708f5ec7d10a"
+      ],
+      [
+       4719,
+       "b551300fb9f3841404a7ff4d8d1d89c6be5f6a8cad25fa62e78ed13b041b0ec7"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 33.8,
+    "n": 48641,
+    "k": 3,
+    "assess": 12160,
+    "decision": {
+     "counts": [
+      4644,
+      11977,
+      32020
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.47492398785154694,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.504007585928775
+     },
+     "control": {
+      "loss": 0.47676622183397005,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.758190661901608
+     },
+     "control_refit": {
+      "loss": 0.47492398785154694,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.504007585928775
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "cf579c4d4c25600cc1886bb9a831ac7b1adfc9e969246a545fe399d4a0afa66a"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "04ee0242b98033ed7ecbb6b75c0d2436ba94bf1f9304ba09a196979df7156006"
+      ],
+      [
+       9729,
+       "c2b86a5eae36ca30cd4e939a63f54bd79f10d77a766dc435fa0017e7f381d308"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 101,
+    "n": 46941,
+    "k": 100,
+    "assess": 11735,
+    "decision": {
+     "counts": [
+      335,
+      209,
+      80,
+      345,
+      313,
+      276,
+      231,
+      389,
+      257,
+      1591,
+      160,
+      95,
+      102,
+      609,
+      223,
+      189,
+      368,
+      164,
+      517,
+      531,
+      236,
+      191,
+      609,
+      186,
+      418,
+      165,
+      86,
+      88,
+      83,
+      93,
+      131,
+      244,
+      1595,
+      1888,
+      316,
+      2154,
+      129,
+      104,
+      432,
+      228,
+      242,
+      424,
+      141,
+      592,
+      153,
+      196,
+      137,
+      286,
+      397,
+      105,
+      96,
+      2205,
+      87,
+      1292,
+      153,
+      938,
+      789,
+      276,
+      326,
+      137,
+      685,
+      489,
+      122,
+      316,
+      385,
+      169,
+      1564,
+      360,
+      214,
+      234,
+      408,
+      216,
+      101,
+      88,
+      391,
+      1316,
+      2884,
+      917,
+      135,
+      154,
+      119,
+      270,
+      167,
+      127,
+      550,
+      319,
+      722,
+      1336,
+      253,
+      575,
+      92,
+      1397,
+      1304,
+      296,
+      130,
+      117,
+      855,
+      1312,
+      220,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.678571746617868,
+      "rounds": 52,
+      "budget": 82,
+      "fit_seconds": 24.507026493083686
+     },
+     "joint_refit": {
+      "loss": 2.6453247678277076,
+      "rounds": 52,
+      "budget": 52,
+      "fit_seconds": 16.50542988209054
+     },
+     "control": {
+      "loss": 2.8081220236129316,
+      "rounds": 33,
+      "budget": 63,
+      "fit_seconds": 18.271977989003062
+     },
+     "control_refit": {
+      "loss": 2.771463062738831,
+      "rounds": 33,
+      "budget": 33,
+      "fit_seconds": 10.645383128081448
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "4aa73f78ad9be52804dcb2c1c9ee02408eda8864dec0421d931c5a9d30fd4262"
+      ],
+      [
+       9389,
+       "896c246ef45cb3fd56da873f1d2a838df910f47fc90de2bc888bc85e2442fc8a"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "b4ef4ff98d59d243a23a9b5846d57faaa47b6be763b028e65ebc925aad889faa"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 26.9,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3121,
+      16604
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.2741189251899326,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.3961163880303502
+     },
+     "control": {
+      "loss": 0.2801290087353358,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.7843213349115103
+     },
+     "control_refit": {
+      "loss": 0.2741189251899326,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.3961163880303502
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "8d619c6d7f173a1372bb82fb2cc927ecd842ca907186179a7668360a2df3c929"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "56163ed6395c22a3f0a6347e5dc04886b4275d369713527c44baa5989e495a79"
+      ],
+      [
+       6454,
+       "9598a26344a95c1d2ef13d0b222ecb54ad1cb28ceeef547bbb770e278c0a4dfa"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 31.4,
+    "n": 24814,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7087,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.08181598586849374,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.770739502971992
+     },
+     "control": {
+      "loss": 0.08245084117554424,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.856881813961081
+     },
+     "control_refit": {
+      "loss": 0.08181598586849374,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.770739502971992
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       24814,
+       "cf8e585273229b82f7b2e490b88689daa0dbf722e2599c9ff23cc58b04b7713a"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19851,
+       "10751168367caaae4aeccbc4e51b3c62ac8fb58750417849d856600e2f928b76"
+      ],
+      [
+       4963,
+       "c2b9f2e25f33c441ff1926178f5c5bfe8cfc9e508f5f5f301129ad0b40385362"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 839.1,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      714,
+      690,
+      705,
+      717,
+      751,
+      741,
+      711,
+      722,
+      704,
+      745
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.483291564168502,
+      "rounds": 92,
+      "budget": 100,
+      "fit_seconds": 215.15476690395735
+     },
+     "joint_refit": {
+      "loss": 1.4499808252540711,
+      "rounds": 92,
+      "budget": 92,
+      "fit_seconds": 228.24213019292802
+     },
+     "control": {
+      "loss": 1.520892490268541,
+      "rounds": 90,
+      "budget": 100,
+      "fit_seconds": 155.13817510800436
+     },
+     "control_refit": {
+      "loss": 1.4977123504452188,
+      "rounds": 90,
+      "budget": 90,
+      "fit_seconds": 160.21351026196498
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "637c07b7318ff989e5cf52bfc8badc63a721fd597b98724c02962d01ac6fae97"
+      ],
+      [
+       1440,
+       "259f8e1cd2de8f39bd2d441ce4bff98a2a3202828bf67af524e21dec404b33ce"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "86af892bbaba96ae286561ae5bd6f5a5f82ba150e2d639250a0cdd16fd992566"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 75.4,
+    "n": 388355,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172990
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6056403434257297,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.372164248023182
+     },
+     "control": {
+      "loss": 0.6070718893452203,
+      "rounds": 65,
+      "budget": 95,
+      "fit_seconds": 14.374520494020544
+     },
+     "control_refit": {
+      "loss": 0.6056402769339384,
+      "rounds": 65,
+      "budget": 65,
+      "fit_seconds": 9.448836570023559
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388355,
+       "cdcca53af3f6d8a29ee26ae55cbaaae323adad03b181775bf9e8a52eb7f7bd1d"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "0138fba757a7521834555a65b022986aecc4fe0b1debf6d5a804e052bb041ab0"
+      ],
+      [
+       77671,
+       "82448cd714ff11d20406823ab1c4ec6858c7a909a92e13832c45ebf935ac2d92"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 2,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 24.4,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      276,
+      50,
+      871,
+      47
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.42371342731492917,
+      "rounds": 59,
+      "budget": 89,
+      "fit_seconds": 0.31742101395502687
+     },
+     "control_refit": {
+      "loss": 0.4020192155439896,
+      "rounds": 59,
+      "budget": 59,
+      "fit_seconds": 0.18509023799560964
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "7e28cf268a6cfc1ce47ba005a6a5cb0bba7035558996b39f9df0582b0a9e384d"
+      ],
+      [
+       249,
+       "21b22662ca77cc874d226e34c77b51fceef731fe671e6cd42d4a4dfcaac43634"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "9fa21685225b89db56ae7e299313dfac4902f8474119930d0d30150c4ab430cc"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 17.9,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5139925242880288,
+      "rounds": 29,
+      "budget": 59,
+      "fit_seconds": 0.32163569796830416
+     },
+     "control_refit": {
+      "loss": 0.5154496232836092,
+      "rounds": 29,
+      "budget": 29,
+      "fit_seconds": 0.19710960402153432
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "dfe13b6add04cf50dd250f45a655f9260facdb912345ea488251922e39e23b48"
+      ],
+      [
+       144,
+       "c16f5d4a449e4a168088ac8eea6ab95ede7012e80fcfee0ec8b25ccc9aa587c3"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "dc3aba97368ca94ed0287b7d4b6e241ef41af382ea1d0db636a3fbaeff6e1d1d"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 24.1,
+    "n": 2148,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1074,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.43994681392119506,
+      "rounds": 24,
+      "budget": 54,
+      "fit_seconds": 1.227024674997665
+     },
+     "control_refit": {
+      "loss": 0.43801603047306137,
+      "rounds": 24,
+      "budget": 24,
+      "fit_seconds": 0.9322486439486966
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1718,
+       "b80167909c30430d6fc44d0a11c9da1fe1da6f03878c7efb25d6b514c9e02101"
+      ],
+      [
+       430,
+       "f4e4586ab9befce776b9adca4ad95eedd7653ac8506dc1117c165f343f2b9b2f"
+      ]
+     ],
+     "_refit": [
+      [
+       2148,
+       "ffeb65475b2ded31e32f6f62197a883b15e2583c35eecc0699e9b891975f34bc"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 21.9,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.1174321694851897,
+      "rounds": 76,
+      "budget": 100,
+      "fit_seconds": 1.2033317770110443
+     },
+     "joint_refit": {
+      "loss": 0.09037332928846945,
+      "rounds": 76,
+      "budget": 76,
+      "fit_seconds": 0.8545181129593402
+     },
+     "control": {
+      "loss": 0.11237398777060749,
+      "rounds": 76,
+      "budget": 100,
+      "fit_seconds": 0.7132395170629025
+     },
+     "control_refit": {
+      "loss": 0.09241929213606782,
+      "rounds": 76,
+      "budget": 76,
+      "fit_seconds": 0.660476676071994
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "d62d51e65da42b63b0ca16d13eb37d29eb61341b6ce7f8e0f05b788e19872963"
+      ],
+      [
+       288,
+       "50a26176553c30b21ae4ba61477713fd1db45f70a371cd66014fb5b1c07a372d"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "39e25fba699115c3236cd2e651808f328f9125d22d405eea403dc39799ecc968"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 27.5,
+    "n": 3689,
+    "k": 2,
+    "assess": 922,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.1525766161093022,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.2531111439457163
+     },
+     "control": {
+      "loss": 0.16451668398841085,
+      "rounds": 60,
+      "budget": 90,
+      "fit_seconds": 0.22613284306135029
+     },
+     "control_refit": {
+      "loss": 0.15636385330099187,
+      "rounds": 60,
+      "budget": 60,
+      "fit_seconds": 0.13720531295984983
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "d88ea69271409ff31f2f2f02e6b58f8bf85498483384e04dc9686b82517fc505"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "ec14fc8255ea873fbe88134aab3185d579baffca81f61c5a80034a54bf0bf2d6"
+      ],
+      [
+       738,
+       "af224e8b46111c12e320d24c885818dac0ab3cf6e699723ef063d4f748ed7465"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 21,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1365,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.163055639839556,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.7836091089993715
+     },
+     "control": {
+      "loss": 0.168044475308631,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.9501169619616121
+     },
+     "control_refit": {
+      "loss": 0.163055639839556,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.7836091089993715
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "b3c58ca552c4f62a6ac10801aa08518613189a8ce7489ff02be1245e51e5e4d1"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "1d0f70fcb4a401f24c22ebdb8226d2161807af88c228e811d3d7bb6ede54b8e0"
+      ],
+      [
+       4719,
+       "be8847c230377e406326533a64dbb5dd432d5020da546bc265e3292d038726f2"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 34.7,
+    "n": 48641,
+    "k": 3,
+    "assess": 12160,
+    "decision": {
+     "counts": [
+      4644,
+      11977,
+      32020
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.47811827289289816,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.251481065060943
+     },
+     "control": {
+      "loss": 0.4828608336493118,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.706385541940108
+     },
+     "control_refit": {
+      "loss": 0.47811827289289816,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.251481065060943
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "b69b93fb9ddab94a8e69f0707d6e06286bcff96d734584b042c5421ca06d4859"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "684dbc2e06776645d567717ee1b0ec99fbcbb08589ea2b90bafbac23525faa12"
+      ],
+      [
+       9729,
+       "f87f95d5e8c74cde83d4a18abb27807bd16c0df5e968ad51cb5e2e95c58ba7a4"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 101.4,
+    "n": 46941,
+    "k": 100,
+    "assess": 11735,
+    "decision": {
+     "counts": [
+      335,
+      210,
+      80,
+      345,
+      313,
+      276,
+      231,
+      390,
+      257,
+      1591,
+      160,
+      95,
+      102,
+      609,
+      223,
+      188,
+      367,
+      164,
+      517,
+      531,
+      236,
+      191,
+      609,
+      185,
+      419,
+      165,
+      86,
+      88,
+      83,
+      93,
+      132,
+      244,
+      1596,
+      1888,
+      316,
+      2154,
+      129,
+      105,
+      432,
+      228,
+      242,
+      424,
+      141,
+      592,
+      153,
+      196,
+      137,
+      285,
+      397,
+      106,
+      96,
+      2205,
+      87,
+      1292,
+      153,
+      938,
+      789,
+      276,
+      326,
+      137,
+      685,
+      489,
+      121,
+      316,
+      385,
+      169,
+      1564,
+      360,
+      213,
+      234,
+      408,
+      216,
+      101,
+      88,
+      391,
+      1316,
+      2884,
+      917,
+      135,
+      154,
+      119,
+      270,
+      167,
+      128,
+      551,
+      319,
+      721,
+      1336,
+      253,
+      574,
+      92,
+      1396,
+      1304,
+      296,
+      130,
+      117,
+      855,
+      1312,
+      219,
+      301
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.691092751221831,
+      "rounds": 50,
+      "budget": 80,
+      "fit_seconds": 24.216320271021686
+     },
+     "joint_refit": {
+      "loss": 2.6574564710297035,
+      "rounds": 50,
+      "budget": 50,
+      "fit_seconds": 17.08959397894796
+     },
+     "control": {
+      "loss": 2.8133547387143056,
+      "rounds": 32,
+      "budget": 62,
+      "fit_seconds": 16.718665925902314
+     },
+     "control_refit": {
+      "loss": 2.785917016902331,
+      "rounds": 32,
+      "budget": 32,
+      "fit_seconds": 9.90331399301067
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "1930acfad245b6991f3d2d921166a0bc64bf40c51d7b2afc5f7e00868ff21c6f"
+      ],
+      [
+       9389,
+       "e338ca199fa1c54b75033d511b47f066039a4c04648b05e0da3ee0115e8ba2d0"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "1679c4be1b5db25a3b322ba29d7043737a6b088b0db17772f033b5c5cc142806"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 31.9,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3120,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.2741328887163581,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.328115687938407
+     },
+     "control": {
+      "loss": 0.28419589355978847,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.5175822679884732
+     },
+     "control_refit": {
+      "loss": 0.2741328887163581,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.328115687938407
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "5ba04b5fb726a04b01a1f89b784e7cc8fbfc15c7d281834ac7fab9abdfaf8d1e"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "f5302bf71d4527746a47a346467ea9afd51324d331075fd78b2dce2656806027"
+      ],
+      [
+       6454,
+       "cf849c0f3bd4117ab560a637bb2765adc7de32c636ba20a502dfe8ad0652fbd5"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 36.4,
+    "n": 24814,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7087,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.08078850814673248,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.708444333984517
+     },
+     "control": {
+      "loss": 0.08342354040238986,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.862167358980514
+     },
+     "control_refit": {
+      "loss": 0.08078850814673248,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.708444333984517
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       24814,
+       "6b9797a4792a4f3c62c93ca58141fcd1f8cb094524fb73b20555da5ba1241cbf"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19851,
+       "7f11de87f4887f4e883705cad4d90bde25b79f44405e7824aecfec49929ec02c"
+      ],
+      [
+       4963,
+       "072a9cbbec7a06f8bfc8c1a18fb2c4280e44f11bb9f590be89c42695f4942799"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 784.4,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      714,
+      690,
+      705,
+      717,
+      750,
+      741,
+      712,
+      722,
+      704,
+      745
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.4602806055523483,
+      "rounds": 70,
+      "budget": 100,
+      "fit_seconds": 214.9813615710009
+     },
+     "joint_refit": {
+      "loss": 1.4556939701269964,
+      "rounds": 70,
+      "budget": 70,
+      "fit_seconds": 184.7127513489686
+     },
+     "control": {
+      "loss": 1.492702983147926,
+      "rounds": 69,
+      "budget": 99,
+      "fit_seconds": 163.1284261229448
+     },
+     "control_refit": {
+      "loss": 1.4817403255004098,
+      "rounds": 69,
+      "budget": 69,
+      "fit_seconds": 141.9844627889106
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "5bf211fc2f10ad13353cce2e611a94982be707ed25663ce8dd7b7974c2d1d445"
+      ],
+      [
+       1440,
+       "605c2cb57458d49a8708e5e83281da92534a524ad41a8d55dce328b47e97cfad"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "a5de2fd950bd93e77c77a451bc3cdf1cd7bafa9ca6f52efdd0e2f98bfc372f5f"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 77.7,
+    "n": 388355,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172990
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6049329740140323,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 11.095229186001234
+     },
+     "control": {
+      "loss": 0.6068801903497408,
+      "rounds": 46,
+      "budget": 76,
+      "fit_seconds": 14.305974007002078
+     },
+     "control_refit": {
+      "loss": 0.6054621961185397,
+      "rounds": 46,
+      "budget": 46,
+      "fit_seconds": 9.605926465941593
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388355,
+       "b7d790d24e5d2547e80e3b358c9dd552c5d70a6c5b47357b0ac74055f389474e"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "929f7174a02f1333ad5262e26595dd7fbb4f3d88bc955a821e8031c5d8a69f14"
+      ],
+      [
+       77671,
+       "4f036a5d5abde9856b8c75949b6e1d4472f90177dff0ef12cebf9c708d68b1de"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 4,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 22.2,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      277,
+      50,
+      871,
+      46
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4594028204607968,
+      "rounds": 77,
+      "budget": 100,
+      "fit_seconds": 0.36027641396503896
+     },
+     "control_refit": {
+      "loss": 0.4376856099591614,
+      "rounds": 77,
+      "budget": 77,
+      "fit_seconds": 0.23492081393487751
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "a1a5132c8c02be72c4a7cb8e86676c7f5e76e09005df91270adee235d07bf9b3"
+      ],
+      [
+       249,
+       "3975ace64fba4c75931d0e83a11c71cb0e8daa775d8564a934b6cd7f2c92f331"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "df9527c625159f4e75787f8d2bdcda7aeffa838ba3f6bc83592755a1680d7259"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 18.2,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5492756927389981,
+      "rounds": 25,
+      "budget": 55,
+      "fit_seconds": 0.34441948495805264
+     },
+     "control_refit": {
+      "loss": 0.5519403180853268,
+      "rounds": 25,
+      "budget": 25,
+      "fit_seconds": 0.19634787901304662
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "91cf0d3855b560c19e2b4a7061e2ad76fb903af18e5f4ebed63a25187c11d910"
+      ],
+      [
+       144,
+       "8ddf197c83547d29468063f170d64f4e2b67ee636697413144a0acf4cc791a44"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "dd3bd6adaf125a7134cba515820387a82fbfc4623c6e4f9fb4b7307bd07cec4f"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 24.6,
+    "n": 2149,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.41173111687584935,
+      "rounds": 37,
+      "budget": 67,
+      "fit_seconds": 1.3262022419366986
+     },
+     "control_refit": {
+      "loss": 0.392774156600524,
+      "rounds": 37,
+      "budget": 37,
+      "fit_seconds": 0.9775885369163007
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1719,
+       "ed2d4e19026d55e8e1ec76af7a92da42578d9099c78b8b4fd94816b23136e870"
+      ],
+      [
+       430,
+       "e0327a056739fe06c1ef31b77d806b0c4f832dbfd25675c1f93b6f0b8df8dedb"
+      ]
+     ],
+     "_refit": [
+      [
+       2149,
+       "2c68a7e344f1e974a6e58f8d458392f7040a7c9651441629a17fdc4a9f1632a9"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 25.2,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.09852078575486559,
+      "rounds": 55,
+      "budget": 85,
+      "fit_seconds": 1.4017329229973257
+     },
+     "joint_refit": {
+      "loss": 0.08167639836221358,
+      "rounds": 55,
+      "budget": 55,
+      "fit_seconds": 1.022599951014854
+     },
+     "control": {
+      "loss": 0.10921345876887668,
+      "rounds": 43,
+      "budget": 73,
+      "fit_seconds": 0.8374643509741873
+     },
+     "control_refit": {
+      "loss": 0.0897920409000018,
+      "rounds": 43,
+      "budget": 43,
+      "fit_seconds": 0.763134145992808
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "323324078aaaa007afb5423bc88a278de9056c9b8349f023b691b4d5f4fd3135"
+      ],
+      [
+       288,
+       "a1734b75a9314562df6665ee1cb73287cafd351b8c700ee00f5d125b42b61e4f"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "d068a7bc48bcc253d144d848406e206ac7e7f57fff401c34f4d7ed8dcc9bf794"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 24.7,
+    "n": 3689,
+    "k": 2,
+    "assess": 923,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.17713761005950143,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.24063351994846016
+     },
+     "control": {
+      "loss": 0.1811893418425067,
+      "rounds": 70,
+      "budget": 100,
+      "fit_seconds": 0.24424815806560218
+     },
+     "control_refit": {
+      "loss": 0.1787971028494955,
+      "rounds": 70,
+      "budget": 70,
+      "fit_seconds": 0.16377932904288173
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "cedb05664b0253f98dfccb358384c342df785b6f61a460594961cbcb90caf2e9"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "f6e6c31efc2761d4e5c2209ab92e180aebeaa6563181e2a0051328bcb2e14051"
+      ],
+      [
+       738,
+       "d881eb4011ca087789ab0b336a782b8b0a48f3689fd7f16bd4708e2f440ae69d"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 22.4,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1365,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.1656481886695811,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8302512330701575
+     },
+     "control": {
+      "loss": 0.16955367763967447,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.008364302921109
+     },
+     "control_refit": {
+      "loss": 0.1656481886695811,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8302512330701575
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "91449ff36eb165ae735599c63979fc7e953d3da44bbf83ea3dadf2fe74f679a9"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "eafa9ca6ee8f08e48540df2e028f9ded8914e089e52a762f35aec69ecbe638c3"
+      ],
+      [
+       4719,
+       "2a9cc89af0d77d8e22e2548691c5a017713116bb76f506edd171db6460475163"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 38.9,
+    "n": 48641,
+    "k": 3,
+    "assess": 12160,
+    "decision": {
+     "counts": [
+      4644,
+      11976,
+      32021
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.4733972964507848,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.296205479069613
+     },
+     "control": {
+      "loss": 0.4760577935085957,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.722796991001815
+     },
+     "control_refit": {
+      "loss": 0.4733972964507848,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.296205479069613
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "af0ee787c871acf81e624d6cd2884c39a69e4e73d2800678990cf73531471cda"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "8bd606082c6b16f1eb39767b9c8631e8a66ee1bcee7e8a74e1435fc79c9df806"
+      ],
+      [
+       9729,
+       "a82dac34fc2807b4558e6681eb9639affc054af43430e46ce671ccaf492303ee"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 97.9,
+    "n": 46941,
+    "k": 100,
+    "assess": 11735,
+    "decision": {
+     "counts": [
+      335,
+      210,
+      80,
+      345,
+      313,
+      276,
+      231,
+      390,
+      257,
+      1591,
+      160,
+      95,
+      102,
+      609,
+      223,
+      189,
+      367,
+      164,
+      517,
+      531,
+      235,
+      191,
+      609,
+      185,
+      419,
+      165,
+      86,
+      88,
+      83,
+      93,
+      132,
+      244,
+      1596,
+      1888,
+      316,
+      2154,
+      129,
+      105,
+      432,
+      228,
+      242,
+      424,
+      141,
+      592,
+      153,
+      196,
+      137,
+      285,
+      397,
+      106,
+      96,
+      2205,
+      87,
+      1292,
+      153,
+      937,
+      790,
+      276,
+      325,
+      136,
+      685,
+      489,
+      121,
+      316,
+      385,
+      169,
+      1564,
+      360,
+      213,
+      234,
+      408,
+      216,
+      102,
+      88,
+      391,
+      1316,
+      2884,
+      917,
+      136,
+      154,
+      119,
+      270,
+      166,
+      128,
+      551,
+      319,
+      722,
+      1336,
+      253,
+      574,
+      92,
+      1396,
+      1303,
+      296,
+      130,
+      117,
+      856,
+      1312,
+      219,
+      301
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.7046471670721086,
+      "rounds": 54,
+      "budget": 84,
+      "fit_seconds": 26.398710294044577
+     },
+     "joint_refit": {
+      "loss": 2.659210838737945,
+      "rounds": 54,
+      "budget": 54,
+      "fit_seconds": 18.28437207103707
+     },
+     "control": {
+      "loss": 2.8200144336292974,
+      "rounds": 32,
+      "budget": 62,
+      "fit_seconds": 15.399467006092891
+     },
+     "control_refit": {
+      "loss": 2.790097276091585,
+      "rounds": 32,
+      "budget": 32,
+      "fit_seconds": 10.397323339944705
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "e49f21ace19ac2f4532dd91d516312d7ef17163c84dbcb839a3f97e28f9519e4"
+      ],
+      [
+       9389,
+       "3ec30c5dfc75fd9ecb0998ccc24286a3ebcd8f4df90befc4bc99138995827110"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "a12ccd8a4eb80f3375173c514ea2caa6ec3e45c49cff196b7d639393c070cb1f"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 27.8,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3120,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.27445424980642513,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.344907489954494
+     },
+     "control": {
+      "loss": 0.28546853781233567,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.7782518729800358
+     },
+     "control_refit": {
+      "loss": 0.27445424980642513,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.344907489954494
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "622593ebce1fd764abe130c42b2c8f50008d922b21a4232571b8a96c3d00d91f"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "bedf1d27f4bcc039040d109598eb398614319f7d7ff8f313d029cd77254d6079"
+      ],
+      [
+       6454,
+       "acdf58946968f16f45e26904604b0485c6e98eee0678c10bae045b36ee1f987b"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 33.8,
+    "n": 24814,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7087,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.07647628405369582,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.863442208035849
+     },
+     "control": {
+      "loss": 0.0793398077915218,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.874523882986978
+     },
+     "control_refit": {
+      "loss": 0.07647628405369582,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.863442208035849
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       24814,
+       "d1dfec85cdfba2baa5414295e0dec78278c4128c4bf41fa5f9b8c24951b04d7e"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19851,
+       "c1bf456a044080dfdbee0d6d62c5b35d7a4af04f80b0e659a00997787fa2d460"
+      ],
+      [
+       4963,
+       "fd13a58afbdb6af18f3a6a230298467c2d0588b65acc82ed4a7955d97ce1ff33"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 803.3,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      714,
+      690,
+      705,
+      717,
+      750,
+      741,
+      712,
+      721,
+      704,
+      746
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.425418551959026,
+      "rounds": 74,
+      "budget": 100,
+      "fit_seconds": 210.84058525506407
+     },
+     "joint_refit": {
+      "loss": 1.421100030636506,
+      "rounds": 74,
+      "budget": 74,
+      "fit_seconds": 195.5363679160364
+     },
+     "control": {
+      "loss": 1.4937765860593704,
+      "rounds": 85,
+      "budget": 100,
+      "fit_seconds": 151.61547999596223
+     },
+     "control_refit": {
+      "loss": 1.4485589484629506,
+      "rounds": 85,
+      "budget": 85,
+      "fit_seconds": 160.50820140598807
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "a92c9cd42c4f292d139bd2a15ccc53168134a21eae85ce4e549de84d58189cdc"
+      ],
+      [
+       1440,
+       "878c5a772ea4d4532fd49fd9c0de7a1d1f59b66c9f14b59035bd5309a23774e1"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "b7652885f8810ff13bc173cd87431cec436ef0ff6b7a05daebf46bc9a0c7b0d3"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 73.2,
+    "n": 388356,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172991
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6040929834976183,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.605573971988633
+     },
+     "control": {
+      "loss": 0.6054878783840697,
+      "rounds": 54,
+      "budget": 84,
+      "fit_seconds": 14.195982338045724
+     },
+     "control_refit": {
+      "loss": 0.604315993095934,
+      "rounds": 54,
+      "budget": 54,
+      "fit_seconds": 9.357585983001627
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388356,
+       "c45be8858957051ff8a64bc1060f51ea25e42be1742d7d85ab42f2992994a780"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "d5ef54fcc9ffc3f70149593d96b96bab011a3e241c5c74c7964b497c4c712024"
+      ],
+      [
+       77672,
+       "45b014cdb6177b8299a4487e6f948d214c90d9b7e48def19ebd3a127c9a6ccdc"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 5,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 23.7,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      277,
+      50,
+      871,
+      46
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4553186073637771,
+      "rounds": 78,
+      "budget": 100,
+      "fit_seconds": 0.34493072505574673
+     },
+     "control_refit": {
+      "loss": 0.4407424757624164,
+      "rounds": 78,
+      "budget": 78,
+      "fit_seconds": 0.22330602398142219
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "6dfb639bb0b2f02faf2dc2305da6581b0411297c1d4d26c4bb2ceeb131d1f25b"
+      ],
+      [
+       249,
+       "bfb53af4192149fbd82cfc13223e0722456ed39b400ce6646676272d85b144b7"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "b38afda93b7917bacf1a56767f9ad35da3ba6763ffc594c82a78b2e8d1118138"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 20.8,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5545503230908128,
+      "rounds": 19,
+      "budget": 49,
+      "fit_seconds": 0.30505969806108624
+     },
+     "control_refit": {
+      "loss": 0.5297182419382199,
+      "rounds": 19,
+      "budget": 19,
+      "fit_seconds": 0.19206718890927732
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "bc306a8ea7699410722c0634fceea81debad77f27c89480ccbd4982231cf5a63"
+      ],
+      [
+       144,
+       "528db9dd7f62c515d74996ac73be5f21cd465ba0814f56d8a1284992e8e42261"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "f29f07a37be7fa74ede1be45036922ce9ab810798665cb6dbbf3db616c5406d3"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 24.4,
+    "n": 2149,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4169803488586492,
+      "rounds": 47,
+      "budget": 77,
+      "fit_seconds": 1.3369719790061936
+     },
+     "control_refit": {
+      "loss": 0.3952008491043327,
+      "rounds": 47,
+      "budget": 47,
+      "fit_seconds": 0.986177392071113
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1719,
+       "dea4a6ab9430c67205bd727706534e447d760e6128696e1539f93244d8798e61"
+      ],
+      [
+       430,
+       "ee29d40232aea30a45ac92823e4879e3219dd0dc220de46a9009fb3e17e9e6fc"
+      ]
+     ],
+     "_refit": [
+      [
+       2149,
+       "d9da0846a37935cd8266636777b3e017594b43e076ec1bca9f4c2d68339f27e3"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 28.7,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.0954637442157898,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.427657296997495
+     },
+     "joint_refit": {
+      "loss": 0.0917752216403782,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1983598290244117
+     },
+     "control": {
+      "loss": 0.10562280526432835,
+      "rounds": 99,
+      "budget": 100,
+      "fit_seconds": 0.9038130769040436
+     },
+     "control_refit": {
+      "loss": 0.09785337969578384,
+      "rounds": 99,
+      "budget": 99,
+      "fit_seconds": 0.8989884459879249
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "eb96ce8320b2b7c2d8dc7c40ae6887b4ce3fb3923478a56dc2adc4833001a25e"
+      ],
+      [
+       288,
+       "e27643ba4e6d8242bcc11173186ee75ede7ec896265548d5d1c47f9abc017912"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "e4d9f36dd4c64297cc984a7690663c59350a3e6045ecc55e217d0b14da36fb9a"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 24.5,
+    "n": 3689,
+    "k": 2,
+    "assess": 923,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16595583752128476,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.26846809999551624
+     },
+     "control": {
+      "loss": 0.17085135353718983,
+      "rounds": 78,
+      "budget": 100,
+      "fit_seconds": 0.23684117302764207
+     },
+     "control_refit": {
+      "loss": 0.1633680802701484,
+      "rounds": 78,
+      "budget": 78,
+      "fit_seconds": 0.16163081803824753
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "9600f168806e22c0be176593e79594c77b4cd701dd6bc04ce49737627d10a533"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "e4b99085129b1d7db1b59eb2e8e91f3849864c38b06c7daf69b43931ca48c490"
+      ],
+      [
+       738,
+       "a6cdb5f9171219d86c4b88b6b9ff24cc4164ca4ef129866596e4dd51d2ffe54a"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 23,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1365,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16465784795661986,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.825369348982349
+     },
+     "control": {
+      "loss": 0.16698476034655052,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.9960569570539519
+     },
+     "control_refit": {
+      "loss": 0.16465784795661986,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.825369348982349
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "becdfcdcdae0743d6dcf51dcacb8ec864b1eebf4fc5df19174750dbdb3edd61b"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "ab5b979333ec7daf33352fd8bce9240b09cde569be5c7f321509d64790c6f904"
+      ],
+      [
+       4719,
+       "d9c3b689c7b989f92f85c8cd241881bdd65f70e6abfdd498248b3f9759b88316"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 42.1,
+    "n": 48641,
+    "k": 3,
+    "assess": 12160,
+    "decision": {
+     "counts": [
+      4644,
+      11976,
+      32021
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.47289829652659426,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.306237778044306
+     },
+     "control": {
+      "loss": 0.47483519646920663,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.715338043984957
+     },
+     "control_refit": {
+      "loss": 0.47289829652659426,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.306237778044306
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "389ab36b70000c0a6cf9492fd4cc9c811e504733bd5eaaba056f03c3a7ee025b"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "4bc8dc93f97839e9b142e0239a01dce3f238bbaf2c808ebf613b23d9b4fb2f4d"
+      ],
+      [
+       9729,
+       "08cf5b4dea040783cd0fbf82a1a12524b28fd709b2af9a5b531b265712839cac"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 97.4,
+    "n": 46941,
+    "k": 100,
+    "assess": 11735,
+    "decision": {
+     "counts": [
+      335,
+      210,
+      80,
+      345,
+      313,
+      276,
+      231,
+      390,
+      257,
+      1591,
+      161,
+      95,
+      102,
+      608,
+      223,
+      189,
+      367,
+      164,
+      517,
+      531,
+      235,
+      190,
+      608,
+      185,
+      419,
+      165,
+      86,
+      88,
+      83,
+      93,
+      132,
+      244,
+      1596,
+      1888,
+      316,
+      2154,
+      129,
+      105,
+      432,
+      228,
+      242,
+      424,
+      141,
+      592,
+      153,
+      195,
+      137,
+      285,
+      397,
+      106,
+      96,
+      2205,
+      87,
+      1292,
+      153,
+      937,
+      790,
+      276,
+      325,
+      136,
+      685,
+      489,
+      121,
+      316,
+      385,
+      170,
+      1564,
+      360,
+      213,
+      235,
+      408,
+      216,
+      102,
+      87,
+      392,
+      1316,
+      2884,
+      917,
+      136,
+      155,
+      120,
+      269,
+      167,
+      127,
+      551,
+      319,
+      722,
+      1336,
+      253,
+      574,
+      92,
+      1396,
+      1304,
+      296,
+      130,
+      117,
+      856,
+      1312,
+      219,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.7003479228795917,
+      "rounds": 53,
+      "budget": 83,
+      "fit_seconds": 29.272148006944917
+     },
+     "joint_refit": {
+      "loss": 2.659364262826597,
+      "rounds": 53,
+      "budget": 53,
+      "fit_seconds": 16.509437395026907
+     },
+     "control": {
+      "loss": 2.827780849616922,
+      "rounds": 29,
+      "budget": 59,
+      "fit_seconds": 14.525457873009145
+     },
+     "control_refit": {
+      "loss": 2.7960781272130215,
+      "rounds": 29,
+      "budget": 29,
+      "fit_seconds": 8.50001971598249
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "a7d5f3b33127d97f93a3bd02acc014a4c07684f7d71f5ff03e9e39f8bf339cdc"
+      ],
+      [
+       9389,
+       "32f79649e123e8d605671b16e2abe1e0eeba76c6a07511acf2034c190a41c5da"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "f1743060a750718f6b41e38df87625416f9cfccc7f10711ea20a39d0a32dcde2"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 28.6,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3120,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.27373440568938406,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.3731729910941795
+     },
+     "control": {
+      "loss": 0.2799664505532565,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.569738421938382
+     },
+     "control_refit": {
+      "loss": 0.27373440568938406,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.3731729910941795
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "836ddf5f4367efd78ff1f7223d797214119298ca22f89a440d95ff9139f63161"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "bb5957760ddba4ffafd0a2ecee46527884ae8961a038bce374c2a5e5c8aefa43"
+      ],
+      [
+       6454,
+       "1535be7e2f95ef3d695ef5e909078dffcd4ffac265517d5d77568e7d5dc11c07"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 36.4,
+    "n": 24815,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7088,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.08377708665145343,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.893480356084183
+     },
+     "control": {
+      "loss": 0.08682972100604318,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 6.098410599050112
+     },
+     "control_refit": {
+      "loss": 0.08377708665145343,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.893480356084183
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       24815,
+       "c54b1d96eb5d572c5af5557fd836232334e7c063b0434fa4b2a8c184b6ef4031"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19852,
+       "7681ec8c8caf47e8b4bd5031965e0cc063a74697dac6f6bc41a39ab734d7ea5a"
+      ],
+      [
+       4963,
+       "3f32c9e79e20d423864b527ebcdc8fab90c6bd8e98a733aa207db424412eeeec"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 797.8,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      713,
+      691,
+      705,
+      716,
+      751,
+      741,
+      711,
+      721,
+      705,
+      746
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.3912536000854576,
+      "rounds": 77,
+      "budget": 100,
+      "fit_seconds": 209.39413751999382
+     },
+     "joint_refit": {
+      "loss": 1.3714959786032899,
+      "rounds": 77,
+      "budget": 77,
+      "fit_seconds": 197.834195361007
+     },
+     "control": {
+      "loss": 1.4436141197511647,
+      "rounds": 86,
+      "budget": 100,
+      "fit_seconds": 158.31736342189834
+     },
+     "control_refit": {
+      "loss": 1.4022046540200908,
+      "rounds": 86,
+      "budget": 86,
+      "fit_seconds": 152.93415141408332
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "dba6532e65f83fcde9f6c1b8e20798f9475325294ab8b9f3f66d1aaa1da945d5"
+      ],
+      [
+       1440,
+       "a9d8ff61a44d60d2e59db34130aaedc390acac4db2f4d75471677061942e77a6"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "d1c66021d2046c71334784d28ff722af287efbf32937a38ec82d6087a7185a54"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 79.2,
+    "n": 388356,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172991
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6039947145404008,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.751410391996615
+     },
+     "control": {
+      "loss": 0.6054604773696219,
+      "rounds": 49,
+      "budget": 79,
+      "fit_seconds": 14.14311456901487
+     },
+     "control_refit": {
+      "loss": 0.6048245066860184,
+      "rounds": 49,
+      "budget": 49,
+      "fit_seconds": 9.330457265954465
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388356,
+       "ef65accbc2d33ebc684b410e8aa57bcf216b3c2df1c04978ba406e15b42c3d6d"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "14cf7b5e8ea7b11389025b8c840907adb8a48c36d6258eaee5ce997bd2aaa691"
+      ],
+      [
+       77672,
+       "afb05692eecb6882d63aef1ff82e441b044e49f0246e81c9b09676bf473775eb"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 6,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 24.9,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      277,
+      50,
+      871,
+      46
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.44911463982908467,
+      "rounds": 76,
+      "budget": 100,
+      "fit_seconds": 0.4221111920196563
+     },
+     "control_refit": {
+      "loss": 0.44191821324863256,
+      "rounds": 76,
+      "budget": 76,
+      "fit_seconds": 0.20790064695756882
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "108c5a9715eee5b0620f666b3792938583e59cc27b9e2998724dd16944b3d8a7"
+      ],
+      [
+       249,
+       "4434165943269e7bd0662d2365245db701513e4c3eefa511c2c91fd5bc4b4ad1"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "ddd0ad192a597366ff5a918800a5e3f2cdbe6545fb5f135a4ac169c90e705537"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 17.8,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5352015353785086,
+      "rounds": 19,
+      "budget": 49,
+      "fit_seconds": 0.31627022300381213
+     },
+     "control_refit": {
+      "loss": 0.5293292291858204,
+      "rounds": 19,
+      "budget": 19,
+      "fit_seconds": 0.20751071302220225
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "b80cb3f86233cf999f63b48184345f7b366636fa04d7d15435456cb5da4d3259"
+      ],
+      [
+       144,
+       "28f56a14c934b9c10fbb1733f1e86657facdb3878d905924df0858fa953310cc"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "f2324693f7cac706d8460a41751152230726bcf8596933f38470b4254c8b98db"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 19.8,
+    "n": 2149,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.427426152057094,
+      "rounds": 39,
+      "budget": 69,
+      "fit_seconds": 1.2291088430210948
+     },
+     "control_refit": {
+      "loss": 0.41303976185993513,
+      "rounds": 39,
+      "budget": 39,
+      "fit_seconds": 0.9488918989663944
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1719,
+       "ee037611e9c1433ac2d2cbbe3e86e19243e4c66f7de2e03d123847b0bdd9596b"
+      ],
+      [
+       430,
+       "be6a6a7c905205206ebcae0c3359747f2e9521e72487cdf1f92a1d0c3a577f7a"
+      ]
+     ],
+     "_refit": [
+      [
+       2149,
+       "b2aa0141485b4662f327ce237179edbb71a499f4206cbaeb0d18bbc9b6df8e6b"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 25,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.12682618934101705,
+      "rounds": 54,
+      "budget": 84,
+      "fit_seconds": 1.2355765039101243
+     },
+     "joint_refit": {
+      "loss": 0.11269747546625439,
+      "rounds": 54,
+      "budget": 54,
+      "fit_seconds": 0.905992793967016
+     },
+     "control": {
+      "loss": 0.1292078367200543,
+      "rounds": 55,
+      "budget": 85,
+      "fit_seconds": 0.8350799900945276
+     },
+     "control_refit": {
+      "loss": 0.11010720439907232,
+      "rounds": 55,
+      "budget": 55,
+      "fit_seconds": 0.6733528539771214
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "95a738c9f990396cafa975483edf4e182479dd0dbc19306fa9d2f21734c21803"
+      ],
+      [
+       288,
+       "e33a54348323a30b6047cc2ff5db291515149e1bd45f533e9a2b5718a83c577e"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "b63ab76431f0b17cd0345aca9504c84ff86ccfd3f5f8aec4b890a4d490f1da40"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 23,
+    "n": 3689,
+    "k": 2,
+    "assess": 923,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16466763394683803,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.23252582200802863
+     },
+     "control": {
+      "loss": 0.18729906888674971,
+      "rounds": 71,
+      "budget": 100,
+      "fit_seconds": 0.24624090502038598
+     },
+     "control_refit": {
+      "loss": 0.1655823535111065,
+      "rounds": 71,
+      "budget": 71,
+      "fit_seconds": 0.16104379703756422
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "9a6531822a95038ce8f6d240a798910a2401615b6cd28f0351492470ce64d1b6"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "6199798588a7212284683b587b1e3889a5573a7aab72cf6a19e5fe59436c1576"
+      ],
+      [
+       738,
+       "8dad4b7aa4e88757010b086e82c6391126815df51c759b1a4d7d977af8f8729f"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 24.3,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1365,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16434261434947967,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8329641940072179
+     },
+     "control": {
+      "loss": 0.16953930980874737,
+      "rounds": 98,
+      "budget": 100,
+      "fit_seconds": 1.009898646036163
+     },
+     "control_refit": {
+      "loss": 0.16468368993125643,
+      "rounds": 98,
+      "budget": 98,
+      "fit_seconds": 0.7559356200508773
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "3173a1b668eb46e3c2433ad33dd2a2198c8d27ebac90c0108c5b74aa74223499"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "a9e800c17881fe8d5c8ce349f2c5722fefd4e060e1ee837da75d7e3c4347e0f3"
+      ],
+      [
+       4719,
+       "c89d5d6e9860b03634edf24f626138a0d052e80e6fa6b8eb01a701752dc706f5"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 36,
+    "n": 48641,
+    "k": 3,
+    "assess": 12160,
+    "decision": {
+     "counts": [
+      4644,
+      11976,
+      32021
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.4760459391907176,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.5032163669820875
+     },
+     "control": {
+      "loss": 0.4765399830170185,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.972246533026919
+     },
+     "control_refit": {
+      "loss": 0.4760459391907176,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.5032163669820875
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "653a2ac489d2a086d1b64501ae9de31f0acbc30e5a15c923c28cc169b3a3fcbc"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "6bc8ed8206d477f835daf0c0b880fe2b5e50aa1f0041e09ac9f0e487f774c98e"
+      ],
+      [
+       9729,
+       "f891d8e0d2d5752c0582edfa6fe6c60ebc2607d9763f378d4db46b85125101cc"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 102.4,
+    "n": 46941,
+    "k": 100,
+    "assess": 11736,
+    "decision": {
+     "counts": [
+      336,
+      210,
+      80,
+      345,
+      314,
+      277,
+      230,
+      390,
+      257,
+      1591,
+      161,
+      95,
+      102,
+      608,
+      223,
+      189,
+      367,
+      164,
+      518,
+      531,
+      235,
+      190,
+      608,
+      185,
+      419,
+      165,
+      86,
+      88,
+      83,
+      94,
+      132,
+      244,
+      1595,
+      1888,
+      316,
+      2154,
+      129,
+      105,
+      432,
+      228,
+      242,
+      424,
+      141,
+      592,
+      153,
+      195,
+      137,
+      285,
+      396,
+      105,
+      95,
+      2205,
+      87,
+      1292,
+      153,
+      938,
+      790,
+      275,
+      325,
+      136,
+      686,
+      489,
+      121,
+      316,
+      385,
+      170,
+      1564,
+      360,
+      213,
+      235,
+      408,
+      216,
+      102,
+      87,
+      392,
+      1316,
+      2883,
+      917,
+      136,
+      155,
+      120,
+      269,
+      167,
+      127,
+      551,
+      319,
+      722,
+      1337,
+      252,
+      574,
+      92,
+      1396,
+      1304,
+      296,
+      130,
+      117,
+      856,
+      1312,
+      219,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.6865599249915606,
+      "rounds": 53,
+      "budget": 83,
+      "fit_seconds": 25.004820781061426
+     },
+     "joint_refit": {
+      "loss": 2.6460786969692194,
+      "rounds": 53,
+      "budget": 53,
+      "fit_seconds": 18.094715422950685
+     },
+     "control": {
+      "loss": 2.807486330853689,
+      "rounds": 31,
+      "budget": 61,
+      "fit_seconds": 16.739488393999636
+     },
+     "control_refit": {
+      "loss": 2.7755333392020023,
+      "rounds": 31,
+      "budget": 31,
+      "fit_seconds": 9.922595318057574
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "bb2787b47d19afc3219518824fa91cb5f454c2eac232dc47317f18b86616925b"
+      ],
+      [
+       9389,
+       "472c2ae67b9f7842969aa1ba9bb2b52693d45e7a587de47a0638a7ecec7e5d7e"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "42373941bfad6ed79d8ad72c2441dbac88b9816679f5e2d44c978d433ff44435"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 31.1,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3120,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.26666580396757766,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.2735685389488935
+     },
+     "control": {
+      "loss": 0.2789510228660779,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.5035579249961302
+     },
+     "control_refit": {
+      "loss": 0.26666580396757766,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.2735685389488935
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "1104b83c4285fc7ed51457f4c018ae43bb1a6b644ff7152ce92681d15bfd1838"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "e78d36ba49b6b4d3324f23e57577aff30f10d32caf918e4d1d3300a976d36379"
+      ],
+      [
+       6454,
+       "148e1c9f37f99f846cbeb3f36edc5cdc13aa86b92a7dd94f4b5b53ead68a9e7f"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 34.1,
+    "n": 24815,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7088,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.0808262594762337,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.661084692925215
+     },
+     "control": {
+      "loss": 0.08460654146854667,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.705701053957455
+     },
+     "control_refit": {
+      "loss": 0.0808262594762337,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.661084692925215
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       24815,
+       "395737fc4266deb232267ae9e8498b9959adfdde241670c91b343334484d7d11"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19852,
+       "6898141484c2b1c51566dc7bdf8722afdce8ef794ff0e5c6e973864216d3ff82"
+      ],
+      [
+       4963,
+       "416477deb2c4adf36908c48de5cacd7c148eca8d20d066813eefa2b2d123e0c6"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 746,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      713,
+      691,
+      705,
+      716,
+      751,
+      741,
+      711,
+      721,
+      705,
+      746
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.4039311174076758,
+      "rounds": 70,
+      "budget": 100,
+      "fit_seconds": 211.54521469492465
+     },
+     "joint_refit": {
+      "loss": 1.386168275423925,
+      "rounds": 70,
+      "budget": 70,
+      "fit_seconds": 177.90842703706585
+     },
+     "control": {
+      "loss": 1.4572770511157276,
+      "rounds": 69,
+      "budget": 99,
+      "fit_seconds": 139.6496097909985
+     },
+     "control_refit": {
+      "loss": 1.4437314862936546,
+      "rounds": 69,
+      "budget": 69,
+      "fit_seconds": 122.56198056507856
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "cd13a638a78420812d5a12ac74e8e63c493b999cd44320f0deffbcdbf03a45de"
+      ],
+      [
+       1440,
+       "d53fd60db93dc7e181c3ec143a883fb43da70da692325ae39e1c953a4c1eea67"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "092b6104f4f665fa9d2f8b9f09ddf80aa30e054bb7f89354b8ffbd4abbaf0be3"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 65.3,
+    "n": 388356,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172991
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.603371149242376,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.931235956028104
+     },
+     "control": {
+      "loss": 0.6057188396559307,
+      "rounds": 58,
+      "budget": 88,
+      "fit_seconds": 14.334529793006368
+     },
+     "control_refit": {
+      "loss": 0.6038588700616788,
+      "rounds": 58,
+      "budget": 58,
+      "fit_seconds": 9.450937711051665
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388356,
+       "3838dc696c71efa932d7ec6231c08fb2d31023b16110e6f78cf32abef9183942"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "657ef510230108669fdb875edfe259fa7cae6d748a8fa2543803ecfce1c472a1"
+      ],
+      [
+       77672,
+       "f9229997abf3fda73724f5da6d085dbf2e4fdaf3b6940ef9fb3f210bd72b4885"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 7,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 17.9,
+    "n": 1244,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      277,
+      50,
+      871,
+      46
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.41200397499769015,
+      "rounds": 79,
+      "budget": 100,
+      "fit_seconds": 0.35333483293652534
+     },
+     "control_refit": {
+      "loss": 0.3953894711435204,
+      "rounds": 79,
+      "budget": 79,
+      "fit_seconds": 0.2259732069214806
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       995,
+       "532325ea620c8d4f7d5f1e79e3d93a072f783e49d83eb623e335df4a682d82db"
+      ],
+      [
+       249,
+       "329875c4e69e59785ea47ac813bb69f3721a3f5957aebea3b26a051025b88f4e"
+      ]
+     ],
+     "_refit": [
+      [
+       1244,
+       "38f560b06227d43458ac4a9bf0369dc4e436f4cd36996ea9aa4e20b9ca60e50e"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 12.8,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.553277210959327,
+      "rounds": 37,
+      "budget": 67,
+      "fit_seconds": 0.3061767730396241
+     },
+     "control_refit": {
+      "loss": 0.5356581711963875,
+      "rounds": 37,
+      "budget": 37,
+      "fit_seconds": 0.19659989199135453
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "1d9aca429ee25d383689786eeb681207c4d704879b22f18bbcb17d25c997ece6"
+      ],
+      [
+       144,
+       "60e4c6dbf803a99ec920834729b0ffca9ea2c46368c521f962952a6cc654245c"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "e3f562e895daef2b6ba26928a9edc1fe9735621a1f7546eea1b1ad09d4418b7c"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 16.3,
+    "n": 2149,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4105157977091541,
+      "rounds": 37,
+      "budget": 67,
+      "fit_seconds": 1.2541725899791345
+     },
+     "control_refit": {
+      "loss": 0.40781025932897785,
+      "rounds": 37,
+      "budget": 37,
+      "fit_seconds": 0.9821237120777369
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1719,
+       "d3850bdbfaf3bdff2773d63c3971dc4f8be79788cb8a74617e6352c711b7ab82"
+      ],
+      [
+       430,
+       "eab8b63269ff51eee90b83620978f1a828996bc13a2073a7970f8cf4398d8fc3"
+      ]
+     ],
+     "_refit": [
+      [
+       2149,
+       "0056e4e14f27c9564178da2db11ba34385a781b894d21ba9a08369baf47435f2"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 23,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.0993296231153646,
+      "rounds": 87,
+      "budget": 100,
+      "fit_seconds": 1.2783306270139292
+     },
+     "joint_refit": {
+      "loss": 0.10148563178248336,
+      "rounds": 87,
+      "budget": 87,
+      "fit_seconds": 1.067526758997701
+     },
+     "control": {
+      "loss": 0.11420009257887637,
+      "rounds": 74,
+      "budget": 100,
+      "fit_seconds": 0.8998076369753107
+     },
+     "control_refit": {
+      "loss": 0.09474678088735557,
+      "rounds": 74,
+      "budget": 74,
+      "fit_seconds": 0.7968234419822693
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "329f7baa1b9afd07f98474caa35cb910e1d34d48b8f797165a2fe5c6cbfe2d38"
+      ],
+      [
+       288,
+       "c02cd9b87a288ae9e0260bcc531a72199ce77d6396707022d3165738d409f2f9"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "1587d8ff4ce2c1c13f127fa0161dfe21f84de1e2f2b4a9e4d7c21e70908c33d6"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 15,
+    "n": 3689,
+    "k": 2,
+    "assess": 923,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.1667049586644498,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.21901230595540255
+     },
+     "control": {
+      "loss": 0.17635173276991006,
+      "rounds": 81,
+      "budget": 100,
+      "fit_seconds": 0.22339145396836102
+     },
+     "control_refit": {
+      "loss": 0.16792114278346398,
+      "rounds": 81,
+      "budget": 81,
+      "fit_seconds": 0.12905232899356633
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "8f14ab46631eadc70cfc9766e9ae2d5d99554588e9a746352b2166559435d57a"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "b28c68bb4d71cadcf937ee1cff35da09ab3dc64aa4100549f6dcfd64020da057"
+      ],
+      [
+       738,
+       "497f02991e56abddf03c413e0647d53c69a1e41a6c989d534146567f47da06d2"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 18.4,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1365,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.16406921658174362,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8023557169362903
+     },
+     "control": {
+      "loss": 0.16600692517179558,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.0137642540503293
+     },
+     "control_refit": {
+      "loss": 0.16406921658174362,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.8023557169362903
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "5b15d76be6d942d87328aff23812691b7477a48d148cdc7618a86cc4e47cbc5f"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "13e31cdbea9895a6957805521f0780bdc7d3da5ef63e0d3406abce21f765b440"
+      ],
+      [
+       4719,
+       "507723c608c2a14aeb1a5d460504cfff6e2175dc0aa45d4a4842213197959b37"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 32.7,
+    "n": 48641,
+    "k": 3,
+    "assess": 12161,
+    "decision": {
+     "counts": [
+      4644,
+      11976,
+      32021
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.477669423176271,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.472313328995369
+     },
+     "control": {
+      "loss": 0.4774846940393573,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.545422218972817
+     },
+     "control_refit": {
+      "loss": 0.477669423176271,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.472313328995369
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "ede61a24e8cc038856ad387a8a0390b6e1015bfb7041c3f72f21353003e3ce68"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "aae3cf5d3d6f0edb2e7e640daea5cc131e1e280ff89ff4fe0525dfca282e42c1"
+      ],
+      [
+       9729,
+       "7083382d3e2991a9b3e8736f4383e5de983f6b64b5f6aa440d0758f7649b0ffc"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 87.6,
+    "n": 46941,
+    "k": 100,
+    "assess": 11736,
+    "decision": {
+     "counts": [
+      336,
+      210,
+      80,
+      345,
+      314,
+      277,
+      231,
+      390,
+      257,
+      1591,
+      161,
+      95,
+      101,
+      608,
+      223,
+      189,
+      367,
+      164,
+      517,
+      530,
+      235,
+      190,
+      608,
+      185,
+      419,
+      165,
+      86,
+      88,
+      84,
+      93,
+      132,
+      244,
+      1595,
+      1888,
+      316,
+      2154,
+      129,
+      104,
+      432,
+      228,
+      242,
+      424,
+      142,
+      592,
+      153,
+      196,
+      137,
+      285,
+      397,
+      105,
+      95,
+      2205,
+      87,
+      1292,
+      153,
+      938,
+      790,
+      275,
+      326,
+      136,
+      686,
+      489,
+      121,
+      316,
+      385,
+      170,
+      1564,
+      360,
+      213,
+      235,
+      408,
+      216,
+      102,
+      87,
+      392,
+      1316,
+      2883,
+      916,
+      136,
+      155,
+      120,
+      269,
+      167,
+      127,
+      550,
+      319,
+      722,
+      1337,
+      253,
+      574,
+      92,
+      1396,
+      1304,
+      296,
+      130,
+      116,
+      856,
+      1312,
+      220,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.684388225932004,
+      "rounds": 56,
+      "budget": 86,
+      "fit_seconds": 26.081239418010227
+     },
+     "joint_refit": {
+      "loss": 2.653603132531329,
+      "rounds": 56,
+      "budget": 56,
+      "fit_seconds": 15.785553012043238
+     },
+     "control": {
+      "loss": 2.8114590978100695,
+      "rounds": 28,
+      "budget": 58,
+      "fit_seconds": 12.092323221033439
+     },
+     "control_refit": {
+      "loss": 2.788080700546916,
+      "rounds": 28,
+      "budget": 28,
+      "fit_seconds": 8.354576064040884
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "599d38e23eb9163f9ddfca5aefc4101992988037e187c6c2aabf3518ee42f1a0"
+      ],
+      [
+       9389,
+       "84905091af580bba2e23da35e5f7fa65a309259dc760d7f41c5e9611d424e5d8"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "e02969a981d5f6e03a664e81a42f6a0bd252bc0658561766f7fbb1aa7e55ea93"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 20.7,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12543,
+      3121,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.26627084486609087,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1816010000184178
+     },
+     "control": {
+      "loss": 0.2741413495955687,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.473018181975931
+     },
+     "control_refit": {
+      "loss": 0.26627084486609087,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1816010000184178
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "9cb0b36a739b26579af1a708e958a6c553b506047489af207c6ddcbe0abfbf2f"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "08ffc05c157b291700af96318d723125b2565b4e8b12fa1ad971dc5ff896f3b3"
+      ],
+      [
+       6454,
+       "576cea12718746a014c9b93876f5ebfc36b05d1dbcf4e1b25c0a184abf9b04fd"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 27.4,
+    "n": 24815,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7088,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.08154569403244431,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.695491214981303
+     },
+     "control": {
+      "loss": 0.08648836292077919,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.741351092001423
+     },
+     "control_refit": {
+      "loss": 0.08154569403244431,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.695491214981303
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       24815,
+       "7005d5ce30c8b326ea574684c43d59e309fa638e4b2ba7eb60e108a5cc61af5e"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19852,
+       "029504a1d718b399cee603f639e87d4d0be28a24df7c1bba83a903e4aac00e8e"
+      ],
+      [
+       4963,
+       "006a152f59782d181ff3b974eedbca0b30d9e4ae77d459d5db0554c8a8f802fb"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 757.5,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      713,
+      690,
+      705,
+      716,
+      751,
+      741,
+      711,
+      722,
+      705,
+      746
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.4321057554885122,
+      "rounds": 85,
+      "budget": 100,
+      "fit_seconds": 195.5946959919529
+     },
+     "joint_refit": {
+      "loss": 1.4143719978657148,
+      "rounds": 85,
+      "budget": 85,
+      "fit_seconds": 197.91138318600133
+     },
+     "control": {
+      "loss": 1.4876061613941662,
+      "rounds": 86,
+      "budget": 100,
+      "fit_seconds": 137.31102606409695
+     },
+     "control_refit": {
+      "loss": 1.4535309482251602,
+      "rounds": 86,
+      "budget": 86,
+      "fit_seconds": 141.28571453504264
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "aa119ce2dac0a5fadc44d2fd3eedf67c427267427d78eb3b9173121f544f1f02"
+      ],
+      [
+       1440,
+       "87a688f65ebc9fec5d8dfa838179f9fbcf3c1572b359f5a33582b0041155b0d5"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "77a8ba8e44f21d481c73e5c55242d835cfcb2dc6f4197d206e690fcf48fc0cac"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 67.5,
+    "n": 388356,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172991
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.604833137490367,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.203771054046229
+     },
+     "control": {
+      "loss": 0.6065502866726,
+      "rounds": 61,
+      "budget": 91,
+      "fit_seconds": 14.025140921003185
+     },
+     "control_refit": {
+      "loss": 0.604874564697656,
+      "rounds": 61,
+      "budget": 61,
+      "fit_seconds": 9.366977315978147
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388356,
+       "de7b1ba21b60e9a139efc12387ae31e0b0eac27c4bf7f1a36c64c4d8cd87f8f6"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "4eb465bab0d8365e5d86bd59cfaec731398ad5e1a3c18c5baeaa4e2e8bfe0fa3"
+      ],
+      [
+       77672,
+       "d3cd3f12dcd7f0dc03298d3b7fd49dde301398f66d319eb66d336c1222a795ee"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 8,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 28.3,
+    "n": 1245,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      277,
+      51,
+      871,
+      46
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.41268872325883676,
+      "rounds": 73,
+      "budget": 100,
+      "fit_seconds": 0.40005229599773884
+     },
+     "control_refit": {
+      "loss": 0.3929492260613712,
+      "rounds": 73,
+      "budget": 73,
+      "fit_seconds": 0.2113007849548012
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       996,
+       "869aaae061dc4e3c8975fdf3135bf90fa98607f27227ba5f9d0794df7f22be5d"
+      ],
+      [
+       249,
+       "5c0aae4c5d131ac61e80a831775621c9e028d58219a94baa7d8ee438e8f5b765"
+      ]
+     ],
+     "_refit": [
+      [
+       1245,
+       "0984327194fbeae15846ecf2ff6ebc448e77b7a9d2b1dcaad0b893c20384b977"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 21.7,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5812475648321094,
+      "rounds": 41,
+      "budget": 71,
+      "fit_seconds": 0.25714023609180003
+     },
+     "control_refit": {
+      "loss": 0.546920954432159,
+      "rounds": 41,
+      "budget": 41,
+      "fit_seconds": 0.15564240596722811
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "23749262e63c22e88abae631606a8db5ac307bb73cff75863a431b5f6b06ecd0"
+      ],
+      [
+       144,
+       "bb653f527659c63ca424d851cd34c9b1aaba940aad589ca533f064d063eda7a9"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "7bd3a2389067a9ff87246078f57999b204f0ba0adc7e1e1b54c5fbe281d0cc96"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 18.4,
+    "n": 2149,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.41565685307881656,
+      "rounds": 40,
+      "budget": 70,
+      "fit_seconds": 1.3136352930450812
+     },
+     "control_refit": {
+      "loss": 0.4163253353771656,
+      "rounds": 40,
+      "budget": 40,
+      "fit_seconds": 1.0006113370181993
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1719,
+       "ccc464c3d5ad5e65af2ef17b15e8e58cbdbd870239c323153f99991662dc678a"
+      ],
+      [
+       430,
+       "8af270a33df5a4c34f40a0bf08706bc4d345c06bcc34573182f1ef931cb995f9"
+      ]
+     ],
+     "_refit": [
+      [
+       2149,
+       "c4474a042b2b01ab9307f304bff3f3606c0847820f475e32592a4dd1a831bb85"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 18.7,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.11276148864101919,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.2176142960088328
+     },
+     "joint_refit": {
+      "loss": 0.09622875196882584,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.9768008110113442
+     },
+     "control": {
+      "loss": 0.11782470570410059,
+      "rounds": 98,
+      "budget": 100,
+      "fit_seconds": 0.762335245963186
+     },
+     "control_refit": {
+      "loss": 0.10319401134926301,
+      "rounds": 98,
+      "budget": 98,
+      "fit_seconds": 0.6753673029597849
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "276a07b8f7dd3608ae1bb487ed4361c35dac5ac8cc6606d8c46ae439de5baf31"
+      ],
+      [
+       288,
+       "7fecda35d0fe9e2357fa7c96bb1a83b2fa320845a929c1dc459916413c753b86"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "28099436e63b17a30c8c500a49466838c4e589b6148914b81a19164753d37dc1"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 14.7,
+    "n": 3689,
+    "k": 2,
+    "assess": 923,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.1761283944207327,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.23345778102520853
+     },
+     "control": {
+      "loss": 0.18120340093027915,
+      "rounds": 78,
+      "budget": 100,
+      "fit_seconds": 0.24054461100604385
+     },
+     "control_refit": {
+      "loss": 0.1745807220436044,
+      "rounds": 78,
+      "budget": 78,
+      "fit_seconds": 0.14813926699571311
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "5d2a1f9e88bb2c382549221e754f7515c2ab13e6d678025484b3fe354fb1a70e"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "e72de9bce3c3527c0840ef4bf2131d3d748c67383aaece7200cbf4efed58f4ea"
+      ],
+      [
+       738,
+       "358c8b618e3a25576b0470902b3a813fd6e38a5554f128b53c811604fdc0edc8"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 19.8,
+    "n": 23593,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1365,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.1632936642275991,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.7979206460295245
+     },
+     "control": {
+      "loss": 0.16584731614385131,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.9841759100090712
+     },
+     "control_refit": {
+      "loss": 0.1632936642275991,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.7979206460295245
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       23593,
+       "aa412b8556935ed7c8b2b58f3342fc9a96857c5020a9c17b6df507b18c614e59"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18874,
+       "a8d87dd910d973976fdb41eb4f1b464d7ab6afe733c1687b5d6e2ee975dba745"
+      ],
+      [
+       4719,
+       "7dfaf5043a191d0bb360e486743ab92a7666fa2f98b25ef4374d87a7d8b65031"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 27.9,
+    "n": 48641,
+    "k": 3,
+    "assess": 12161,
+    "decision": {
+     "counts": [
+      4643,
+      11977,
+      32021
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.4738532039627429,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.435704073985107
+     },
+     "control": {
+      "loss": 0.4773623029576347,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.85923964495305
+     },
+     "control_refit": {
+      "loss": 0.4738532039627429,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.435704073985107
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "36434263a5871447ce3d3e36bdf62ca65c605b41bbc967dfb86820401a3a7187"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "835d7110f725a711438ba9fd26d1feceb6b47a26ab8fb2d21c12fda698b0fd72"
+      ],
+      [
+       9729,
+       "663c9b5c14ca16ea54d39700932f8b99710b1b68231e2f76e1b5e5df17a7b6e4"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 91.3,
+    "n": 46941,
+    "k": 100,
+    "assess": 11736,
+    "decision": {
+     "counts": [
+      336,
+      210,
+      80,
+      345,
+      314,
+      277,
+      231,
+      390,
+      257,
+      1591,
+      161,
+      95,
+      102,
+      608,
+      223,
+      189,
+      367,
+      164,
+      517,
+      530,
+      235,
+      190,
+      608,
+      185,
+      419,
+      166,
+      85,
+      88,
+      84,
+      93,
+      132,
+      244,
+      1595,
+      1888,
+      316,
+      2155,
+      129,
+      104,
+      432,
+      228,
+      243,
+      424,
+      142,
+      592,
+      153,
+      196,
+      137,
+      285,
+      397,
+      105,
+      95,
+      2205,
+      86,
+      1292,
+      153,
+      938,
+      789,
+      275,
+      326,
+      136,
+      686,
+      489,
+      121,
+      316,
+      385,
+      170,
+      1564,
+      360,
+      213,
+      235,
+      408,
+      216,
+      102,
+      87,
+      392,
+      1316,
+      2883,
+      916,
+      136,
+      155,
+      120,
+      269,
+      167,
+      127,
+      550,
+      318,
+      722,
+      1337,
+      253,
+      574,
+      92,
+      1396,
+      1304,
+      296,
+      130,
+      116,
+      856,
+      1312,
+      220,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.6858068785495433,
+      "rounds": 56,
+      "budget": 86,
+      "fit_seconds": 21.991187212988734
+     },
+     "joint_refit": {
+      "loss": 2.652139353850764,
+      "rounds": 56,
+      "budget": 56,
+      "fit_seconds": 15.378282689955086
+     },
+     "control": {
+      "loss": 2.8076221133613584,
+      "rounds": 34,
+      "budget": 64,
+      "fit_seconds": 15.313227407052182
+     },
+     "control_refit": {
+      "loss": 2.7641894349479967,
+      "rounds": 34,
+      "budget": 34,
+      "fit_seconds": 9.940922467969358
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "c6b867a1ab1ccc2ba55865cdff1dd523c7786376f77b056cbe0e8f61939717f3"
+      ],
+      [
+       9389,
+       "0d2545919ab29a947df05e3c6d3ace22acf6382e5368019fb46acb2ed5e5b72d"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "a7f4ef84af861c9aab14632feadda8c95cb7bdf20408cb3253fd74329a60f37c"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 39.6,
+    "n": 32269,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12543,
+      3121,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.2673600036873631,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1600077259354293
+     },
+     "control": {
+      "loss": 0.2752199539361539,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.5106277990853414
+     },
+     "control_refit": {
+      "loss": 0.2673600036873631,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1600077259354293
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32269,
+       "efad549ca7da4cb849d4d813a2f75328c4a6fbae31a41c14ef20717304a0cf43"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25815,
+       "e92e1dd23547382a9d14bfea38e2f725cf8dae9ef32779cba101ea1ae1eea5ee"
+      ],
+      [
+       6454,
+       "a370771fe25f2541a0b44a4f30a3c47a697e072514cc57e1eeee90f09511a973"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 33.8,
+    "n": 24815,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7088,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.08103349251769994,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.595478665898554
+     },
+     "control": {
+      "loss": 0.08495863482191668,
+      "rounds": 98,
+      "budget": 100,
+      "fit_seconds": 5.635552141000517
+     },
+     "control_refit": {
+      "loss": 0.0812821145278544,
+      "rounds": 98,
+      "budget": 98,
+      "fit_seconds": 5.380956852110103
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       24815,
+       "17ab83e0969010bab5a06bb61391ffa5409469f04307d548b7b68a6a864f80fa"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19852,
+       "b3cbec789d6ab8ec3ab982e3ed2529408c4aa0d03216a69134f0a1cc84dbc104"
+      ],
+      [
+       4963,
+       "c094e931b0e6e0fe96774dd8c5f32430585e5c16039c9122386f6fb0825d0a91"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 710,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      713,
+      690,
+      705,
+      716,
+      751,
+      741,
+      711,
+      722,
+      705,
+      746
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.447720151425726,
+      "rounds": 71,
+      "budget": 100,
+      "fit_seconds": 195.72600212902762
+     },
+     "joint_refit": {
+      "loss": 1.4136241777078766,
+      "rounds": 71,
+      "budget": 71,
+      "fit_seconds": 169.41140163107775
+     },
+     "control": {
+      "loss": 1.4769196698339708,
+      "rounds": 86,
+      "budget": 100,
+      "fit_seconds": 136.06337787397206
+     },
+     "control_refit": {
+      "loss": 1.4502104542604108,
+      "rounds": 86,
+      "budget": 86,
+      "fit_seconds": 138.80794794496614
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "214c7040d46ecfb913bf7499d43281a720c91f4558ccab9cbe92419c3fd3b42e"
+      ],
+      [
+       1440,
+       "a680dfe1359c2f7ff779e72d16b0a4baa035974f57a44878b7999635c5906e49"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "863f0bbe0d3ddb5f4325571a8aa6c731b5be3aab3b71b7374389b2ac1bd1b129"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 61.7,
+    "n": 388356,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215365,
+      172991
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6035641244105676,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.210139383096248
+     },
+     "control": {
+      "loss": 0.6061334639165255,
+      "rounds": 59,
+      "budget": 89,
+      "fit_seconds": 13.693526335060596
+     },
+     "control_refit": {
+      "loss": 0.604004489910966,
+      "rounds": 59,
+      "budget": 59,
+      "fit_seconds": 9.200782974017784
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388356,
+       "681df00bc5ee5450185e8f534f1172cb6add0a2ce481ad3271113fa601a1f948"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "64f426d6906697a31c3497d7bcac9fe9778386028dd374181351ed1a0b90dc3b"
+      ],
+      [
+       77672,
+       "a73d15db4feddb16983b455d823ead4423e65889624973e6d436145e12f95982"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ {
+  "host": "dysprosium",
+  "fold": 9,
+  "verified": 1559,
+  "results": {
+   "car": {
+    "status": "valid",
+    "seconds": 15.5,
+    "n": 1245,
+    "k": 4,
+    "assess": 311,
+    "decision": {
+     "counts": [
+      277,
+      50,
+      871,
+      47
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.4132104787411344,
+      "rounds": 36,
+      "budget": 66,
+      "fit_seconds": 0.2593890349380672
+     },
+     "control_refit": {
+      "loss": 0.40275756968859866,
+      "rounds": 36,
+      "budget": 36,
+      "fit_seconds": 0.15515401400625706
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       996,
+       "2d55565452c65b2da9f7fbfc220fcc6e3ffb68f13b21944fed79be8cfb4cb22f"
+      ],
+      [
+       249,
+       "e331f3f0cf1da51c74ee3a1838adf81bff3c16a1727ccce0861a520c5e245bd7"
+      ]
+     ],
+     "_refit": [
+      [
+       1245,
+       "af709613b8a907343caad138b8fede0767050cc5e02738452517e34653bc88e9"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "credit-g": {
+    "status": "valid",
+    "seconds": 13.2,
+    "n": 720,
+    "k": 2,
+    "assess": 180,
+    "decision": {
+     "counts": [
+      216,
+      504
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.5819062999171323,
+      "rounds": 22,
+      "budget": 52,
+      "fit_seconds": 0.30168104299809784
+     },
+     "control_refit": {
+      "loss": 0.5587946479848651,
+      "rounds": 22,
+      "budget": 22,
+      "fit_seconds": 0.16606095794122666
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       576,
+       "5995dfc71cbcd3d22fd2da46955a92e21e6c984b064c634146c33d4526406e46"
+      ],
+      [
+       144,
+       "53abd400476095496b5becc68dbcd7992518fcfbebe33e1d854b3f7f81f3cab4"
+      ]
+     ],
+     "_refit": [
+      [
+       720,
+       "769559cff9ddf8d70ffb3d6786f5a42c75ad76af6665a764cf46a9f85c6dfb21"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jasmine": {
+    "status": "valid",
+    "seconds": 15.6,
+    "n": 2149,
+    "k": 2,
+    "assess": 537,
+    "decision": {
+     "counts": [
+      1075,
+      1074
+     ],
+     "skip": false,
+     "rare": false,
+     "high": false,
+     "chosen": "control"
+    },
+    "cells": {
+     "control": {
+      "loss": 0.42803678638445997,
+      "rounds": 31,
+      "budget": 61,
+      "fit_seconds": 1.2264013109961525
+     },
+     "control_refit": {
+      "loss": 0.41803982799087824,
+      "rounds": 31,
+      "budget": 31,
+      "fit_seconds": 0.9060088000260293
+     }
+    },
+    "fit_order": [
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1719,
+       "2306c46fe6b668ed042037af19f56e7c7f2178f5d2aa4e16f6f3830485c8b90e"
+      ],
+      [
+       430,
+       "11399fab49d54779e8d1c508fd44b5a13c3151db3f21347eb61b41c4fef8547f"
+      ]
+     ],
+     "_refit": [
+      [
+       2149,
+       "9a89eeee8edcb7c16a0f14b10708ec75889847e600bab4b27a4f00def4b9e4d9"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "mfeat-factors": {
+    "status": "valid",
+    "seconds": 21.5,
+    "n": 1440,
+    "k": 10,
+    "assess": 360,
+    "decision": {
+     "counts": [
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144,
+      144
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 0.09366750740311579,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1745329729747027
+     },
+     "joint_refit": {
+      "loss": 0.08426117659078988,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.0087789529934525
+     },
+     "control": {
+      "loss": 0.09308951879857269,
+      "rounds": 72,
+      "budget": 100,
+      "fit_seconds": 0.7984828769695014
+     },
+     "control_refit": {
+      "loss": 0.08516015645691917,
+      "rounds": 72,
+      "budget": 72,
+      "fit_seconds": 0.7635176719632
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       1152,
+       "e7095df49d47dad1030a5ae725e9c9d726614330407cf7fe829cabe6d3da89a4"
+      ],
+      [
+       288,
+       "0ee0c0c3bc1edf4e14de59caf5c4e8d984919321c1460ee07b71854139d09667"
+      ]
+     ],
+     "_refit": [
+      [
+       1440,
+       "f7d85db9db64fe95d23c08ecaa3559d750e027a8e4239762ad857e6b934e825d"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "sylvine": {
+    "status": "valid",
+    "seconds": 14.9,
+    "n": 3689,
+    "k": 2,
+    "assess": 923,
+    "decision": {
+     "counts": [
+      1844,
+      1845
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.17732974798845969,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.2147266420070082
+     },
+     "control": {
+      "loss": 0.18344198751319835,
+      "rounds": 91,
+      "budget": 100,
+      "fit_seconds": 0.23473197291605175
+     },
+     "control_refit": {
+      "loss": 0.17547089899542773,
+      "rounds": 91,
+      "budget": 91,
+      "fit_seconds": 0.16134579293429852
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       3689,
+       "ba0be87a9a7d40922ddba82f413669eff8c3f29cb539d1cf5ba6f6d28e6c1278"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       2951,
+       "5f5a781ef01d98e4595d60728d43dde8813b3797fd4448144c9c189ff13cd053"
+      ],
+      [
+       738,
+       "65a23eb8afc3676188a4f9b9f52b77936cdc41a0f781dc432dea634492d65b25"
+      ]
+     ]
+    }
+   },
+   "Amazon_employee_access": {
+    "status": "valid",
+    "seconds": 16.3,
+    "n": 23594,
+    "k": 2,
+    "assess": 5899,
+    "decision": {
+     "counts": [
+      1366,
+      22228
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.1695823341636877,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 0.7709847330115736
+     },
+     "control": {
+      "loss": 0.1711489149321393,
+      "rounds": 97,
+      "budget": 100,
+      "fit_seconds": 0.9436536320718005
+     },
+     "control_refit": {
+      "loss": 0.16959620063421585,
+      "rounds": 97,
+      "budget": 97,
+      "fit_seconds": 0.6646533850580454
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       23594,
+       "233622d301e85ec0cd8e2542b7d2e644f0965b1080f00072380603936ad9ec72"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       18875,
+       "c501bf49dcf78ca0aea23f2173da897671a8bd42fc281d23a7b54e9cd3dfd7e4"
+      ],
+      [
+       4719,
+       "2a0619f85578a86cbc5a12da7f10d60e69f5a2b4fd84ca43491593922a549886"
+      ]
+     ]
+    }
+   },
+   "connect-4": {
+    "status": "valid",
+    "seconds": 28.9,
+    "n": 48641,
+    "k": 3,
+    "assess": 12161,
+    "decision": {
+     "counts": [
+      4643,
+      11977,
+      32021
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.4789325851218136,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.120733250980265
+     },
+     "control": {
+      "loss": 0.47978851465976236,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.542748818988912
+     },
+     "control_refit": {
+      "loss": 0.4789325851218136,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.120733250980265
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       48641,
+       "d022d3d86fbd8cb6528e38c754173b4da081f36cc1754664fe0b2723448e27a5"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       38912,
+       "e2e52c34e84c937e0d8e3528c303a6c2d2ad1df4a537e80d5fa525c0b6929c1a"
+      ],
+      [
+       9729,
+       "8299c808cfb78c20dcaaa8af173a80e6227b4ac2f960a289cac247d6cfb26426"
+      ]
+     ]
+    }
+   },
+   "Helena": {
+    "status": "valid",
+    "seconds": 90.9,
+    "n": 46941,
+    "k": 100,
+    "assess": 11736,
+    "decision": {
+     "counts": [
+      336,
+      210,
+      80,
+      345,
+      314,
+      277,
+      231,
+      390,
+      258,
+      1591,
+      161,
+      94,
+      102,
+      608,
+      223,
+      189,
+      367,
+      164,
+      517,
+      530,
+      235,
+      190,
+      608,
+      186,
+      419,
+      166,
+      85,
+      88,
+      84,
+      93,
+      131,
+      244,
+      1595,
+      1888,
+      316,
+      2155,
+      130,
+      104,
+      432,
+      228,
+      243,
+      424,
+      142,
+      592,
+      152,
+      196,
+      137,
+      286,
+      397,
+      105,
+      96,
+      2205,
+      87,
+      1291,
+      152,
+      938,
+      789,
+      275,
+      326,
+      136,
+      686,
+      489,
+      121,
+      317,
+      384,
+      169,
+      1564,
+      360,
+      214,
+      235,
+      408,
+      215,
+      102,
+      87,
+      392,
+      1316,
+      2883,
+      916,
+      136,
+      155,
+      119,
+      270,
+      167,
+      127,
+      550,
+      318,
+      722,
+      1337,
+      253,
+      574,
+      92,
+      1396,
+      1304,
+      295,
+      130,
+      117,
+      856,
+      1312,
+      220,
+      300
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 2.6746378056863396,
+      "rounds": 52,
+      "budget": 82,
+      "fit_seconds": 23.152487840037793
+     },
+     "joint_refit": {
+      "loss": 2.6457010321252445,
+      "rounds": 52,
+      "budget": 52,
+      "fit_seconds": 18.180807551019825
+     },
+     "control": {
+      "loss": 2.7982174025528033,
+      "rounds": 29,
+      "budget": 59,
+      "fit_seconds": 16.470902475062758
+     },
+     "control_refit": {
+      "loss": 2.7734780421847214,
+      "rounds": 29,
+      "budget": 29,
+      "fit_seconds": 9.257036644034088
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       37552,
+       "e6cbea60f20d8a4c43575ee41000bd83776193059758ecb5e3d36dac522e3980"
+      ],
+      [
+       9389,
+       "e24df42e308fa14d97b64710f13d3d95152e120984bbed2314a2e65007b51f52"
+      ]
+     ],
+     "_refit": [
+      [
+       46941,
+       "65eed9bc8f9e44b41e42a8cbcb2b0b99386ee65fee4b7df5829d5f3fba1a1221"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "jungle_chess_2pcs_raw_endgame_complete": {
+    "status": "valid",
+    "seconds": 20.5,
+    "n": 32270,
+    "k": 3,
+    "assess": 8068,
+    "decision": {
+     "counts": [
+      12544,
+      3121,
+      16605
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.2679310530774516,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1293243729742244
+     },
+     "control": {
+      "loss": 0.2746155044663818,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.4793637660332024
+     },
+     "control_refit": {
+      "loss": 0.2679310530774516,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 1.1293243729742244
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control"
+    ],
+    "aliases": {
+     "control_refit": "fixed_refit"
+    },
+    "splits": {
+     "_refit": [
+      [
+       32270,
+       "b4570a4944d8e07d286952cf3b40c43f9aac5a6fb1ee58dafcfd8d8f5e7402d4"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       25816,
+       "26951685511d41787289c536bd2badd1bfd137317577c61d7c1e1c35ddcca3a4"
+      ],
+      [
+       6454,
+       "6d06ed48eb8e5502f3d634a8c3a39bc1cd52b90f55eaf3f1d95a67d4016e7474"
+      ]
+     ]
+    }
+   },
+   "nomao": {
+    "status": "valid",
+    "seconds": 33.9,
+    "n": 24815,
+    "k": 2,
+    "assess": 6204,
+    "decision": {
+     "counts": [
+      7088,
+      17727
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.07931356520673996,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 5.615509067079984
+     },
+     "control": {
+      "loss": 0.08370678518955439,
+      "rounds": 99,
+      "budget": 100,
+      "fit_seconds": 5.690997878904454
+     },
+     "control_refit": {
+      "loss": 0.07961328861587715,
+      "rounds": 99,
+      "budget": 99,
+      "fit_seconds": 5.383498164941557
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       24815,
+       "bdcb315be00ef5be8d3b38d1abe9387e9328a4bbca06d1cc8818de20bcc87288"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       19852,
+       "378ecc25ed108990745c8b097e3ba480e38f20ed6d728e994db5f47575e7e64a"
+      ],
+      [
+       4963,
+       "05f9031e04a079893e8e548df4aaabcce4557a75bdcc511804a09a69a0416851"
+      ]
+     ]
+    }
+   },
+   "Robert": {
+    "status": "valid",
+    "seconds": 769,
+    "n": 7200,
+    "k": 10,
+    "assess": 1800,
+    "decision": {
+     "counts": [
+      713,
+      690,
+      705,
+      716,
+      751,
+      742,
+      711,
+      722,
+      705,
+      745
+     ],
+     "skip": false,
+     "rare": false,
+     "high": true,
+     "chosen": "joint"
+    },
+    "cells": {
+     "joint": {
+      "loss": 1.431127820417309,
+      "rounds": 99,
+      "budget": 100,
+      "fit_seconds": 195.67243455001153
+     },
+     "joint_refit": {
+      "loss": 1.4058382886694203,
+      "rounds": 99,
+      "budget": 99,
+      "fit_seconds": 215.9195251109777
+     },
+     "control": {
+      "loss": 1.4502223390034337,
+      "rounds": 96,
+      "budget": 100,
+      "fit_seconds": 137.86439066997264
+     },
+     "control_refit": {
+      "loss": 1.4455751984157525,
+      "rounds": 96,
+      "budget": 96,
+      "fit_seconds": 149.17771826707758
+     }
+    },
+    "fit_order": [
+     "joint",
+     "joint_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "": [
+      [
+       5760,
+       "3d856405af68b33711c68e17881c544e89b12554118d776fed3d929192947be0"
+      ],
+      [
+       1440,
+       "9f47f54f7432f631dff4426dcfc236846ccbf0b0aeade11d7e09a24525c7b5da"
+      ]
+     ],
+     "_refit": [
+      [
+       7200,
+       "b8f7c80e322ef1afbc4e0367b38e120f240c4fa24bd326f23370a6ab53c6c555"
+      ],
+      [
+       0,
+       null
+      ]
+     ]
+    }
+   },
+   "Airlines": {
+    "status": "valid",
+    "seconds": 62.5,
+    "n": 388356,
+    "k": 2,
+    "assess": 97089,
+    "decision": {
+     "counts": [
+      215366,
+      172990
+     ],
+     "skip": true,
+     "rare": false,
+     "high": false,
+     "chosen": "fixed"
+    },
+    "cells": {
+     "fixed_refit": {
+      "loss": 0.6054040624325926,
+      "rounds": 100,
+      "budget": 100,
+      "fit_seconds": 10.495744050014764
+     },
+     "control": {
+      "loss": 0.6072148880903292,
+      "rounds": 76,
+      "budget": 100,
+      "fit_seconds": 14.411221017013304
+     },
+     "control_refit": {
+      "loss": 0.6053620040061779,
+      "rounds": 76,
+      "budget": 76,
+      "fit_seconds": 9.651978679932654
+     }
+    },
+    "fit_order": [
+     "fixed_refit",
+     "control",
+     "control_refit"
+    ],
+    "aliases": {},
+    "splits": {
+     "_refit": [
+      [
+       388356,
+       "0b234d7ac76560aad54ff4dd5701f46916c35b5eb02bdaf890f9b3d8be91d889"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "": [
+      [
+       310684,
+       "05e3808912271b64663fe92b360e1871b2b82e45190eb624b13b80439bdbcdd7"
+      ],
+      [
+       77672,
+       "ecd00e21f081d55a118db9713b8755904662fce9f3f8f1620692fa13128d6374"
+      ]
+     ]
+    }
+   }
+  }
+ }
+]
