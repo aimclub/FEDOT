@@ -1,0 +1,3208 @@
+{
+ "host": "ruthenium",
+ "verified": 1561,
+ "results": [
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 47.3,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.82842,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5104385354976567,
+      "competition": 0.17157990768099562
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.620309593039565
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    50
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5104385354976567
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 25.7,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.992298,
+    "paired": {
+     "candidate": {
+      "logloss": 0.018089382335816147,
+      "competition": 0.007702231250813041
+     }
+    },
+    "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.732109219068661
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1238,
+    51
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.018089382335816147
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 274.5,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.266852,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2668518258453384,
+      "competition": 0.2668518258453384
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 89,
+     "seconds": 119.36389009200502
+    },
+    "candidate": {
+     "budget": 89,
+     "retained": 89,
+     "seconds": 131.16951017908286
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    91
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2668518258453384
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.515567,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6960210580209599,
+      "competition": 0.4844333397796732
+     }
+    },
+    "label_sha": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.7082158139673993
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42895,
+    5
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6960210580209599
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 127.4,
+   "amlb_export": {
+    "rows": 42524,
+    "metric": "auc",
+    "score": 0.759422,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5819840899299927,
+      "competition": 0.24057779306814242
+     }
+    },
+    "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 101.06619397492614
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    382716,
+    2,
+    191358,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5819840899299927
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 47.4,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.818929,
+    "paired": {
+     "candidate": {
+      "logloss": 0.521974935594725,
+      "competition": 0.1810705191922768
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.77717866306193
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    39
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.521974935594725
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 17.6,
+   "amlb_export": {
+    "rows": 541,
+    "metric": "auc",
+    "score": 0.956403,
+    "paired": {
+     "candidate": {
+      "logloss": 0.24953107197305188,
+      "competition": 0.04359708913694893
+     }
+    },
+    "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.6902820649556816
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4863,
+    2,
+    1427,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.24953107197305188
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 31.1,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.99227,
+    "paired": {
+     "candidate": {
+      "logloss": 0.028677328436306666,
+      "competition": 0.007729616961926977
+     }
+    },
+    "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.522399332956411
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1238,
+    44
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.028677328436306666
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 271.5,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.258227,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2582268585439728,
+      "competition": 0.2582268585439728
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 97,
+     "seconds": 116.25268162298016
+    },
+    "candidate": {
+     "budget": 97,
+     "retained": 97,
+     "seconds": 129.9376401900081
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    88
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2582268585439728
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23.5,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.788084,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5506847795563206,
+      "competition": 0.2119157288582677
+     }
+    },
+    "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.108573811943643
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41600,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5506847795563206
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 22.1,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.519743,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6952020666084675,
+      "competition": 0.4802568877200676
+     }
+    },
+    "label_sha": "93bf0b285987f034c20abe93df561ade66b3308cd3b558b457b27968a3e2108e"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.4678197680041194
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42895,
+    4
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6952020666084675
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 127.7,
+   "amlb_export": {
+    "rows": 42524,
+    "metric": "auc",
+    "score": 0.761406,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5811133383705636,
+      "competition": 0.23859443041194062
+     }
+    },
+    "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 101.99697246204596
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    382716,
+    2,
+    191358,
+    88
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5811133383705636
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 46.4,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.820904,
+    "paired": {
+     "candidate": {
+      "logloss": 0.520647179097345,
+      "competition": 0.1790961452049945
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.369402215001173
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    40
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.520647179097345
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 18.8,
+   "amlb_export": {
+    "rows": 541,
+    "metric": "auc",
+    "score": 0.943643,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2760875230515514,
+      "competition": 0.05635681122196978
+     }
+    },
+    "label_sha": "d6f87c6642cccad0bc255637cb054345536217e85145948f666adf5f127983d9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.667769846972078
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4863,
+    2,
+    1427,
+    93
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2760875230515514
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 29.9,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.992518,
+    "paired": {
+     "candidate": {
+      "logloss": 0.021180404970647836,
+      "competition": 0.0074821675007897825
+     }
+    },
+    "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.9524576489347965
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1238,
+    44
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.021180404970647836
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 271.4,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.259433,
+    "paired": {
+     "candidate": {
+      "logloss": 0.25943332001432534,
+      "competition": 0.25943332001432534
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 99,
+     "seconds": 115.55780044395942
+    },
+    "candidate": {
+     "budget": 99,
+     "retained": 99,
+     "seconds": 130.44087456399575
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.25943332001432534
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23.8,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.799371,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5410929937695644,
+      "competition": 0.20062867579442067
+     }
+    },
+    "label_sha": "00a376655d573a75ad1c552860e173b0216ca0d1006d51f6dbca3e986dde6c85"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.569734451011755
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41600,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5410929937695644
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.517521,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6959087141638227,
+      "competition": 0.48247860107878127
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.9627316660480574
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    9
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6959087141638227
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 124.9,
+   "amlb_export": {
+    "rows": 42524,
+    "metric": "auc",
+    "score": 0.762641,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5795422311119597,
+      "competition": 0.23735864672227325
+     }
+    },
+    "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 98.96172125393059
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    382716,
+    2,
+    191358,
+    97
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5795422311119597
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 46.6,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.812911,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5332306402175566,
+      "competition": 0.1870889557604063
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.774442573077977
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    78
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5332306402175566
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 17.9,
+   "amlb_export": {
+    "rows": 540,
+    "metric": "auc",
+    "score": 0.929999,
+    "paired": {
+     "candidate": {
+      "logloss": 0.30314707974366545,
+      "competition": 0.07000132546888471
+     }
+    },
+    "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.5176054879557341
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4864,
+    2,
+    1428,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.30314707974366545
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 35,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.990122,
+    "paired": {
+     "candidate": {
+      "logloss": 0.0169911809946938,
+      "competition": 0.00987841722326499
+     }
+    },
+    "label_sha": "2fd76a3002b2bbc18a0432558c41115aa7a88daa5e7e2a79030f78855da7fcc6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.370225363993086
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1238,
+    48
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.0169911809946938
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 281.3,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.250141,
+    "paired": {
+     "candidate": {
+      "logloss": 0.25014072701791634,
+      "competition": 0.25014072701791634
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 98,
+     "seconds": 116.64103701000568
+    },
+    "candidate": {
+     "budget": 98,
+     "retained": 98,
+     "seconds": 137.81824657099787
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    86
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.25014072701791634
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 21.2,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.518423,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6954993998791538,
+      "competition": 0.48157697204078975
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.505050105974078
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    9
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6954993998791538
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 137.2,
+   "amlb_export": {
+    "rows": 42524,
+    "metric": "auc",
+    "score": 0.76165,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5807313288775672,
+      "competition": 0.2383495803829262
+     }
+    },
+    "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 103.16586058796383
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    382716,
+    2,
+    191358,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5807313288775672
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 47.2,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.815321,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5291866399832279,
+      "competition": 0.18467885785868932
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.57140283100307
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    55
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5291866399832279
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 19.5,
+   "amlb_export": {
+    "rows": 540,
+    "metric": "auc",
+    "score": 0.949135,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2637896751885716,
+      "competition": 0.05086486844721316
+     }
+    },
+    "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.6535787950269878
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4864,
+    2,
+    1428,
+    98
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2637896751885716
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 29.8,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.994435,
+    "paired": {
+     "candidate": {
+      "logloss": 0.022928322983492427,
+      "competition": 0.005565396074409867
+     }
+    },
+    "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.356142511009239
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1237,
+    42
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.022928322983492427
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 283,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.261414,
+    "paired": {
+     "candidate": {
+      "logloss": 0.26141377720410347,
+      "competition": 0.26141377720410347
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 118.85574149491731
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 134.62229151208885
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    95
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.26141377720410347
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23.2,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.799466,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5414564222383977,
+      "competition": 0.20053447541320435
+     }
+    },
+    "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.9853299260139465
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41601,
+    90
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5414564222383977
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 24.7,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.522239,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6944575616463071,
+      "competition": 0.4777608088116969
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.9429936920059845
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    17
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6944575616463071
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 128.3,
+   "amlb_export": {
+    "rows": 42524,
+    "metric": "auc",
+    "score": 0.760172,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5819028358126181,
+      "competition": 0.23982828520807364
+     }
+    },
+    "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 102.13239424594212
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    382716,
+    2,
+    191358,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5819028358126181
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 48.2,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.831252,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5091388702615235,
+      "competition": 0.16874770223716995
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.98905607010238
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    38
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5091388702615235
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 17.3,
+   "amlb_export": {
+    "rows": 540,
+    "metric": "auc",
+    "score": 0.961263,
+    "paired": {
+     "candidate": {
+      "logloss": 0.23462740051196085,
+      "competition": 0.03873682815295909
+     }
+    },
+    "label_sha": "493969141f355ffe314cba2113ed2de790f1c8b6289fb4ac5caa9d5cc7ee46d6"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.5141841650474817
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4864,
+    2,
+    1428,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.23462740051196085
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30.7,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.991424,
+    "paired": {
+     "candidate": {
+      "logloss": 0.018121007405734482,
+      "competition": 0.00857581796075979
+     }
+    },
+    "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.447135313064791
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1237,
+    41
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.018121007405734482
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 279.6,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.23287,
+    "paired": {
+     "candidate": {
+      "logloss": 0.23287036893777083,
+      "competition": 0.23287036893777083
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 96,
+     "seconds": 117.23163511499297
+    },
+    "candidate": {
+     "budget": 96,
+     "retained": 96,
+     "seconds": 135.0118023090763
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    85
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.23287036893777083
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 24.7,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.800331,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5400009481650866,
+      "competition": 0.19966934139528314
+     }
+    },
+    "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.435422537964769
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41601,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5400009481650866
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23.5,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.523828,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6939069061262151,
+      "competition": 0.47617207031792363
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.950538714067079
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    14
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6939069061262151
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 128,
+   "amlb_export": {
+    "rows": 42524,
+    "metric": "auc",
+    "score": 0.758818,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5829832358047778,
+      "competition": 0.2411816495580742
+     }
+    },
+    "label_sha": "d0a71b8a3066e62dac3a36b6dfca472a54aebfc2fba24b3aa5ca587fb7c6fc7d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 102.28390262706671
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    382716,
+    2,
+    191358,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5829832358047778
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 46.9,
+   "amlb_export": {
+    "rows": 542,
+    "metric": "auc",
+    "score": 0.818698,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5252102638580718,
+      "competition": 0.1813019975218203
+     }
+    },
+    "label_sha": "c1a97c96bd3b1f4528af181c7effa0aefa6c035240a70da171eaea34fcc5faaa"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.35353512200527
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4876,
+    2,
+    2438,
+    32
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5252102638580718
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 26.3,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.993188,
+    "paired": {
+     "candidate": {
+      "logloss": 0.020163944384673838,
+      "competition": 0.006812293397659208
+     }
+    },
+    "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.724458288983442
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1237,
+    49
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.020163944384673838
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 272.3,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.263938,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2639383104370091,
+      "competition": 0.2639383104370091
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 93,
+     "seconds": 118.21899801399559
+    },
+    "candidate": {
+     "budget": 93,
+     "retained": 93,
+     "seconds": 128.58965571795125
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    84
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2639383104370091
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 28.1,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.784187,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5553771328019672,
+      "competition": 0.21581276304144148
+     }
+    },
+    "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.669497505063191
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41601,
+    97
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5553771328019672
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 20.4,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.51948,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6948415651697987,
+      "competition": 0.4805202852304108
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.462768686003983
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    11
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6948415651697987
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 46,
+   "amlb_export": {
+    "rows": 541,
+    "metric": "auc",
+    "score": 0.799276,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5520354567999218,
+      "competition": 0.20072434057673905
+     }
+    },
+    "label_sha": "ba981b61eaff6426e6fcdfe0950a5957852b5dee11aafd8b641657121f638d78"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.775109288049862
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4877,
+    2,
+    2438,
+    45
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5520354567999218
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 25.9,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.991131,
+    "paired": {
+     "candidate": {
+      "logloss": 0.01868197929968142,
+      "competition": 0.008869091318720157
+     }
+    },
+    "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.639389554038644
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1237,
+    43
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.01868197929968142
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 275.1,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.253093,
+    "paired": {
+     "candidate": {
+      "logloss": 0.25309276447498086,
+      "competition": 0.25309276447498086
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 116.83635846804827
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 134.09617619402707
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    94
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.25309276447498086
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 28.4,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.786863,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5539542097084866,
+      "competition": 0.2131367960345012
+     }
+    },
+    "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.6409549890086055
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41601,
+    83
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5539542097084866
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 19,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.520561,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6957121024207075,
+      "competition": 0.4794389340580172
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.219790634000674
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    10
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6957121024207075
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Australian",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "christine",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 45.7,
+   "amlb_export": {
+    "rows": 541,
+    "metric": "auc",
+    "score": 0.788479,
+    "paired": {
+     "candidate": {
+      "logloss": 0.562663814276779,
+      "competition": 0.21152111521115213
+     }
+    },
+    "label_sha": "961a5a68ac8d485d8a8170442e7a38d0042d5bb1a02be8b257a20239ba4d0413"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 23.51678332092706
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4877,
+    2,
+    2438,
+    38
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.562663814276779
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "dilbert",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kc1",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "phoneme",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 18.1,
+   "amlb_export": {
+    "rows": 540,
+    "metric": "auc",
+    "score": 0.950709,
+    "paired": {
+     "candidate": {
+      "logloss": 0.26248427390606294,
+      "competition": 0.04929100843526635
+     }
+    },
+    "label_sha": "34da37a4abf6e74b8325f985a9d49f24bcb83be7cf5002b0859ce04f178c1557"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.5165652820141986
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4864,
+    2,
+    1427,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.26248427390606294
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "vehicle",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30.6,
+   "amlb_export": {
+    "rows": 7600,
+    "metric": "auc",
+    "score": 0.991021,
+    "paired": {
+     "candidate": {
+      "logloss": 0.019288198936660388,
+      "competition": 0.008978826051996736
+     }
+    },
+    "label_sha": "aad850f4b28d71f1d76875d00c11bee1cffa5232648d9fd643d2b5d256b04ba9"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.032254904042929
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    68400,
+    2,
+    1237,
+    52
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.019288198936660388
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Fashion-MNIST",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 278.3,
+   "amlb_export": {
+    "rows": 7000,
+    "metric": "logloss",
+    "score": 0.26578,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2657795777181037,
+      "competition": 0.2657795777181037
+     }
+    },
+    "label_sha": "9b13fea720a1e272b444a2c4a1573a432b66788501bee788a37c23bc056f67c4"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 94,
+     "seconds": 117.62077851395588
+    },
+    "candidate": {
+     "budget": 94,
+     "retained": 94,
+     "seconds": 134.6239132550545
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    63000,
+    10,
+    6300,
+    81
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2657795777181037
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "higgs",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23.6,
+   "amlb_export": {
+    "rows": 9805,
+    "metric": "auc",
+    "score": 0.802719,
+    "paired": {
+     "candidate": {
+      "logloss": 0.5371679133270131,
+      "competition": 0.19728140453182452
+     }
+    },
+    "label_sha": "379a392d519ec837f09e3ab51fc77601ac8d926ffc54e2378949dd265b40cd00"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.230975157930516
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    88245,
+    2,
+    41601,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.5371679133270131
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "numerai28.6",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 24.6,
+   "amlb_export": {
+    "rows": 9632,
+    "metric": "auc",
+    "score": 0.519972,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6958212777258056,
+      "competition": 0.4800279466194215
+     }
+    },
+    "label_sha": "cd4314db29159adde6afdbccda7542726842d9852e21bf542f9e5ce2847ec32c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.956729266908951
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    86688,
+    2,
+    42896,
+    6
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6958212777258056
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Shuttle",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Albert",
+    "suite": "large",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  }
+ ]
+}

@@ -1,0 +1,3004 @@
+{
+ "host": "copper",
+ "verified": 1561,
+ "results": [
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 28.2,
+   "amlb_export": {
+    "rows": 320,
+    "metric": "auc",
+    "score": 0.999883,
+    "paired": {
+     "candidate": {
+      "logloss": 0.016854021983237655,
+      "competition": 0.00011741223435479675
+     }
+    },
+    "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.8275170139968395
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2876,
+    2,
+    1374,
+    92
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.016854021983237655
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 26.1,
+   "amlb_export": {
+    "rows": 4885,
+    "metric": "auc",
+    "score": 0.91781,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2965309967286756,
+      "competition": 0.08219018674936762
+     }
+    },
+    "label_sha": "42404dfd7d11fded079ef7eb06e969bc8f85809a9e1cfac34e6df68c777ff9b3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.452984342933632
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43957,
+    2,
+    10518,
+    91
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2965309967286756
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 27.1,
+   "amlb_export": {
+    "rows": 4522,
+    "metric": "auc",
+    "score": 0.932351,
+    "paired": {
+     "candidate": {
+      "logloss": 0.1991361258245158,
+      "competition": 0.06764910426895465
+     }
+    },
+    "label_sha": "86e337f05d3880e3f101c0c961cdb3a9c862371d13f2daa2da605829a04aa00a"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.723094301996753
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40689,
+    2,
+    4760,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.1991361258245158
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 115.4,
+   "amlb_export": {
+    "rows": 2000,
+    "metric": "auc",
+    "score": 0.903743,
+    "paired": {
+     "candidate": {
+      "logloss": 0.3765908339493721,
+      "competition": 0.09625729166666663
+     }
+    },
+    "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 89.0230303889839
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    18000,
+    2,
+    7203,
+    97
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.3765908339493721
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 33.5,
+   "amlb_export": {
+    "rows": 8374,
+    "metric": "logloss",
+    "score": 0.68557,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6855701370408627,
+      "competition": 0.6855701370408627
+     }
+    },
+    "label_sha": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.91695156507194
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75359,
+    4,
+    1518,
+    66
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6855701370408627
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 78.6,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.837686,
+    "paired": {
+     "candidate": {
+      "logloss": 0.837685730395201,
+      "competition": 0.837685730395201
+     }
+    },
+    "label_sha": "618b0381c5006bbfb0e77224dccb4dad2cbb3b72047e3ef12670570dcb40ac1a"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 17.903081984026358
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 35.10183934099041
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.837685730395201
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 24.8,
+   "amlb_export": {
+    "rows": 4885,
+    "metric": "auc",
+    "score": 0.910577,
+    "paired": {
+     "candidate": {
+      "logloss": 0.3067310046968684,
+      "competition": 0.08942291489602683
+     }
+    },
+    "label_sha": "42404dfd7d11fded079ef7eb06e969bc8f85809a9e1cfac34e6df68c777ff9b3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.53400156297721
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43957,
+    2,
+    10518,
+    82
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.3067310046968684
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.930154,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2012450172799703,
+      "competition": 0.06984571484947133
+     }
+    },
+    "label_sha": "f9681901d573474cbb5581cd1478f2bbeded4c3e94ec2b2e70872ed3351cfa86"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.564819106017239
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4761,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2012450172799703
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 27,
+   "amlb_export": {
+    "rows": 8374,
+    "metric": "logloss",
+    "score": 0.685644,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6856441207617376,
+      "competition": 0.6856441207617376
+     }
+    },
+    "label_sha": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.1181562300771475
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75359,
+    4,
+    1518,
+    86
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6856441207617376
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.9,
+   "amlb_export": {
+    "rows": 13007,
+    "metric": "auc",
+    "score": 0.984947,
+    "paired": {
+     "candidate": {
+      "logloss": 0.14088075910323383,
+      "competition": 0.015053413970348206
+     }
+    },
+    "label_sha": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.62294162902981
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    117057,
+    2,
+    32849,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.14088075910323383
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 79.1,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.828367,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8283666524711466,
+      "competition": 0.8283666524711466
+     }
+    },
+    "label_sha": "e82a93eb71ed209ad8a7def46df2c03fb6bb34ea021d87859e07676d91a03355"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 17.083891791058704
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 33.22408498893492
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    97
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8283666524711466
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 25.7,
+   "amlb_export": {
+    "rows": 320,
+    "metric": "auc",
+    "score": 0.999296,
+    "paired": {
+     "candidate": {
+      "logloss": 0.02931859963289237,
+      "competition": 0.0007044734061288915
+     }
+    },
+    "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.458333503920585
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2876,
+    2,
+    1374,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.02931859963289237
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 36.9,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.917257,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2975110828118242,
+      "competition": 0.08274255072474468
+     }
+    },
+    "label_sha": "f276f75be22ab2c554784b2a7e1a53eb187e130a0b4d0d5bedc221f147578b30"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.732656669919379
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10519,
+    83
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2975110828118242
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 116.6,
+   "amlb_export": {
+    "rows": 2000,
+    "metric": "auc",
+    "score": 0.92131,
+    "paired": {
+     "candidate": {
+      "logloss": 0.34752394749907267,
+      "competition": 0.07868958333333331
+     }
+    },
+    "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 86.64713372697588
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    18000,
+    2,
+    7203,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.34752394749907267
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 51.9,
+   "amlb_export": {
+    "rows": 8374,
+    "metric": "logloss",
+    "score": 0.682061,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6820613557369397,
+      "competition": 0.6820613557369397
+     }
+    },
+    "label_sha": "54cd618891d733bce70b4df23ab62c48fd760d51dd9bcd478acded472980c75e"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 8.811132265953347
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75359,
+    4,
+    1518,
+    74
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6820613557369397
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 40.6,
+   "amlb_export": {
+    "rows": 13007,
+    "metric": "auc",
+    "score": 0.984829,
+    "paired": {
+     "candidate": {
+      "logloss": 0.14125985046432357,
+      "competition": 0.015170533817623899
+     }
+    },
+    "label_sha": "040ead5cb261c07f1f98ddeb0dc643aad89cacf6a6ead2808d604ba3413aa4e0"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.564394599059597
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    117057,
+    2,
+    32849,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.14125985046432357
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 83.4,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.832855,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8328553978678256,
+      "competition": 0.8328553978678256
+     }
+    },
+    "label_sha": "f135fe63bdcaaf18d433f19dfbe5788d6bc6f06c7b95c72c43e79eda662a1eaa"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 99,
+     "seconds": 17.590752087999135
+    },
+    "candidate": {
+     "budget": 99,
+     "retained": 99,
+     "seconds": 33.416911115986295
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8328553978678256
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 27.3,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.915095,
+    "paired": {
+     "candidate": {
+      "logloss": 0.29996757242156186,
+      "competition": 0.08490542563074155
+     }
+    },
+    "label_sha": "f276f75be22ab2c554784b2a7e1a53eb187e130a0b4d0d5bedc221f147578b30"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.052138398983516
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10519,
+    81
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.29996757242156186
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 28.1,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.936842,
+    "paired": {
+     "candidate": {
+      "logloss": 0.19430074776889625,
+      "competition": 0.06315750593815228
+     }
+    },
+    "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.810482247034088
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4760,
+    91
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.19430074776889625
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 119.2,
+   "amlb_export": {
+    "rows": 2000,
+    "metric": "auc",
+    "score": 0.903115,
+    "paired": {
+     "candidate": {
+      "logloss": 0.3766660254041468,
+      "competition": 0.09688541666666672
+     }
+    },
+    "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 91.13131445704494
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    18000,
+    2,
+    7203,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.3766660254041468
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 35.4,
+   "amlb_export": {
+    "rows": 8373,
+    "metric": "logloss",
+    "score": 0.688822,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6888217396672186,
+      "competition": 0.6888217396672186
+     }
+    },
+    "label_sha": "d3da9dd9fc380ee2afa6c272204b18cbb55a4008fa7e66c28c65791a3d569bb3"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.957182836951688
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75360,
+    4,
+    1519,
+    81
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6888217396672186
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 75,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.824434,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8244336031453455,
+      "competition": 0.8244336031453455
+     }
+    },
+    "label_sha": "bb439f094cbbe7085c79e9a46cb955ee78dedd910fed7d1305e63415c21b1aa3"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 16.818185469019227
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 34.40482716902625
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1224,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8244336031453455
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 23.5,
+   "amlb_export": {
+    "rows": 320,
+    "metric": "auc",
+    "score": 0.999883,
+    "paired": {
+     "candidate": {
+      "logloss": 0.019354348251998128,
+      "competition": 0.00011741223435479675
+     }
+    },
+    "label_sha": "3874e0e0b601430165a05f72153c54977c90972b563a266fe226af296b8efc69"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.225010766997002
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2876,
+    2,
+    1374,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.019354348251998128
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 33.1,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.908965,
+    "paired": {
+     "candidate": {
+      "logloss": 0.30933753705602535,
+      "competition": 0.09103523389675172
+     }
+    },
+    "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.974668479990214
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10518,
+    89
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.30933753705602535
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 22.6,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.930257,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2019248748315925,
+      "competition": 0.06974274636228972
+     }
+    },
+    "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.380056201014668
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4760,
+    89
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2019248748315925
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 122.5,
+   "amlb_export": {
+    "rows": 2000,
+    "metric": "auc",
+    "score": 0.906093,
+    "paired": {
+     "candidate": {
+      "logloss": 0.374275582932052,
+      "competition": 0.09390729166666678
+     }
+    },
+    "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 89.69278178806417
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    18000,
+    2,
+    7203,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.374275582932052
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 36.5,
+   "amlb_export": {
+    "rows": 8373,
+    "metric": "logloss",
+    "score": 0.684387,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6843871663061624,
+      "competition": 0.6843871663061624
+     }
+    },
+    "label_sha": "d3da9dd9fc380ee2afa6c272204b18cbb55a4008fa7e66c28c65791a3d569bb3"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.883609025971964
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75360,
+    4,
+    1519,
+    62
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6843871663061624
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 78.9,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.837728,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8377283433546405,
+      "competition": 0.8377283433546405
+     }
+    },
+    "label_sha": "5ee4ed340078cd240d9976694e6b9a20290d28eff1fe873a733fc50dada1a3d8"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 16.58444566593971
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 36.609175842953846
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    98
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8377283433546405
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 22.4,
+   "amlb_export": {
+    "rows": 319,
+    "metric": "auc",
+    "score": 0.999528,
+    "paired": {
+     "candidate": {
+      "logloss": 0.03165166074474207,
+      "competition": 0.00047247814788553555
+     }
+    },
+    "label_sha": "5959e8750c85c66b2420b2816ab0dfbbb416d7448b4667ca4a67863bd23f3e83"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.7950702969683334
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2877,
+    2,
+    1374,
+    84
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.031651660744742065
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.1,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.919927,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2940108665694791,
+      "competition": 0.08007303984609138
+     }
+    },
+    "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.045808622031473
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10518,
+    72
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.29401086656947906
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 25.6,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.928104,
+    "paired": {
+     "candidate": {
+      "logloss": 0.20366433603002723,
+      "competition": 0.07189615525947934
+     }
+    },
+    "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 3.8153830399969593
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4760,
+    89
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.20366433603002718
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 124.7,
+   "amlb_export": {
+    "rows": 2000,
+    "metric": "auc",
+    "score": 0.908829,
+    "paired": {
+     "candidate": {
+      "logloss": 0.37197242412245934,
+      "competition": 0.09117083333333342
+     }
+    },
+    "label_sha": "b052890ef9740fc15524d04eba5b9ece914cf2cee544d293d365757beaa91be3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 89.39696947101038
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    18000,
+    2,
+    7203,
+    94
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.3719724241224593
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 38.8,
+   "amlb_export": {
+    "rows": 8373,
+    "metric": "logloss",
+    "score": 0.691207,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6912067795833752,
+      "competition": 0.6912067795833752
+     }
+    },
+    "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 7.042706931009889
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75360,
+    4,
+    1518,
+    90
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6912067795833752
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 83.4,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.804975,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8049747371440763,
+      "competition": 0.8049747371440763
+     }
+    },
+    "label_sha": "5ee4ed340078cd240d9976694e6b9a20290d28eff1fe873a733fc50dada1a3d8"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 17.687167412950657
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 38.11017736396752
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8049747371440763
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.4,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.917029,
+    "paired": {
+     "candidate": {
+      "logloss": 0.29676954345212003,
+      "competition": 0.08297068619922254
+     }
+    },
+    "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.7106114979833364
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10518,
+    84
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.29676954345212003
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 38.4,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.942576,
+    "paired": {
+     "candidate": {
+      "logloss": 0.18697688863713482,
+      "competition": 0.057424395104007764
+     }
+    },
+    "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.607942880014889
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4760,
+    93
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.18697688863713482
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.4,
+   "amlb_export": {
+    "rows": 8373,
+    "metric": "logloss",
+    "score": 0.688286,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6882858481247889,
+      "competition": 0.6882858481247889
+     }
+    },
+    "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.9528882530285046
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75360,
+    4,
+    1518,
+    77
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6882858481247888
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 40.8,
+   "amlb_export": {
+    "rows": 13006,
+    "metric": "auc",
+    "score": 0.985486,
+    "paired": {
+     "candidate": {
+      "logloss": 0.13868857928709274,
+      "competition": 0.014513973891195797
+     }
+    },
+    "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.457119405968115
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    117058,
+    2,
+    32849,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.13868857928709274
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 72,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.827729,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8277293126422306,
+      "competition": 0.8277293126422306
+     }
+    },
+    "label_sha": "5ee4ed340078cd240d9976694e6b9a20290d28eff1fe873a733fc50dada1a3d8"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 98,
+     "seconds": 17.036217382992618
+    },
+    "candidate": {
+     "budget": 98,
+     "retained": 98,
+     "seconds": 33.36924897006247
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8277293126422306
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 31.3,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.926612,
+    "paired": {
+     "candidate": {
+      "logloss": 0.2838748418642091,
+      "competition": 0.07338800576121363
+     }
+    },
+    "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.5887235989794135
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10518,
+    69
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.2838748418642091
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 33.3,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.937076,
+    "paired": {
+     "candidate": {
+      "logloss": 0.19223937348593942,
+      "competition": 0.06292357872645105
+     }
+    },
+    "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 4.891539104981348
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4760,
+    81
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.1922393734859394
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 31.2,
+   "amlb_export": {
+    "rows": 8373,
+    "metric": "logloss",
+    "score": 0.677486,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6774864230738643,
+      "competition": 0.6774864230738643
+     }
+    },
+    "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.346177277970128
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75360,
+    4,
+    1518,
+    75
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6774864230738643
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 76.7,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.828268,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8282681153305841,
+      "competition": 0.8282681153305841
+     }
+    },
+    "label_sha": "6a934b6469fa1b98086408a731f147860043058008ef6772d65c3f7f4508bfbf"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 18.024609713000245
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 32.13224365306087
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8282681153305841
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "blood-transfusion",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "cnae-9",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "fabert",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "kr-vs-kp",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.8,
+   "amlb_export": {
+    "rows": 319,
+    "metric": "auc",
+    "score": 0.999921,
+    "paired": {
+     "candidate": {
+      "logloss": 0.019044646201674214,
+      "competition": 0.00007878978884334753
+     }
+    },
+    "label_sha": "88370367048a24ea985a1ce606da292f1348283b67ab3521e444c2acb61e50be"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.9014510879060254
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2877,
+    2,
+    1375,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.019044646201674214
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "segment",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "adult",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30,
+   "amlb_export": {
+    "rows": 4884,
+    "metric": "auc",
+    "score": 0.921914,
+    "paired": {
+     "candidate": {
+      "logloss": 0.28914507813276186,
+      "competition": 0.07808574352928443
+     }
+    },
+    "label_sha": "aaeeccc3f0b097ac953ac3447ae92e356e456906c23183249279862881f695da"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.263349920045584
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    43958,
+    2,
+    10518,
+    86
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.28914507813276186
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "bank-marketing",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 36.9,
+   "amlb_export": {
+    "rows": 4521,
+    "metric": "auc",
+    "score": 0.944751,
+    "paired": {
+     "candidate": {
+      "logloss": 0.18350370800670704,
+      "competition": 0.05524896674255886
+     }
+    },
+    "label_sha": "8426aeac69e8ddde6821c9163ebb56ae83573c59a5d2337c41e9b96fed73b92c"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.434587556985207
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    40690,
+    2,
+    4760,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.18350370800670704
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "guillermo",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Jannis",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30.9,
+   "amlb_export": {
+    "rows": 8373,
+    "metric": "logloss",
+    "score": 0.700646,
+    "paired": {
+     "candidate": {
+      "logloss": 0.7006456513885155,
+      "competition": 0.7006456513885155
+     }
+    },
+    "label_sha": "f5e1eb8e27d9b49ef67403a011b41d937e536af9b4d2928a72209c4e842414bd"
+   },
+   "classes": 4,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 6.496491639991291
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    75360,
+    4,
+    1518,
+    71
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.7006456513885155
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "MiniBooNE",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 34.1,
+   "amlb_export": {
+    "rows": 13006,
+    "metric": "auc",
+    "score": 0.98635,
+    "paired": {
+     "candidate": {
+      "logloss": 0.13460990465451353,
+      "competition": 0.013650078771515917
+     }
+    },
+    "label_sha": "655886a7d0f4ff863d79c754cf23b798f45bbec1ebffd0116f9941b0bdfb36b3"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 5.746572575997561
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    117058,
+    2,
+    32849,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.13460990465451353
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "riccardo",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Volkert",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 81.3,
+   "amlb_export": {
+    "rows": 5831,
+    "metric": "logloss",
+    "score": 0.822272,
+    "paired": {
+     "candidate": {
+      "logloss": 0.8222718605300939,
+      "competition": 0.8222718605300939
+     }
+    },
+    "label_sha": "6a934b6469fa1b98086408a731f147860043058008ef6772d65c3f7f4508bfbf"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 17.624528959975578
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 37.27886416495312
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    52479,
+    10,
+    1225,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.8222718605300939
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Covertype",
+    "suite": "large",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  }
+ ]
+}

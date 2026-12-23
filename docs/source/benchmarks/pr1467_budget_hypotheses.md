@@ -6237,3 +6237,76 @@ transport and an independent synthetic audit passed. Verified
 all 1,574 pinned entries, the 18 source horizons and the active
 parent and child import paths without an overlay. Manifest SHA256
 7bf07fcf9539a1e10787574bfdc76712c99da550bd0b9368f6578fd7b94c8b0c.
+
+### H109 results · 2026-12-23 UTC
+
+[Ruthenium](h109-ruthenium.json) finished all 18 jobs at 07:56:08.
+Workers exited. Verified the 1,574 files and H101 references before
+the separate audit. Median AMLB time was 36.5 s, maximum 50.6 s.
+All 959 requested rounds were retained. Independent calculations
+reproduced the interactions, task ratios and class diagnostics.
+
+[H109](h109-summary.json) failed. Longer plain training increased
+TRAIN assessment logloss by 4.42%, with ratios 1.06226 on APSFailure
+and 1.02639 on KDDCup09_appetency. The majority-class ratio was
+0.78978 and the minority-class ratio was 1.12304. Minority average
+precision changed by +0.00835 and AUC by −0.00328. At these same
+longer horizons H101 beat H109 on both tasks, with ratios 0.82101
+and 0.97157. The ratio of the joint vs plain effects at the longer
+and shorter horizons was 0.80926. H109 charges the H101 pilot
+plus its own refit, 2,321 total rounds. The evidence supports an
+interaction between the horizon and the leaf settings.
+
+### H99 and H100 · descriptive external results · 2026-12-23 UTC
+
+All 158 new jobs finished without failures. [Ruthenium](h99-ruthenium.json),
+[Copper](h99-copper.json) and [Dysprosium](h99-dysprosium.json)
+finished at 07:08:05, 06:05:36 and 07:47:02 UTC respectively.
+All workers exited. Verified 1,561 entries per host, H73 and H84
+references, data, splits, trees, probabilities, export CSVs and
+budget evidence after all queues finished. There were 203 new fits
+and no shortened refits. Median AMLB duration was 31.7 s, maximum
+524.5 s. The remaining 184 assignments reused 99 unchanged paid
+cases and 85 identical 100-round refits.
+
+[Descriptive comparison](h99-summary.json) against paid plain 0.1
+refit. Logloss ratios weight tasks equally. Independent calculations
+reproduced each task ratio and the binary mean AUC differences.
+
+| Full TRAIN policy | Pairs | Ratio | W/T/L | Winning folds | Multiclass ratio | Binary Δ AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H99, ≥10 classes | 45 | 0.972481 | 5/0/0 | 8/9 | 0.972481 | — |
+| Single-fit eligible | 198 | 1.002486 | 12/5/5 | 0/9 | 1.000004 | −0.000336 |
+| H100, all tasks | 342 | 0.997769 | 17/16/5 | 6/9 | 0.991319 | −0.000260 |
+
+H99 improved all five task aggregates, from 1.01% on Volkert to
+5.28% on Helena. It used 8,161 vs 7,643 rounds, 186,010 vs
+145,550 nominal trees and 7,696 vs 6,116 summed arm seconds.
+H100's worst regression was +5.39% on APSFailure. Its binary
+logloss ratio was 1.002486. Overall it used 39,819 vs 54,709
+rounds (−27.22%), 275,732 vs 265,290 nominal trees (+3.94%)
+and 12,551 vs 15,072 summed arm seconds (−16.73%). These times
+include prediction and exclude parent overhead. Historical calls
+and shared fits are fully charged. H96 timings covered fit only.
+
+### H106 · descriptive external results · 2026-12-23 UTC
+
+The choices were frozen in 594c0ea214f06f534dd1e0c1bea9f6df0864c744.
+After all H99 queues finished, rechecked each decision and paired
+H84 export. Independent aggregation reproduced every task ratio
+and binary AUC difference. [Results](h106-summary.json) cover the
+same 38 tasks and nine folds, including all 342 pairs.
+
+| H106 relative to | Logloss ratio | W/T/L | Winning folds | Multiclass ratio | Binary Δ AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Refitted 0.1 | 0.981335 | 15/19/4 | 9/9 | 0.970015 | +0.000700 |
+| Refitted trial 48 | 0.987651 | 15/14/9 | 6/9 | 0.972418 | +0.000228 |
+| Stopped 0.1 | 0.945101 | 36/0/2 | 9/9 | 0.913394 | +0.003378 |
+
+Relative to refitted 0.1, the largest gains came on jungle chess,
+Covertype and riccardo. The worst task was cnae-9 at +0.26%.
+Excluding the three H72 sensitivity tasks leaves ratio 0.990513.
+The median task ratio was 1. Charging every required pilot and
+selected refit increased rounds by 28.13% and nominal trees by
+15.20% over refitted 0.1. All external comparisons are descriptive
+on previously explored tasks. None determined later interventions.

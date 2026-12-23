@@ -1,0 +1,3165 @@
+{
+ "host": "dysprosium",
+ "verified": 1561,
+ "results": [
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 18.7,
+   "amlb_export": {
+    "rows": 299,
+    "metric": "auc",
+    "score": 0.850067,
+    "paired": {
+     "candidate": {
+      "logloss": 0.4323718941005896,
+      "competition": 0.14993288590604026
+     }
+    },
+    "label_sha": "39ff5110b35efa70d7571e884b16ace753934901736b056219408ce8032b4001"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.9283992029959336
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2685,
+    2,
+    1342,
+    48
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.4323718941005896
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 22.7,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.124822,
+    "paired": {
+     "candidate": {
+      "logloss": 0.12482174944522245,
+      "competition": 0.12482174944522245
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 90,
+     "retained": 60,
+     "seconds": 3.0898260649992153
+    },
+    "candidate": {
+     "budget": 60,
+     "retained": 60,
+     "seconds": 1.38035058893729
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.12482174944522242
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 16,
+   "amlb_export": {
+    "rows": 513,
+    "metric": "auc",
+    "score": 0.978706,
+    "paired": {
+     "candidate": {
+      "logloss": 0.1682157202361497,
+      "competition": 0.021294382295719894
+     }
+    },
+    "label_sha": "8dd1bc828cbc89d4dce73e4c5d8ce336904a03541b101e55b51cae37bd778fa4"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.4618894370505586
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4611,
+    2,
+    2305,
+    83
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.1682157202361497
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 83.9,
+   "amlb_export": {
+    "rows": 6520,
+    "metric": "logloss",
+    "score": 2.62073,
+    "paired": {
+     "candidate": {
+      "logloss": 2.620726553935895,
+      "competition": 2.620726553935895
+     }
+    },
+    "label_sha": "48970301e040a07b2373aa2d101736b90ae2e0dd157219cfc5018952e7318ea1"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 79,
+     "retained": 49,
+     "seconds": 38.58490273100324
+    },
+    "candidate": {
+     "budget": 49,
+     "retained": 49,
+     "seconds": 28.461478456039913
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58676,
+    100,
+    100,
+    29
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.620726553935895
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 508,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.35176,
+    "paired": {
+     "candidate": {
+      "logloss": 1.351758010594928,
+      "competition": 1.351758010594928
+     }
+    },
+    "label_sha": "18a4bfa39d1f79cf54f1acf98c09a86bd62c57ed08c3a964501a5bab0f9e4473"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 92,
+     "seconds": 246.14764554798603
+    },
+    "candidate": {
+     "budget": 92,
+     "retained": 92,
+     "seconds": 238.35275322804227
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    75
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.351758010594928
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 0,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 28.7,
+   "amlb_export": {
+    "rows": 53939,
+    "metric": "auc",
+    "score": 0.72741,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6021597549894371,
+      "competition": 0.2725903671287693
+     }
+    },
+    "label_sha": "81523cf0317645b8a5f4cf7336dd1472f88b12c8be28d8d66d44265b9f659d71"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 15.332269749022089
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485444,
+    2,
+    216237,
+    71
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6021597549894371
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 16.5,
+   "amlb_export": {
+    "rows": 299,
+    "metric": "auc",
+    "score": 0.879687,
+    "paired": {
+     "candidate": {
+      "logloss": 0.4010640297098229,
+      "competition": 0.12031319910514537
+     }
+    },
+    "label_sha": "39ff5110b35efa70d7571e884b16ace753934901736b056219408ce8032b4001"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.502172267064452
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2685,
+    2,
+    1342,
+    42
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.40106402970982286
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 19.3,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.109376,
+    "paired": {
+     "candidate": {
+      "logloss": 0.10937582492301655,
+      "competition": 0.10937582492301655
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 86,
+     "seconds": 2.7667009809520096
+    },
+    "candidate": {
+     "budget": 86,
+     "retained": 86,
+     "seconds": 1.3561259160051122
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    60
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.10937582492301655
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 12.9,
+   "amlb_export": {
+    "rows": 513,
+    "metric": "auc",
+    "score": 0.985576,
+    "paired": {
+     "candidate": {
+      "logloss": 0.1257675793819415,
+      "competition": 0.014424246108949434
+     }
+    },
+    "label_sha": "8dd1bc828cbc89d4dce73e4c5d8ce336904a03541b101e55b51cae37bd778fa4"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.1958896149881184
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4611,
+    2,
+    2305,
+    78
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.1257675793819415
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 15.6,
+   "amlb_export": {
+    "rows": 3277,
+    "metric": "auc",
+    "score": 0.849773,
+    "paired": {
+     "candidate": {
+      "logloss": 0.1609123642323719,
+      "competition": 0.15022651259697883
+     }
+    },
+    "label_sha": "a9fc9c95643c766bbed9b838fd816e12ea7c8697bcc9ea7a869187b36aacbf0f"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.026547455927357
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    29492,
+    2,
+    1708,
+    98
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.1609123642323719
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 73.9,
+   "amlb_export": {
+    "rows": 6520,
+    "metric": "logloss",
+    "score": 2.64373,
+    "paired": {
+     "candidate": {
+      "logloss": 2.643730361083187,
+      "competition": 2.643730361083187
+     }
+    },
+    "label_sha": "b3ee55344a5bed8c6ba47a2f15d636c8d1f23e4b97072068128c9e1eeab35cf4"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 78,
+     "retained": 48,
+     "seconds": 35.12524907896295
+    },
+    "candidate": {
+     "budget": 48,
+     "retained": 48,
+     "seconds": 24.42443309701048
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58676,
+    100,
+    100,
+    27
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.643730361083187
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 503.8,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.35239,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3523886740491309,
+      "competition": 1.3523886740491309
+     }
+    },
+    "label_sha": "18a4bfa39d1f79cf54f1acf98c09a86bd62c57ed08c3a964501a5bab0f9e4473"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 98,
+     "seconds": 236.4242878020741
+    },
+    "candidate": {
+     "budget": 98,
+     "retained": 98,
+     "seconds": 244.38629902899265
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    80
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.3523886740491309
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 1,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30.2,
+   "amlb_export": {
+    "rows": 53939,
+    "metric": "auc",
+    "score": 0.728097,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6011476580747338,
+      "competition": 0.271903312715871
+     }
+    },
+    "label_sha": "81523cf0317645b8a5f4cf7336dd1472f88b12c8be28d8d66d44265b9f659d71"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 14.803435445996001
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485444,
+    2,
+    216237,
+    67
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6011476580747338
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 14.3,
+   "amlb_export": {
+    "rows": 299,
+    "metric": "auc",
+    "score": 0.907293,
+    "paired": {
+     "candidate": {
+      "logloss": 0.34123002046921275,
+      "competition": 0.09270693512304251
+     }
+    },
+    "label_sha": "14123cb0277bfd998b04525282c30b7aca660768a97c0a9c7c02e7007c579acb"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.2620671279728413
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2685,
+    2,
+    1342,
+    38
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.3412300204692127
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 20.8,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.0812461,
+    "paired": {
+     "candidate": {
+      "logloss": 0.08124607328462657,
+      "competition": 0.08124607328462657
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 84,
+     "seconds": 2.9068689319537953
+    },
+    "candidate": {
+     "budget": 84,
+     "retained": 84,
+     "seconds": 1.4358128310414031
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    63
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.08124607328462657
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 12.8,
+   "amlb_export": {
+    "rows": 513,
+    "metric": "auc",
+    "score": 0.98591,
+    "paired": {
+     "candidate": {
+      "logloss": 0.12740855831950748,
+      "competition": 0.014089858949416278
+     }
+    },
+    "label_sha": "6cc2a00fde853c1163e5fffca0c1df8282aee05a26fcd1fb2eaf51568d56a4cc"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.0784282210515812
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4611,
+    2,
+    2305,
+    82
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.12740855831950748
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 77.1,
+   "amlb_export": {
+    "rows": 6520,
+    "metric": "logloss",
+    "score": 2.65812,
+    "paired": {
+     "candidate": {
+      "logloss": 2.658122201880847,
+      "competition": 2.658122201880847
+     }
+    },
+    "label_sha": "c2e209480becd145126bfab8e63eea4ef99468932eb033d9ebfa449d6611271b"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 81,
+     "retained": 51,
+     "seconds": 34.860543585033156
+    },
+    "candidate": {
+     "budget": 51,
+     "retained": 51,
+     "seconds": 27.16726988297887
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58676,
+    100,
+    100,
+    29
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.658122201880847
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 511.1,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.39267,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3926702718744037,
+      "competition": 1.3926702718744037
+     }
+    },
+    "label_sha": "e603b2ba2fc436710453f4a5b034bf5ad2b89af69dd8532675945b512b674de9"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 98,
+     "seconds": 239.86574349505827
+    },
+    "candidate": {
+     "budget": 98,
+     "retained": 98,
+     "seconds": 247.86127248604316
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    87
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.392670271874403
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 2,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30.3,
+   "amlb_export": {
+    "rows": 53939,
+    "metric": "auc",
+    "score": 0.725703,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6028300118700135,
+      "competition": 0.27429729835115846
+     }
+    },
+    "label_sha": "81523cf0317645b8a5f4cf7336dd1472f88b12c8be28d8d66d44265b9f659d71"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 14.862531604012474
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485444,
+    2,
+    216237,
+    69
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6028300118700135
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 14.7,
+   "amlb_export": {
+    "rows": 298,
+    "metric": "auc",
+    "score": 0.867934,
+    "paired": {
+     "candidate": {
+      "logloss": 0.43338588789622534,
+      "competition": 0.1320661231476059
+     }
+    },
+    "label_sha": "c8cc2178c3e947fc7d2b8683d3b4f33b27d2e670c119a8fc5f7e55358ceeec81"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.3314909810433164
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2686,
+    2,
+    1343,
+    47
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.43338588789622534
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 20.5,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.16417,
+    "paired": {
+     "candidate": {
+      "logloss": 0.16416975540555548,
+      "competition": 0.16416975540555548
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 77,
+     "seconds": 2.7769440410193056
+    },
+    "candidate": {
+     "budget": 77,
+     "retained": 77,
+     "seconds": 1.4116704399930313
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    88
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.16416975540555548
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 13.2,
+   "amlb_export": {
+    "rows": 512,
+    "metric": "auc",
+    "score": 0.986359,
+    "paired": {
+     "candidate": {
+      "logloss": 0.13730483340174104,
+      "competition": 0.013641357421875
+     }
+    },
+    "label_sha": "ed996d31144178d50ac56ae736cd9217ad62510b18edd5ebdb2233003cab94b8"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.412272781948559
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4612,
+    2,
+    2306,
+    90
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.13730483340174104
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 72.6,
+   "amlb_export": {
+    "rows": 6520,
+    "metric": "logloss",
+    "score": 2.61896,
+    "paired": {
+     "candidate": {
+      "logloss": 2.618955533208329,
+      "competition": 2.618955533208329
+     }
+    },
+    "label_sha": "d03ff99871027a2588c13051c7309b05739754e2240622c4bd74cb83aa95b552"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 77,
+     "retained": 47,
+     "seconds": 34.769861569977365
+    },
+    "candidate": {
+     "budget": 47,
+     "retained": 47,
+     "seconds": 23.516639935900457
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58676,
+    100,
+    100,
+    25
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.618955533208329
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 492.3,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.34946,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3494566769546446,
+      "competition": 1.3494566769546446
+     }
+    },
+    "label_sha": "27d10ff86d5e95771c39b3dbdf185892128f399fd3e197238c9bc43ccbc646c9"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 93,
+     "seconds": 231.74504493002314
+    },
+    "candidate": {
+     "budget": 93,
+     "retained": 93,
+     "seconds": 237.62003265798558
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    77
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.3494566769546446
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 4,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.7,
+   "amlb_export": {
+    "rows": 53938,
+    "metric": "auc",
+    "score": 0.724544,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6031832849804286,
+      "competition": 0.2754560238432524
+     }
+    },
+    "label_sha": "1b0a9fbd8ee1c0fd22c5c97745841cb05aee5c279aeeef71868230b94c2a339d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 15.927818675059825
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485445,
+    2,
+    216238,
+    68
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6031832849804286
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 13.5,
+   "amlb_export": {
+    "rows": 298,
+    "metric": "auc",
+    "score": 0.844466,
+    "paired": {
+     "candidate": {
+      "logloss": 0.444669011984241,
+      "competition": 0.1555335345254718
+     }
+    },
+    "label_sha": "c8cc2178c3e947fc7d2b8683d3b4f33b27d2e670c119a8fc5f7e55358ceeec81"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.400237957946956
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2686,
+    2,
+    1343,
+    43
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.444669011984241
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 20.4,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.0812985,
+    "paired": {
+     "candidate": {
+      "logloss": 0.08129848861137264,
+      "competition": 0.08129848861137264
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 90,
+     "seconds": 2.7840724550187588
+    },
+    "candidate": {
+     "budget": 90,
+     "retained": 90,
+     "seconds": 1.4556200390215963
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.08129848861137264
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 85.8,
+   "amlb_export": {
+    "rows": 6520,
+    "metric": "logloss",
+    "score": 2.63154,
+    "paired": {
+     "candidate": {
+      "logloss": 2.63153774874257,
+      "competition": 2.63153774874257
+     }
+    },
+    "label_sha": "5f681571d57fb50d7230d4196afbcf6f821a5873cfcc401d1616205716210c3f"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 81,
+     "retained": 51,
+     "seconds": 40.7995262570912
+    },
+    "candidate": {
+     "budget": 51,
+     "retained": 51,
+     "seconds": 31.41676622093655
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58676,
+    100,
+    100,
+    27
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.63153774874257
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 524.5,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.35929,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3592924632124153,
+      "competition": 1.3592924632124153
+     }
+    },
+    "label_sha": "3953b6c82ee4f0569c6671bf2278fd45a448fec737918bdfb203011c6ad9e86e"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 99,
+     "seconds": 244.2013867640635
+    },
+    "candidate": {
+     "budget": 99,
+     "retained": 99,
+     "seconds": 257.15626486600377
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    863,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.359292463212415
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 5,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 31.1,
+   "amlb_export": {
+    "rows": 53938,
+    "metric": "auc",
+    "score": 0.722755,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6052274813718546,
+      "competition": 0.2772454663872985
+     }
+    },
+    "label_sha": "1b0a9fbd8ee1c0fd22c5c97745841cb05aee5c279aeeef71868230b94c2a339d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 15.441274459008127
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485445,
+    2,
+    216238,
+    76
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6052274813718546
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 14.9,
+   "amlb_export": {
+    "rows": 298,
+    "metric": "auc",
+    "score": 0.886492,
+    "paired": {
+     "candidate": {
+      "logloss": 0.3884407813595421,
+      "competition": 0.11350840052249889
+     }
+    },
+    "label_sha": "c8cc2178c3e947fc7d2b8683d3b4f33b27d2e670c119a8fc5f7e55358ceeec81"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.5390851870179176
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2686,
+    2,
+    1343,
+    31
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.3884407813595421
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 26.9,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.0646441,
+    "paired": {
+     "candidate": {
+      "logloss": 0.0646440811914756,
+      "competition": 0.0646440811914756
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 3.49063129699789
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.5512083349749446
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.06464408119147559
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 85.8,
+   "amlb_export": {
+    "rows": 6519,
+    "metric": "logloss",
+    "score": 2.64432,
+    "paired": {
+     "candidate": {
+      "logloss": 2.644322655215522,
+      "competition": 2.644322655215522
+     }
+    },
+    "label_sha": "e819a067f8dc091418b5d3c16e35f27b6722c730ae79fdf3f579b371b9d79e12"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 80,
+     "retained": 50,
+     "seconds": 40.26093894802034
+    },
+    "candidate": {
+     "budget": 50,
+     "retained": 50,
+     "seconds": 29.169159529032186
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58677,
+    100,
+    100,
+    26
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.6443226552155217
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 484.4,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.33285,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3328542551583535,
+      "competition": 1.3328542551583535
+     }
+    },
+    "label_sha": "076b2ae471f2a57be35415ac113930de9e8244ba1392164c9c76f737ca41eb16"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 83,
+     "seconds": 236.78495564998593
+    },
+    "candidate": {
+     "budget": 83,
+     "retained": 83,
+     "seconds": 223.29124244698323
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    863,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.3328542551583535
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 6,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 32.4,
+   "amlb_export": {
+    "rows": 53938,
+    "metric": "auc",
+    "score": 0.724751,
+    "paired": {
+     "candidate": {
+      "logloss": 0.603772171762006,
+      "competition": 0.275248643001908
+     }
+    },
+    "label_sha": "1b0a9fbd8ee1c0fd22c5c97745841cb05aee5c279aeeef71868230b94c2a339d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 15.136028011911549
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485445,
+    2,
+    216238,
+    77
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.603772171762006
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 15.1,
+   "amlb_export": {
+    "rows": 298,
+    "metric": "auc",
+    "score": 0.841674,
+    "paired": {
+     "candidate": {
+      "logloss": 0.4481598845596165,
+      "competition": 0.15832620152245402
+     }
+    },
+    "label_sha": "c8cc2178c3e947fc7d2b8683d3b4f33b27d2e670c119a8fc5f7e55358ceeec81"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.638843121007085
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2686,
+    2,
+    1343,
+    55
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.4481598845596165
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 23.4,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.118596,
+    "paired": {
+     "candidate": {
+      "logloss": 0.11859605594702231,
+      "competition": 0.11859605594702231
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 97,
+     "seconds": 3.729895535041578
+    },
+    "candidate": {
+     "budget": 97,
+     "retained": 97,
+     "seconds": 1.5860554919345304
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    98
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.11859605594702231
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 18.4,
+   "amlb_export": {
+    "rows": 512,
+    "metric": "auc",
+    "score": 0.987152,
+    "paired": {
+     "candidate": {
+      "logloss": 0.13913644444215742,
+      "competition": 0.012847900390625
+     }
+    },
+    "label_sha": "ed996d31144178d50ac56ae736cd9217ad62510b18edd5ebdb2233003cab94b8"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.6358381599420682
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4612,
+    2,
+    2306,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.1391364444421574
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 82.8,
+   "amlb_export": {
+    "rows": 6519,
+    "metric": "logloss",
+    "score": 2.65903,
+    "paired": {
+     "candidate": {
+      "logloss": 2.6590277924248764,
+      "competition": 2.6590277924248764
+     }
+    },
+    "label_sha": "915e7bcb8b4a3885520831724f90ff475dcd78fbf7b56e449ab42e8522459bd4"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 78,
+     "retained": 48,
+     "seconds": 39.54559685802087
+    },
+    "candidate": {
+     "budget": 48,
+     "retained": 48,
+     "seconds": 27.737245269934647
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58677,
+    100,
+    100,
+    29
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.6590277924248764
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 516.4,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.32162,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3216218953874015,
+      "competition": 1.3216218953874015
+     }
+    },
+    "label_sha": "aa4a94efac4a1fac3d8b586f6e420ba133f7afd8d527bef15d8ebb005bd4424e"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 98,
+     "seconds": 243.83858730702195
+    },
+    "candidate": {
+     "budget": 98,
+     "retained": 98,
+     "seconds": 247.45979426801205
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    85
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.3216218953874015
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 7,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 30.4,
+   "amlb_export": {
+    "rows": 53938,
+    "metric": "auc",
+    "score": 0.726194,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6019229984963601,
+      "competition": 0.2738060119111402
+     }
+    },
+    "label_sha": "1b0a9fbd8ee1c0fd22c5c97745841cb05aee5c279aeeef71868230b94c2a339d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 15.681734198937193
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485445,
+    2,
+    216238,
+    98
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6019229984963601
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 19.5,
+   "amlb_export": {
+    "rows": 298,
+    "metric": "auc",
+    "score": 0.902076,
+    "paired": {
+     "candidate": {
+      "logloss": 0.36889709382498526,
+      "competition": 0.09792351695869561
+     }
+    },
+    "label_sha": "c8cc2178c3e947fc7d2b8683d3b4f33b27d2e670c119a8fc5f7e55358ceeec81"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 2.9457400359679013
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2686,
+    2,
+    1343,
+    43
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.36889709382498515
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 21.4,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.102621,
+    "paired": {
+     "candidate": {
+      "logloss": 0.10262077458079187,
+      "competition": 0.10262077458079187
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 3.1027221410768107
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.4170001519378275
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.10262077458079187
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 14.4,
+   "amlb_export": {
+    "rows": 512,
+    "metric": "auc",
+    "score": 0.984528,
+    "paired": {
+     "candidate": {
+      "logloss": 0.13316110146951415,
+      "competition": 0.015472412109375
+     }
+    },
+    "label_sha": "ed996d31144178d50ac56ae736cd9217ad62510b18edd5ebdb2233003cab94b8"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.2520335100125521
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4612,
+    2,
+    2306,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.13316110146951415
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 83.4,
+   "amlb_export": {
+    "rows": 6519,
+    "metric": "logloss",
+    "score": 2.61138,
+    "paired": {
+     "candidate": {
+      "logloss": 2.6113766905117024,
+      "competition": 2.6113766905117024
+     }
+    },
+    "label_sha": "69dc83b6812b783ea57dec10ac3f894852539ef5d897100210e533aa9c58fb91"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 82,
+     "retained": 52,
+     "seconds": 39.222248348989524
+    },
+    "candidate": {
+     "budget": 52,
+     "retained": 52,
+     "seconds": 28.679161322070286
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58677,
+    100,
+    99,
+    28
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.6113766905117024
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 38.2,
+   "amlb_export": {
+    "rows": 3446,
+    "metric": "auc",
+    "score": 0.994463,
+    "paired": {
+     "candidate": {
+      "logloss": 0.08168424142286516,
+      "competition": 0.005537420829123008
+     }
+    },
+    "label_sha": "abfc73138d1ee61988d89ac76caa1e79a25ae011f964751c05f70613a84ecc7f"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 13.549782756017521
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    31019,
+    2,
+    8860,
+    99
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.08168424142286516
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 520.1,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.3364,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3364013749026504,
+      "competition": 1.3364013749026504
+     }
+    },
+    "label_sha": "aa4a94efac4a1fac3d8b586f6e420ba133f7afd8d527bef15d8ebb005bd4424e"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 239.27526627399493
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 256.72514647291973
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    96
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.3364013749026504
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 8,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 42.8,
+   "amlb_export": {
+    "rows": 53938,
+    "metric": "auc",
+    "score": 0.725723,
+    "paired": {
+     "candidate": {
+      "logloss": 0.6029726595602797,
+      "competition": 0.2742774139751919
+     }
+    },
+    "label_sha": "1b0a9fbd8ee1c0fd22c5c97745841cb05aee5c279aeeef71868230b94c2a339d"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 14.994555429904722
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485445,
+    2,
+    216238,
+    70
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.6029726595602797
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "car",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "credit-g",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "paid"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "jasmine",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 19.4,
+   "amlb_export": {
+    "rows": 298,
+    "metric": "auc",
+    "score": 0.873429,
+    "paired": {
+     "candidate": {
+      "logloss": 0.40446620699414026,
+      "competition": 0.12657087518580257
+     }
+    },
+    "label_sha": "c8cc2178c3e947fc7d2b8683d3b4f33b27d2e670c119a8fc5f7e55358ceeec81"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 3.1515659160213545
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    2686,
+    2,
+    1343,
+    51
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.4044662069941402
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "mfeat-factors",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 21.5,
+   "amlb_export": {
+    "rows": 200,
+    "metric": "logloss",
+    "score": 0.0875873,
+    "paired": {
+     "candidate": {
+      "logloss": 0.08758725726110342,
+      "competition": 0.08758725726110342
+     }
+    },
+    "label_sha": "1693f69565835c84f76358beed95420fd55be86dceacecc20bd0060a4b8d60de"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 3.267312751035206
+    },
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.3787650419399142
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    1800,
+    10,
+    180,
+    100
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.08758725726110342
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "sylvine",
+    "suite": "small",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 18.9,
+   "amlb_export": {
+    "rows": 512,
+    "metric": "auc",
+    "score": 0.990936,
+    "paired": {
+     "candidate": {
+      "logloss": 0.11518387994802987,
+      "competition": 0.009063720703125
+     }
+    },
+    "label_sha": "ed996d31144178d50ac56ae736cd9217ad62510b18edd5ebdb2233003cab94b8"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 1.3898484989767894
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    4612,
+    2,
+    2306,
+    97
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.11518387994802987
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Amazon_employee_access",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "connect-4",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Helena",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 73.5,
+   "amlb_export": {
+    "rows": 6519,
+    "metric": "logloss",
+    "score": 2.64336,
+    "paired": {
+     "candidate": {
+      "logloss": 2.643358137882856,
+      "competition": 2.643358137882856
+     }
+    },
+    "label_sha": "2a6dc328e99b3afb06da2a69c24b35e993218465a49be166e2eb06a0ca6424b8"
+   },
+   "classes": 100,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 79,
+     "retained": 49,
+     "seconds": 34.07404885394499
+    },
+    "candidate": {
+     "budget": 49,
+     "retained": 49,
+     "seconds": 24.493157549062744
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    58677,
+    100,
+    100,
+    29
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 2.643358137882856
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "jungle_chess_2pcs_raw_endgame_complete",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "nomao",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "shared"
+   },
+   "status": "reuse"
+  },
+  {
+   "job": {
+    "task": "Robert",
+    "suite": "medium",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "joint"
+   },
+   "status": "valid",
+   "seconds": 501.3,
+   "amlb_export": {
+    "rows": 1000,
+    "metric": "logloss",
+    "score": 1.34357,
+    "paired": {
+     "candidate": {
+      "logloss": 1.3435720298341831,
+      "competition": 1.3435720298341831
+     }
+    },
+    "label_sha": "451d8d09224fe8f7baf85266a1bdf7d88f7b08024e7ed6ae2b7d5da90b0dcf39"
+   },
+   "classes": 10,
+   "mode": "joint",
+   "cells": {
+    "pilot": {
+     "budget": 100,
+     "retained": 93,
+     "seconds": 236.41200685396325
+    },
+    "candidate": {
+     "budget": 93,
+     "retained": 93,
+     "seconds": 241.881299152039
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    9000,
+    10,
+    862,
+    95
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 1.3435720298341831
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "Airlines",
+    "suite": "large",
+    "fold": 9,
+    "side": "policy",
+    "seed": 104732,
+    "mode": "fixed"
+   },
+   "status": "valid",
+   "seconds": 29.8,
+   "amlb_export": {
+    "rows": 53938,
+    "metric": "auc",
+    "score": 0.728596,
+    "paired": {
+     "candidate": {
+      "logloss": 0.601019888391498,
+      "competition": 0.27140352466162654
+     }
+    },
+    "label_sha": "8ab00602ae7c2fd84320422f976be5e147fd1f12e0e826b53cbf2b3befb781f0"
+   },
+   "classes": 2,
+   "mode": "fixed",
+   "cells": {
+    "candidate": {
+     "budget": 100,
+     "retained": 100,
+     "seconds": 14.98492705298122
+    }
+   },
+   "export": "candidate",
+   "evidence": [
+    485445,
+    2,
+    216237,
+    78
+   ],
+   "outer": {
+    "candidate": {
+     "logloss": 0.601019888391498
+    }
+   }
+  }
+ ]
+}

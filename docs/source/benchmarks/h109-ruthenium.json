@@ -1,0 +1,654 @@
+{
+ "host": "ruthenium",
+ "verified": 1574,
+ "results": [
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 0,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 32.6,
+   "detail": {
+    "rare_loss": 1.2805121619824114,
+    "common_loss": 0.00453012330501784,
+    "rare_count": 247,
+    "auc": 0.986146570579252,
+    "ap": 0.8753942691671373
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.027568687892248558,
+     "rounds": 85,
+     "budget": 85,
+     "split": [
+      [
+       54720,
+       "e99436a147d6e393f9fcc1a459100e318cca587dd65325c12dc4e3565e67f775"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 7.437684525037184
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 0,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 44.1,
+   "detail": {
+    "rare_loss": 4.029406437725319,
+    "common_loss": 0.013508486495029856,
+    "rare_count": 160,
+    "auc": 0.7705267251131221,
+    "ap": 0.05632665875820421
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08490222785023499,
+     "rounds": 21,
+     "budget": 21,
+     "split": [
+      [
+       36000,
+       "9155ab385578faaf6bc7980db068920584f6b8c79163b6448808621920845eb6"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 20.58412546303589
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 1,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 50.6,
+   "detail": {
+    "rare_loss": 1.1475660607783964,
+    "common_loss": 0.004378720312684832,
+    "rare_count": 247,
+    "auc": 0.987412713448752,
+    "ap": 0.8821193952402986
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.02501960284887129,
+     "rounds": 81,
+     "budget": 81,
+     "split": [
+      [
+       54720,
+       "c0bbc6534c48855ee6ee72d6904a20cd77dd1068a17c3994d93a8281ca7f3795"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 14.734888899954967
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 1,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 40.7,
+   "detail": {
+    "rare_loss": 4.06730335395662,
+    "common_loss": 0.013651894415678783,
+    "rare_count": 160,
+    "auc": 0.7654139564479638,
+    "ap": 0.062232503735270055
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08571680925196218,
+     "rounds": 24,
+     "budget": 24,
+     "split": [
+      [
+       36000,
+       "1cfe4c12460156d8c8a89255b213576cba49677b3b75753605f5524278206144"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 19.90226701798383
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 2,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 30,
+   "detail": {
+    "rare_loss": 1.1585777505830317,
+    "common_loss": 0.004578069012596299,
+    "rare_count": 247,
+    "auc": 0.9879989186097082,
+    "ap": 0.8824534316498095
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.025414174374284716,
+     "rounds": 84,
+     "budget": 84,
+     "split": [
+      [
+       54720,
+       "0969868bba125f4f42e8d755c15a8a81c18d271950add2f3c879bb30763d9225"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.828903239918873
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 2,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 39.3,
+   "detail": {
+    "rare_loss": 4.074079600097495,
+    "common_loss": 0.01272633407256434,
+    "rare_count": 160,
+    "auc": 0.7606592901583711,
+    "ap": 0.07146108197942147
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08492816991300754,
+     "rounds": 24,
+     "budget": 24,
+     "split": [
+      [
+       36000,
+       "f81196848c0f68af2ef9c416dcf223b4c596ae4d9b173b74fc707fa703235fd2"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 20.158756988006644
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 4,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 29.2,
+   "detail": {
+    "rare_loss": 1.240500075296563,
+    "common_loss": 0.0038544608708524714,
+    "rare_count": 247,
+    "auc": 0.9876637720086885,
+    "ap": 0.8763090416965916
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.026182784464650017,
+     "rounds": 79,
+     "budget": 79,
+     "split": [
+      [
+       54720,
+       "26a85f597870c7989947b3029b3608a15911e26432ceed1539e2b1646e6d139a"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.592563051963225
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 4,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 36,
+   "detail": {
+    "rare_loss": 3.8600062108415267,
+    "common_loss": 0.015690757164200642,
+    "rare_count": 160,
+    "auc": 0.776202983597285,
+    "ap": 0.06694999970871326
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.0840341430073531,
+     "rounds": 19,
+     "budget": 19,
+     "split": [
+      [
+       36000,
+       "7eecb7cb53da0be9425d86250d167ea2f77d6aa9c0d938359a370cda7f63046b"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 19.47499549994245
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 5,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 28.7,
+   "detail": {
+    "rare_loss": 0.8259957473503676,
+    "common_loss": 0.006051523784107405,
+    "rare_count": 247,
+    "auc": 0.9945620052857924,
+    "ap": 0.9071893383480323
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.020856072265164886,
+     "rounds": 91,
+     "budget": 91,
+     "split": [
+      [
+       54720,
+       "7098b13497e3c91cb497e7871a34fc141b0d5ba863011a640e18da9ea647a35b"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.8930644820211455
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 5,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 38.4,
+   "detail": {
+    "rare_loss": 4.02563905701935,
+    "common_loss": 0.012602094982610994,
+    "rare_count": 160,
+    "auc": 0.7812379807692308,
+    "ap": 0.07851884775177309
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08394497430770857,
+     "rounds": 26,
+     "budget": 26,
+     "split": [
+      [
+       36000,
+       "102597854a2948f013dd23a5c782d397e2fd6b6c10f0b88ee2897312df141329"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 19.598213130026124
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 6,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 28.2,
+   "detail": {
+    "rare_loss": 0.9888016236322694,
+    "common_loss": 0.004136504789985045,
+    "rare_count": 247,
+    "auc": 0.991902683312683,
+    "ap": 0.8978892538881029
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.021915180546859626,
+     "rounds": 85,
+     "budget": 85,
+     "split": [
+      [
+       54720,
+       "68809e09ac7ab87455de86b8292f8aae70888fe5b3e833c65ddaa4a176d2367d"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.417446480016224
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 6,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 38.3,
+   "detail": {
+    "rare_loss": 3.788309058879244,
+    "common_loss": 0.01639705478384547,
+    "rare_count": 160,
+    "auc": 0.7701424632352942,
+    "ap": 0.06154071169988315
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08345326818998587,
+     "rounds": 16,
+     "budget": 16,
+     "split": [
+      [
+       36000,
+       "fc81d19dd3b50e7cc1166482fcb867b6c669e7f1d1f4c8ce996255727e430602"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 19.740028036991134
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 7,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 28.6,
+   "detail": {
+    "rare_loss": 0.9373576240668693,
+    "common_loss": 0.004690594658420787,
+    "rare_count": 247,
+    "auc": 0.9933370022643493,
+    "ap": 0.8978948315700406
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.02153041602273999,
+     "rounds": 85,
+     "budget": 85,
+     "split": [
+      [
+       54720,
+       "0d4bfe16c28b0fa3fd92d77d0b251de3d33f0d65d1226c06ceedd32813c666e1"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.600303099025041
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 7,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 37.3,
+   "detail": {
+    "rare_loss": 3.8427753097048045,
+    "common_loss": 0.015181532773411357,
+    "rare_count": 160,
+    "auc": 0.7742781391402715,
+    "ap": 0.06766342855374824
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08322764436330278,
+     "rounds": 19,
+     "budget": 19,
+     "split": [
+      [
+       36000,
+       "6ac8d71e0a67bec728f565c73a1cd2aa99fe45dbac127ec2496ad1fc44f054f4"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 18.994446993921883
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 8,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 28.2,
+   "detail": {
+    "rare_loss": 0.9785976033235458,
+    "common_loss": 0.005199357007780639,
+    "rare_count": 247,
+    "auc": 0.9913166288471409,
+    "ap": 0.8955998482935624
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.022774603121815288,
+     "rounds": 83,
+     "budget": 83,
+     "split": [
+      [
+       54720,
+       "6130b1a5cd944aa6bfba1536fe7d17081c1514bf8c99ea75214ac330ca08ddd5"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.19779052096419
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 8,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 37,
+   "detail": {
+    "rare_loss": 3.847089040900586,
+    "common_loss": 0.015469512308116473,
+    "rare_count": 160,
+    "auc": 0.7789143806561086,
+    "ap": 0.07613756903097652
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08358719281642706,
+     "rounds": 21,
+     "budget": 21,
+     "split": [
+      [
+       36000,
+       "5c2583642d252926a2a619b69edc308685e11a2e3bfa2b69ee337b5e27755306"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 19.20662039099261
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 9,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 28.3,
+   "detail": {
+    "rare_loss": 0.9104342494874214,
+    "common_loss": 0.003972800330239986,
+    "rare_count": 247,
+    "auc": 0.9906779816820683,
+    "ap": 0.9135440369960327
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.020339465384466873,
+     "rounds": 94,
+     "budget": 94,
+     "split": [
+      [
+       54720,
+       "9bcc5cab5187f1cb1ab36f1c4e26c602ee15cf30ec049f5dfda09d0b250e6eef"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 6.435313384048641
+    }
+   }
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 9,
+    "seed": 104732,
+    "side": "long"
+   },
+   "status": "valid",
+   "seconds": 40,
+   "detail": {
+    "rare_loss": 3.818562740460771,
+    "common_loss": 0.014298109305407229,
+    "rare_count": 160,
+    "auc": 0.7804288037330317,
+    "ap": 0.08441373090915565
+   },
+   "cells": {
+    "plain_long": {
+     "loss": 0.08192948052594702,
+     "rounds": 22,
+     "budget": 22,
+     "split": [
+      [
+       36000,
+       "a65ff01df961e68d266d9c8c876014d92207c883f49e697f16bcbb1a2c32c0d3"
+      ],
+      [
+       0,
+       null
+      ]
+     ],
+     "seconds": 20.04517491394654
+    }
+   }
+  }
+ ]
+}
