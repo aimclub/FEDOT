@@ -5065,3 +5065,10 @@ threads, 100 rounds maximum, 324 s per fit, 3240 s computation,
 3600 s AMLB and 3900+5 s parent guard. Keep the 08:55 UTC cutoff
 and 10:25 deadline. No retries. Two local checks passed with one
 host-only skip. Require synthetic fit, transport and audit.
+
+H109 started on Ruthenium at 07:42:17 UTC, PID 220439 after
+bff908de697ce588cb90d742add44f4712269f02. Three tests, AMLB
+transport and an independent synthetic audit passed. Verified
+all 1,574 pinned entries, the 18 source horizons and the active
+parent and child import paths without an overlay. Manifest SHA256
+7bf07fcf9539a1e10787574bfdc76712c99da550bd0b9368f6578fd7b94c8b0c.
