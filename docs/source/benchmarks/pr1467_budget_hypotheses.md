@@ -5780,3 +5780,68 @@ fewer nominal rounds, ratio ≤1.002 and no task above 1.02. Report
 charged timings and nominal tree counts separately. This proposal
 uses H90 outcomes for development, so success requires a new
 replication before drawing a conclusion. One boundary test passed.
+
+### H95 exploratory result and accounting check · 2026-12-23 UTC
+
+The [initial replay](h95-summary.json) after 68b15a5b returned false.
+Its implementation compared the worst single fold with the 2%
+task limit. The registered check uses the geometric ratio per task
+over the nine folds. Corrected the aggregation in the publication
+script, added a regression test and retained the original report.
+An independent calculation confirmed the ratios and costs. No
+model, prediction, threshold or switch changed.
+
+[Task-level replay](h95-task-summary.json) passed on these development
+data. Worst single fold +2.67% and worst aggregate task +1.77% were
+both on christine. The rule withdrew 27 skips across jasmine, kr-vs-kp
+and phoneme, leaving 171. The logloss ratio was 0.999036 with 10 wins,
+23 ties and 5 losses. The nominal rounds fell 24.43%, nominal trees
+12.60% and charged fit time 31.49%. This was a retrospective test.
+
+## H96–H98 · prospective 2026-12-23 UTC
+
+Use the second part of the H90 stratified partition within each of
+the 342 TRAIN sets. Assessment rows must be disjoint from the H90
+assessment within the same task and fold. Development rows overlap,
+including earlier assessment rows, and tasks are familiar. Model seed
+104732, split seed 104890, 85% sampling, rate 0.1, leaf limits,
+patience and maximum 100 rounds per fit stay fixed.
+[Protocol](h96-policy-first-plan.json) SHA256
+b61f491394fd9d7621d51ebcbe93324e648967445917ad714b9a348a26c4abf2.
+
+* H96 evaluates the H95 expected support rule unchanged against
+  the paid plain model. With at least 1,000 expected examples per
+  class at 85% sampling, use one 100-round fit. Otherwise keep
+  the pilot plus refit.
+* H97 asks whether H86 safeguards transfer to a different source
+  of low class support. H91's two largest regressions were on
+  binary tasks with fewer than one minority observation expected
+  in a random group of 20, the minimum leaf size. On binary tasks
+  below 5% minority share, compare max_delta_step=1 plus
+  path_smooth=20 to plain, both with own pilot and refit at 0.1.
+  Require all 18 pairs, both tasks improved and ratio ≤0.99.
+  This is an exploratory cohort of only two tasks.
+* H98 uses H86 with its own horizon on tasks with at least ten
+  classes and H96 elsewhere. H97 is evaluated separately. This
+  integration is based on H86, before the H93/H94 comparison.
+  Compare with the plain paid procedure across all 38 tasks.
+  Also report its difference from H96 and results by class group.
+
+H96 and H98 each require all 342 pairs, ratio ≤1.002, no task
+above 1.02, and at least 10% fewer nominal rounds and 10% less
+summed Pipeline.fit time. Use geometric means over folds first,
+then over tasks. Charge shared cells fully. Report the worst
+single fold separately. A task may regress within the 2% limit.
+Do not use external scores or labels.
+
+Execute H98 first in each job, write its predictions before any
+additional comparison fit, then evaluate missing arms only. Verify
+the recorded call order, decisions, horizon reuse, serialized
+boosters, labels, splits, class probabilities and times. The chosen
+procedure absorbs first-call overhead. These times concern individual
+fits in a paired diagnostic. Keep the 324/3240/3600 s limits and
+3900+5 s parent guard. One worker and eight threads per host in new
+policy-first-20261223 copies, only after H93 completes there. Stop
+new admissions by 08:55 UTC with the deadline at 10:25. No retries
+or extensions. Two local tests passed with three host-only skips.
+Require synthetic training, transport and audit before admission.

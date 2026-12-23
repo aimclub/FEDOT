@@ -12,6 +12,11 @@ def eligible(counts):
     return 85 * min(counts) >= 100 * 1000
 
 
+def passes(report, savings):
+    return (report['pairs'] == 342 and report['n'] == 38 and savings['rounds'] >= .1
+            and report['value'] <= 1.002 and max(report['tasks'].values()) <= 1.02)
+
+
 def summarize(root):
     assert verify(root)['valid'] == 342
     plan = json.loads((root / 'h90-support-transfer-plan.json').read_text())
@@ -38,10 +43,8 @@ def summarize(root):
         pairs[key] = cells[chosen[-1]]['loss'] / cells['control_refit']['loss']
     report = aggregate(pairs)
     savings = {k: 1 - costs['candidate'][k] / total for k, total in costs['paid'].items()}
-    passed = (len(pairs) == 342 and savings['rounds'] >= .1
-              and report['value'] <= 1.002 and max(pairs.values()) <= 1.02)
     return dict(result=report, costs=costs, savings=savings, skipped=len(switches),
-                reverted=sorted(reverted), passed=passed)
+                reverted=sorted(reverted), worst_pair=max(pairs.values()), passed=passes(report, savings))
 
 
 if __name__ == '__main__':
