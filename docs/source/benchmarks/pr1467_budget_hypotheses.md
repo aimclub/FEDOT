@@ -5972,3 +5972,36 @@ synthetic AMLB transport and an independent synthetic audit. Verified
 | Ruthenium | 05:44:14 | 55 | 207171 | 8de24d2621bbf9784ffdf3a1ff6e12c49632fd706108106cfd948eddb4aeaa12 |
 | Copper | 05:12:53 | 49 | 2644586 | c3340e5f08f4e44697f94e6cf18993715b1d140a88aff4cb626f3b0aa0b56506 |
 | Dysprosium | 05:58:00 | 54 | 201393 | dfa872483d7ea7e00ec36779930dde79640aa6cb033fa66b6859a4cc00ac38a8 |
+
+## H101 and H102 · prospective 2026-12-23 UTC
+
+H97 spent 39.32% more rounds on two rare binary tasks and the
+effect differed substantially by task. Check whether the loss
+benefit persists on the other TRAIN assessment part and whether
+it requires a different stopping horizon. Use APSFailure and
+KDDCup09_appetency only, nine H73 folds each. Verify minority share
+below 5% on development rows and disjoint H97 assessment indices
+within each fold. Reuse the H90 part 0 plain pilot and refit.
+These tasks, controls and overlapping development rows have already
+been explored. This is a conditional check on two named tasks.
+
+[Plan](h101-rare-horizon-plan.json) SHA256
+8fec5cf5d40426c4add8374343050f4a827548448381e13a1635b007fd22fa3f.
+Use the frozen H93 implementation for both interventions, with
+learning rate 0.1, max_delta_step=1 and path_smooth=20.
+
+* H101 takes the joint pilot's own horizon for its refit.
+* H102 requests the plain pilot's horizon for a joint fit. Reuse
+  H101 when horizons coincide. Report retained counts separately.
+
+For each require 18 valid comparisons against the plain refit,
+both tasks improved and a geometric mean TRAIN logloss ratio ≤0.99.
+Aggregate within task first. Also compare H101 to H102 and report
+class-conditional logloss, minority average precision and AUC for
+interpretation only. No external metrics enter this analysis.
+
+Ruthenium only, after its H99 queue exits. Use a fresh copy, one
+worker, eight threads, 324 s per fit, 3240 s computation, 3600 s
+AMLB and 3900+5 s guard. No new job after 08:55 UTC and no retries.
+Require a synthetic rare binary fit, transport and audit before
+launch. Four local checks passed with one host-only skip.
