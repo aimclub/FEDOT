@@ -1,0 +1,1490 @@
+{
+ "pins": {
+  "support-transfer-20261222": [
+   "75292e4aee83f0b18c478961940c5f9d04c76a7595d9b293f81ddb037426812a",
+   1551
+  ],
+  "rare-horizon-20261223": [
+   "1bb6a81aaae564f91a735fec96e7ba9560ce72e81b6f9b7c1cb77826f4c3637a",
+   1566
+  ]
+ },
+ "rows": [
+  {
+   "task": "APSFailure",
+   "fold": 0,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.025011637716002767,
+      "rare_loss": 1.0947682715704672,
+      "common_loss": 0.005341430870022514,
+      "auc": 0.9860409330939487,
+      "ap": 0.8609932650656904,
+      "predicted": 0.01576989116458391
+     },
+     "calibrated": {
+      "loss": 0.024472000435516086,
+      "rare_loss": 0.9022947465282087,
+      "common_loss": 0.00833098813112428,
+      "auc": 0.9822397919679947,
+      "ap": 0.8579557386540347,
+      "predicted": 0.01800342861905949
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.01384632105315339,
+       "offset": 0.4624029669128878,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.01769346127601444,
+       "offset": 0.9545996236371566,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "26c05732f81e798e0baced0e049ee69628690212a7c43b96ae2f5fc15f272042"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.02181984798728466,
+      "rare_loss": 0.990812719902908,
+      "common_loss": 0.004002440158567398,
+      "auc": 0.988193617084761,
+      "ap": 0.8849788759527536,
+      "predicted": 0.015459751901095196
+     },
+     "calibrated": {
+      "loss": 0.021364110182095546,
+      "rare_loss": 0.8169017069137529,
+      "common_loss": 0.006736120426067903,
+      "auc": 0.9866432626642166,
+      "ap": 0.8819541232086824,
+      "predicted": 0.018004461212861457
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.013764989896903,
+       "offset": 0.39684285160663185,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.01715451390528739,
+       "offset": 0.939311797980888,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "4f6ee7adba975679ba47fb0d1285e43916f5c138c9685e36546919af7da07439"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 0,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08301609693640959,
+      "rare_loss": 3.685566456726862,
+      "common_loss": 0.01781156553748739,
+      "auc": 0.7722592618778281,
+      "ap": 0.05849316073243015,
+      "predicted": 0.01762647062791451
+     },
+     "calibrated": {
+      "loss": 0.08301558169751014,
+      "rare_loss": 3.676891127357128,
+      "common_loss": 0.017968060509100773,
+      "auc": 0.7773310237556561,
+      "ap": 0.058735146498532925,
+      "predicted": 0.01777746061442444
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.017804266516786432,
+       "offset": 0.011688748752564704,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.01744867473904258,
+       "offset": 0.006444540567478729,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "57c3547920c5ccc7857cbb30403227149109323833b0665fb1868dbfe5cf51c7"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08076854429700744,
+      "rare_loss": 3.9078919857933,
+      "common_loss": 0.011499341735988579,
+      "auc": 0.7853750707013574,
+      "ap": 0.07387569935475022,
+      "predicted": 0.011676840519278347
+     },
+     "calibrated": {
+      "loss": 0.07934034094290571,
+      "rare_loss": 3.4860206629696138,
+      "common_loss": 0.0176809685985309,
+      "auc": 0.7866561792986426,
+      "ap": 0.07492130687553104,
+      "predicted": 0.017777363532981306
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.011690444910000234,
+       "offset": 0.45191509523281786,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.011663236128556458,
+       "offset": 0.42788113333062344,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "176ec1dd44724b0b940f60b172ea65debde477f3457ca3d52bc1ad9870e5d346"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 1,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.02403650985624827,
+      "rare_loss": 1.0317605226816586,
+      "common_loss": 0.005506931119713144,
+      "auc": 0.9865168292117636,
+      "ap": 0.8617972696618615,
+      "predicted": 0.01567425869047433
+     },
+     "calibrated": {
+      "loss": 0.023476622494398032,
+      "rare_loss": 0.8454206903823804,
+      "common_loss": 0.008363082349357334,
+      "auc": 0.9844684264475273,
+      "ap": 0.8589758359126296,
+      "predicted": 0.018046422195733165
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.01372101583743934,
+       "offset": 0.45953378876827095,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.01762750154350932,
+       "offset": 0.9226999417570545,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "3707457825fd3dba168a81b39989641e45ee8008a68f99448b64abf7ad4a7959"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.020108310726361964,
+      "rare_loss": 0.8947340818163235,
+      "common_loss": 0.0040260829694036895,
+      "auc": 0.9882513334283718,
+      "ap": 0.8988401537743599,
+      "predicted": 0.015814090236483485
+     },
+     "calibrated": {
+      "loss": 0.019699496520180517,
+      "rare_loss": 0.7529586205852644,
+      "common_loss": 0.006216655483623104,
+      "auc": 0.9875873694337258,
+      "ap": 0.897331879287467,
+      "predicted": 0.018063977433413304
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.013770570965742513,
+       "offset": 0.3682416940939243,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.017857609507224457,
+       "offset": 0.7535505062619274,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "cfce69122a5ae9d4ff47cc2ad36447733c702156e89649ae719b0007f14b2870"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 1,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08152816006799463,
+      "rare_loss": 3.6304817890700223,
+      "common_loss": 0.017293705244428508,
+      "auc": 0.7792749575791855,
+      "ap": 0.068853189561687,
+      "predicted": 0.017198573618796828
+     },
+     "calibrated": {
+      "loss": 0.08152134022328517,
+      "rare_loss": 3.596839995421368,
+      "common_loss": 0.017895663206125293,
+      "auc": 0.7800526725113122,
+      "ap": 0.06919656905334787,
+      "predicted": 0.017774968339885445
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.01721848685601466,
+       "offset": 0.047616735751889905,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.017178660381578992,
+       "offset": 0.023537254577940037,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "a44123a8065fd36fa3363e956f89809cd67c275b4e9e1f4bb788e78b0945fd25"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08340398346640278,
+      "rare_loss": 4.085818652176161,
+      "common_loss": 0.010962089010117568,
+      "auc": 0.7652163461538461,
+      "ap": 0.06400562468646877,
+      "predicted": 0.011101676163111668
+     },
+     "calibrated": {
+      "loss": 0.0816375571855934,
+      "rare_loss": 3.609246116063718,
+      "common_loss": 0.01778943847286717,
+      "auc": 0.765352092760181,
+      "ap": 0.06472553652374446,
+      "predicted": 0.01778523730932038
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.010988292455874153,
+       "offset": 0.5205488629456958,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.01121505987034918,
+       "offset": 0.47254491922005276,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "2203cab6f6a0f2e202694d487ae2025541b5b67de3f54ee827a40bb57a3fbcf5"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 2,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.023941952942929737,
+      "rare_loss": 0.9922213425729295,
+      "common_loss": 0.006137664307583205,
+      "auc": 0.9885032961607932,
+      "ap": 0.8582305719446869,
+      "predicted": 0.016425480012500215
+     },
+     "calibrated": {
+      "loss": 0.023752703292583596,
+      "rare_loss": 0.8728580383370875,
+      "common_loss": 0.008139733907041093,
+      "auc": 0.9854077109637847,
+      "ap": 0.8568127984642344,
+      "predicted": 0.018075398621304105
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.014234106933998472,
+       "offset": 0.2627789213694299,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.01861685309100196,
+       "offset": 0.6016874930888287,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "aec40002fe17812ea02c7ea670800ead4821412792d3e65110ce58c896c1694d"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.02043600069235891,
+      "rare_loss": 0.9083090464949539,
+      "common_loss": 0.004110187968973143,
+      "auc": 0.9887730409520815,
+      "ap": 0.895806168366843,
+      "predicted": 0.015836800305810982
+     },
+     "calibrated": {
+      "loss": 0.020077176815765034,
+      "rare_loss": 0.7596049386553225,
+      "common_loss": 0.006479070869634553,
+      "auc": 0.9884384971327184,
+      "ap": 0.893238338110357,
+      "predicted": 0.01808210582786096
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.01386597264148156,
+       "offset": 0.36080008105566935,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.017807627970140405,
+       "offset": 0.8139726522888167,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "98fce0d4dc00e702d35a93cdedc4c8b980e95e9f9c71fd5b140cfd0775078c96"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 2,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.0813571096676774,
+      "rare_loss": 3.577631972075147,
+      "common_loss": 0.018076116682926836,
+      "auc": 0.7766848133484164,
+      "ap": 0.078325454349868,
+      "predicted": 0.018074476323212175
+     },
+     "calibrated": {
+      "loss": 0.08136809571097327,
+      "rare_loss": 3.5949502478818838,
+      "common_loss": 0.01777384861285726,
+      "auc": 0.7787980769230769,
+      "ap": 0.07794394256068499,
+      "predicted": 0.017781048809081997
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.01790696375532751,
+       "offset": 0.005510987502539033,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.018241988891096846,
+       "offset": -0.04117527767740664,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "5d03d2d431fa125728f0b3327b2fb4bb9dd0f11116343d702508eeb137c8342d"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08188241437685523,
+      "rare_loss": 4.001086913497039,
+      "common_loss": 0.010946586338480866,
+      "auc": 0.7792671804298641,
+      "ap": 0.07908904040687471,
+      "predicted": 0.011123901882619313
+     },
+     "calibrated": {
+      "loss": 0.08013240830158404,
+      "rare_loss": 3.529041745322843,
+      "common_loss": 0.017708709893959434,
+      "auc": 0.7799112697963799,
+      "ap": 0.0808083467323403,
+      "predicted": 0.017781642021415793
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.011051970906579842,
+       "offset": 0.5123321382904131,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.011195832858658779,
+       "offset": 0.47243023158455505,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "7d22109932d867c620451f937587ffc8d7d64261d4f09ee3ed769cfc19933aa4"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 4,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.024552851644818737,
+      "rare_loss": 1.0712685307972374,
+      "common_loss": 0.005306311575538055,
+      "auc": 0.9888307572956924,
+      "ap": 0.8549997706662424,
+      "predicted": 0.01597021589113453
+     },
+     "calibrated": {
+      "loss": 0.02431232279997492,
+      "rare_loss": 0.9178223109246848,
+      "common_loss": 0.007882860500652107,
+      "auc": 0.9833776930400719,
+      "ap": 0.8521655227699781,
+      "predicted": 0.018117473443807326
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.01401822295034917,
+       "offset": 0.3033288451383423,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.017922208831919886,
+       "offset": 0.7562706434060562,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "c2d0edf914ddb91a50e709535c2eb885f24d80a9db5a08b8621a9189c3beca11"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.023071366385942062,
+      "rare_loss": 1.0371509015745346,
+      "common_loss": 0.004424925144850541,
+      "auc": 0.9861959986750859,
+      "ap": 0.8738235755781611,
+      "predicted": 0.015533431528597937
+     },
+     "calibrated": {
+      "loss": 0.022502852146123124,
+      "rare_loss": 0.8678845989901645,
+      "common_loss": 0.006958350436119531,
+      "auc": 0.9856970461589095,
+      "ap": 0.8732743739568579,
+      "predicted": 0.018092575791937553
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 104,
+       "predicted": 0.013431768834393405,
+       "offset": 0.4267796936669323,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 143,
+       "predicted": 0.017635094222802468,
+       "offset": 0.7740613204581732,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "bb210076eca84a527a6a0125c5147a6291d4b81b01e4cb25d469093f7dca9557"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 4,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08324813065826298,
+      "rare_loss": 3.6086824519925975,
+      "common_loss": 0.01943936466126145,
+      "auc": 0.7612231334841627,
+      "ap": 0.07076071085885556,
+      "predicted": 0.01929240424476578
+     },
+     "calibrated": {
+      "loss": 0.0831887525954341,
+      "rare_loss": 3.6924435241247666,
+      "common_loss": 0.017862874377708622,
+      "auc": 0.7681391402714932,
+      "ap": 0.07121256346089035,
+      "predicted": 0.0177771373191104
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.019259215367527865,
+       "offset": -0.07210265321152393,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.01932559312200369,
+       "offset": -0.10303369150898639,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "4daab888cf6878a633a3d0cfdd7ab11fe5fbcdd0291a3da6d24af06961d7f446"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08254752470516244,
+      "rare_loss": 4.065986900537789,
+      "common_loss": 0.010449074463847914,
+      "auc": 0.7831557550904977,
+      "ap": 0.06111632602927779,
+      "predicted": 0.010570787255587143
+     },
+     "calibrated": {
+      "loss": 0.0804566165857694,
+      "rare_loss": 3.545291073212153,
+      "common_loss": 0.017744680719228505,
+      "auc": 0.7838981193438913,
+      "ap": 0.06136846871695595,
+      "predicted": 0.017782992112284794
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.010485413057106626,
+       "offset": 0.5597716889434541,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.010656161454067656,
+       "offset": 0.5172528467766957,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "75ef64ad63606f184106ec843709c704b63d8b91bd6cde89660be82e8f43887d"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 5,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.01994357686648732,
+      "rare_loss": 0.729365985419082,
+      "common_loss": 0.0068990347007394665,
+      "auc": 0.9938805606231075,
+      "ap": 0.8873218397015645,
+      "predicted": 0.017637950839793706
+     },
+     "calibrated": {
+      "loss": 0.019957180326673193,
+      "rare_loss": 0.7019053536992538,
+      "common_loss": 0.007417822117559265,
+      "auc": 0.99271417811776,
+      "ap": 0.8866995108294842,
+      "predicted": 0.018056605994117174
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.015380963557803306,
+       "offset": 0.035177270522840864,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.019894938121784105,
+       "offset": 0.21098395685529264,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "99d62ca012e8a90145722d62a3ade31f6e878c854d96da3ade2bd75f0f00717f"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.016044632089448195,
+      "rare_loss": 0.6399421931489876,
+      "common_loss": 0.004572682593303906,
+      "auc": 0.9929803062191094,
+      "ap": 0.9207360777381459,
+      "predicted": 0.016969808392135074
+     },
+     "calibrated": {
+      "loss": 0.016164400172945004,
+      "rare_loss": 0.5766907797619684,
+      "common_loss": 0.005857691637361831,
+      "auc": 0.99240238930593,
+      "ap": 0.9188975428217099,
+      "predicted": 0.018121968390917835
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.015193579814844756,
+       "offset": 0.09014792775637986,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.018746036969425388,
+       "offset": 0.5742250316635649,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "3dcec21e8d25a8bd3868a292b4284445384256f3413a7d1106e46b3f3ce764ab"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 5,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08029783539704373,
+      "rare_loss": 3.5113116964300146,
+      "common_loss": 0.018198037007306708,
+      "auc": 0.7912768665158372,
+      "ap": 0.08647314521234178,
+      "predicted": 0.018225726342278464
+     },
+     "calibrated": {
+      "loss": 0.08029727867190127,
+      "rare_loss": 3.536807559946851,
+      "common_loss": 0.017736006612626146,
+      "auc": 0.7905337952488687,
+      "ap": 0.08645619184501391,
+      "predicted": 0.01777550659352545
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.018205855069936838,
+       "offset": -0.012067863119835709,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.018245597614620093,
+       "offset": -0.04137311001187388,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "cfa11cdd440089cc73e9e7a9c73a2b51f66a3afa29393aef67c5e1df98ad3359"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08124115438103488,
+      "rare_loss": 3.974308261012534,
+      "common_loss": 0.010778401319831264,
+      "auc": 0.7937443438914029,
+      "ap": 0.08254856830869034,
+      "predicted": 0.010959600281908476
+     },
+     "calibrated": {
+      "loss": 0.07936427525261096,
+      "rare_loss": 3.4843966221948235,
+      "common_loss": 0.017734730511575446,
+      "auc": 0.7936040016968327,
+      "ap": 0.08283562775987534,
+      "predicted": 0.017781367233099175
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.011166371811568843,
+       "offset": 0.5056497865080967,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.010752828752248108,
+       "offset": 0.5182856602612058,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "1f0243426f3c5c30cbccf64c1c0adea71e658c3c62ee988f631a71722ee72a6d"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 6,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.02042965328174334,
+      "rare_loss": 0.8516901925407618,
+      "common_loss": 0.005144806025212583,
+      "auc": 0.9904667067114613,
+      "ap": 0.8877907574484223,
+      "predicted": 0.016684230972798177
+     },
+     "calibrated": {
+      "loss": 0.020427504212837785,
+      "rare_loss": 0.7538602604881676,
+      "common_loss": 0.006941470504804845,
+      "auc": 0.9880982268876183,
+      "ap": 0.8862959513551313,
+      "predicted": 0.018159608142939425
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.014862155875963304,
+       "offset": 0.1977129321502375,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.01850630606963305,
+       "offset": 0.690006437156409,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "80fc176fbed032ef4d1800cf91befc41259b3d9b9f54eb25f8b77d379c9ba619"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.017689904692897773,
+      "rare_loss": 0.7555183733744646,
+      "common_loss": 0.0041230445898420886,
+      "auc": 0.993242064153449,
+      "ap": 0.9075865105939479,
+      "predicted": 0.016202763791928566
+     },
+     "calibrated": {
+      "loss": 0.01750384666202604,
+      "rare_loss": 0.6442903813916364,
+      "common_loss": 0.00597877600928922,
+      "auc": 0.9924751751909537,
+      "ap": 0.9065030906500232,
+      "predicted": 0.0181031848075425
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.014458985752487908,
+       "offset": 0.27453380168168745,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.017946541831369223,
+       "offset": 0.7002767734669093,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "8593301f2be5aa842f26d57fbd553da44a2f9799219f458fc92bbda544d5f2c1"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 6,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08231316783565865,
+      "rare_loss": 3.6456930085805084,
+      "common_loss": 0.017817605107245085,
+      "auc": 0.7770111001131222,
+      "ap": 0.06220235529848302,
+      "predicted": 0.01752035103640979
+     },
+     "calibrated": {
+      "loss": 0.08232387551309538,
+      "rare_loss": 3.63008560015939,
+      "common_loss": 0.01811099361904478,
+      "auc": 0.7774194004524887,
+      "ap": 0.062091053774692234,
+      "predicted": 0.01779512265277513
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.018110038189686508,
+       "offset": -0.006656939046526256,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.01693066388313307,
+       "offset": 0.03882126872453612,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "d4278cad3c42cb24625353fe075b16ea78d559db1086e0ca0a0fc7c7a28d3fd7"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08252354165204587,
+      "rare_loss": 4.005967848865002,
+      "common_loss": 0.011510975005657526,
+      "auc": 0.7720379666289593,
+      "ap": 0.06186380465162149,
+      "predicted": 0.011618438511302212
+     },
+     "calibrated": {
+      "loss": 0.08107725185512613,
+      "rare_loss": 3.580176465858873,
+      "common_loss": 0.01774513938447007,
+      "auc": 0.7710474406108596,
+      "ap": 0.06248135209452724,
+      "predicted": 0.017776895183307433
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.011660006752174313,
+       "offset": 0.4497766297053762,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.011576870270430112,
+       "offset": 0.43069140062385564,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "173b42bb05dd618c744ef191227f69686eefa4527aa5095765d7dbd1f80312d7"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 7,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.020571150079546897,
+      "rare_loss": 0.8086424061625912,
+      "common_loss": 0.006080448058217938,
+      "auc": 0.9945038368559391,
+      "ap": 0.8729985508079341,
+      "predicted": 0.01669815967679337
+     },
+     "calibrated": {
+      "loss": 0.02035638622613189,
+      "rare_loss": 0.7177177073936071,
+      "common_loss": 0.0075336179444102785,
+      "auc": 0.9929453448830318,
+      "ap": 0.8728575700168177,
+      "predicted": 0.01807334205748221
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.014255354962880275,
+       "offset": 0.2873743430158279,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.019140964390706464,
+       "offset": 0.3684671632639908,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "aa0e39f88fd43b52ab80b7b88e182cb1331907a203522dedaef61653196552d6"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.018201538810566863,
+      "rare_loss": 0.7665690292472953,
+      "common_loss": 0.004440891885987699,
+      "auc": 0.9933266042807745,
+      "ap": 0.9032185585936988,
+      "predicted": 0.016169370418773955
+     },
+     "calibrated": {
+      "loss": 0.017849272997771035,
+      "rare_loss": 0.6397188122057142,
+      "common_loss": 0.006414613860991313,
+      "auc": 0.9929601130336162,
+      "ap": 0.902394172642633,
+      "predicted": 0.01811054939529491
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.01413509947484011,
+       "offset": 0.3629373948476888,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.0182036413627078,
+       "offset": 0.6725819374006281,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "6ad3019d0113445ce36ed59ffa13cc062a4214c8e83c15285960a483749e4ad8"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 7,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.0816489092362359,
+      "rare_loss": 3.5725385950440454,
+      "common_loss": 0.018465385511207667,
+      "auc": 0.7864263998868779,
+      "ap": 0.06723258043147914,
+      "predicted": 0.01806948714488035
+     },
+     "calibrated": {
+      "loss": 0.08164822584009496,
+      "rare_loss": 3.58958946510572,
+      "common_loss": 0.018156076713115307,
+      "auc": 0.7885721860859728,
+      "ap": 0.0671861019303771,
+      "predicted": 0.01777546187031263
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.018150504411094143,
+       "offset": -0.009016187046881619,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.017988469878666553,
+       "offset": -0.026559736577127235,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "bbe00432417f5d78b3afe69044e5c6084bdea3a0294e5db0e1bb218355e7b551"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08111768146463388,
+      "rare_loss": 3.909473048011826,
+      "common_loss": 0.01182618161762589,
+      "auc": 0.7806154553167421,
+      "ap": 0.06592964086483187,
+      "predicted": 0.011968695690369553
+     },
+     "calibrated": {
+      "loss": 0.07984843908393154,
+      "rare_loss": 3.5130154289823965,
+      "common_loss": 0.017709670035995533,
+      "auc": 0.7816522907239819,
+      "ap": 0.0672665695079962,
+      "predicted": 0.017777096672370405
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.011998130741834192,
+       "offset": 0.42256068725556467,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.011939260638904915,
+       "offset": 0.40117505063415954,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "5e9abb112ff832a011552b95f78dd3f480a317d03db68d5a1fb94640d571dd5c"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 8,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.021305834602480537,
+      "rare_loss": 0.8477857984427616,
+      "common_loss": 0.0061088904300284136,
+      "auc": 0.988161669656966,
+      "ap": 0.8794205875740273,
+      "predicted": 0.016749257131831372
+     },
+     "calibrated": {
+      "loss": 0.02137880807836099,
+      "rare_loss": 0.7580678967491961,
+      "common_loss": 0.007832898385686514,
+      "auc": 0.9868744294294883,
+      "ap": 0.8748016194114139,
+      "predicted": 0.01804901617330987
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.015078792852783018,
+       "offset": 0.1381335315565762,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.01841972141087973,
+       "offset": 0.664277162456433,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "73dce359bdbca24b7117f6cb9dfe14adc89a71dd00b5ce6707b6fb952a5e2bf9"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.019495516291228608,
+      "rare_loss": 0.8382065606046664,
+      "common_loss": 0.004441423538647717,
+      "auc": 0.9911110803022708,
+      "ap": 0.8924010500847809,
+      "predicted": 0.015936957256586295
+     },
+     "calibrated": {
+      "loss": 0.01921709093438257,
+      "rare_loss": 0.7028677671813663,
+      "common_loss": 0.006646427863363071,
+      "auc": 0.9903319850112313,
+      "ap": 0.8904250880793777,
+      "predicted": 0.01805418480047841
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.014321444225732867,
+       "offset": 0.3242908868552706,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.017552470287439725,
+       "offset": 0.8000572392391807,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "18d93324bf88b619e98e92bc32b1e8815b16d35d94c4b651c4764ebcd3df62da"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 8,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08228719454645977,
+      "rare_loss": 3.5772688655084486,
+      "common_loss": 0.01902960774171788,
+      "auc": 0.7949084417420813,
+      "ap": 0.06868269548164296,
+      "predicted": 0.018347938870369285
+     },
+     "calibrated": {
+      "loss": 0.08229344829745835,
+      "rare_loss": 3.610058601777866,
+      "common_loss": 0.018442495293288085,
+      "auc": 0.7928489111990951,
+      "ap": 0.06883421904134068,
+      "predicted": 0.017791573931581078
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.018995671864890477,
+       "offset": -0.0606762313707257,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.017700205875848092,
+       "offset": -0.008906351287462144,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "29da8f8b4b61ab0abdad47d4908652fbc4f35a11cc6a338ea9ba10ae8106a539"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.08022667316724165,
+      "rare_loss": 3.8846839258039956,
+      "common_loss": 0.011367718368386388,
+      "auc": 0.7883473557692308,
+      "ap": 0.08383121392904902,
+      "predicted": 0.011558427681751842
+     },
+     "calibrated": {
+      "loss": 0.07873331398925021,
+      "rare_loss": 3.4534390829077184,
+      "common_loss": 0.017652666588010995,
+      "auc": 0.7889606900452488,
+      "ap": 0.07964215556784468,
+      "predicted": 0.01777664905045189
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.01165158989966618,
+       "offset": 0.4546640130134408,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.011465265463837504,
+       "offset": 0.4444547969609454,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "86666b1e264c808ef576e8f36c859f6421b735b8d71f17b6971b62d904684758"
+    }
+   }
+  },
+  {
+   "task": "APSFailure",
+   "fold": 9,
+   "n": 13680,
+   "positives": 247,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.01924998885716536,
+      "rare_loss": 0.7829593899707745,
+      "common_loss": 0.005207241736264484,
+      "auc": 0.9910645154193054,
+      "ap": 0.8962724710669068,
+      "predicted": 0.016375357487382166
+     },
+     "calibrated": {
+      "loss": 0.018882420798365326,
+      "rare_loss": 0.6524939977546746,
+      "common_loss": 0.007231854319677884,
+      "auc": 0.9897417110740936,
+      "ap": 0.8952995182459912,
+      "predicted": 0.018081128556519648
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.014178952848842864,
+       "offset": 0.39629494671290305,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.018571762125921466,
+       "offset": 0.6247681228243325,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "e472fee5605bcce1be593d22ea5cf564433d5af12eaaa9f5f7647768a5c3534a"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.017020394236349504,
+      "rare_loss": 0.7406484820081866,
+      "common_loss": 0.003714644390474141,
+      "auc": 0.9916602143913518,
+      "ap": 0.9160038494253545,
+      "predicted": 0.0159852002947006
+     },
+     "calibrated": {
+      "loss": 0.016677306168005834,
+      "rare_loss": 0.6037884962515586,
+      "common_loss": 0.005881768019369078,
+      "auc": 0.9909052303665726,
+      "ap": 0.9135998726744952,
+      "predicted": 0.018147703643128846
+     },
+     "records": [
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 106,
+       "predicted": 0.014197418877321077,
+       "offset": 0.388201240465947,
+       "train_sha": "f0741b253b79e6b5675c0a7aea72c71ce76f20dba011007ffe4a0ffb0bfe9b7c"
+      },
+      {
+       "calibration": 6840,
+       "evaluation": 6840,
+       "positives": 141,
+       "predicted": 0.01777298171208012,
+       "offset": 0.8815637129725002,
+       "train_sha": "c7d4bb9821ec2c618996a4a531ef960d66864a69f4ac0db43ba99e0b2fcc4ee8"
+      }
+     ],
+     "sha": "ee60d2ee2e5c11b4f5d26418619ba2cb29c1f9e558c0ca73d88ae130c4a9ae46"
+    }
+   }
+  },
+  {
+   "task": "KDDCup09_appetency",
+   "fold": 9,
+   "n": 9000,
+   "positives": 160,
+   "arms": {
+    "plain": {
+     "raw": {
+      "loss": 0.08058779827500769,
+      "rare_loss": 3.499145112014175,
+      "common_loss": 0.018713457754841734,
+      "auc": 0.7808600820135746,
+      "ap": 0.08257695061277041,
+      "predicted": 0.01870406556800177
+     },
+     "calibrated": {
+      "loss": 0.08056706128536265,
+      "rare_loss": 3.55091770248951,
+      "common_loss": 0.01775528497397536,
+      "auc": 0.7850456023755656,
+      "ap": 0.0827649451898789,
+      "predicted": 0.017777403630281057
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.018710149437682292,
+       "offset": -0.0414201801540775,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.018697981698321244,
+       "offset": -0.06752349741399527,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "a7951c53a7d14a1d4406617801cad88d1849e9184524439262c50ec31e367acc"
+    },
+    "joint": {
+     "raw": {
+      "loss": 0.0805224406871896,
+      "rare_loss": 3.8979850511810583,
+      "common_loss": 0.011428094795897856,
+      "auc": 0.7840625,
+      "ap": 0.0791394367984879,
+      "predicted": 0.011620314896298108
+     },
+     "calibrated": {
+      "loss": 0.07905941209514068,
+      "rare_loss": 3.4714106805737854,
+      "common_loss": 0.01765938913625118,
+      "auc": 0.7840865384615384,
+      "ap": 0.0770302637301253,
+      "predicted": 0.017777511905374098
+     },
+     "records": [
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 81,
+       "predicted": 0.011765584956458793,
+       "offset": 0.4459390294321702,
+       "train_sha": "ead4bb87b86b8e3ad47e4faf495a907490867e1e36e6086549b7e3977220dc51"
+      },
+      {
+       "calibration": 4500,
+       "evaluation": 4500,
+       "positives": 79,
+       "predicted": 0.01147504483613742,
+       "offset": 0.44428365816770415,
+       "train_sha": "1c6f162e7b905567443fcd2b3b340ff45fe3251584e494f9332649db9eccfaba"
+      }
+     ],
+     "sha": "bfc66ed5fa6b659db4b1856a9afd57bf80f15346954908a223c2df53f3aaa102"
+    }
+   }
+  }
+ ]
+}
