@@ -1,0 +1,81 @@
+{
+  "stages": {
+    "73": {
+      "jobs": 342,
+      "fits": 945,
+      "amlb_seconds": 30443.9
+    },
+    "76": {
+      "jobs": 40,
+      "fits": 80,
+      "amlb_seconds": 7753.0
+    },
+    "78": {
+      "jobs": 114,
+      "fits": 378,
+      "amlb_seconds": 9767.3
+    },
+    "80": {
+      "jobs": 48,
+      "fits": 192,
+      "amlb_seconds": 6439.7
+    },
+    "82": {
+      "jobs": 114,
+      "fits": 201,
+      "amlb_seconds": 6066.6
+    },
+    "84": {
+      "jobs": 342,
+      "fits": 603,
+      "amlb_seconds": 20841.9
+    },
+    "86": {
+      "jobs": 15,
+      "fits": 54,
+      "amlb_seconds": 4066.3
+    },
+    "90": {
+      "jobs": 342,
+      "fits": 1383,
+      "amlb_seconds": 41771.9
+    },
+    "93": {
+      "jobs": 45,
+      "fits": 128,
+      "amlb_seconds": 11198.9
+    },
+    "96": {
+      "jobs": 342,
+      "fits": 909,
+      "amlb_seconds": 32571.4
+    },
+    "99": {
+      "reused_jobs": 184,
+      "jobs": 158,
+      "fits": 203,
+      "amlb_seconds": 12927.6
+    },
+    "101": {
+      "jobs": 18,
+      "fits": 54,
+      "amlb_seconds": 1057.8
+    },
+    "109": {
+      "jobs": 18,
+      "fits": 18,
+      "amlb_seconds": 635.5
+    },
+    "110": {
+      "jobs": 18,
+      "fits": 36,
+      "amlb_seconds": 796.6
+    }
+  },
+  "totals": {
+    "jobs": 1956,
+    "fits": 5184,
+    "amlb_seconds": 186338.4,
+    "reused_jobs": 184
+  }
+}

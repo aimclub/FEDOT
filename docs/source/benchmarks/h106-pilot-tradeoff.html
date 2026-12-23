@@ -1,0 +1,74 @@
+<section id="h106-pilot" lang="ru" aria-label="Изменения logloss и затрат на обучение в сравнении с повторным обучением при шаге 0,1">
+<style>
+#h106-pilot{--viz-series-1:var(--chart-1);--viz-series-2:var(--chart-2);color:var(--foreground);font-variant-numeric:tabular-nums}
+#h106-pilot h3{margin:0 0 4px;font-weight:500}
+#h106-pilot .section-name{margin:15px 0 5px;font-weight:500}
+#h106-pilot .line{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px;align-items:center;padding:5px 0}
+#h106-pilot .heading{color:var(--muted-foreground);margin-top:5px;border-bottom:1px solid var(--border)}
+#h106-pilot .value{display:grid;gap:4px;justify-items:end}
+#h106-pilot .track{width:100%;height:8px;position:relative;background:var(--muted)}
+#h106-pilot .track:after{content:"";position:absolute;left:50%;top:-2px;height:12px;width:1px;background:var(--muted-foreground)}
+#h106-pilot .track i{display:block;position:absolute;top:0;bottom:0;background:var(--viz-series-1)}
+#h106-pilot .line>div:last-child i{background:var(--viz-series-2)}
+#h106-pilot .heading span:not(:first-child){text-align:right}
+@media(max-width:480px){#h106-pilot .line{grid-template-columns:1.35fr 1fr 1fr;gap:8px}}
+</style>
+<h3>Выигрыш в качестве и затраты на обучение</h3>
+<div class="text-small text-muted">База — шаг 0,1 и повторное обучение · меньше лучше</div>
+<div class="line heading text-small"><span>Правило</span><span>Δ logloss</span><span>Δ раундов</span></div>
+<div class="results"></div>
+<script>
+(() => {
+  const root = document.getElementById('h106-pilot');
+  const groups = [
+    ['Внутри TRAIN · 38 задач',[
+      ['Пропуск пилота¹',1.000107077,40666,54096],
+      ['Пропуск и ограничения¹',0.996581090,41931,54096],
+      ['Выбор шага²',0.983797062,65139,53375]
+    ]],
+    ['Внешний тест · 38 задач',[
+      ['Пропуск и ограничения',0.997768621,39819,54709],
+      ['Выбор шага',0.981335189,70098,54709]
+    ]],
+    ['Ограничения дерева · 5 задач с ≥10 классами',[
+      ['Внутри TRAIN¹',0.973834620,7916,7354],
+      ['Внешний тест',0.972481333,8161,7643]
+    ]]
+  ];
+  const deltas = row => [100*(row[1]-1),100*(row[2]/row[3]-1)];
+  const all = groups.flatMap(group => group[1].map(deltas));
+  const scales = [0,1].map(index => Math.max(...all.map(values => Math.abs(values[index]))));
+  const output = root.querySelector('.results');
+  for (const [heading, rows] of groups) {
+    const name = document.createElement('div');
+    name.className = 'section-name text-small';
+    name.textContent = heading;
+    output.append(name);
+    for (const row of rows) {
+      const line = document.createElement('div');
+      line.className = 'line text-small';
+      const title = document.createElement('span');
+      title.textContent = row[0];
+      line.append(title);
+      deltas(row).forEach((value,i) => {
+        const label = (value < 0 ? '−' : '+') + Math.abs(value).toFixed(i ? 1 : 2).replace('.',',') + '%';
+        const cell = document.createElement('div');
+        cell.className = 'value';
+        cell.textContent = label;
+        const track = document.createElement('div');
+        track.className = 'track';
+        track.setAttribute('aria-hidden','true');
+        const bar = document.createElement('i');
+        bar.style.width = 50*Math.abs(value)/scales[i] + '%';
+        bar.style[value < 0 ? 'right' : 'left'] = '50%';
+        track.append(bar);
+        cell.append(track);
+        line.append(cell);
+      });
+      output.append(line);
+    }
+  }
+})();
+</script>
+<div class="text-small text-muted">9 фолдов · ¹ часть 1 TRAIN · ² часть 0 TRAIN · центр полосы 0%</div>
+</section>
