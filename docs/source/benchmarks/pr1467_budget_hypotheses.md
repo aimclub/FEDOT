@@ -6443,3 +6443,26 @@ Require all 18 pairs and use fold geometric means then equal task
 weights. No fitted tree, external prediction, score or threshold
 search. The stratified split favors a stable prior. A separate
 unlabeled batch is still required. Two local tests passed.
+
+### H113 and H114 results · 2026-12-23 UTC
+
+Pushed f590f2384a29ad7f34f407416a6e0c96e7a12364 before the
+[extraction](h113-ruthenium.json). Matched both source manifests,
+all 18 probability hashes, development counts and assignments.
+Independently reproduced all 26 task-level calculations from the
+class losses and raw counts. [Results](h113-summary.json) involve
+two explored tasks only.
+
+H113 passed. Compared with H90 the loss ratio was 0.909938,
+0.847159 on APSFailure and 0.977370 on KDDCup09_appetency.
+Minority ratios were 0.765164 and 0.979839. Majority ratios were
+1.096477 and 0.969271. Mean AUC rose 0.001291 and mean minority
+AP rose 0.012143. Overall loss ratios were 0.975728 vs H101 and
+0.993350 vs H112. The batch correction uses additional predictions
+under a stable development prior.
+
+H114 failed for both fixed corrections. At half, unchanged and
+double minority odds, ratios vs H101 were 1.057319, 0.975728 and
+0.922749 for H113, and 1.063940, 0.982259 and 0.929236 for H112.
+Both tasks regressed at half odds. These are weighted simulations,
+with the original calibration held fixed.
