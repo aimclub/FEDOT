@@ -6337,3 +6337,11 @@ threads, 100 rounds maximum, 324 s per fit, 3240 s computation,
 3600 s AMLB and 3900+5 s parent guard. No new job after 08:55 UTC
 or retries. Two local tests passed with one host-only skip.
 Require real synthetic fits, transport and a separate audit.
+
+H110 and H111 started at 08:02:35 UTC on Ruthenium, PID 224264
+after bbe2909239638f4ff93fefa4ad6c0da6a74565c2. The new copy
+passed three tests including binary fits and corruption rejection,
+AMLB transport and separate synthetic audit. Verified 1,583
+entries, 18 H109 controls, parent and child import paths and no
+overlay. Manifest SHA256
+2b1390846960cc6a8aec8c87ca894e1a7e2b2538123e116cf8778aa50c5742f3.
