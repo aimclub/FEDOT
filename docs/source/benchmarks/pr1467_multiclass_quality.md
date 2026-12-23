@@ -4979,3 +4979,26 @@ and no increase in rounds. Use the H103 aggregation. The original
 rate menu and method design used these explored datasets. Holding a
 task out of the donor set cannot establish independent generalization.
 Three tests passed, including repeated donor rows and self-exclusion.
+
+### H107 and H108 results · 2026-12-23 UTC
+
+Pushed 2c6bd28567451378a7f03d55084a8215df296b04 before scoring.
+The first local output exceeded the capture limit. Increased the
+capture size for the read-only [summary](h107-summary.json).
+Independent calculations confirmed donor sets, exclusions, decisions,
+task ratios and charged rounds for all target cases.
+
+| Target | Donor rule | Adaptive choices | Ratio | W/T/L | Rounds | Worst ratio |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| H90 | H107 nearest three | 108 | 0.998665 | 5/26/7 | 52,135 | 1.08279 |
+| H90 | H108 rate group | 126 | 1.001455 | 7/24/7 | 53,945 | 1.08279 |
+| H78 | H107 nearest three | 34 | 0.999507 | 5/26/7 | 17,341 | 1.02510 |
+| H78 | H108 rate group | 30 | 1.001752 | 5/28/5 | 18,230 | 1.13452 |
+
+Both failed. H107 saved 2.32% of H90 rounds but improved loss by
+only 0.13%. Both hurt KDDCup09_appetency by 8.28%. Training evidence
+for the H78 donor panel originally required 378 distinct pilot and
+refit calls and 28,446 rounds, and H90 required 1,170 such calls
+and 88,604 rounds. Those historical totals cover both rate arms
+across the source panels. No new fits were made. Neither heuristic
+has evidence for replacing the paid comparison.
