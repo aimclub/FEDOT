@@ -6345,3 +6345,27 @@ AMLB transport and separate synthetic audit. Verified 1,583
 entries, 18 H109 controls, parent and child import paths and no
 overlay. Manifest SHA256
 2b1390846960cc6a8aec8c87ca894e1a7e2b2538123e116cf8778aa50c5742f3.
+
+### H110 and H111 results · 2026-12-23 UTC
+
+All 18 [Ruthenium jobs](h110-ruthenium.json) finished at 08:18:51
+with 36 new fits. Workers exited. Verified 1,583 entries, both
+reference stages, rows, model parameters and predictions. Each arm
+retained all 959 rounds. Median AMLB time was 43.8 s, maximum 55.9 s.
+Independent calculations reproduced all 30 task-level quantities.
+
+[TRAIN results](h110-summary.json) for two tasks at the H101
+horizons. Minority ratios compare to H90 at its original horizon.
+
+| Arm | vs H109 | vs H101 | vs H90 | APSFailure minority | KDDCup09_appetency minority |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| H110 bound | 0.901653 | 1.009550 | 0.941481 | 0.951036 | 1.115416 |
+| H111 smooth | 0.966531 | 1.082192 | 1.009224 | 1.088675 | 1.079839 |
+
+Both beat long plain on each task and both failed the minority
+guard. Against H90, mean AUC changed by +0.001274 and −0.002697,
+and mean minority AP by +0.012448 and +0.011669 respectively.
+The ratio of the joint effect to the product of the isolated
+effects was 1.024841 at the longer horizon. Each procedure would
+pay 1,362 joint pilot rounds plus 959 refit rounds. Neither single
+change resolved the problem on rare examples.
