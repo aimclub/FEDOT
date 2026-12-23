@@ -1,0 +1,1788 @@
+{
+ "host": "ruthenium",
+ "verified": 1566,
+ "results": [
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 0,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 41.6,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 1.0947682715704672,
+     "common_loss": 0.005341430870022514,
+     "rare_count": 247,
+     "auc": 0.9860409330939487,
+     "ap": 0.8609932650656904
+    },
+    "joint_refit": {
+     "rare_loss": 0.990812719902908,
+     "common_loss": 0.004002440158567398,
+     "rare_count": 247,
+     "auc": 0.988193617084761,
+     "ap": 0.8849788759527536
+    },
+    "matched": {
+     "rare_loss": 1.1392769263888742,
+     "common_loss": 0.005691233003250494,
+     "rare_count": 247,
+     "auc": 0.9868819642001947,
+     "ap": 0.8524650239079844
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.02260151167595858,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 7.226951305055991,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.02181984798728466,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 6.048780850018375,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.026158752467157584,
+     "rounds": 48,
+     "budget": 48,
+     "seconds": 4.350553018972278,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.025312576946371686,
+     "rounds": 48,
+     "budget": 78,
+     "seconds": 6.083732311031781,
+     "rate": 0.1,
+     "fit_seconds": 3.8631711640628055
+    },
+    "control_refit": {
+     "loss": 0.025011637716002767,
+     "rounds": 48,
+     "budget": 48,
+     "seconds": 4.079395252978429,
+     "rate": 0.1,
+     "fit_seconds": 2.9740901570767164
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "f12b76ccad810b28b6b4b5a70cc9e04c3db0b95c4e84c428a500e54dd9e54c3e"
+     ],
+     [
+      10944,
+      "76ff1f8f14c11be156df0a36c5167fc288d5f019bd9e2166853c36c6fcdff118"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "e99436a147d6e393f9fcc1a459100e318cca587dd65325c12dc4e3565e67f775"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 0,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 78.1,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.685566456726862,
+     "common_loss": 0.01781156553748739,
+     "rare_count": 160,
+     "auc": 0.7722592618778281,
+     "ap": 0.05849316073243015
+    },
+    "joint_refit": {
+     "rare_loss": 3.9078919857933,
+     "common_loss": 0.011499341735988579,
+     "rare_count": 160,
+     "auc": 0.7853750707013574,
+     "ap": 0.07387569935475022
+    },
+    "matched": {
+     "rare_loss": 3.9584275869345005,
+     "common_loss": 0.013410583357684918,
+     "rare_count": 160,
+     "auc": 0.7529832437782805,
+     "ap": 0.05173382625560102
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.08300638243864598,
+     "rounds": 21,
+     "budget": 51,
+     "seconds": 21.008922067005187,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08076854429700744,
+     "rounds": 21,
+     "budget": 21,
+     "seconds": 19.51820542907808,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.0835442189768283,
+     "rounds": 8,
+     "budget": 8,
+     "seconds": 17.230426397989504,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08392879231308104,
+     "rounds": 8,
+     "budget": 38,
+     "seconds": 19.84450519597158,
+     "rate": 0.1,
+     "fit_seconds": 14.662343198084272
+    },
+    "control_refit": {
+     "loss": 0.08301609693640959,
+     "rounds": 8,
+     "budget": 8,
+     "seconds": 18.273675389937125,
+     "rate": 0.1,
+     "fit_seconds": 13.159421349060722
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "0d82f5b9581f631b038c73f986bebb49b02b1d9c18961d3d64c7d6b4c0f32c48"
+     ],
+     [
+      7200,
+      "9287d93f5c0af23a619c3dc149a012c81d0e60f93292dea6656b24ef4762c78a"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "9155ab385578faaf6bc7980db068920584f6b8c79163b6448808621920845eb6"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 1,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 42.3,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 1.0317605226816586,
+     "common_loss": 0.005506931119713144,
+     "rare_count": 247,
+     "auc": 0.9865168292117636,
+     "ap": 0.8617972696618615
+    },
+    "joint_refit": {
+     "rare_loss": 0.8947340818163235,
+     "common_loss": 0.0040260829694036895,
+     "rare_count": 247,
+     "auc": 0.9882513334283718,
+     "ap": 0.8988401537743599
+    },
+    "matched": {
+     "rare_loss": 1.1170683082634305,
+     "common_loss": 0.0054535320261559685,
+     "rare_count": 247,
+     "auc": 0.988026947956736,
+     "ap": 0.8655421116243924
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.02086913896360457,
+     "rounds": 81,
+     "budget": 100,
+     "seconds": 7.22852312901523,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.020108310726361964,
+     "rounds": 81,
+     "budget": 81,
+     "seconds": 5.388446190976538,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.025524354374884536,
+     "rounds": 47,
+     "budget": 47,
+     "seconds": 4.2210578690283,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.0223553892792403,
+     "rounds": 47,
+     "budget": 77,
+     "seconds": 5.885066351038404,
+     "rate": 0.1,
+     "fit_seconds": 3.777651796932332
+    },
+    "control_refit": {
+     "loss": 0.02403650985624827,
+     "rounds": 47,
+     "budget": 47,
+     "seconds": 3.9601120370207354,
+     "rate": 0.1,
+     "fit_seconds": 2.892554925987497
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "5ea838e0168a22da33c3e12c7b0d74aec75b12e93d8c5bcb3fefda5d4aeae6b9"
+     ],
+     [
+      10944,
+      "0d28e233923adecb435ee0e7280912b4c10442649194ef6398df285405cd3c7f"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "c0bbc6534c48855ee6ee72d6904a20cd77dd1068a17c3994d93a8281ca7f3795"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 1,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 73.4,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.6304817890700223,
+     "common_loss": 0.017293705244428508,
+     "rare_count": 160,
+     "auc": 0.7792749575791855,
+     "ap": 0.068853189561687
+    },
+    "joint_refit": {
+     "rare_loss": 4.085818652176161,
+     "common_loss": 0.010962089010117568,
+     "rare_count": 160,
+     "auc": 0.7652163461538461,
+     "ap": 0.06400562468646877
+    },
+    "matched": {
+     "rare_loss": 3.9550524707865335,
+     "common_loss": 0.012556863000470857,
+     "rare_count": 160,
+     "auc": 0.7688072680995475,
+     "ap": 0.06090420092083536
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.0844741394988529,
+     "rounds": 24,
+     "budget": 54,
+     "seconds": 19.990408126963302,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08340398346640278,
+     "rounds": 24,
+     "budget": 24,
+     "seconds": 18.802581588039175,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.08264567380555642,
+     "rounds": 11,
+     "budget": 11,
+     "seconds": 16.983175458968617,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08465280249134793,
+     "rounds": 11,
+     "budget": 41,
+     "seconds": 19.56598308600951,
+     "rate": 0.1,
+     "fit_seconds": 14.022221082937904
+    },
+    "control_refit": {
+     "loss": 0.08152816006799463,
+     "rounds": 11,
+     "budget": 11,
+     "seconds": 17.66873489401769,
+     "rate": 0.1,
+     "fit_seconds": 12.786026415997185
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "fc366df658e0d06a038ceea3dd03f3beda2521dda120653bccae2ac7d1f461ec"
+     ],
+     [
+      7200,
+      "3464a7cba633214ed28172e201615e00e8e203b6994807e23e4bb0557dd63355"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "1cfe4c12460156d8c8a89255b213576cba49677b3b75753605f5524278206144"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 2,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 40.1,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 0.9922213425729295,
+     "common_loss": 0.006137664307583205,
+     "rare_count": 247,
+     "auc": 0.9885032961607932,
+     "ap": 0.8582305719446869
+    },
+    "joint_refit": {
+     "rare_loss": 0.9083090464949539,
+     "common_loss": 0.004110187968973143,
+     "rare_count": 247,
+     "auc": 0.9887730409520815,
+     "ap": 0.895806168366843
+    },
+    "matched": {
+     "rare_loss": 1.3441594586108268,
+     "common_loss": 0.005527060225718065,
+     "rare_count": 247,
+     "auc": 0.9864872929105944,
+     "ap": 0.8512889802783675
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.021733611318826503,
+     "rounds": 84,
+     "budget": 100,
+     "seconds": 7.286473051994108,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.02043600069235891,
+     "rounds": 84,
+     "budget": 84,
+     "seconds": 5.876437273924239,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.029696811863226973,
+     "rounds": 40,
+     "budget": 40,
+     "seconds": 4.077175696962513,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.024856166078912185,
+     "rounds": 40,
+     "budget": 70,
+     "seconds": 6.114533951040357,
+     "rate": 0.1,
+     "fit_seconds": 3.8655332890339196
+    },
+    "control_refit": {
+     "loss": 0.023941952942929737,
+     "rounds": 40,
+     "budget": 40,
+     "seconds": 4.143743372056633,
+     "rate": 0.1,
+     "fit_seconds": 3.0197939929785207
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "4c91c04f87ea7460fe4255a7ef595ee8e0d91e6840e73afad9b84258c9f40501"
+     ],
+     [
+      10944,
+      "da554cb24d89ebf5a532a0ac45326db63c2b893eeb741ae14b92df62353045dc"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "0969868bba125f4f42e8d755c15a8a81c18d271950add2f3c879bb30763d9225"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 2,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 75.3,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.577631972075147,
+     "common_loss": 0.018076116682926836,
+     "rare_count": 160,
+     "auc": 0.7766848133484164,
+     "ap": 0.078325454349868
+    },
+    "joint_refit": {
+     "rare_loss": 4.001086913497039,
+     "common_loss": 0.010946586338480866,
+     "rare_count": 160,
+     "auc": 0.7792671804298641,
+     "ap": 0.07908904040687471
+    },
+    "matched": {
+     "rare_loss": 3.9757295371587746,
+     "common_loss": 0.013412846388784835,
+     "rare_count": 160,
+     "auc": 0.7386124858597286,
+     "ap": 0.05004093020396329
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.08263932684508032,
+     "rounds": 24,
+     "budget": 54,
+     "seconds": 20.17763882293366,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08188241437685523,
+     "rounds": 24,
+     "budget": 24,
+     "seconds": 18.732668983051553,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.08385403200247352,
+     "rounds": 8,
+     "budget": 8,
+     "seconds": 16.819294977001846,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08349528822994638,
+     "rounds": 8,
+     "budget": 38,
+     "seconds": 19.950538013945334,
+     "rate": 0.1,
+     "fit_seconds": 14.146216104039922
+    },
+    "control_refit": {
+     "loss": 0.0813571096676774,
+     "rounds": 8,
+     "budget": 8,
+     "seconds": 18.075801423052326,
+     "rate": 0.1,
+     "fit_seconds": 12.967788561945781
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "19d1f79185a60501f31d4dc894d10a770c7fe6618b008e5f12eaaf4d51d3981b"
+     ],
+     [
+      7200,
+      "f934dfe5adc09c5bddc6d9ec90716eaf16ae2f1f08b42352db337d9668cc8eb9"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "f81196848c0f68af2ef9c416dcf223b4c596ae4d9b173b74fc707fa703235fd2"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 4,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 42.6,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 1.0712685307972374,
+     "common_loss": 0.005306311575538055,
+     "rare_count": 247,
+     "auc": 0.9888307572956924,
+     "ap": 0.8549997706662424
+    },
+    "joint_refit": {
+     "rare_loss": 1.0371509015745346,
+     "common_loss": 0.004424925144850541,
+     "rare_count": 247,
+     "auc": 0.9861959986750859,
+     "ap": 0.8738235755781611
+    },
+    "matched": {
+     "rare_loss": 1.4277046080387994,
+     "common_loss": 0.005644800862686803,
+     "rare_count": 247,
+     "auc": 0.9829980912918845,
+     "ap": 0.827455079956071
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.024782709713297227,
+     "rounds": 79,
+     "budget": 100,
+     "seconds": 7.5099908710690215,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.023071366385942062,
+     "rounds": 79,
+     "budget": 79,
+     "seconds": 5.757136184023693,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.03132088071447773,
+     "rounds": 40,
+     "budget": 40,
+     "seconds": 4.045860180980526,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.02604808780962348,
+     "rounds": 40,
+     "budget": 70,
+     "seconds": 6.177694892976433,
+     "rate": 0.1,
+     "fit_seconds": 3.8030312560731545
+    },
+    "control_refit": {
+     "loss": 0.024552851644818737,
+     "rounds": 40,
+     "budget": 40,
+     "seconds": 3.9199322030181065,
+     "rate": 0.1,
+     "fit_seconds": 2.8818791380617768
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "02f9155654e18a8650458989e14c0e9d9fb6c9a78675c7d8c0e4f5a54efeb0e1"
+     ],
+     [
+      10944,
+      "d9319656997ad4488fa45b2ce7702f799a231373059cabaeaf743c078bd52a70"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "26a85f597870c7989947b3029b3608a15911e26432ceed1539e2b1646e6d139a"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 4,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 74.8,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.6086824519925975,
+     "common_loss": 0.01943936466126145,
+     "rare_count": 160,
+     "auc": 0.7612231334841627,
+     "ap": 0.07076071085885556
+    },
+    "joint_refit": {
+     "rare_loss": 4.065986900537789,
+     "common_loss": 0.010449074463847914,
+     "rare_count": 160,
+     "auc": 0.7831557550904977,
+     "ap": 0.06111632602927779
+    },
+    "matched": {
+     "rare_loss": 4.006704288093728,
+     "common_loss": 0.01445112387447588,
+     "rare_count": 160,
+     "auc": 0.7211552601809956,
+     "ap": 0.0487863836642213
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.08276912781131973,
+     "rounds": 19,
+     "budget": 49,
+     "seconds": 19.995723644038662,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08254752470516244,
+     "rounds": 19,
+     "budget": 19,
+     "seconds": 18.643589439918287,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.0854245134605959,
+     "rounds": 5,
+     "budget": 5,
+     "seconds": 16.80203777900897,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08289816016148448,
+     "rounds": 5,
+     "budget": 35,
+     "seconds": 20.063292940030806,
+     "rate": 0.1,
+     "fit_seconds": 14.434982592007145
+    },
+    "control_refit": {
+     "loss": 0.08324813065826298,
+     "rounds": 5,
+     "budget": 5,
+     "seconds": 17.98535473307129,
+     "rate": 0.1,
+     "fit_seconds": 12.87234671402257
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "f6173abb7ad198ff106c77c202d5af9f3372db86ab0924a1be61fc2caf7ff628"
+     ],
+     [
+      7200,
+      "4fb92c05d3b3e466576a3d037f97fbca09d9423053c7c1981618394b76939bab"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "7eecb7cb53da0be9425d86250d167ea2f77d6aa9c0d938359a370cda7f63046b"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 5,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 42.5,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 0.729365985419082,
+     "common_loss": 0.0068990347007394665,
+     "rare_count": 247,
+     "auc": 0.9938805606231075,
+     "ap": 0.8873218397015645
+    },
+    "joint_refit": {
+     "rare_loss": 0.6399421931489876,
+     "common_loss": 0.004572682593303906,
+     "rare_count": 247,
+     "auc": 0.9929803062191094,
+     "ap": 0.9207360777381459
+    },
+    "matched": {
+     "rare_loss": 1.1125250149966783,
+     "common_loss": 0.005848942936997638,
+     "rare_count": 247,
+     "auc": 0.9929438379288904,
+     "ap": 0.858769585806257
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.015880677943654907,
+     "rounds": 91,
+     "budget": 100,
+     "seconds": 7.46711335494183,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.016044632089448195,
+     "rounds": 91,
+     "budget": 91,
+     "seconds": 5.973884263890795,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.025830594238075204,
+     "rounds": 41,
+     "budget": 41,
+     "seconds": 4.164739111089148,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.020716286529589584,
+     "rounds": 41,
+     "budget": 71,
+     "seconds": 6.0714130259584635,
+     "rate": 0.1,
+     "fit_seconds": 3.9833432460436597
+    },
+    "control_refit": {
+     "loss": 0.01994357686648732,
+     "rounds": 41,
+     "budget": 41,
+     "seconds": 4.025202885968611,
+     "rate": 0.1,
+     "fit_seconds": 2.930085020023398
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "2c8d578ec83b4a104f09b0de50ae67b55e8371fe52283d66b003c5b0cd24b369"
+     ],
+     [
+      10944,
+      "64ab2fce9150e5a1defc560ab4deb7252e09795c5933319b094960d045183b52"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "7098b13497e3c91cb497e7871a34fc141b0d5ba863011a640e18da9ea647a35b"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 5,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 75.9,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.5113116964300146,
+     "common_loss": 0.018198037007306708,
+     "rare_count": 160,
+     "auc": 0.7912768665158372,
+     "ap": 0.08647314521234178
+    },
+    "joint_refit": {
+     "rare_loss": 3.974308261012534,
+     "common_loss": 0.010778401319831264,
+     "rare_count": 160,
+     "auc": 0.7937443438914029,
+     "ap": 0.08254856830869034
+    },
+    "matched": {
+     "rare_loss": 3.953786086411187,
+     "common_loss": 0.013296662191632681,
+     "rare_count": 160,
+     "auc": 0.7486298076923077,
+     "ap": 0.05397835530987113
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.08215865714401314,
+     "rounds": 26,
+     "budget": 56,
+     "seconds": 20.461646607960574,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08124115438103488,
+     "rounds": 26,
+     "budget": 26,
+     "seconds": 18.913309687981382,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.08334980751109142,
+     "rounds": 8,
+     "budget": 8,
+     "seconds": 17.56136739894282,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08310571434614882,
+     "rounds": 8,
+     "budget": 38,
+     "seconds": 67.88164282799698,
+     "rate": 0.1,
+     "fit_seconds": 16.57145369099453
+    },
+    "control_refit": {
+     "loss": 0.08029783539704373,
+     "rounds": 8,
+     "budget": 8,
+     "seconds": 18.45784291496966,
+     "rate": 0.1,
+     "fit_seconds": 13.190303622046486
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "12218d71b455ba6e2b0d5610b0f1914b7abf4e0d44c13e527380fcc08f43f753"
+     ],
+     [
+      7200,
+      "9dbcb7ffcb8421ac3c0c8a9e51860cac7dc9793e253b2aed897ebd5eeaf18f74"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "102597854a2948f013dd23a5c782d397e2fd6b6c10f0b88ee2897312df141329"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 6,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 43.9,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 0.8516901925407618,
+     "common_loss": 0.005144806025212583,
+     "rare_count": 247,
+     "auc": 0.9904667067114613,
+     "ap": 0.8877907574484223
+    },
+    "joint_refit": {
+     "rare_loss": 0.7555183733744646,
+     "common_loss": 0.0041230445898420886,
+     "rare_count": 247,
+     "auc": 0.993242064153449,
+     "ap": 0.9075865105939479
+    },
+    "matched": {
+     "rare_loss": 0.9300100607021441,
+     "common_loss": 0.00516489278999659,
+     "rare_count": 247,
+     "auc": 0.9912700639641755,
+     "ap": 0.8917974804530956
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.018243975751510846,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 7.9069226189749315,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.017689904692897773,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 6.010768190026283,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.021863486099521472,
+     "rounds": 51,
+     "budget": 51,
+     "seconds": 4.492948423954658,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.02156602084247866,
+     "rounds": 51,
+     "budget": 81,
+     "seconds": 8.427063732058741,
+     "rate": 0.1,
+     "fit_seconds": 3.948659254005179
+    },
+    "control_refit": {
+     "loss": 0.02042965328174334,
+     "rounds": 51,
+     "budget": 51,
+     "seconds": 4.671649349038489,
+     "rate": 0.1,
+     "fit_seconds": 3.1439938999246806
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "74074f162a93d4e2e7a83f159629b1b8cf865be9d1ce0cb204c81cb4c1c60ff1"
+     ],
+     [
+      10944,
+      "c3064b349b6ad9fa0f7cd6cff0a491da982cdc5b9f481deb3b149ec864615d07"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "68809e09ac7ab87455de86b8292f8aae70888fe5b3e833c65ddaa4a176d2367d"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 6,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 76.5,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.6456930085805084,
+     "common_loss": 0.017817605107245085,
+     "rare_count": 160,
+     "auc": 0.7770111001131222,
+     "ap": 0.06220235529848302
+    },
+    "joint_refit": {
+     "rare_loss": 4.005967848865002,
+     "common_loss": 0.011510975005657526,
+     "rare_count": 160,
+     "auc": 0.7720379666289593,
+     "ap": 0.06186380465162149
+    },
+    "matched": {
+     "rare_loss": 4.001328075582389,
+     "common_loss": 0.012314462970701058,
+     "rare_count": 160,
+     "auc": 0.7582720588235294,
+     "ap": 0.059795888972991304
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.0820913763311371,
+     "rounds": 16,
+     "budget": 46,
+     "seconds": 20.774970517959446,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08252354165204587,
+     "rounds": 16,
+     "budget": 16,
+     "seconds": 19.14265480299946,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.08323026052824217,
+     "rounds": 11,
+     "budget": 11,
+     "seconds": 16.865181920002215,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08212534794884835,
+     "rounds": 11,
+     "budget": 41,
+     "seconds": 18.941322566010058,
+     "rate": 0.1,
+     "fit_seconds": 14.265977101982571
+    },
+    "control_refit": {
+     "loss": 0.08231316783565865,
+     "rounds": 11,
+     "budget": 11,
+     "seconds": 17.901098343078047,
+     "rate": 0.1,
+     "fit_seconds": 12.939345367019996
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "81c96e202d5d4ba5c75f361b848b77842e622204b7f4d4c2394a807d5e18358d"
+     ],
+     [
+      7200,
+      "dbb728d9327718916cd5c424815c7da49a7d1c711895f227cc2d1d6bca848ba5"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "fc81d19dd3b50e7cc1166482fcb867b6c669e7f1d1f4c8ce996255727e430602"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 7,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 42,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 0.8086424061625912,
+     "common_loss": 0.006080448058217938,
+     "rare_count": 247,
+     "auc": 0.9945038368559391,
+     "ap": 0.8729985508079341
+    },
+    "joint_refit": {
+     "rare_loss": 0.7665690292472953,
+     "common_loss": 0.004440891885987699,
+     "rare_count": 247,
+     "auc": 0.9933266042807745,
+     "ap": 0.9032185585936988
+    },
+    "matched": {
+     "rare_loss": 1.3176713187410172,
+     "common_loss": 0.005573252215010396,
+     "rare_count": 247,
+     "auc": 0.9926588729007751,
+     "ap": 0.8301688091261694
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.019626298365353373,
+     "rounds": 85,
+     "budget": 100,
+     "seconds": 7.334008447011001,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.018201538810566863,
+     "rounds": 85,
+     "budget": 85,
+     "seconds": 5.765928620938212,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.029263911749507737,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 4.09573017002549,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.02198030809611741,
+     "rounds": 38,
+     "budget": 68,
+     "seconds": 5.321700567030348,
+     "rate": 0.1,
+     "fit_seconds": 3.641843781922944
+    },
+    "control_refit": {
+     "loss": 0.020571150079546897,
+     "rounds": 38,
+     "budget": 38,
+     "seconds": 4.040457310969941,
+     "rate": 0.1,
+     "fit_seconds": 2.8363855860661715
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "d8660684a55bbffdae1ac37bf5a4f85348795a9c2e7c21cc9ac1622583c3ca6d"
+     ],
+     [
+      10944,
+      "5ccefdb625a5be4031e6fbbf3a0fd987d01a8cf9e5b1d4b97109f53e0b67fb7d"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "0d4bfe16c28b0fa3fd92d77d0b251de3d33f0d65d1226c06ceedd32813c666e1"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 7,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 76.2,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.5725385950440454,
+     "common_loss": 0.018465385511207667,
+     "rare_count": 160,
+     "auc": 0.7864263998868779,
+     "ap": 0.06723258043147914
+    },
+    "joint_refit": {
+     "rare_loss": 3.909473048011826,
+     "common_loss": 0.01182618161762589,
+     "rare_count": 160,
+     "auc": 0.7806154553167421,
+     "ap": 0.06592964086483187
+    },
+    "matched": {
+     "rare_loss": 3.9342905955355754,
+     "common_loss": 0.012990038553619937,
+     "rare_count": 160,
+     "auc": 0.7583805854072398,
+     "ap": 0.052724965615782826
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.08240454361151829,
+     "rounds": 19,
+     "budget": 49,
+     "seconds": 20.540402020094916,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08111768146463388,
+     "rounds": 19,
+     "budget": 19,
+     "seconds": 19.259038990014233,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.08270204845552137,
+     "rounds": 10,
+     "budget": 10,
+     "seconds": 17.059103253996,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.082346649888566,
+     "rounds": 10,
+     "budget": 40,
+     "seconds": 21.213801371050067,
+     "rate": 0.1,
+     "fit_seconds": 14.997004344011657
+    },
+    "control_refit": {
+     "loss": 0.0816489092362359,
+     "rounds": 10,
+     "budget": 10,
+     "seconds": 18.30700802791398,
+     "rate": 0.1,
+     "fit_seconds": 13.39456341904588
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "13d4f18942be0796ff0ab197727a9696bfb53035a9c79541b25e645c4f84debe"
+     ],
+     [
+      7200,
+      "157e956a6329670e60ad14083ef3f76ea23ca63e6680dd98b2c48f26fefc4b87"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "6ac8d71e0a67bec728f565c73a1cd2aa99fe45dbac127ec2496ad1fc44f054f4"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 8,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 41.5,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 0.8477857984427616,
+     "common_loss": 0.0061088904300284136,
+     "rare_count": 247,
+     "auc": 0.988161669656966,
+     "ap": 0.8794205875740273
+    },
+    "joint_refit": {
+     "rare_loss": 0.8382065606046664,
+     "common_loss": 0.004441423538647717,
+     "rare_count": 247,
+     "auc": 0.9911110803022708,
+     "ap": 0.8924010500847809
+    },
+    "matched": {
+     "rare_loss": 1.1652166873478567,
+     "common_loss": 0.005159970188358985,
+     "rare_count": 247,
+     "auc": 0.9909361229264688,
+     "ap": 0.8591656494136707
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.020127879103345323,
+     "rounds": 83,
+     "budget": 100,
+     "seconds": 7.264608728000894,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.019495516291228608,
+     "rounds": 83,
+     "budget": 83,
+     "seconds": 5.665675647906028,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.026105438692627696,
+     "rounds": 44,
+     "budget": 44,
+     "seconds": 4.119634744012728,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.024148702338619092,
+     "rounds": 44,
+     "budget": 74,
+     "seconds": 5.8883108160225675,
+     "rate": 0.1,
+     "fit_seconds": 3.7576831749174744
+    },
+    "control_refit": {
+     "loss": 0.021305834602480537,
+     "rounds": 44,
+     "budget": 44,
+     "seconds": 3.9790638299891725,
+     "rate": 0.1,
+     "fit_seconds": 2.919879161985591
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "bd2871db9430f640868b807bd0a191f5971980739dee2d062b7efb4966a3a694"
+     ],
+     [
+      10944,
+      "26aae46ba3df079d3a805fed738a75640209d2f169e6bad43b2f318d6d7412fb"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "6130b1a5cd944aa6bfba1536fe7d17081c1514bf8c99ea75214ac330ca08ddd5"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 8,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 75.1,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.5772688655084486,
+     "common_loss": 0.01902960774171788,
+     "rare_count": 160,
+     "auc": 0.7949084417420813,
+     "ap": 0.06868269548164296
+    },
+    "joint_refit": {
+     "rare_loss": 3.8846839258039956,
+     "common_loss": 0.011367718368386388,
+     "rare_count": 160,
+     "auc": 0.7883473557692308,
+     "ap": 0.08383121392904902
+    },
+    "matched": {
+     "rare_loss": 3.897173290064701,
+     "common_loss": 0.013035695786921368,
+     "rare_count": 160,
+     "auc": 0.7786527856334842,
+     "ap": 0.05607239362972383
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.08154651512428593,
+     "rounds": 21,
+     "budget": 51,
+     "seconds": 19.98479932209011,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.08022667316724165,
+     "rounds": 21,
+     "budget": 21,
+     "seconds": 18.66973143501673,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.08208703079630413,
+     "rounds": 10,
+     "budget": 10,
+     "seconds": 16.89287737198174,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.0818676939275061,
+     "rounds": 10,
+     "budget": 40,
+     "seconds": 20.39677169697825,
+     "rate": 0.1,
+     "fit_seconds": 14.710399133968167
+    },
+    "control_refit": {
+     "loss": 0.08228719454645977,
+     "rounds": 10,
+     "budget": 10,
+     "seconds": 18.225154732936062,
+     "rate": 0.1,
+     "fit_seconds": 13.173211961053312
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "2fd0b52bea6f78d924e9752c8d589eec28ff2c7e85c3b3066b4b9144b8e6316b"
+     ],
+     [
+      7200,
+      "8aa269c1aef1e4520b3d693aec245416cd71ccb000745159fa3d6a8f67c16008"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "5c2583642d252926a2a619b69edc308685e11a2e3bfa2b69ee337b5e27755306"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "APSFailure",
+    "suite": "medium",
+    "fold": 9,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 40.8,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 0.7829593899707745,
+     "common_loss": 0.005207241736264484,
+     "rare_count": 247,
+     "auc": 0.9910645154193054,
+     "ap": 0.8962724710669068
+    },
+    "joint_refit": {
+     "rare_loss": 0.7406484820081866,
+     "common_loss": 0.003714644390474141,
+     "rare_count": 247,
+     "auc": 0.9916602143913518,
+     "ap": 0.9160038494253545
+    },
+    "matched": {
+     "rare_loss": 0.995264947768668,
+     "common_loss": 0.004670830093846996,
+     "rare_count": 247,
+     "auc": 0.991087722513081,
+     "ap": 0.8911849662005396
+    }
+   },
+   "n": 54720,
+   "k": 2,
+   "assess": 13680,
+   "cells": {
+    "joint": {
+     "loss": 0.018993010481310697,
+     "rounds": 94,
+     "budget": 100,
+     "seconds": 7.017931118956767,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.017020394236349504,
+     "rounds": 94,
+     "budget": 94,
+     "seconds": 5.906643265974708,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.02255655721853127,
+     "rounds": 48,
+     "budget": 48,
+     "seconds": 4.381866420037113,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.020481363563413638,
+     "rounds": 48,
+     "budget": 78,
+     "seconds": 7.116848527919501,
+     "rate": 0.1,
+     "fit_seconds": 3.89475601806771
+    },
+    "control_refit": {
+     "loss": 0.01924998885716536,
+     "rounds": 48,
+     "budget": 48,
+     "seconds": 4.153222069027834,
+     "rate": 0.1,
+     "fit_seconds": 3.110287870047614
+    }
+   },
+   "splits": {
+    "": [
+     [
+      43776,
+      "2a7893c5d14526e1e795c93401c59d57609f271aa464371d9e344d33c173a5c4"
+     ],
+     [
+      10944,
+      "3a522e17020fe8ed9f55d6b5ec35882f1d22a88d0f19b338ba4f04f34f2e1e97"
+     ]
+    ],
+    "_refit": [
+     [
+      54720,
+      "9bcc5cab5187f1cb1ab36f1c4e26c602ee15cf30ec049f5dfda09d0b250e6eef"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  },
+  {
+   "job": {
+    "task": "KDDCup09_appetency",
+    "suite": "medium",
+    "fold": 9,
+    "side": "rare",
+    "seed": 104732
+   },
+   "status": "valid",
+   "seconds": 75.2,
+   "detail": {
+    "control_refit": {
+     "rare_loss": 3.499145112014175,
+     "common_loss": 0.018713457754841734,
+     "rare_count": 160,
+     "auc": 0.7808600820135746,
+     "ap": 0.08257695061277041
+    },
+    "joint_refit": {
+     "rare_loss": 3.8979850511810583,
+     "common_loss": 0.011428094795897856,
+     "rare_count": 160,
+     "auc": 0.7840625,
+     "ap": 0.0791394367984879
+    },
+    "matched": {
+     "rare_loss": 3.9381645928392595,
+     "common_loss": 0.013749878382857746,
+     "rare_count": 160,
+     "auc": 0.7598734445701357,
+     "ap": 0.056223750399154206
+    }
+   },
+   "n": 36000,
+   "k": 2,
+   "assess": 9000,
+   "cells": {
+    "joint": {
+     "loss": 0.0811184624107444,
+     "rounds": 22,
+     "budget": 52,
+     "seconds": 20.684501437935978,
+     "rate": 0.1
+    },
+    "joint_refit": {
+     "loss": 0.0805224406871896,
+     "rounds": 22,
+     "budget": 22,
+     "seconds": 19.774049618979916,
+     "rate": 0.1
+    },
+    "matched": {
+     "loss": 0.0835172510843049,
+     "rounds": 7,
+     "budget": 7,
+     "seconds": 17.356459556962363,
+     "rate": 0.1
+    },
+    "control": {
+     "loss": 0.08132759204454282,
+     "rounds": 7,
+     "budget": 37,
+     "seconds": 20.18433288007509,
+     "rate": 0.1,
+     "fit_seconds": 15.108149072038941
+    },
+    "control_refit": {
+     "loss": 0.08058779827500769,
+     "rounds": 7,
+     "budget": 7,
+     "seconds": 18.8132852059789,
+     "rate": 0.1,
+     "fit_seconds": 13.537711070966907
+    }
+   },
+   "splits": {
+    "": [
+     [
+      28800,
+      "7b8cc9c9d7fe1fac9f0e4ee4b893b728985c4900d6e827f4f6fe97103b00dc23"
+     ],
+     [
+      7200,
+      "83a59bed79a68c623ecf97a9e7d6b544bf8f07703ec7b55397caef3edcf64eb5"
+     ]
+    ],
+    "_refit": [
+     [
+      36000,
+      "a65ff01df961e68d266d9c8c876014d92207c883f49e697f16bcbb1a2c32c0d3"
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   },
+   "shared": false
+  }
+ ]
+}
