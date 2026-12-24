@@ -1,0 +1,137 @@
+"""H117. Apply leaf safeguards throughout the adaptive pilot and refit procedure."""
+import gc
+import gzip
+import json
+import time
+from unittest.mock import patch
+
+import numpy as np
+from sklearn.model_selection import StratifiedKFold
+
+import support_transfer as prior
+from stack_capacity import save, valid
+
+nested = prior.nested
+
+
+def split(y):
+    parts = list(StratifiedKFold(5, shuffle=True, random_state=104890).split(np.zeros(len(y)), y))
+    train, assess = parts[2]
+    for _, earlier in parts[:2]:
+        assert not np.intersect1d(earlier, assess).size
+    assert np.array_equal(np.unique(y[train]), np.unique(y))
+    return train, assess
+
+
+def config(n, k, joint):
+    cfg = prior.leaf.BASE_SETTINGS(n, k)
+    if joint:
+        return {key: dict(value, max_delta_step=1., path_smooth=20.) for key, value in cfg.items()}
+    return cfg
+
+
+def choose(first, alternate, fit):
+    default = fit(first)
+    if alternate is None:
+        return first, default[0]
+    faster = alternate['learning_rate'] > .1
+    if faster == (default[0] == 100):
+        trial = fit(alternate)
+        if trial[1] < default[1]:
+            return alternate, trial[0]
+    return first, default[0]
+
+
+def experiment(x, y, test, folder):
+    start = time.monotonic()
+    train, assess = split(y)
+    np.savez(folder/'partition.npz', y=y, train=train, assess=assess)
+    decisions = {}
+    with nested.base.threadpool_limits(limits=8), patch.object(nested, 'inspect_model', prior.leaf.inspect):
+        for arm in ('plain', 'joint'):
+            cfg = config(len(train), len(np.unique(y)), arm == 'joint')
+
+            def fit(params):
+                key = arm + ('_initial' if params['learning_rate'] == .1 else '_extra')
+                it, _ = nested.fit(x, y, train, assess, key, params, folder, start+3240)
+                gc.collect()
+                return it, json.loads((folder/f'{key}-curve.json').read_text())[it-1]
+
+            selected, horizon = choose(cfg['control'], cfg.get('adaptive'), fit)
+            decisions[arm] = [selected['learning_rate'], horizon]
+            save(folder/f'{arm}-choice.json', decisions[arm])
+            _, exported = nested.fit(x, y, train, assess, arm+'_refit', nested.config(selected, horizon),
+                                      folder, start+3240, test if arm == 'plain' else None)
+            if arm == 'plain':
+                primary = exported
+                np.savez(folder/'predictions.npz', primary=primary)
+            gc.collect()
+    elapsed = time.monotonic()-start
+    assert elapsed <= 3240
+    save(folder/'duration.json', dict(seconds=elapsed))
+    return primary, elapsed
+
+
+def audit(folder):
+    with np.load(folder/'partition.npz') as data:
+        y = data['y']
+        train, assess = split(y)
+        assert np.array_equal(data['train'], train) and np.array_equal(data['assess'], assess)
+    k = len(np.unique(y))
+    splits, canonical, costs, summary = {}, [], [], {}
+
+    def inspect(name, params, horizon=None):
+        rec = json.loads((folder/f'{name}.json').read_text())
+        assert rec['params'] == params and rec['seed'] == 104732 and 0 < rec['cap'] <= 324
+        assert rec['classes'] == list(range(k)) and rec['seconds'] > 0
+        costs.append(rec['seconds'])
+        assert splits.setdefault(bool(horizon), rec['split']) == rec['split']
+        fit, ev = rec['split']
+        assert fit[0] > 0 and fit[0]+ev[0] == len(train)
+        it = rec['rounds']
+        with gzip.open(folder/f'{name}.txt.gz', 'rt', encoding='utf8') as model:
+            actual = prior.leaf.inspect(model.read(), params, k, it, fit[0])
+        if canonical:
+            assert canonical[0] == actual
+        else:
+            canonical.append(actual)
+        with np.load(folder/f'{name}.npz') as data:
+            assert np.array_equal(data['idx'], assess)
+            p = valid(data['p'], len(assess), k)
+        if horizon:
+            assert ev == [0, None] and it <= horizon
+            return dict(loss=nested.transfer.validation_loss(p, y[assess]), actual=it)
+        values = json.loads((folder/f'{name}-curve.json').read_text())
+        assert ev[0] > 0 and it <= len(values) <= 100 and np.isfinite(values).all()
+        return dict(rounds=it, validation=values[it-1], budget=len(values))
+
+    for arm in ('plain', 'joint'):
+        cfg = config(len(train), k, arm == 'joint')
+        first = inspect(arm+'_initial', cfg['control'])
+        best, selected = first, cfg['control']
+        alt = cfg.get('adaptive')
+        extra = None
+        if alt and ((alt['learning_rate'] < .1 and first['rounds'] < 100) or
+                    (alt['learning_rate'] > .1 and first['rounds'] == 100)):
+            extra = inspect(arm+'_extra', alt)
+            if extra['validation'] < first['validation']:
+                best, selected = extra, alt
+        else:
+            assert not (folder/f'{arm}_extra.json').exists()
+        it, rate = best['rounds'], selected['learning_rate']
+        assert json.loads((folder/f'{arm}-choice.json').read_text()) == [rate, it]
+        final = inspect(arm+'_refit', nested.config(selected, it), it)
+        summary[arm] = dict(initial=first, extra=extra, rate=rate, horizon=it, **final)
+    seconds = json.loads((folder/'duration.json').read_text())['seconds']
+    assert sum(costs) <= seconds <= 3240
+    return dict(n=len(train), k=k, assess=len(assess), fits=len(costs), results=summary)
+
+
+def run(dataset, config):
+    with patch.object(nested.base, 'experiment', experiment):
+        return nested.base.run(dataset, config)
+
+
+if __name__ == '__main__':
+    from frameworks.shared.callee import call_run
+    call_run(run)

@@ -5437,3 +5437,43 @@ in Ruthenium, Copper and Dysprosium order follow.
 * `4703888e386e93673beafe9e7f59f12c4dcef66e081c163be8fd2d9fdff1bf35`
 * `26b255884d24acffae788281b51c7315fcf6724a8c5ace81cf0ba98e77211ff7`
 * `70420a0628737f55e94bc0251b844a149e17407880c19585de6379d32d7150af`
+
+### H116 launch · 2026-12-24 UTC
+
+Pushed b1241b573d6686af392c2ca5585630174d062fbe and verified
+1544 entries again on each host. Dysprosium started at 22:21:24
+(PID 225044), Ruthenium at 22:21:25 (242416) and Copper at 22:21:26
+(3279266). Observed the isolated parent and framework child paths
+and no defaults overlay. No external comparison before all queues
+terminate.
+
+## H117 · prospective adaptive rate and leaf safeguards · 2026-12-24 UTC
+
+H93 and H94 improved TRAIN assessment on high-class tasks at 0.1.
+H104 found further gains from selecting the learning rate locally.
+An update bound changes how quickly a tree can correct residuals.
+It can also change the pilot horizon and the decision to test
+a slower rate. Test the interaction against H106 on the next
+assessment part. No H116 score informs this comparison.
+
+[Plan](h117-adaptive-leaf-joint-plan.json) for the five H93 tasks
+with at least ten classes across the nine H90 folds. Take part 2
+of the five-way TRAIN split, seed 104890. Its assessment rows are
+disjoint from parts 0 and 1 within each task and fold. Development
+samples overlap and tasks have been explored. Run the plain H106
+procedure and then the same procedure with path_smooth=20 and
+max_delta_step=1 on every pilot and the final fit. Both use model
+seed 104732 and select independently at the retained iteration.
+Only stopping validation curves enter the decisions. The fixed
+plain export satisfies the AMLB interface. Exclude all outer
+predictions, labels and scores from H117 analysis.
+
+Require 45 valid TRAIN pairs, geometric mean loss ratio at most
+0.99 over folds then tasks, more wins than losses and no task above
+1.02. Report second pilots, choices and charged rounds for both
+arms. Same 324/3240/3600 s limits with a 3900+5 s external guard,
+eight threads and no retries. One worker only after the local H116
+queue finishes. No new starts at or after 20:37 UTC on December 25.
+Two local H117 tests and two aggregate checks passed. Require
+host preflight and synthetic AMLB transport plus an independent
+TRAIN audit before each new immutable queue.

@@ -1,0 +1,95 @@
+{
+  "tasks": [
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium"
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium"
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331,
+      "host": "copper"
+    }
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 45,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "target": 0.99,
+  "metric": "geometric mean of within-task geometric mean TRAIN assessment logloss ratios",
+  "cap": 100,
+  "split_seed": 104890,
+  "hypothesis": "H117",
+  "assess_part": 2,
+  "inner_folds": 5,
+  "joint": {
+    "path_smooth": 20,
+    "max_delta_step": 1
+  },
+  "baseline": "H106",
+  "candidate": "H106 with both leaf interventions on every pilot and refit",
+  "task_guard": 1.02,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "source": {
+    "ruthenium": "7e9dc837cbd785a02165edc456b289f313a35b4c840ef095bf92a4188bfccd63",
+    "copper": "878aa6456c3b561b6cc09f7b7a80acf6480d809fe409a1f54aabe78678ec9c49",
+    "dysprosium": "6bd9ea8a0fea8a9e4b87c0ca90628306d0caf5af05b53fddf4368353a5040318"
+  }
+}
