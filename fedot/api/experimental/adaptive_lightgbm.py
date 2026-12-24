@@ -88,9 +88,17 @@ def _pilot(model, rate, classes):
     key = 'binary_logloss' if classes == 2 else 'multi_logloss'
     curve = model.evals_result_.get('valid_0', {}).get(key, ())
     rounds = model.booster_.current_iteration()
-    if not 1 <= rounds <= len(curve) <= 100 or not np.isfinite(curve).all():
+    if not 1 <= len(curve) <= 100 or not np.isfinite(curve).all() or min(curve) < 0:
         raise ValueError('H106 requires a valid FEDOT stopping split and a finite validation curve')
-    return Pilot(rate, rounds, len(curve), float(curve[rounds - 1]))
+    if 1 <= rounds <= len(curve):
+        return Pilot(rate, rounds, len(curve), float(curve[rounds - 1]))
+    # FEDOT's time callback can stop before LightGBM records the current
+    # iteration in evals_result_. The exception carries its actual score.
+    if rounds == len(curve) + 1 and rounds <= 100 and model.best_iteration_ == rounds:
+        score = model.best_score_.get('valid_0', {}).get(key)
+        if score is not None and math.isfinite(score) and score >= 0:
+            return Pilot(rate, rounds, rounds, float(score))
+    raise ValueError('No confirmed validation score for the retained LightGBM iteration')
 
 
 def fit_adaptive_lightgbm(train: 'InputData', *, n_jobs: int = 1, timeout: float = 3240.,

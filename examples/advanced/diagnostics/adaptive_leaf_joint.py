@@ -25,6 +25,8 @@ def split(y):
 
 def config(n, k, joint):
     cfg = prior.leaf.BASE_SETTINGS(n, k)
+    if k >= 100:
+        cfg = {key: dict(value, fit_time_limit=81.) for key, value in cfg.items()}
     if joint:
         return {key: dict(value, max_delta_step=1., path_smooth=20.) for key, value in cfg.items()}
     return cfg
@@ -43,6 +45,9 @@ def choose(first, alternate, fit):
 
 
 def experiment(x, y, test, folder):
+    from fedot.api.experimental.adaptive_lightgbm import _pilot
+    from lightgbm import LGBMClassifier
+
     start = time.monotonic()
     train, assess = split(y)
     np.savez(folder/'partition.npz', y=y, train=train, assess=assess)
@@ -53,9 +58,23 @@ def experiment(x, y, test, folder):
 
             def fit(params):
                 key = arm + ('_initial' if params['learning_rate'] == .1 else '_extra')
-                it, _ = nested.fit(x, y, train, assess, key, params, folder, start+3240)
+                original = LGBMClassifier.fit
+                retained = []
+
+                def observe(model, *args, **kwargs):
+                    result = original(model, *args, **kwargs)
+                    pilot = _pilot(model, params['learning_rate'], len(np.unique(y)))
+                    retained.append(dict(rounds=pilot.rounds, loss=pilot.loss, evaluated=pilot.evaluated,
+                                         best=int(model.best_iteration_), scores=model.best_score_))
+                    return result
+
+                with patch.object(LGBMClassifier, 'fit', observe):
+                    it, _ = nested.fit(x, y, train, assess, key, params, folder, start+3240)
+                observation, = retained
+                assert observation['rounds'] == it
+                save(folder/f'{key}-endpoint.json', observation)
                 gc.collect()
-                return it, json.loads((folder/f'{key}-curve.json').read_text())[it-1]
+                return it, observation['loss']
 
             selected, horizon = choose(cfg['control'], cfg.get('adaptive'), fit)
             decisions[arm] = [selected['learning_rate'], horizon]
@@ -102,8 +121,16 @@ def audit(folder):
             assert ev == [0, None] and it <= horizon
             return dict(loss=nested.transfer.validation_loss(p, y[assess]), actual=it)
         values = json.loads((folder/f'{name}-curve.json').read_text())
-        assert ev[0] > 0 and it <= len(values) <= 100 and np.isfinite(values).all()
-        return dict(rounds=it, validation=values[it-1], budget=len(values))
+        end = json.loads((folder/f'{name}-endpoint.json').read_text())
+        assert ev[0] > 0 and 1 <= len(values) <= 100 and np.isfinite(values).all()
+        assert end['rounds'] == it and end['evaluated'] == max(len(values), it)
+        if it <= len(values):
+            assert end['loss'] == values[it-1]
+        else:
+            assert it == len(values)+1 == end['best']
+            assert end['scores']['valid_0']['multi_logloss' if k > 2 else 'binary_logloss'] == end['loss']
+        assert np.isfinite(end['loss']) and end['loss'] >= 0
+        return dict(rounds=it, validation=end['loss'], budget=end['evaluated'])
 
     for arm in ('plain', 'joint'):
         cfg = config(len(train), k, arm == 'joint')

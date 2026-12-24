@@ -29,6 +29,7 @@ def test_plan(tmp_path):
 def test_selection():
     plain = config(46940, 100, False)
     joint = config(46940, 100, True)
+    assert all(p['fit_time_limit'] == 81. for p in plain.values())
     for name in plain:
         assert joint[name] == dict(plain[name], path_smooth=20., max_delta_step=1.)
     first, alt = joint['control'], joint['adaptive']
