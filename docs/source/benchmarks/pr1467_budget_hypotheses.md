@@ -6686,3 +6686,23 @@ and all source checks before the new jobs. The H116, H117 and H119
 queues never overlap on the same host. The last-start deadline is
 unchanged. No external scores enter this protocol. The local combined
 test run passed 18 checks with nine host-only skips.
+
+### H118 verification and H119 eligibility · 2026-12-25 UTC
+
+Dysprosium finished H116 at 04:03:27 UTC with 250 valid job markers
+and ten failed candidates. All ten failures met the predeclared
+Dionis criterion. After checking worker exit and the 1544 source
+hashes, froze [all ten input records](h119-continue-stopped-pilot-plan.json)
+including original process, failure, label and booster hashes.
+Ruthenium finished at 04:07:56 with 260 completions. Copper is still
+active. No outer scores have been compared.
+
+Following 0c3c9ac3, H118 passed on both released hosts with native
+time stops at round two and only one logged observation. Confirmed
+the second-round score from actual probabilities. Both preflight
+suites passed 13 tests and the synthetic AMLB transport audit.
+H119 continued from two retained trees to a four-round 0.075 refit
+on the synthetic case. The H117 smoke exercised all six fits.
+
+* H119 Dysprosium, 1547 files, `89f4dfd3f28779d3a711d789de7a8fff5c15b80d386979dc334ad71945e5ddfa`.
+* H117 Ruthenium, 1568 files, `1be9dcdfd5392f886534f8658b419c148b5d4a86714128a6c92c949e3d890d51`.
