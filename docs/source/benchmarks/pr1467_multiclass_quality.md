@@ -5604,3 +5604,110 @@ cover the ten cases. Two local tests passed with one skip. All three
 passed on Dysprosium including an exact replay of the H119 synthetic
 selection with both pipeline and LightGBM fitting forbidden. The new
 1543-file stage manifest is `d051eb55c7c3f24c65a9a530a4aaf5e4c97d62371e7562a79426c896c083e7f8`.
+
+### H116 and H121 · audited external scores · 2026-12-25 UTC
+
+H116 finished on Copper at 05:29:28 UTC. All workers exited. Of
+780 independent AMLB launches 770 produced valid results. Exactly
+ten failed, all on the H106 side of Dionis, after the first real
+fit. **The registered complete-coverage gate failed.** Checked all
+1544 entries per stage, command identity, process limits, retained
+trees and parameters, decisions, split and class hashes, probabilities,
+CSV truth, argmax and AMLB scores. The H118 audit on Dysprosium
+accounts for the missing log entry on time-stopped native controls
+without imputing a selection score. Transfers used compressed shards
+where a single output was truncated. Hashes matched after decoding.
+[Host audits](h116-ruthenium.json) also cover [Copper](h116-copper.json)
+and [Dysprosium](h116-dysprosium.json).
+
+H121 started after a403bce0 at 04:45:32 UTC on Dysprosium, PID
+267266. The [1543-file audit](h121-dysprosium.json) verified ten
+completions at 05:28:36. Every previous endpoint had one to five
+true-class probabilities below the floor. Raw logloss differed
+by 0.0000200 to 0.0001373. The native convention reproduced all
+ten logged scores within 4.3e-13. Both split hashes matched and
+the competing scores passed independently. Four selected 0.075
+and six kept 0.1. All ten full refits were time-limited to 6–9
+rounds against the selected 9 or 11. Native retained 22–23.
+Conservatively charged durations were 547.4–620.4 s per candidate.
+No earlier fit was repeated. These ten are staged results.
+
+| External comparison to one native FEDOT LightGBM | Pairs | Logloss ratio | Task W/T/L |
+| --- | ---: | ---: | ---: |
+| [H116 complete cases](h116-summary.json) | 380 | 0.904589 | 32/0/6 |
+| H121 staged Dionis only | 10 | 1.343834 | 0/0/1 |
+| [Combined description](h121-summary.json) | 390 | 0.913816 | 32/0/7 |
+
+The median combined task ratio was 0.965990. Removing the two
+largest relative gains, Covertype and riccardo, gives 0.952358.
+The 22 binary tasks gained 0.004907 mean AUC, with 20 gains and
+two losses. The 17 multiclass tasks including staged Dionis had
+a logloss ratio of 0.883794. On Shuttle the 10.22% geometric
+regression corresponds to small arithmetic mean losses of
+0.000513 and 0.000617. These are familiar datasets with overlapping
+TRAIN samples. The single-node experiment does not measure AutoML
+search performance or isolate rate selection from refitting.
+
+Across the 380 uninterrupted pairs H106 invoked 188 second pilots
+and selected 126 alternatives. All 380 full refits retained the
+requested count. The geometric AMLB duration ratio was 1.382717.
+Summed durations were 31,408.3 versus 19,226.1 s, with 77,871
+versus 32,951 rounds. Timing includes evidence collection.
+Independent calculations reproduced the task and overall ratios.
+
+### H117 launches and H120 TRAIN result · 2026-12-25 UTC
+
+After H116 completion on all hosts, Copper and Dysprosium both
+passed 13 tests and the synthetic transport and replay audit.
+Verified 1568 files each and isolated parent and child paths.
+
+* Copper started 05:35:23 UTC, PID 3416497,
+  manifest `70f09a610617c280298516d80262ac74b4699ab2bc43f24b7b25d3497ff65a9c`.
+* Dysprosium started 05:36:15 UTC, PID 273397,
+  manifest `b7d15ad7f75f388562917dbbd3723e1559bcda4253f4e2c2489300e705dd6549`.
+
+[H120 failed](h120-summary.json) after 5a36e00c. Verified the H90
+manifests and 1551 entries on [Ruthenium](h120-ruthenium.json),
+[Copper](h120-copper.json) and [Dysprosium](h120-dysprosium.json).
+All 342 pilot summaries matched H103. Abandoning 63 candidates
+missed 29 later choices. Extra rounds fell from 11,357 to 7,131
+and total rounds from 65,139 to 60,925. The independent count
+agreed. Relative TRAIN assessment loss was 1.010993 against H104,
+worst task 1.175645, and 0.994611 against plain. The cost saving
+does not justify this screening rule.
+
+## H122 and H123 · prospective TRAIN tests · 2026-12-25 UTC
+
+H116 and H121 execution evidence showed a large throughput difference
+on the 355-class task. At 244 leaves the initial fits retained
+10–11 rounds and every all-row refit shortened its requested horizon.
+The 31-leaf controls retained 22–23. Test whether a per-class
+support limit improves training under this fixed time allowance.
+No external loss enters this decision.
+
+[Plan](h122-throughput-leaf-limit-plan.json) on all ten Dionis folds.
+Hold out part 0 of a five-way stratified TRAIN split with seed 104922.
+Use only the remaining development rows for model selection. At this
+size H106 prescribes 128 leaves and a single 0.1 pilot. Compare
+with a limit of 28, the floor of development rows times 0.8 times
+0.85 divided by class count and the native minimum of 20. This is
+a heuristic, not a feasibility bound. Both arms use the same 81 s
+callback, eight threads, 324 s pipeline deadline, 100-round ceiling,
+seed 104732 and their own retained count for refitting. Alternate
+arm order by fold. Export the control for AMLB but analyze TRAIN only.
+
+* H122 requires all ten pairs, more than five fold wins and geometric
+  mean assessment loss ratio at most 0.99 against H106 refit.
+* H123 tests omitting the control refit only when a native time
+  stop is observed. Reuse its actual pilot assessment probabilities.
+  Require loss ratio at most 1.002 versus always refitting and at
+  least 30% less measured pipeline fit time. No additional training.
+
+Require host tests and synthetic transport and audit. Use one fresh
+Ruthenium copy after H117 exit. Keep all earlier resource limits
+and cutoff. Two local tests passed with one host-only skip.
+
+Three host tests passed, including four real fits. The AMLB
+synthetic transport and independent four-model audit passed.
+Ruthenium froze 1543 files under manifest
+`0769492aa3cd8e6c510c37b84df8d8d207b5fa42e64ccd7ed4525fc01ee79ce0`.

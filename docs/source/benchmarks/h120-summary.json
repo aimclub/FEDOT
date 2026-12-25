@@ -1,0 +1,503 @@
+{
+  "vs_h104": {
+    "pairs": 342,
+    "n": 38,
+    "value": 1.0109925191315632,
+    "median": 1.0,
+    "wins": 1,
+    "ties": 31,
+    "losses": 6,
+    "tasks": {
+      "APSFailure": 1.0,
+      "Airlines": 1.0,
+      "Albert": 1.0,
+      "Amazon_employee_access": 0.9994690364255174,
+      "Australian": 1.0006017044452535,
+      "Covertype": 1.1756448686078564,
+      "Fashion-MNIST": 1.0,
+      "Helena": 1.0,
+      "Jannis": 1.0,
+      "KDDCup09_appetency": 1.0,
+      "MiniBooNE": 1.0,
+      "Robert": 1.0,
+      "Shuttle": 1.0,
+      "Volkert": 1.0,
+      "adult": 1.0,
+      "bank-marketing": 1.0,
+      "blood-transfusion": 1.0,
+      "car": 1.0,
+      "christine": 1.0,
+      "cnae-9": 1.0,
+      "connect-4": 1.0,
+      "credit-g": 1.0,
+      "dilbert": 1.0563355488982444,
+      "fabert": 1.0,
+      "guillermo": 1.0,
+      "higgs": 1.0,
+      "jasmine": 1.0,
+      "jungle_chess_2pcs_raw_endgame_complete": 1.063932737519331,
+      "kc1": 1.0,
+      "kr-vs-kp": 1.0,
+      "mfeat-factors": 1.0,
+      "nomao": 1.0170640228503658,
+      "numerai28.6": 1.0,
+      "phoneme": 1.0,
+      "riccardo": 1.127329059386138,
+      "segment": 1.0,
+      "sylvine": 1.0,
+      "vehicle": 1.0
+    },
+    "folds": {
+      "0": 1.0078253292170283,
+      "1": 1.0168499674995073,
+      "2": 1.0142186025210327,
+      "4": 1.0068305101184223,
+      "5": 1.0126623623248774,
+      "6": 1.0106877709354158,
+      "7": 1.0136408535333052,
+      "8": 1.008965164197373,
+      "9": 1.0073013893490566
+    }
+  },
+  "vs_plain": {
+    "pairs": 342,
+    "n": 38,
+    "value": 0.9946114704045252,
+    "median": 1.0,
+    "wins": 9,
+    "ties": 26,
+    "losses": 3,
+    "tasks": {
+      "APSFailure": 1.0,
+      "Airlines": 1.0,
+      "Albert": 1.0,
+      "Amazon_employee_access": 1.0,
+      "Australian": 1.0033528297871852,
+      "Covertype": 1.0,
+      "Fashion-MNIST": 1.0,
+      "Helena": 0.9826684257747044,
+      "Jannis": 1.0,
+      "KDDCup09_appetency": 1.0,
+      "MiniBooNE": 1.0,
+      "Robert": 1.0,
+      "Shuttle": 1.0,
+      "Volkert": 1.0,
+      "adult": 1.0,
+      "bank-marketing": 1.0,
+      "blood-transfusion": 1.0023611226822176,
+      "car": 1.0,
+      "christine": 1.0,
+      "cnae-9": 0.9992441637021293,
+      "connect-4": 1.0,
+      "credit-g": 0.9903778835428733,
+      "dilbert": 0.9998910225273113,
+      "fabert": 1.0,
+      "guillermo": 1.0,
+      "higgs": 1.0003714882777046,
+      "jasmine": 1.0,
+      "jungle_chess_2pcs_raw_endgame_complete": 0.8766281131998762,
+      "kc1": 1.0,
+      "kr-vs-kp": 1.0,
+      "mfeat-factors": 1.0,
+      "nomao": 0.9796225331258268,
+      "numerai28.6": 0.9997793191985127,
+      "phoneme": 1.0,
+      "riccardo": 0.9767160462707973,
+      "segment": 1.0,
+      "sylvine": 1.0,
+      "vehicle": 0.9926897898910965
+    },
+    "folds": {
+      "0": 0.9943791834292546,
+      "1": 0.9944599136960645,
+      "2": 0.9940952666272386,
+      "4": 0.9937693215228011,
+      "5": 0.9971238807441007,
+      "6": 0.9897318700414954,
+      "7": 0.9965473423452267,
+      "8": 0.996539987594106,
+      "9": 0.9948759578817349
+    }
+  },
+  "spent": {
+    "full": 65139,
+    "race": 60925,
+    "full_extra": 11357,
+    "race_extra": 7131,
+    "full_trees": 384280,
+    "race_trees": 370244
+  },
+  "abandoned": [
+    [
+      "Australian",
+      0
+    ],
+    [
+      "dilbert",
+      0
+    ],
+    [
+      "dilbert",
+      1
+    ],
+    [
+      "Shuttle",
+      1
+    ],
+    [
+      "Australian",
+      2
+    ],
+    [
+      "dilbert",
+      2
+    ],
+    [
+      "higgs",
+      2
+    ],
+    [
+      "Australian",
+      4
+    ],
+    [
+      "dilbert",
+      4
+    ],
+    [
+      "dilbert",
+      5
+    ],
+    [
+      "Shuttle",
+      5
+    ],
+    [
+      "Australian",
+      6
+    ],
+    [
+      "dilbert",
+      6
+    ],
+    [
+      "numerai28.6",
+      6
+    ],
+    [
+      "Shuttle",
+      6
+    ],
+    [
+      "Shuttle",
+      7
+    ],
+    [
+      "Australian",
+      8
+    ],
+    [
+      "dilbert",
+      8
+    ],
+    [
+      "Shuttle",
+      8
+    ],
+    [
+      "Australian",
+      9
+    ],
+    [
+      "vehicle",
+      9
+    ],
+    [
+      "Shuttle",
+      9
+    ],
+    [
+      "Albert",
+      9
+    ],
+    [
+      "guillermo",
+      0
+    ],
+    [
+      "riccardo",
+      0
+    ],
+    [
+      "Covertype",
+      0
+    ],
+    [
+      "riccardo",
+      1
+    ],
+    [
+      "Covertype",
+      1
+    ],
+    [
+      "cnae-9",
+      2
+    ],
+    [
+      "riccardo",
+      2
+    ],
+    [
+      "Covertype",
+      2
+    ],
+    [
+      "riccardo",
+      4
+    ],
+    [
+      "Covertype",
+      4
+    ],
+    [
+      "blood-transfusion",
+      5
+    ],
+    [
+      "bank-marketing",
+      5
+    ],
+    [
+      "riccardo",
+      5
+    ],
+    [
+      "Covertype",
+      5
+    ],
+    [
+      "blood-transfusion",
+      6
+    ],
+    [
+      "guillermo",
+      6
+    ],
+    [
+      "Covertype",
+      6
+    ],
+    [
+      "guillermo",
+      7
+    ],
+    [
+      "riccardo",
+      7
+    ],
+    [
+      "Covertype",
+      7
+    ],
+    [
+      "Covertype",
+      8
+    ],
+    [
+      "riccardo",
+      9
+    ],
+    [
+      "Covertype",
+      9
+    ],
+    [
+      "credit-g",
+      0
+    ],
+    [
+      "Amazon_employee_access",
+      0
+    ],
+    [
+      "nomao",
+      0
+    ],
+    [
+      "nomao",
+      1
+    ],
+    [
+      "Amazon_employee_access",
+      2
+    ],
+    [
+      "credit-g",
+      4
+    ],
+    [
+      "Amazon_employee_access",
+      4
+    ],
+    [
+      "nomao",
+      4
+    ],
+    [
+      "credit-g",
+      5
+    ],
+    [
+      "jungle_chess_2pcs_raw_endgame_complete",
+      5
+    ],
+    [
+      "Amazon_employee_access",
+      6
+    ],
+    [
+      "nomao",
+      6
+    ],
+    [
+      "jungle_chess_2pcs_raw_endgame_complete",
+      7
+    ],
+    [
+      "jungle_chess_2pcs_raw_endgame_complete",
+      8
+    ],
+    [
+      "nomao",
+      8
+    ],
+    [
+      "credit-g",
+      9
+    ],
+    [
+      "Amazon_employee_access",
+      9
+    ]
+  ],
+  "missed_choices": [
+    [
+      "Australian",
+      0
+    ],
+    [
+      "dilbert",
+      0
+    ],
+    [
+      "dilbert",
+      2
+    ],
+    [
+      "dilbert",
+      4
+    ],
+    [
+      "dilbert",
+      5
+    ],
+    [
+      "dilbert",
+      6
+    ],
+    [
+      "riccardo",
+      0
+    ],
+    [
+      "Covertype",
+      0
+    ],
+    [
+      "riccardo",
+      1
+    ],
+    [
+      "Covertype",
+      1
+    ],
+    [
+      "riccardo",
+      2
+    ],
+    [
+      "Covertype",
+      2
+    ],
+    [
+      "riccardo",
+      4
+    ],
+    [
+      "Covertype",
+      4
+    ],
+    [
+      "riccardo",
+      5
+    ],
+    [
+      "Covertype",
+      5
+    ],
+    [
+      "Covertype",
+      6
+    ],
+    [
+      "riccardo",
+      7
+    ],
+    [
+      "Covertype",
+      7
+    ],
+    [
+      "Covertype",
+      8
+    ],
+    [
+      "riccardo",
+      9
+    ],
+    [
+      "Covertype",
+      9
+    ],
+    [
+      "nomao",
+      0
+    ],
+    [
+      "nomao",
+      1
+    ],
+    [
+      "Amazon_employee_access",
+      2
+    ],
+    [
+      "jungle_chess_2pcs_raw_endgame_complete",
+      5
+    ],
+    [
+      "nomao",
+      6
+    ],
+    [
+      "jungle_chess_2pcs_raw_endgame_complete",
+      7
+    ],
+    [
+      "jungle_chess_2pcs_raw_endgame_complete",
+      8
+    ]
+  ],
+  "passed": false
+}

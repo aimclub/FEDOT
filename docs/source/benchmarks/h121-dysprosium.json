@@ -1,0 +1,547 @@
+{
+  "host": "dysprosium",
+  "verified": 1543,
+  "manifest": "d051eb55c7c3f24c65a9a530a4aaf5e4c97d62371e7562a79426c896c083e7f8",
+  "records": [
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104916,
+        "side": "endpoint",
+        "fold": 0
+      },
+      "status": "valid",
+      "duration": 228.1,
+      "wall": 235.07765894697513,
+      "train": 163.65344266407192,
+      "k": 355,
+      "prior": 353.5151230520569,
+      "rate": 0.075,
+      "horizon": 9,
+      "actual": 8,
+      "initial": 10,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "ae4e4919d6d04beec052464338423f47ec6456595afc62655abecc88ba532cb6"
+        ],
+        [
+          74914,
+          "76398057af9a5270d73063ee1fb6415f06471b45f518826ca5aa49d765088561"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.474890057636395,
+          "clipped": 1.4748273823029714,
+          "below": 1
+        },
+        "initial": {
+          "raw": 1.404294052523041,
+          "clipped": 1.4042318207735436,
+          "below": 1
+        },
+        "proposal": {
+          "raw": 1.3616599663208173,
+          "clipped": 1.3616599663208173,
+          "below": 0
+        }
+      },
+      "train_sha": "853311e5be6ff8edf83439f64e516166c664803f100b5b7de863fa80df91ac94",
+      "logged": 1.4748273823030564,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.4086216409244932,
+      "logloss": 1.4086216409244932,
+      "label_sha": "a96351d2cd40e23aee9b4fc345ac3dc4dd4c4ab98a7d1edc3443084db1ef7987"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104917,
+        "side": "endpoint",
+        "fold": 1
+      },
+      "status": "valid",
+      "duration": 224.1,
+      "wall": 230.21788755094167,
+      "train": 161.37816246505827,
+      "k": 355,
+      "prior": 338.48613142210525,
+      "rate": 0.075,
+      "horizon": 9,
+      "actual": 8,
+      "initial": 10,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "6e38957e48f553e039ed1fdcaf7b2282d100920dbfe1e67d1842a1525d4c2b2e"
+        ],
+        [
+          74914,
+          "8b0c8ef31e805f6f806336a3bd04f60d39baf5682acc0367fff83b6c1145b828"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4859364097005858,
+          "clipped": 1.4858244527802569,
+          "below": 3
+        },
+        "initial": {
+          "raw": 1.4153149197134605,
+          "clipped": 1.41516921315723,
+          "below": 2
+        },
+        "proposal": {
+          "raw": 1.364528075074686,
+          "clipped": 1.364528075074686,
+          "below": 0
+        }
+      },
+      "train_sha": "7a1b77c81585be091ac581b2d9c6287228d1fa216158c706caeffd5939828857",
+      "logged": 1.485824452780513,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.4371097091752925,
+      "logloss": 1.4371097091752925,
+      "label_sha": "f3e41670c0d6b06fe14ff0f77489ed80d91c7ed244285efd3d5a1b3eb0d7845c"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104918,
+        "side": "endpoint",
+        "fold": 2
+      },
+      "status": "valid",
+      "duration": 212.1,
+      "wall": 218.7371386840241,
+      "train": 150.89478343201336,
+      "k": 355,
+      "prior": 335.3217254499905,
+      "rate": 0.075,
+      "horizon": 9,
+      "actual": 6,
+      "initial": 10,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "1d85a905dfa3b8e29fd26e6662e23aa31ae2ab5f51daa87c80e9aefb50d74375"
+        ],
+        [
+          74914,
+          "425bc081cb6c43a39a35b7b66de2fa59922ead756755657cf6088a4c64a9d7b8"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4735875407237564,
+          "clipped": 1.473567534125197,
+          "below": 2
+        },
+        "initial": {
+          "raw": 1.4032710945302262,
+          "clipped": 1.4032509067682253,
+          "below": 2
+        },
+        "proposal": {
+          "raw": 1.356491407234718,
+          "clipped": 1.356491407234718,
+          "below": 0
+        }
+      },
+      "train_sha": "a1483977ffdd7b30ac80f9f54a5c9a66a87b6fbac34cc36c98fa1af5de3039c4",
+      "logged": 1.4735675341253647,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.6315244348357467,
+      "logloss": 1.6315244348357467,
+      "label_sha": "c0e0a8cae305b680b1a1e0723702c3cdad651391b597d9c96a4cdd1517f9affb"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104919,
+        "side": "endpoint",
+        "fold": 3
+      },
+      "status": "valid",
+      "duration": 221.1,
+      "wall": 227.23066161503084,
+      "train": 159.91136402997654,
+      "k": 355,
+      "prior": 359.3089138501091,
+      "rate": 0.1,
+      "horizon": 11,
+      "actual": 9,
+      "initial": 11,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "7c9911468e99ede12e2eade754552a257ddac7dce00c90ed6b50248c8c48d61c"
+        ],
+        [
+          74914,
+          "ac046eb9f03ded5d6c551f22aa3b0d7863ed25f7dbd0247cefb60ebce8fc2df3"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4207930690972363,
+          "clipped": 1.4207296163503427,
+          "below": 1
+        },
+        "initial": {
+          "raw": 1.3587709090713838,
+          "clipped": 1.3586920084193272,
+          "below": 2
+        },
+        "proposal": {
+          "raw": 1.3773725875269958,
+          "clipped": 1.3773725875269958,
+          "below": 0
+        }
+      },
+      "train_sha": "8554832603d2dbbf49909cafe4d246cc0619dc8b165d761c0d3ca83be64a237f",
+      "logged": 1.4207296163504277,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.478285620326858,
+      "logloss": 1.478285620326858,
+      "label_sha": "765e52e66205a373216f0cc3d792f08a9e09b44b8f7cafd06bbfd33a089761e3"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104920,
+        "side": "endpoint",
+        "fold": 4
+      },
+      "status": "valid",
+      "duration": 227.5,
+      "wall": 235.0760180479847,
+      "train": 161.46393734507728,
+      "k": 355,
+      "prior": 392.9426478949608,
+      "rate": 0.1,
+      "horizon": 11,
+      "actual": 9,
+      "initial": 11,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "ec59c072b505f02439e17ac7be5ad90e189392f4ed231fcc459eb91c9fe2c32a"
+        ],
+        [
+          74914,
+          "061d2675223379ca2f49b9e6d2bb102e66f0cc39df1c29a2e7e71d4442eb788f"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4195232979431494,
+          "clipped": 1.4193995432711695,
+          "below": 4
+        },
+        "initial": {
+          "raw": 1.359124695700199,
+          "clipped": 1.35899113170047,
+          "below": 3
+        },
+        "proposal": {
+          "raw": 1.3699840973304536,
+          "clipped": 1.3699840973304536,
+          "below": 0
+        }
+      },
+      "train_sha": "c9282386cb7497c56d46ea9c1eea09175e85cb44814394f8c522abd4e1877d4e",
+      "logged": 1.4193995432715132,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.4805180473008512,
+      "logloss": 1.4805180473008512,
+      "label_sha": "4f89f7ca0528685c76e6d1209c8f8da49436582aae222655835aae44986b30bc"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104921,
+        "side": "endpoint",
+        "fold": 5
+      },
+      "status": "valid",
+      "duration": 222.9,
+      "wall": 232.1322336110752,
+      "train": 158.14139377500396,
+      "k": 355,
+      "prior": 337.54004433203954,
+      "rate": 0.075,
+      "horizon": 9,
+      "actual": 8,
+      "initial": 10,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "63ebfffc424bde863b75e975a67911abf2470051e17f855c4c82de03dc96ec69"
+        ],
+        [
+          74914,
+          "5d2e0a5865781c81f625ce0f8294378c0f1bc81cd75ab1df6f06fb11fbb69965"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4705022361710143,
+          "clipped": 1.4703898946327987,
+          "below": 3
+        },
+        "initial": {
+          "raw": 1.401593251872931,
+          "clipped": 1.4014919881112902,
+          "below": 2
+        },
+        "proposal": {
+          "raw": 1.3572152077367545,
+          "clipped": 1.3572152077367545,
+          "below": 0
+        }
+      },
+      "train_sha": "c244e9d3633c2fbb297871ccd98c95b5f8ad0cd8b468daaeb4214ca1c3df895b",
+      "logged": 1.4703898946330534,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.4259984019050527,
+      "logloss": 1.4259984019050527,
+      "label_sha": "9ac97d3f148699368e7c30c1ba368e42331bfc326a01b7d8cc38c9589f8a22c9"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104922,
+        "side": "endpoint",
+        "fold": 6
+      },
+      "status": "valid",
+      "duration": 250.6,
+      "wall": 293.50615131505765,
+      "train": 170.52097518602386,
+      "k": 355,
+      "prior": 355.5883923569927,
+      "rate": 0.1,
+      "horizon": 11,
+      "actual": 9,
+      "initial": 11,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "11757844567fea07d615837ba1a3a2e22b2374bd88b9e70c8b4090fd5cad5d16"
+        ],
+        [
+          74914,
+          "4dfc4b558ce8b7d56c09ab29ba9bc10f158552277c742bafd040a69204258f28"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4139026766450804,
+          "clipped": 1.413780130423028,
+          "below": 4
+        },
+        "initial": {
+          "raw": 1.3537981724674204,
+          "clipped": 1.3536869340015154,
+          "below": 4
+        },
+        "proposal": {
+          "raw": 1.3765541380687354,
+          "clipped": 1.3765541380687354,
+          "below": 0
+        }
+      },
+      "train_sha": "1513ebce8aa778e44c01606f76e52d0c18fe2624efe61301f7475724309e5aae",
+      "logged": 1.4137801304233715,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.4498702294198542,
+      "logloss": 1.4498702294198542,
+      "label_sha": "6e49cb8786931417370f290502bd222572de28d463ad6c39d9a2d4270687dfa8"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104923,
+        "side": "endpoint",
+        "fold": 7
+      },
+      "status": "valid",
+      "duration": 229.2,
+      "wall": 237.2037689751014,
+      "train": 166.9635412080679,
+      "k": 355,
+      "prior": 334.3769083599327,
+      "rate": 0.1,
+      "horizon": 11,
+      "actual": 9,
+      "initial": 11,
+      "proposal": 9,
+      "split": [
+        [
+          299655,
+          "253deee3993f4e76c9025074d0ff2127ddeb57baf799196b6feee83356ae9a7d"
+        ],
+        [
+          74914,
+          "133d3cba08dfdd709e9b3ddc661fc7987d20cd42a1c8484cc762c2ed3f35fed6"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.41412333517956,
+          "clipped": 1.4139860492693517,
+          "below": 3
+        },
+        "initial": {
+          "raw": 1.353675269112001,
+          "clipped": 1.353548630772854,
+          "below": 2
+        },
+        "proposal": {
+          "raw": 1.3673593261192307,
+          "clipped": 1.3673593261192307,
+          "below": 0
+        }
+      },
+      "train_sha": "659b4a3d8b04fa5e4dd3f8d4c9241f20544a1ac2f7f5664ce50039f89d8558ba",
+      "logged": 1.4139860492696095,
+      "rows": 41619,
+      "metric": "logloss",
+      "score": 1.45275400067262,
+      "logloss": 1.45275400067262,
+      "label_sha": "5ac379641a0258dc6c614a435788fdab80c00398abaa21c5139c179f75062161"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104924,
+        "side": "endpoint",
+        "fold": 8
+      },
+      "status": "valid",
+      "duration": 240.0,
+      "wall": 250.24820410599932,
+      "train": 172.97139235993382,
+      "k": 355,
+      "prior": 340.5001047110418,
+      "rate": 0.1,
+      "horizon": 11,
+      "actual": 9,
+      "initial": 11,
+      "proposal": 9,
+      "split": [
+        [
+          299656,
+          "38f43b3e5056c77c6c552972bc76252da728690db1e0154f56c87d20b5542c90"
+        ],
+        [
+          74914,
+          "14c3118cfc6caba27cce55253229b4932c3ee11bea2c5ac6ff5ed506e0f9e9a7"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4313184579231584,
+          "clipped": 1.4311892154210495,
+          "below": 5
+        },
+        "initial": {
+          "raw": 1.3701920101040617,
+          "clipped": 1.3700823180446597,
+          "below": 4
+        },
+        "proposal": {
+          "raw": 1.377868965629417,
+          "clipped": 1.377868965629417,
+          "below": 0
+        }
+      },
+      "train_sha": "f6d2b062f3e41cec5e4542e4cfad39ce832b6b4bb1e9f073100c9823f658e4aa",
+      "logged": 1.4311892154214774,
+      "rows": 41618,
+      "metric": "logloss",
+      "score": 1.4620635250094114,
+      "logloss": 1.4620635250094114,
+      "label_sha": "d41744b6bd22acab5a8e55610bcb5a6f0e29d6fc1433dee1843edcc59654edfe"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104925,
+        "side": "endpoint",
+        "fold": 9
+      },
+      "status": "valid",
+      "duration": 223.1,
+      "wall": 270.01110110105947,
+      "train": 160.05225378391333,
+      "k": 355,
+      "prior": 349.608215962071,
+      "rate": 0.1,
+      "horizon": 11,
+      "actual": 9,
+      "initial": 11,
+      "proposal": 9,
+      "split": [
+        [
+          299656,
+          "36bb6f630fe3a068748f833230b96fa49c6cfec2a157b79116fe2adb7fd9732a"
+        ],
+        [
+          74914,
+          "721d8f60c4c14e0f15aa1eaabce50c85a95c9019db8995ee1d11bcad42f47ee1"
+        ]
+      ],
+      "endpoint": {
+        "previous": {
+          "raw": 1.4132694323753745,
+          "clipped": 1.4132064938175382,
+          "below": 1
+        },
+        "initial": {
+          "raw": 1.3536213721453922,
+          "clipped": 1.3535363654130799,
+          "below": 1
+        },
+        "proposal": {
+          "raw": 1.377701982862606,
+          "clipped": 1.377701982862606,
+          "below": 0
+        }
+      },
+      "train_sha": "1dd32a066b76d60ecff278d223dbc1369cf1b4be35b5f7a30055c68236f4abe0",
+      "logged": 1.4132064938176225,
+      "rows": 41618,
+      "metric": "logloss",
+      "score": 1.4318884420069242,
+      "logloss": 1.4318884420069242,
+      "label_sha": "e578d3f0f3a8aba00219028cc5b13dbc0ed1f55f7bcad9767dd57400255da5b9"
+    }
+  ]
+}

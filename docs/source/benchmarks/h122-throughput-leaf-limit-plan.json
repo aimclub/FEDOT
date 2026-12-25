@@ -1,0 +1,39 @@
+{
+  "hypothesis": "H122",
+  "secondary": "H123",
+  "host": "ruthenium",
+  "task": {
+    "name": "Dionis",
+    "suite": "large",
+    "openml_task_id": 189355
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "constraint": "1h8c",
+  "seed": 104732,
+  "split_seed": 104922,
+  "assessment_part": 0,
+  "inner_folds": 5,
+  "pilot_fraction": 0.8,
+  "sample_fraction": 0.85,
+  "minimum": 20,
+  "classes": 355,
+  "callback_seconds": 81,
+  "max_pipeline": 324,
+  "max_training": 3240,
+  "threshold": 0.99,
+  "skip_loss": 1.002,
+  "saving": 0.3,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z"
+}
