@@ -7528,3 +7528,77 @@ either control. Same sequential eight-thread limits of 324, 3240
 and 3600 s and 3900+5 external guard. No retries or extension.
 Two local tests passed with one skip. Require three host tests
 and independent smoke audit after local H141 exit.
+
+### H139 and H140 · audited TRAIN results · 2026-12-25 UTC
+
+Ruthenium exited at 15:14:30 UTC. Verified 1546 entries, all
+[40 jobs](h139-ruthenium.json), TRAIN prediction call counts and
+independent arithmetic. At 20 rounds the omitted output gave fit
+ratio 0.576987. The output itself accounted for 42.51% of summed
+normal fit time. **H139 failed** because none of the ten fixed pairs
+had matching combined hashes. Geometric loss ratio was 0.999200.
+H140 therefore failed its prerequisite despite ten wins, assessment
+ratio 0.637854 and fit ratio 0.685365 against H129.
+
+The two serialized parameter sets matched in every fixed pair,
+including all listed native seeds. Deterministic mode and forced
+row and column layouts were off. The first 355 trees always matched.
+Initial differences occurred at zero-based tree 355–357 in round
+two and involved leaf values and usually leaf weights. This
+suggests floating point reductions during training. These stored
+boosters were serialized after the output decision, so this check
+alone cannot locate the point of divergence.
+
+[H141 Dysprosium](h141-dysprosium.json) finished at 14:27:12 and
+[Copper](h141-copper.json) at 14:39:22 UTC. Both verified 1570 entries
+after exit. Ruthenium H141 started at 15:20:50, PID 316717, after
+three tests and transport audit with nine fits. Checked 1570
+entries against `8f9417b274fb446e4c2e4faefd1c3f6de1ac4c0cb93e897b607a67556d9252fd`.
+
+After b3abe2db both released hosts passed three H143 tests, a
+nine-fit transport smoke and audit. All observed paths isolated.
+
+* Dysprosium H143 started at 14:31:24 UTC, PID 308924, 1572 files,
+  `7407dd23e2f3629fcf6951f17301863dd8a40daabe5324d3716f7335103f15a6`.
+* [Copper H143](h143-copper.json) ran from 14:43:30 to 14:58:25 UTC,
+  PID 3574034, 1572 files, `e9ec8ea7aea34e883f5e47f5580d72c3f53e0af44dbe07596b56218c7abdf311`.
+  All six records passed audit.
+
+## H144–H146 · prospective training and output isolation
+
+[Plan](h144-deterministic-output-plan.json) on Copper. Use part 3
+of the 16-way split within H122 development, disjoint from all four
+previous assessment subsets in each fold. Six separate processes
+per fold. Rotate and reverse order by fold parity. Capture the
+uncompressed booster digest immediately upon return from native
+fit before any FEDOT TRAIN prediction, then check it against the
+serialized output booster. Charge the observer within pipeline time.
+Use the same isolated single-node output interception as H139.
+
+* H144 tests if variation exists before output. Two 20-round arms
+  use automatic native settings with normal and omitted TRAIN
+  output. Require at least one pair with different pre-output
+  digests and no within-model digest changes in all 60 jobs.
+* H145 pairs the same two procedures under explicit deterministic
+  mode and forced column-wise histograms. Require equal model
+  digests before and after the output step in every pair, exact
+  TRAIN assessment probability hashes and losses, and geometric
+  pipeline time ratio at most 0.85. Both fixed pairs must reach
+  20 rounds under the same 81 s native cap without clock stops.
+* H146 requires H145. With these deterministic settings test the
+  30% sampled pilot without TRAIN output against 85% with output
+  at 81 s and up to 100 rounds. Require all time stops, more than
+  five wins, assessment ratio at most 0.99 and fit ratio at most
+  one. Deterministic settings cannot guarantee equal clock horizons.
+
+All gates require complete jobs and stable model digests within
+each fit. No inference about historical uniqueness or the separate
+contributions of the two runtime settings. No external comparisons.
+Same 324/3240/3600 s budgets, external guard, eight threads, no
+retries and no change to the last-start cutoff. Two local tests
+passed, one host-only skip.
+
+Copper passed all three tests including six procedures and a
+synthetic AMLB transport audit. The pre-output digest matched the
+saved model. Verified 1547 files against
+`20363852421fa1705f544a7703a8c99d5437fdb2c286824feda2eb4be6c7462b`.

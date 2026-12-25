@@ -1,0 +1,363 @@
+{
+  "host": "dysprosium",
+  "verified": 1570,
+  "manifest": "71d0e7737eab3edb4e48099f6a5329879c9403725034a5224d770b3a4e849cbf",
+  "records": [
+    {
+      "job": {
+        "task": "Airlines",
+        "suite": "large",
+        "fold": 0,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 461172,
+      "k": 2,
+      "assess": 24272,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 29.924812687910162,
+          "initial": {
+            "rounds": 85,
+            "validation": 0.6040770670771021,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 85,
+          "loss": 0.603767282013582,
+          "actual": 85,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 29.154390724026598,
+          "initial": {
+            "rounds": 68,
+            "validation": 0.6071653539533926,
+            "budget": 98
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 68,
+          "loss": 0.6053049134125249,
+          "actual": 68,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 28.74175984109752,
+          "initial": {
+            "rounds": 93,
+            "validation": 0.6079887314486556,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 93,
+          "loss": 0.6072768241067974,
+          "actual": 93,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Airlines",
+        "suite": "large",
+        "fold": 1,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 461172,
+      "k": 2,
+      "assess": 24272,
+      "fits": 6,
+      "results": {
+        "uniform": {
+          "fit": 29.298781450954266,
+          "initial": {
+            "rounds": 67,
+            "validation": 0.6062274795620406,
+            "budget": 97
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 67,
+          "loss": 0.6061363651595814,
+          "actual": 67,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 29.918329207925126,
+          "initial": {
+            "rounds": 77,
+            "validation": 0.6075259249743262,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 77,
+          "loss": 0.6070742376936445,
+          "actual": 77,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 30.098088298924267,
+          "initial": {
+            "rounds": 74,
+            "validation": 0.6039283027851011,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 74,
+          "loss": 0.603647523254831,
+          "actual": 74,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Airlines",
+        "suite": "large",
+        "fold": 2,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 461172,
+      "k": 2,
+      "assess": 24272,
+      "fits": 7,
+      "results": {
+        "scaled": {
+          "fit": 46.01544989517424,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.607336193305139,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 56,
+            "validation": 0.6085061421312729,
+            "budget": 86
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.6038836899716077,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 29.144555735052563,
+          "initial": {
+            "rounds": 78,
+            "validation": 0.6039457604893397,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 78,
+          "loss": 0.6017821050868376,
+          "actual": 78,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 31.33097175997682,
+          "initial": {
+            "rounds": 67,
+            "validation": 0.6063867217400216,
+            "budget": 97
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 67,
+          "loss": 0.6040573620969142,
+          "actual": 67,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Airlines",
+        "suite": "large",
+        "fold": 5,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 461173,
+      "k": 2,
+      "assess": 24272,
+      "fits": 7,
+      "results": {
+        "plain": {
+          "fit": 29.647870379965752,
+          "initial": {
+            "rounds": 65,
+            "validation": 0.6037438459067226,
+            "budget": 95
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 65,
+          "loss": 0.6023414988176445,
+          "actual": 65,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 30.237817010027356,
+          "initial": {
+            "rounds": 80,
+            "validation": 0.6063853117551292,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 80,
+          "loss": 0.606566310825708,
+          "actual": 80,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 45.4432541889837,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.6073528317166567,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 80,
+            "validation": 0.6087958177325071,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.6063749052534764,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Airlines",
+        "suite": "large",
+        "fold": 6,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 461173,
+      "k": 2,
+      "assess": 24272,
+      "fits": 6,
+      "results": {
+        "uniform": {
+          "fit": 32.790915012941696,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.6060655007184167,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.6045751845881563,
+          "actual": 99,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 29.81020005699247,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.6068860995681051,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.6054956529795306,
+          "actual": 99,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 30.376558577059768,
+          "initial": {
+            "rounds": 84,
+            "validation": 0.6037750359486355,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 84,
+          "loss": 0.6018994034490721,
+          "actual": 84,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Airlines",
+        "suite": "large",
+        "fold": 8,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 461173,
+      "k": 2,
+      "assess": 24272,
+      "fits": 6,
+      "results": {
+        "scaled": {
+          "fit": 30.641704149078578,
+          "initial": {
+            "rounds": 98,
+            "validation": 0.6088297470885754,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 98,
+          "loss": 0.6033432117042198,
+          "actual": 98,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 29.63530592585448,
+          "initial": {
+            "rounds": 87,
+            "validation": 0.6054040149595448,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 87,
+          "loss": 0.6001717875643846,
+          "actual": 87,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 29.229697722941637,
+          "initial": {
+            "rounds": 51,
+            "validation": 0.6087890436919996,
+            "budget": 81
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 51,
+          "loss": 0.6044043670920916,
+          "actual": 51,
+          "leaves": 244
+        }
+      }
+    }
+  ]
+}

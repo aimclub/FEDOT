@@ -1,0 +1,823 @@
+{
+  "host": "copper",
+  "verified": 1570,
+  "manifest": "2fc3eeca848ed1a8016e733ca24ae442cf62a7f797e3acea40a2310ae5c3574a",
+  "records": [
+    {
+      "job": {
+        "task": "MiniBooNE",
+        "suite": "medium",
+        "fold": 0,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 111204,
+      "k": 2,
+      "assess": 5853,
+      "fits": 7,
+      "results": {
+        "plain": {
+          "fit": 13.29817943519447,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.13554210203743192,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 86,
+            "validation": 0.13749336851650826,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.13767148881005947,
+          "actual": 100,
+          "leaves": 128
+        },
+        "uniform": {
+          "fit": 8.024178551044315,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.14191201311245252,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.14180265532590763,
+          "actual": 99,
+          "leaves": 128
+        },
+        "scaled": {
+          "fit": 4.494590157060884,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.14122807224560247,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.14800060890785297,
+          "actual": 99,
+          "leaves": 32
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 0,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 496764,
+      "k": 7,
+      "assess": 26146,
+      "fits": 9,
+      "results": {
+        "plain": {
+          "fit": 212.75997811404523,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14858256023542982,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.1268478561355122,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12418406570598031,
+          "actual": 100,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 243.98981369787361,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15252728589853254,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13584796057786716,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.1279617096857198,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 210.60090010298882,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.20176600780532328,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.17331750134729862,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.16950660108708906,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "MiniBooNE",
+        "suite": "medium",
+        "fold": 1,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 111204,
+      "k": 2,
+      "assess": 5853,
+      "fits": 8,
+      "results": {
+        "uniform": {
+          "fit": 6.7139554439345375,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.1410929999386129,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.14419489471094935,
+          "actual": 99,
+          "leaves": 128
+        },
+        "scaled": {
+          "fit": 7.9225393569795415,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14594178626677148,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.14509543055921137,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.14551525111297373,
+          "actual": 100,
+          "leaves": 32
+        },
+        "plain": {
+          "fit": 12.689693141030148,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.13648849583300163,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 88,
+            "validation": 0.13738022829411314,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.1390530125491393,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 1,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 496764,
+      "k": 7,
+      "assess": 26146,
+      "fits": 9,
+      "results": {
+        "uniform": {
+          "fit": 214.82716991298366,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15251115938579396,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13763281268092323,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.13105971667083144,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 205.26133156311698,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.20242559751567638,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.17402485177857918,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.17103947823446947,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 248.00853708782233,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15081169407064926,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.12876179963248544,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12392505628627655,
+          "actual": 100,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "MiniBooNE",
+        "suite": "medium",
+        "fold": 2,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 111204,
+      "k": 2,
+      "assess": 5853,
+      "fits": 8,
+      "results": {
+        "scaled": {
+          "fit": 7.621647117077373,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14421516298046835,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 89,
+            "validation": 0.14366723268472373,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 89,
+          "loss": 0.1465596555039498,
+          "actual": 89,
+          "leaves": 32
+        },
+        "plain": {
+          "fit": 15.614201166899875,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.13700003864466018,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 95,
+            "validation": 0.13766608129701163,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.13944762094071264,
+          "actual": 100,
+          "leaves": 128
+        },
+        "uniform": {
+          "fit": 8.483944932115264,
+          "initial": {
+            "rounds": 87,
+            "validation": 0.14334966623469036,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 87,
+          "loss": 0.14526439285552936,
+          "actual": 87,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 2,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 496765,
+      "k": 7,
+      "assess": 26146,
+      "fits": 9,
+      "results": {
+        "scaled": {
+          "fit": 195.3203579300316,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.20114424272714523,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.17556244562093493,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.17205793214133536,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 237.6905269700801,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1502414677113369,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.12680398968312753,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.13024973486414781,
+          "actual": 100,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 238.73842720908578,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1548498797645716,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13561939921968005,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.131852767474466,
+          "actual": 100,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "MiniBooNE",
+        "suite": "medium",
+        "fold": 5,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 111205,
+      "k": 2,
+      "assess": 5853,
+      "fits": 8,
+      "results": {
+        "plain": {
+          "fit": 11.251052361913025,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.13580398099264315,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 97,
+            "validation": 0.1377756223232017,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.14263028948440276,
+          "actual": 100,
+          "leaves": 128
+        },
+        "uniform": {
+          "fit": 7.801018654950894,
+          "initial": {
+            "rounds": 87,
+            "validation": 0.14180349303220433,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 87,
+          "loss": 0.14715838322500366,
+          "actual": 87,
+          "leaves": 128
+        },
+        "scaled": {
+          "fit": 7.567143714055419,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1428438961399655,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.1457423417522135,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.15061455945599414,
+          "actual": 100,
+          "leaves": 32
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 5,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 496765,
+      "k": 7,
+      "assess": 26146,
+      "fits": 9,
+      "results": {
+        "plain": {
+          "fit": 219.27108934603166,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1516607961004877,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.12877440063864432,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12408401948293098,
+          "actual": 100,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 225.00553749711253,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1529560502376476,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13372947502192334,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12822324972851112,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 204.71862599102315,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.20166743835316822,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.17471346080812167,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.16782776420069953,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "MiniBooNE",
+        "suite": "medium",
+        "fold": 6,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 111205,
+      "k": 2,
+      "assess": 5853,
+      "fits": 8,
+      "results": {
+        "uniform": {
+          "fit": 6.41026807797607,
+          "initial": {
+            "rounds": 92,
+            "validation": 0.14581057013721202,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 92,
+          "loss": 0.14945911955070212,
+          "actual": 92,
+          "leaves": 128
+        },
+        "scaled": {
+          "fit": 7.376450964948162,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14665575632789923,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 91,
+            "validation": 0.14702846095086325,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.15030735913126303,
+          "actual": 100,
+          "leaves": 32
+        },
+        "plain": {
+          "fit": 14.646835586987436,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.13979529852422487,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 99,
+            "validation": 0.14108163017474326,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.14307772340917807,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 6,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 496765,
+      "k": 7,
+      "assess": 26146,
+      "fits": 9,
+      "results": {
+        "uniform": {
+          "fit": 217.29632079892326,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15098499156562548,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13603759335158136,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12388548963760025,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 207.96366823278368,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.2020350541048162,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.17269025689739687,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.1678365136562814,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 248.0097698289901,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14983971597607398,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.12738048774048844,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12430577164004084,
+          "actual": 100,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "MiniBooNE",
+        "suite": "medium",
+        "fold": 8,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 111205,
+      "k": 2,
+      "assess": 5853,
+      "fits": 9,
+      "results": {
+        "scaled": {
+          "fit": 7.170158655964769,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14737835531098759,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.14563791993589909,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.15718262776788272,
+          "actual": 100,
+          "leaves": 32
+        },
+        "plain": {
+          "fit": 14.111641356954351,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14018390142043907,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 68,
+            "validation": 0.1419927982582866,
+            "budget": 98
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.14663967319883994,
+          "actual": 100,
+          "leaves": 128
+        },
+        "uniform": {
+          "fit": 12.123009465052746,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14742455855773234,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 61,
+            "validation": 0.15171827181818257,
+            "budget": 91
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.15407434549521776,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 8,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 496765,
+      "k": 7,
+      "assess": 26146,
+      "fits": 9,
+      "results": {
+        "scaled": {
+          "fit": 198.68963008990977,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.20027815600959167,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.17385820523574932,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.1675320979230549,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 238.8161162971519,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.14929603905744446,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.12710017251926942,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12090626354562273,
+          "actual": 100,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 232.8985428250162,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15438899181262936,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.134712322304108,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.1275256760633227,
+          "actual": 100,
+          "leaves": 244
+        }
+      }
+    }
+  ]
+}
