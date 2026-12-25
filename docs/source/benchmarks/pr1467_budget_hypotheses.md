@@ -7473,3 +7473,58 @@ worker exit, 1570 entries verified and all nine jobs passed audit.
 The H141 host suite passed three tests including different leaf
 counts on real trees. The synthetic transport and nine-fit
 assessment audit also passed.
+
+### H138 · audited TRAIN results · 2026-12-25 UTC
+
+[Dysprosium](h138-dysprosium.json) finished at 14:10:40 UTC. Verified
+1570 entries, 27 jobs and process exit. The [pooled comparison](h138-summary.json)
+passed with all 45 pairs and 180 distinct fits. Neither arm requested
+a second pilot at this size. No refit shortened its selected horizon.
+The joint procedure reduced geometric assessment logloss to 0.957660
+of H106, winning 39 folds and all five task means. Worst leave-one-out
+ratio 0.974894. Independent log arithmetic reproduced both the loss
+and pipeline fit time ratios.
+
+| Task | Loss ratio | Pipeline fit time ratio |
+| --- | ---: | ---: |
+| Fashion-MNIST | 0.965520 | 0.901012 |
+| Helena | 0.949889 | 1.739414 |
+| Robert | 0.987304 | 0.663644 |
+| Volkert | 0.997571 | 1.221038 |
+| mfeat-factors | 0.891718 | 1.210972 |
+| Equal-weight geometric mean | 0.957660 | 1.089899 |
+
+After 1a037f15, three tests and nine synthetic smoke fits plus
+audit passed on each released host. Verified isolated parent and
+child paths and 1570 entries for H141.
+
+* Copper started at 13:17:19 UTC, PID 3549633,
+  manifest `2fc3eeca848ed1a8016e733ca24ae442cf62a7f797e3acea40a2310ae5c3574a`.
+* Dysprosium started at 14:13:43 UTC, PID 306195,
+  manifest `71d0e7737eab3edb4e48099f6a5329879c9403725034a5224d770b3a4e849cbf`.
+
+## H143 · prospective interaction with sampled rows
+
+H138 improved all five task means at the cost of 8.99% more fit
+time overall. On Helena the mean refit horizon grew from 28.1 to
+49.9 rounds. H137 changed the number of rounds available under a
+clock. Here the H138 refits reached their target counts. Test
+whether using H137’s 30% sampling rate with joint safeguards helps
+when throughput cannot automatically buy extra rounds.
+
+[Fixed plan](h143-sampled-regularization-plan.json) on the same
+five tasks, folds 0, 1, 2, 5, 6, 8. Reserve part 2 of the H138
+subdivision, disjoint from H138 and H141 assessment parts. Rotate
+H106, H138 and H138 with 30% sampling across positions twice.
+Keep the original H138 leaf limits, rate rule, width criterion
+and validation procedure. Verify native settings, counts, splits,
+leaf updates, order and assessment probabilities. No external
+comparisons.
+
+Require 30 valid jobs. Against H138 require geometric fit ratio
+at most 0.90 and loss ratio at most 1.002. Against H106 require
+loss ratio at most 0.99. Require no task above 1.02 loss against
+either control. Same sequential eight-thread limits of 324, 3240
+and 3600 s and 3900+5 external guard. No retries or extension.
+Two local tests passed with one skip. Require three host tests
+and independent smoke audit after local H141 exit.
