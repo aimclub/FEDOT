@@ -7194,3 +7194,85 @@ from its module path. Added an identical copy of the H127 helper
 alongside the new adapter in all three unstarted copies. Retained
 the original smoke evidence. The second smoke and six-fit audit
 passed with the same code.
+
+### H129 and H130 · audited TRAIN results · 2026-12-25 UTC
+
+Copper finished at 10:43:01 UTC. All processes exited. Verified
+1543 files, all [40 cold-process jobs](h129-copper.json), booster
+settings, pilot endpoints, row identities, assessment probabilities,
+selection and budgets. Independent log arithmetic reproduced both
+positive results. These are solely TRAIN assessment ratios.
+
+| Procedure | vs integrated H106 | vs native | Fit time vs H106 | Wins vs native |
+| --- | ---: | ---: | ---: | ---: |
+| H129 keep 34-leaf pilot | 0.476640 | 0.961096 | 0.332814 | 9/10 |
+| H130 direct 34-leaf fit | 0.491403 | 0.990863 | 0.316469 | 6/10 |
+
+Both won all ten folds against integrated H106. The ten H129 pilots
+all hit the native clock at 21–29 rounds. The uninterrupted corrected
+H106 controls selected 0.1 throughout after 13–16 initial and 4–5
+proposal rounds. Their full refits retained only 3–5 rounds. The
+time allowance was unchanged. H106 assessment loss was 2.016397
+times native on this panel. These measurements do not replace
+any external comparison. Retain the validation pilot as the next
+control because it had the stronger TRAIN result and keeps a stopping
+check available if training finishes before the clock.
+
+### H131 and H134 execution records · 2026-12-25 UTC
+
+[Dysprosium H131](h131-dysprosium.json) finished at 09:09:39 UTC
+with all nine jobs verified. Copper started H131 at 10:48:45 UTC,
+PID 3504582 after three tests, six synthetic fits and verification
+of 1568 files under `c3663ef974ee98fd603658be7635171bdf28542e4e0315c53b0c331f12f401c7`.
+
+After 168fd4b2, the first two H134 queues passed host and transport
+checks, verified isolated execution paths, completed and exited.
+The third host remains reserved for its own H131 queue first.
+
+* [Ruthenium](h134-ruthenium.json), 09:09:02–10:18:01 UTC, PID 295409,
+  1571 files, `5d677d497e1b4363dc78810630bd323be5e8ffd4eabfbd36d65b650fe540d5cf`.
+* [Dysprosium](h134-dysprosium.json), 09:11:36–10:34:25 UTC, PID 290850,
+  1570 files, `2ad33a63f226c13a3b8d6e908b0dd5911475982590bbff7d3c74d60c3e12891d`.
+
+## H136 and H137 · prospective sampling under a wall limit
+
+H133 identified rounds as the source of the support-limited pilot
+gain. H129 verified a single budget on the new assessment. Test if
+cheaper tree construction can pay for additional useful rounds.
+Keep the 34-leaf limit fixed independently of sampling fraction.
+Use the H129 procedure and replace just its sampling method.
+
+* H136 uses native LightGBM GOSS, with the default high-gradient
+  fraction 0.2 and other fraction 0.1. Disable ordinary bagging.
+  Check full root counts for nonconstant trees during the first
+  ten rounds at rate 0.1, then measure the actual sampled fraction.
+* H137 uses independent ordinary bagging at 0.3 every round. This
+  checks whether a simpler random reduction suffices. The early
+  rounds have different costs and data exposure across these arms.
+
+[Fixed plan](h136-gradient-sampling-plan.json) on all ten Dionis
+folds, evens on Ruthenium and odds on Dysprosium. Each comparison
+stays on one host. Rotate the three fresh-process arms per fold.
+Take part 1 instead of part 0 within the 16-way split of the H122
+development rows for assessment. Verify no intersection with H122
+or H129 assessment indices in that fold. Overlap between folds and
+with earlier training inputs remains. No external scores.
+
+For each alternative require all 30 jobs valid, time stops with
+more than ten rounds in each pair and median nonconstant root
+fraction within 0.20–0.45 for the alternative and 0.80–0.90 for
+the H129 control. Exclude GOSS warmup from its fraction only.
+Require geometric round ratio at least 1.10, geometric TRAIN
+assessment loss ratio at most 0.99 and more than five fold wins.
+No inference about absolute speed outside the native 81 s limit.
+Same threads, pipeline and process limits, cutoff and no retries.
+Two local tests passed with one host-only skip.
+
+Both host suites passed three tests including native sampling
+observed beyond warmup. The smaller synthetic AMLB transport case
+and separate audit passed on each host with nine retained rounds,
+so no post-warmup observations in that specific smoke. Verified
+1542 files per stage.
+
+* Ruthenium `08a2cd046ea0c3ea2dd5194294e83c47e6881b2339cfca3e217334c19f3f8837`.
+* Dysprosium `21da07832f130bf1ffc2c24f37b15646196ed39e23472698e3080cb2fe007d1d`.

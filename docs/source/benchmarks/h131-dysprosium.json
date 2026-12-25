@@ -1,0 +1,400 @@
+{
+  "host": "dysprosium",
+  "verified": 1568,
+  "manifest": "1938b721131e120c9cce0f7604bca2a996451db8c3d6884b2fede820b13a33f3",
+  "records": [
+    {
+      "job": {
+        "task": "car",
+        "suite": "small",
+        "fold": 1,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 1244,
+      "k": 4,
+      "assess": 311,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 82,
+            "validation": 0.4126934976413343,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 82,
+          "loss": 0.43521832870773697,
+          "actual": 82
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.41244167743038546,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.42972580715464775,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "connect-4",
+        "suite": "medium",
+        "fold": 1,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 48641,
+      "k": 3,
+      "assess": 12160,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.4912112097785321,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.475894941249413,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.4968827015273358,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.48381634502737797,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "jungle_chess_2pcs_raw_endgame_complete",
+        "suite": "medium",
+        "fold": 1,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 32270,
+      "k": 3,
+      "assess": 8067,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.27713806599878493,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.24086294139098313,
+            "budget": 100
+          },
+          "rate": 0.2,
+          "horizon": 100,
+          "loss": 0.22124428478219532,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.27843059766212663,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.23563755122250085,
+            "budget": 100
+          },
+          "rate": 0.2,
+          "horizon": 100,
+          "loss": 0.22849339693575482,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "car",
+        "suite": "small",
+        "fold": 5,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 1244,
+      "k": 4,
+      "assess": 311,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 63,
+            "validation": 0.41668851515519856,
+            "budget": 93
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 63,
+          "loss": 0.39856949335676567,
+          "actual": 63
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.41888640551181494,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.39675990394861643,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "connect-4",
+        "suite": "medium",
+        "fold": 5,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 48641,
+      "k": 3,
+      "assess": 12160,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.4789202808509015,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.4782780417523262,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.4841519251322704,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.4825015687945217,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "jungle_chess_2pcs_raw_endgame_complete",
+        "suite": "medium",
+        "fold": 5,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 32270,
+      "k": 3,
+      "assess": 8067,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.2867528979493775,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.24646998734548708,
+            "budget": 100
+          },
+          "rate": 0.2,
+          "horizon": 100,
+          "loss": 0.21360675146947966,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.2914496269798741,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.24896596715245145,
+            "budget": 100
+          },
+          "rate": 0.2,
+          "horizon": 100,
+          "loss": 0.2229684701819988,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "car",
+        "suite": "small",
+        "fold": 8,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 1245,
+      "k": 4,
+      "assess": 311,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 50,
+            "validation": 0.4299702442194295,
+            "budget": 80
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 50,
+          "loss": 0.3909975809044844,
+          "actual": 50
+        },
+        "joint": {
+          "initial": {
+            "rounds": 99,
+            "validation": 0.4343935374313784,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.3841001412439517,
+          "actual": 99
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "connect-4",
+        "suite": "medium",
+        "fold": 8,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 48642,
+      "k": 3,
+      "assess": 12160,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.4782227805718326,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.4749962794221768,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.48572247315132344,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.4804220211070243,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "jungle_chess_2pcs_raw_endgame_complete",
+        "suite": "medium",
+        "fold": 8,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 32270,
+      "k": 3,
+      "assess": 8067,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.2810725829233192,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.2364254333011446,
+            "budget": 100
+          },
+          "rate": 0.2,
+          "horizon": 100,
+          "loss": 0.2218457860603533,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.28131468070304666,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.23871533954932692,
+            "budget": 100
+          },
+          "rate": 0.2,
+          "horizon": 100,
+          "loss": 0.219074069236038,
+          "actual": 100
+        }
+      }
+    }
+  ]
+}

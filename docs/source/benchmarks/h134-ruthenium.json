@@ -1,0 +1,659 @@
+{
+  "host": "ruthenium",
+  "verified": 1571,
+  "manifest": "5d677d497e1b4363dc78810630bd323be5e8ffd4eabfbd36d65b650fe540d5cf",
+  "records": [
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 1,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 8,
+      "results": {
+        "plain": {
+          "fit": 159.08305164298508,
+          "initial": {
+            "rounds": 75,
+            "validation": 0.2931431460102272,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 75,
+          "loss": 0.2792917690440223,
+          "actual": 75
+        },
+        "bins": {
+          "fit": 143.24550699500833,
+          "initial": {
+            "rounds": 74,
+            "validation": 0.29604858207808665,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 74,
+          "loss": 0.27690917160528,
+          "actual": 74
+        },
+        "joint": {
+          "fit": 196.5881460509263,
+          "initial": {
+            "rounds": 86,
+            "validation": 0.28852714101233057,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 86,
+          "loss": 0.2719916712792733,
+          "actual": 86
+        },
+        "both": {
+          "fit": 155.67946700693574,
+          "initial": {
+            "rounds": 96,
+            "validation": 0.2872310297841069,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 96,
+          "loss": 0.26767526110636786,
+          "actual": 96
+        }
+      },
+      "width": 784
+    },
+    {
+      "job": {
+        "task": "christine",
+        "suite": "small",
+        "fold": 1,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 3901,
+      "k": 2,
+      "assess": 975,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 30.01956804189831,
+          "initial": {
+            "rounds": 43,
+            "validation": 0.5372978088645655,
+            "budget": 73
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 43,
+          "loss": 0.5289641213916818,
+          "actual": 43
+        },
+        "bins": {
+          "fit": 29.0966545320116,
+          "initial": {
+            "rounds": 43,
+            "validation": 0.5394907404496635,
+            "budget": 73
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 43,
+          "loss": 0.5277320334465887,
+          "actual": 43
+        }
+      },
+      "width": 1636
+    },
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 1,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 47.887326030875556,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.07503912005461774,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.06964445048679586,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.059963763460360364,
+          "actual": 100
+        },
+        "bins": {
+          "fit": 33.97077983501367,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.070851842824562,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 99,
+            "validation": 0.07242803181980806,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.05314938833934595,
+          "actual": 100
+        }
+      },
+      "width": 2000
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 2,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 8,
+      "results": {
+        "bins": {
+          "fit": 134.96838759398088,
+          "initial": {
+            "rounds": 88,
+            "validation": 0.29691341736589477,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 88,
+          "loss": 0.27310140171783925,
+          "actual": 88
+        },
+        "joint": {
+          "fit": 203.32224900997244,
+          "initial": {
+            "rounds": 93,
+            "validation": 0.28891611448652565,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 93,
+          "loss": 0.2641282899120461,
+          "actual": 93
+        },
+        "both": {
+          "fit": 151.63169761397876,
+          "initial": {
+            "rounds": 95,
+            "validation": 0.2869235634539906,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 95,
+          "loss": 0.26635404113455247,
+          "actual": 95
+        },
+        "plain": {
+          "fit": 172.96185776800849,
+          "initial": {
+            "rounds": 78,
+            "validation": 0.29845430791532596,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 78,
+          "loss": 0.27406060800887905,
+          "actual": 78
+        }
+      },
+      "width": 784
+    },
+    {
+      "job": {
+        "task": "christine",
+        "suite": "small",
+        "fold": 2,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 3901,
+      "k": 2,
+      "assess": 975,
+      "fits": 4,
+      "results": {
+        "bins": {
+          "fit": 28.832521954900585,
+          "initial": {
+            "rounds": 27,
+            "validation": 0.5594190619211348,
+            "budget": 57
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 27,
+          "loss": 0.5236940255747681,
+          "actual": 27
+        },
+        "plain": {
+          "fit": 31.146843035006896,
+          "initial": {
+            "rounds": 83,
+            "validation": 0.5626272242051998,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 83,
+          "loss": 0.5165066549585257,
+          "actual": 83
+        }
+      },
+      "width": 1636
+    },
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 2,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "bins": {
+          "fit": 31.452823090017773,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.07531961396999418,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 99,
+            "validation": 0.07128708435144404,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 99,
+          "loss": 0.050531779838335476,
+          "actual": 99
+        },
+        "plain": {
+          "fit": 54.23034979694057,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.07427632672279719,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.07450326802528437,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.05572005760947027,
+          "actual": 100
+        }
+      },
+      "width": 2000
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 6,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 8,
+      "results": {
+        "joint": {
+          "fit": 192.6623075150419,
+          "initial": {
+            "rounds": 79,
+            "validation": 0.2892006716965203,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 79,
+          "loss": 0.263648565008546,
+          "actual": 79
+        },
+        "both": {
+          "fit": 153.8469229809707,
+          "initial": {
+            "rounds": 88,
+            "validation": 0.28737216311051733,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 88,
+          "loss": 0.260846949230059,
+          "actual": 88
+        },
+        "plain": {
+          "fit": 169.54191345593426,
+          "initial": {
+            "rounds": 75,
+            "validation": 0.29719515926382056,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 75,
+          "loss": 0.26984687487155123,
+          "actual": 75
+        },
+        "bins": {
+          "fit": 136.97269165387843,
+          "initial": {
+            "rounds": 80,
+            "validation": 0.2933646158168477,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 80,
+          "loss": 0.267268266467047,
+          "actual": 80
+        }
+      },
+      "width": 784
+    },
+    {
+      "job": {
+        "task": "christine",
+        "suite": "small",
+        "fold": 6,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 3901,
+      "k": 2,
+      "assess": 975,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 29.679761865059845,
+          "initial": {
+            "rounds": 28,
+            "validation": 0.5712664996491766,
+            "budget": 58
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 28,
+          "loss": 0.5288593800909274,
+          "actual": 28
+        },
+        "bins": {
+          "fit": 28.253322946140543,
+          "initial": {
+            "rounds": 29,
+            "validation": 0.5795079333721579,
+            "budget": 59
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 29,
+          "loss": 0.5280856841969948,
+          "actual": 29
+        }
+      },
+      "width": 1636
+    },
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 6,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 48.74046280095354,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.073812457369596,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 95,
+            "validation": 0.06892043349998075,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 95,
+          "loss": 0.05556651794684931,
+          "actual": 95
+        },
+        "bins": {
+          "fit": 32.62453350692522,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.06919851177151304,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 95,
+            "validation": 0.06918779087204537,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 95,
+          "loss": 0.055987034621739956,
+          "actual": 95
+        }
+      },
+      "width": 2000
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 8,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 8,
+      "results": {
+        "both": {
+          "fit": 142.64881517493632,
+          "initial": {
+            "rounds": 90,
+            "validation": 0.277890211177418,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 90,
+          "loss": 0.26163322757419494,
+          "actual": 90
+        },
+        "plain": {
+          "fit": 181.56794538605027,
+          "initial": {
+            "rounds": 73,
+            "validation": 0.28530584172249385,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 73,
+          "loss": 0.269492997826723,
+          "actual": 73
+        },
+        "bins": {
+          "fit": 135.22881808993407,
+          "initial": {
+            "rounds": 66,
+            "validation": 0.2876064547458025,
+            "budget": 96
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 66,
+          "loss": 0.26893429371047517,
+          "actual": 66
+        },
+        "joint": {
+          "fit": 200.9873607699992,
+          "initial": {
+            "rounds": 93,
+            "validation": 0.28276802117002675,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 93,
+          "loss": 0.2627241446053243,
+          "actual": 93
+        }
+      },
+      "width": 784
+    },
+    {
+      "job": {
+        "task": "christine",
+        "suite": "small",
+        "fold": 8,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 3902,
+      "k": 2,
+      "assess": 975,
+      "fits": 4,
+      "results": {
+        "bins": {
+          "fit": 28.186840601963922,
+          "initial": {
+            "rounds": 36,
+            "validation": 0.5454175067236988,
+            "budget": 66
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 36,
+          "loss": 0.5440471245343219,
+          "actual": 36
+        },
+        "plain": {
+          "fit": 28.128925368073396,
+          "initial": {
+            "rounds": 36,
+            "validation": 0.548875388512945,
+            "budget": 66
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 36,
+          "loss": 0.5381175508191766,
+          "actual": 36
+        }
+      },
+      "width": 1636
+    },
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 8,
+        "side": "wide",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "bins": {
+          "fit": 33.47805815003812,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.07477807726898231,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 96,
+            "validation": 0.07561032331914166,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.05856784982097338,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 49.46011142106727,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.0777517329230218,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 98,
+            "validation": 0.07442285423624935,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 98,
+          "loss": 0.05629645760215183,
+          "actual": 98
+        }
+      },
+      "width": 2000
+    }
+  ]
+}

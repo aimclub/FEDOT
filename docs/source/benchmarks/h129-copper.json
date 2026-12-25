@@ -1,0 +1,1711 @@
+{
+  "host": "copper",
+  "verified": 1543,
+  "manifest": "8a31c2bc32b8c168bc37a9715e03b17abe0a33cb22d8e359a402cc9d6088ff35",
+  "records": [
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 0
+      },
+      "status": "valid",
+      "loss": 1.0574363225239163,
+      "fit": 124.5947333779186,
+      "records": {
+        "native": {
+          "seconds": 124.5947333779186,
+          "rounds": 27,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "0ea12bc645f4ede15c4906ac2c53b324fe5ccf36eb9140970c9d4917f9a48c94"
+          ],
+          [
+            71168,
+            "c98d5087938e26e79ef0ae98692a7834cfdd0d920d4a431722ebbb9e74c1cfa1"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "8df82b15d389fd53c882583ab97515df7046e73b2ebac9d573c378f0f69bb95a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 0
+      },
+      "status": "valid",
+      "loss": 2.03143335627098,
+      "fit": 374.55809588509146,
+      "records": {
+        "initial": {
+          "seconds": 133.16260958299972,
+          "rounds": 14,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 126.67756638000719,
+          "rounds": 5,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 114.71791992208455,
+          "rounds": 5,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "0ea12bc645f4ede15c4906ac2c53b324fe5ccf36eb9140970c9d4917f9a48c94"
+          ],
+          [
+            71168,
+            "c98d5087938e26e79ef0ae98692a7834cfdd0d920d4a431722ebbb9e74c1cfa1"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "cad7cba37ecbd2fa3c47019b9329deea99724f63889ca6d903881bc1a0d8ad4b"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "8df82b15d389fd53c882583ab97515df7046e73b2ebac9d573c378f0f69bb95a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 0
+      },
+      "status": "valid",
+      "loss": 1.0325491840373153,
+      "fit": 124.3580398610793,
+      "records": {
+        "support": {
+          "seconds": 124.3580398610793,
+          "rounds": 25,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "0ea12bc645f4ede15c4906ac2c53b324fe5ccf36eb9140970c9d4917f9a48c94"
+          ],
+          [
+            71168,
+            "c98d5087938e26e79ef0ae98692a7834cfdd0d920d4a431722ebbb9e74c1cfa1"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "8df82b15d389fd53c882583ab97515df7046e73b2ebac9d573c378f0f69bb95a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 0
+      },
+      "status": "valid",
+      "loss": 1.0663180805327128,
+      "fit": 115.84664679004345,
+      "records": {
+        "direct": {
+          "seconds": 115.84664679004345,
+          "rounds": 23,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "cad7cba37ecbd2fa3c47019b9329deea99724f63889ca6d903881bc1a0d8ad4b"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "8df82b15d389fd53c882583ab97515df7046e73b2ebac9d573c378f0f69bb95a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 1
+      },
+      "status": "valid",
+      "loss": 2.0206151411109463,
+      "fit": 369.7784828429576,
+      "records": {
+        "initial": {
+          "seconds": 135.75442629295867,
+          "rounds": 15,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 124.82317122200038,
+          "rounds": 5,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 109.20088532799855,
+          "rounds": 5,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "d2436c6bed855a28f761b9efe0ba050a96aff1e03d9be94e7cbbabb564b0082a"
+          ],
+          [
+            71168,
+            "3874da7f3174558be23ad235ebf3642702e8528c5efbba372f57e7af98fd13c6"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "ff0e984fa0a09d36bab2c0f3275f24e9fc7b8efe2d786cdd2e54b302ee05e0b2"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "d961bda33ab6c077c18864b156819c55b246e3310acf9f3a8f9130a7b275b3fa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 1
+      },
+      "status": "valid",
+      "loss": 1.0403908850822745,
+      "fit": 126.01065078889951,
+      "records": {
+        "support": {
+          "seconds": 126.01065078889951,
+          "rounds": 25,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "d2436c6bed855a28f761b9efe0ba050a96aff1e03d9be94e7cbbabb564b0082a"
+          ],
+          [
+            71168,
+            "3874da7f3174558be23ad235ebf3642702e8528c5efbba372f57e7af98fd13c6"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "d961bda33ab6c077c18864b156819c55b246e3310acf9f3a8f9130a7b275b3fa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 1
+      },
+      "status": "valid",
+      "loss": 1.0648866005051278,
+      "fit": 118.89815244392958,
+      "records": {
+        "direct": {
+          "seconds": 118.89815244392958,
+          "rounds": 23,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "ff0e984fa0a09d36bab2c0f3275f24e9fc7b8efe2d786cdd2e54b302ee05e0b2"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "d961bda33ab6c077c18864b156819c55b246e3310acf9f3a8f9130a7b275b3fa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 1
+      },
+      "status": "valid",
+      "loss": 1.0693419288253636,
+      "fit": 119.73003209999297,
+      "records": {
+        "native": {
+          "seconds": 119.73003209999297,
+          "rounds": 26,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "d2436c6bed855a28f761b9efe0ba050a96aff1e03d9be94e7cbbabb564b0082a"
+          ],
+          [
+            71168,
+            "3874da7f3174558be23ad235ebf3642702e8528c5efbba372f57e7af98fd13c6"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "d961bda33ab6c077c18864b156819c55b246e3310acf9f3a8f9130a7b275b3fa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 2
+      },
+      "status": "valid",
+      "loss": 1.0799303786884211,
+      "fit": 119.56611099594738,
+      "records": {
+        "support": {
+          "seconds": 119.56611099594738,
+          "rounds": 21,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "c97f578c83cdae120fad882d94c042ff17af45196cacdf86cac9b90a0b5f6c42"
+          ],
+          [
+            71168,
+            "c718dd59831f0efd462417d8420e268ca641f0abc122595425d684593b0d5e77"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "663a751cb0c9f63b5b93fefe35656bc2455f270c9125cd5a2b33a1b5d9d4796a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 2
+      },
+      "status": "valid",
+      "loss": 1.1052230152254963,
+      "fit": 116.09265017800499,
+      "records": {
+        "direct": {
+          "seconds": 116.09265017800499,
+          "rounds": 21,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "b71abc97db6e1dd7835928ae9ebf4110548501b7fae13cbd8e4c058fba01e2fb"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "663a751cb0c9f63b5b93fefe35656bc2455f270c9125cd5a2b33a1b5d9d4796a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 2
+      },
+      "status": "valid",
+      "loss": 1.0595553698214804,
+      "fit": 126.31080639106221,
+      "records": {
+        "native": {
+          "seconds": 126.31080639106221,
+          "rounds": 26,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "c97f578c83cdae120fad882d94c042ff17af45196cacdf86cac9b90a0b5f6c42"
+          ],
+          [
+            71168,
+            "c718dd59831f0efd462417d8420e268ca641f0abc122595425d684593b0d5e77"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "663a751cb0c9f63b5b93fefe35656bc2455f270c9125cd5a2b33a1b5d9d4796a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 2
+      },
+      "status": "valid",
+      "loss": 1.9940045111370321,
+      "fit": 381.4836420030333,
+      "records": {
+        "initial": {
+          "seconds": 133.02606128400657,
+          "rounds": 14,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 124.4334978919942,
+          "rounds": 5,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 124.02408282703254,
+          "rounds": 5,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "c97f578c83cdae120fad882d94c042ff17af45196cacdf86cac9b90a0b5f6c42"
+          ],
+          [
+            71168,
+            "c718dd59831f0efd462417d8420e268ca641f0abc122595425d684593b0d5e77"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "b71abc97db6e1dd7835928ae9ebf4110548501b7fae13cbd8e4c058fba01e2fb"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "663a751cb0c9f63b5b93fefe35656bc2455f270c9125cd5a2b33a1b5d9d4796a"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 3
+      },
+      "status": "valid",
+      "loss": 1.0256413238192819,
+      "fit": 120.29761247499846,
+      "records": {
+        "direct": {
+          "seconds": 120.29761247499846,
+          "rounds": 23,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "4a814b532f8c87f7fab51f7a9e2b882d1ab0a7133f157cee769eee0a2f265ddd"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "c0267609f747d8dcc98e59268d309134c14335ef1763878e1408e867a825579f"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 3
+      },
+      "status": "valid",
+      "loss": 1.130595558100107,
+      "fit": 118.80152726103552,
+      "records": {
+        "native": {
+          "seconds": 118.80152726103552,
+          "rounds": 21,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "2b46cf7dc88b07e637e5e7411ef7a8a2bf67ceee6aafe43c8e86d2c4e0736e3c"
+          ],
+          [
+            71168,
+            "93328c0cf9a5319414b08a99a142aacad7a9dd28cae9805097281b5803342255"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "c0267609f747d8dcc98e59268d309134c14335ef1763878e1408e867a825579f"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 3
+      },
+      "status": "valid",
+      "loss": 1.966196085468398,
+      "fit": 373.53429407801013,
+      "records": {
+        "initial": {
+          "seconds": 138.78786020504776,
+          "rounds": 15,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 118.04888269898947,
+          "rounds": 5,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 116.6975511739729,
+          "rounds": 5,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "2b46cf7dc88b07e637e5e7411ef7a8a2bf67ceee6aafe43c8e86d2c4e0736e3c"
+          ],
+          [
+            71168,
+            "93328c0cf9a5319414b08a99a142aacad7a9dd28cae9805097281b5803342255"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "4a814b532f8c87f7fab51f7a9e2b882d1ab0a7133f157cee769eee0a2f265ddd"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "c0267609f747d8dcc98e59268d309134c14335ef1763878e1408e867a825579f"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 3
+      },
+      "status": "valid",
+      "loss": 1.0044687908681909,
+      "fit": 126.4384867210174,
+      "records": {
+        "support": {
+          "seconds": 126.4384867210174,
+          "rounds": 25,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "2b46cf7dc88b07e637e5e7411ef7a8a2bf67ceee6aafe43c8e86d2c4e0736e3c"
+          ],
+          [
+            71168,
+            "93328c0cf9a5319414b08a99a142aacad7a9dd28cae9805097281b5803342255"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "c0267609f747d8dcc98e59268d309134c14335ef1763878e1408e867a825579f"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 4
+      },
+      "status": "valid",
+      "loss": 1.0292573935866962,
+      "fit": 125.86756660405081,
+      "records": {
+        "native": {
+          "seconds": 125.86756660405081,
+          "rounds": 25,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "83e288ea751028f1448863bf98036e95f5c10922d3443bd39c58e9c7fee56376"
+          ],
+          [
+            71168,
+            "7b6f07742233f510d24f571e28c883687ea5120441572e64982804522d8278c2"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "245585c70f63fe21aa8022d65118d46dd46b4caf9c0bb31fc5b52c5822646348"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 4
+      },
+      "status": "valid",
+      "loss": 1.935304391250706,
+      "fit": 383.9296359070577,
+      "records": {
+        "initial": {
+          "seconds": 130.23088191798888,
+          "rounds": 13,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 127.02738689503167,
+          "rounds": 5,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 126.67136709403712,
+          "rounds": 5,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "83e288ea751028f1448863bf98036e95f5c10922d3443bd39c58e9c7fee56376"
+          ],
+          [
+            71168,
+            "7b6f07742233f510d24f571e28c883687ea5120441572e64982804522d8278c2"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "09a34ec340ef4f47a8f6005e23c49688a059a2db76c6e0880f97de97fccd3306"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "245585c70f63fe21aa8022d65118d46dd46b4caf9c0bb31fc5b52c5822646348"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 4
+      },
+      "status": "valid",
+      "loss": 1.0291070324543654,
+      "fit": 121.34242417500354,
+      "records": {
+        "support": {
+          "seconds": 121.34242417500354,
+          "rounds": 22,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "83e288ea751028f1448863bf98036e95f5c10922d3443bd39c58e9c7fee56376"
+          ],
+          [
+            71168,
+            "7b6f07742233f510d24f571e28c883687ea5120441572e64982804522d8278c2"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "245585c70f63fe21aa8022d65118d46dd46b4caf9c0bb31fc5b52c5822646348"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 4
+      },
+      "status": "valid",
+      "loss": 1.0355965339594009,
+      "fit": 118.33593037794344,
+      "records": {
+        "direct": {
+          "seconds": 118.33593037794344,
+          "rounds": 21,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "09a34ec340ef4f47a8f6005e23c49688a059a2db76c6e0880f97de97fccd3306"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "245585c70f63fe21aa8022d65118d46dd46b4caf9c0bb31fc5b52c5822646348"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 5
+      },
+      "status": "valid",
+      "loss": 1.8936799501849892,
+      "fit": 369.8894127049716,
+      "records": {
+        "initial": {
+          "seconds": 131.63864944595844,
+          "rounds": 15,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 118.14943248208147,
+          "rounds": 5,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 120.10133077693172,
+          "rounds": 5,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "49474759367998b0f23f7d73ef0a100d980010e4b7ede46c2c32c8d990010605"
+          ],
+          [
+            71168,
+            "978181d8c228e9c132af6a6081f688cc9e92406ad5c4468840c9c2b5eb4d5316"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "30a2c9446b6a0505f7e7efb46057e64dac72b89680d6c205f712ae8155f3c58b"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "d674c4cded1ead7fa43456e54926705fe940af974f53e0455ed086e57cfd8aaa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 5
+      },
+      "status": "valid",
+      "loss": 0.9688342369017746,
+      "fit": 123.8238964920165,
+      "records": {
+        "support": {
+          "seconds": 123.8238964920165,
+          "rounds": 25,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "49474759367998b0f23f7d73ef0a100d980010e4b7ede46c2c32c8d990010605"
+          ],
+          [
+            71168,
+            "978181d8c228e9c132af6a6081f688cc9e92406ad5c4468840c9c2b5eb4d5316"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "d674c4cded1ead7fa43456e54926705fe940af974f53e0455ed086e57cfd8aaa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 5
+      },
+      "status": "valid",
+      "loss": 0.9811109117685927,
+      "fit": 119.85361834894866,
+      "records": {
+        "direct": {
+          "seconds": 119.85361834894866,
+          "rounds": 24,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "30a2c9446b6a0505f7e7efb46057e64dac72b89680d6c205f712ae8155f3c58b"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "d674c4cded1ead7fa43456e54926705fe940af974f53e0455ed086e57cfd8aaa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 5
+      },
+      "status": "valid",
+      "loss": 0.9984670654052145,
+      "fit": 131.41019103198778,
+      "records": {
+        "native": {
+          "seconds": 131.41019103198778,
+          "rounds": 29,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "49474759367998b0f23f7d73ef0a100d980010e4b7ede46c2c32c8d990010605"
+          ],
+          [
+            71168,
+            "978181d8c228e9c132af6a6081f688cc9e92406ad5c4468840c9c2b5eb4d5316"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "d674c4cded1ead7fa43456e54926705fe940af974f53e0455ed086e57cfd8aaa"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 6
+      },
+      "status": "valid",
+      "loss": 0.923225879456216,
+      "fit": 130.63220200908836,
+      "records": {
+        "support": {
+          "seconds": 130.63220200908836,
+          "rounds": 29,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "c5684978f1cf47f9e95a337d07a322d9b7b7e02c177e114ed962e1d53e210f75"
+          ],
+          [
+            71168,
+            "8ca3bb1dfa580c933ad92e85fa42bff6817330fe462b8ec0d11f2511abfbf53d"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "1fc073605d99bba2ffd37d2807f61dc26bb19a37997bced8758361e13e6a9629"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 6
+      },
+      "status": "valid",
+      "loss": 1.0545728368475575,
+      "fit": 113.16394826502074,
+      "records": {
+        "direct": {
+          "seconds": 113.16394826502074,
+          "rounds": 20,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "515953ed712a38cff9dc94834680a1aa82e103f296f23578a29c59d47a046931"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "1fc073605d99bba2ffd37d2807f61dc26bb19a37997bced8758361e13e6a9629"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 6
+      },
+      "status": "valid",
+      "loss": 0.9607093413480395,
+      "fit": 130.64214484998956,
+      "records": {
+        "native": {
+          "seconds": 130.64214484998956,
+          "rounds": 31,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "c5684978f1cf47f9e95a337d07a322d9b7b7e02c177e114ed962e1d53e210f75"
+          ],
+          [
+            71168,
+            "8ca3bb1dfa580c933ad92e85fa42bff6817330fe462b8ec0d11f2511abfbf53d"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "1fc073605d99bba2ffd37d2807f61dc26bb19a37997bced8758361e13e6a9629"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 6
+      },
+      "status": "valid",
+      "loss": 2.17323679253181,
+      "fit": 358.4231903490145,
+      "records": {
+        "initial": {
+          "seconds": 132.58103915804531,
+          "rounds": 14,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 109.5339767599944,
+          "rounds": 4,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 116.30817443097476,
+          "rounds": 4,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "c5684978f1cf47f9e95a337d07a322d9b7b7e02c177e114ed962e1d53e210f75"
+          ],
+          [
+            71168,
+            "8ca3bb1dfa580c933ad92e85fa42bff6817330fe462b8ec0d11f2511abfbf53d"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "515953ed712a38cff9dc94834680a1aa82e103f296f23578a29c59d47a046931"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "1fc073605d99bba2ffd37d2807f61dc26bb19a37997bced8758361e13e6a9629"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 7
+      },
+      "status": "valid",
+      "loss": 0.9650624521352581,
+      "fit": 115.55626029509585,
+      "records": {
+        "direct": {
+          "seconds": 115.55626029509585,
+          "rounds": 26,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355840,
+            "9b4484cccf36eac2ecab116f7252c59ea33e67bb5bb011ff6b315e81e13ae46e"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "ecb3b9ddd30aa516d5ba77258ca4c9a07f6b3edd664847c2c65f16cf366f2533"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 7
+      },
+      "status": "valid",
+      "loss": 0.9940784122595596,
+      "fit": 129.95483184803743,
+      "records": {
+        "native": {
+          "seconds": 129.95483184803743,
+          "rounds": 30,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "159e84aeefc887dabc50e7c90b812690372d0e7a3404eebb87a94f0c12dd5bd8"
+          ],
+          [
+            71168,
+            "c2aff0f7378988a7f70ff4bae69bf946e780dc48b61f221b98da2d3b761851b8"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "ecb3b9ddd30aa516d5ba77258ca4c9a07f6b3edd664847c2c65f16cf366f2533"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 7
+      },
+      "status": "valid",
+      "loss": 2.513543768958225,
+      "fit": 356.32596910500433,
+      "records": {
+        "initial": {
+          "seconds": 134.66135882597882,
+          "rounds": 16,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 124.47222376498394,
+          "rounds": 4,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 97.19238651404157,
+          "rounds": 3,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "159e84aeefc887dabc50e7c90b812690372d0e7a3404eebb87a94f0c12dd5bd8"
+          ],
+          [
+            71168,
+            "c2aff0f7378988a7f70ff4bae69bf946e780dc48b61f221b98da2d3b761851b8"
+          ]
+        ],
+        "full": [
+          [
+            355840,
+            "9b4484cccf36eac2ecab116f7252c59ea33e67bb5bb011ff6b315e81e13ae46e"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "ecb3b9ddd30aa516d5ba77258ca4c9a07f6b3edd664847c2c65f16cf366f2533"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 7
+      },
+      "status": "valid",
+      "loss": 0.9871167363883003,
+      "fit": 120.07766573596746,
+      "records": {
+        "support": {
+          "seconds": 120.07766573596746,
+          "rounds": 24,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355840,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "159e84aeefc887dabc50e7c90b812690372d0e7a3404eebb87a94f0c12dd5bd8"
+          ],
+          [
+            71168,
+            "c2aff0f7378988a7f70ff4bae69bf946e780dc48b61f221b98da2d3b761851b8"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "ecb3b9ddd30aa516d5ba77258ca4c9a07f6b3edd664847c2c65f16cf366f2533"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 8
+      },
+      "status": "valid",
+      "loss": 0.9971753314399747,
+      "fit": 125.50534924201202,
+      "records": {
+        "native": {
+          "seconds": 125.50534924201202,
+          "rounds": 29,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "bf48cb04f0341daabe9ee7a86ad91ce5740fa51aa8a61f55998f0ecd59b2e313"
+          ],
+          [
+            71169,
+            "c11ab7c35a5e80db4accd7a7e58277195361f0dfb1853df74f51bd5b07fc4958"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "f5f60a2f12e76d6559494cabc4b10fef96fcc0ecee9ca4bf56f820846f173822"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 8
+      },
+      "status": "valid",
+      "loss": 2.1544824982475594,
+      "fit": 376.45252559904475,
+      "records": {
+        "initial": {
+          "seconds": 138.56596601195633,
+          "rounds": 16,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 122.80279618606437,
+          "rounds": 4,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 115.08376340102404,
+          "rounds": 4,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "bf48cb04f0341daabe9ee7a86ad91ce5740fa51aa8a61f55998f0ecd59b2e313"
+          ],
+          [
+            71169,
+            "c11ab7c35a5e80db4accd7a7e58277195361f0dfb1853df74f51bd5b07fc4958"
+          ]
+        ],
+        "full": [
+          [
+            355841,
+            "7167a996d9f21ae407667366d7b904cfb8580f3cc50c280e450e77f3ee8d1fef"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "f5f60a2f12e76d6559494cabc4b10fef96fcc0ecee9ca4bf56f820846f173822"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 8
+      },
+      "status": "valid",
+      "loss": 0.9150774709798051,
+      "fit": 123.81919561896939,
+      "records": {
+        "support": {
+          "seconds": 123.81919561896939,
+          "rounds": 29,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "bf48cb04f0341daabe9ee7a86ad91ce5740fa51aa8a61f55998f0ecd59b2e313"
+          ],
+          [
+            71169,
+            "c11ab7c35a5e80db4accd7a7e58277195361f0dfb1853df74f51bd5b07fc4958"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "f5f60a2f12e76d6559494cabc4b10fef96fcc0ecee9ca4bf56f820846f173822"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 8
+      },
+      "status": "valid",
+      "loss": 0.9657803773065052,
+      "fit": 120.62692854192574,
+      "records": {
+        "direct": {
+          "seconds": 120.62692854192574,
+          "rounds": 25,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355841,
+            "7167a996d9f21ae407667366d7b904cfb8580f3cc50c280e450e77f3ee8d1fef"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "f5f60a2f12e76d6559494cabc4b10fef96fcc0ecee9ca4bf56f820846f173822"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "integrated",
+        "fold": 9
+      },
+      "status": "valid",
+      "loss": 2.1646698740943613,
+      "fit": 379.88311687507667,
+      "records": {
+        "initial": {
+          "seconds": 136.9043701629853,
+          "rounds": 16,
+          "stopped": true
+        },
+        "proposal": {
+          "seconds": 123.69720023008995,
+          "rounds": 4,
+          "stopped": true
+        },
+        "refit": {
+          "seconds": 119.28154648200143,
+          "rounds": 4,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "fa515318e9117220925ec601cdcb36a854e58ed122d945f1b707283aa840e74a"
+          ],
+          [
+            71169,
+            "0bef77f6f7e63a139f48db98a15821e04f4bb62c9efcee6a86d2bfda295df2e0"
+          ]
+        ],
+        "full": [
+          [
+            355841,
+            "d00093a47ed2dc50d997bbc445a775fed5e08b3c95bef5cba2a12e671860f413"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 244,
+      "split_sha": "f5c7103b23fcd469b6c6dac35e7cac23470e744127096073a01af220e32caa85"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 9
+      },
+      "status": "valid",
+      "loss": 0.938527952882496,
+      "fit": 123.45886295498349,
+      "records": {
+        "support": {
+          "seconds": 123.45886295498349,
+          "rounds": 27,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "fa515318e9117220925ec601cdcb36a854e58ed122d945f1b707283aa840e74a"
+          ],
+          [
+            71169,
+            "0bef77f6f7e63a139f48db98a15821e04f4bb62c9efcee6a86d2bfda295df2e0"
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "f5c7103b23fcd469b6c6dac35e7cac23470e744127096073a01af220e32caa85"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "direct",
+        "fold": 9
+      },
+      "status": "valid",
+      "loss": 0.9597222370632308,
+      "fit": 119.85792461701203,
+      "records": {
+        "direct": {
+          "seconds": 119.85792461701203,
+          "rounds": 25,
+          "stopped": false
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "full": [
+          [
+            355841,
+            "d00093a47ed2dc50d997bbc445a775fed5e08b3c95bef5cba2a12e671860f413"
+          ],
+          [
+            0,
+            null
+          ]
+        ]
+      },
+      "leaves": 34,
+      "split_sha": "f5c7103b23fcd469b6c6dac35e7cac23470e744127096073a01af220e32caa85"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "native",
+        "fold": 9
+      },
+      "status": "valid",
+      "loss": 1.0200432872524468,
+      "fit": 127.86325830500573,
+      "records": {
+        "native": {
+          "seconds": 127.86325830500573,
+          "rounds": 27,
+          "stopped": true
+        }
+      },
+      "rate": 0.1,
+      "n": 355841,
+      "k": 355,
+      "assess": 18729,
+      "splits": {
+        "pilot": [
+          [
+            284672,
+            "fa515318e9117220925ec601cdcb36a854e58ed122d945f1b707283aa840e74a"
+          ],
+          [
+            71169,
+            "0bef77f6f7e63a139f48db98a15821e04f4bb62c9efcee6a86d2bfda295df2e0"
+          ]
+        ]
+      },
+      "leaves": 31,
+      "split_sha": "f5c7103b23fcd469b6c6dac35e7cac23470e744127096073a01af220e32caa85"
+    }
+  ],
+  "summary": {
+    "complete": true,
+    "integrated": {
+      "vs_native": 2.0163972096665965,
+      "vs_integrated": 1.0,
+      "fit_ratio": 1.0,
+      "wins": 0
+    },
+    "support": {
+      "vs_native": 0.9610962441234288,
+      "vs_integrated": 0.4766403362968065,
+      "fit_ratio": 0.33281384434978695,
+      "wins": 10,
+      "passed": true
+    },
+    "direct": {
+      "vs_native": 0.9908634112547806,
+      "vs_integrated": 0.49140288753852024,
+      "fit_ratio": 0.31646859085901,
+      "wins": 10,
+      "passed": true
+    },
+    "clocked": 10
+  }
+}
