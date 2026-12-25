@@ -1,0 +1,304 @@
+{
+  "hypothesis": "H134",
+  "secondary": "H135",
+  "tasks": [
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium",
+      "k": 10,
+      "width": 784
+    },
+    {
+      "name": "christine",
+      "suite": "small",
+      "openml_task_id": 168908,
+      "host": "ruthenium",
+      "k": 2,
+      "width": 1636
+    },
+    {
+      "name": "dilbert",
+      "suite": "small",
+      "openml_task_id": 168909,
+      "host": "ruthenium",
+      "k": 5,
+      "width": 2000
+    },
+    {
+      "name": "guillermo",
+      "suite": "medium",
+      "openml_task_id": 168337,
+      "host": "copper",
+      "k": 2,
+      "width": 4296
+    },
+    {
+      "name": "riccardo",
+      "suite": "medium",
+      "openml_task_id": 168338,
+      "host": "copper",
+      "k": 2,
+      "width": 4296
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981,
+      "host": "copper",
+      "k": 9,
+      "width": 856
+    },
+    {
+      "name": "fabert",
+      "suite": "small",
+      "openml_task_id": 168910,
+      "host": "copper",
+      "k": 7,
+      "width": 800
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium",
+      "k": 10,
+      "width": 7200
+    }
+  ],
+  "folds": [
+    1,
+    2,
+    6,
+    8
+  ],
+  "constraint": "1h8c",
+  "seed": 104732,
+  "split_seed": 104890,
+  "assessment_part": 4,
+  "inner_folds": 5,
+  "settings": {
+    "plain": {},
+    "bins": {
+      "max_bin": 63
+    },
+    "joint": {
+      "path_smooth": 20.0,
+      "max_delta_step": 1.0
+    },
+    "both": {
+      "max_bin": 63,
+      "path_smooth": 20.0,
+      "max_delta_step": 1.0
+    }
+  },
+  "required_time_ratio": 0.9,
+  "loss_limit": 1.002,
+  "task_guard": 1.02,
+  "max_pipeline": 324,
+  "max_training": 3240,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "job_count": 32,
+  "minimum_columns": 256,
+  "initial_pilot_widths": [
+    {
+      "host": "ruthenium",
+      "name": "Albert",
+      "width": 71
+    },
+    {
+      "host": "ruthenium",
+      "name": "APSFailure",
+      "width": 170
+    },
+    {
+      "host": "ruthenium",
+      "name": "Fashion-MNIST",
+      "width": 784
+    },
+    {
+      "host": "ruthenium",
+      "name": "KDDCup09_appetency",
+      "width": 76
+    },
+    {
+      "host": "ruthenium",
+      "name": "Shuttle",
+      "width": 9
+    },
+    {
+      "host": "ruthenium",
+      "name": "higgs",
+      "width": 28
+    },
+    {
+      "host": "ruthenium",
+      "name": "numerai28.6",
+      "width": 21
+    },
+    {
+      "host": "ruthenium",
+      "name": "Australian",
+      "width": 14
+    },
+    {
+      "host": "ruthenium",
+      "name": "christine",
+      "width": 1636
+    },
+    {
+      "host": "ruthenium",
+      "name": "dilbert",
+      "width": 2000
+    },
+    {
+      "host": "ruthenium",
+      "name": "kc1",
+      "width": 21
+    },
+    {
+      "host": "ruthenium",
+      "name": "phoneme",
+      "width": 5
+    },
+    {
+      "host": "ruthenium",
+      "name": "vehicle",
+      "width": 18
+    },
+    {
+      "host": "copper",
+      "name": "Covertype",
+      "width": 54
+    },
+    {
+      "host": "copper",
+      "name": "Jannis",
+      "width": 54
+    },
+    {
+      "host": "copper",
+      "name": "MiniBooNE",
+      "width": 50
+    },
+    {
+      "host": "copper",
+      "name": "Volkert",
+      "width": 180
+    },
+    {
+      "host": "copper",
+      "name": "adult",
+      "width": 14
+    },
+    {
+      "host": "copper",
+      "name": "bank-marketing",
+      "width": 16
+    },
+    {
+      "host": "copper",
+      "name": "guillermo",
+      "width": 4296
+    },
+    {
+      "host": "copper",
+      "name": "riccardo",
+      "width": 4296
+    },
+    {
+      "host": "copper",
+      "name": "blood-transfusion",
+      "width": 4
+    },
+    {
+      "host": "copper",
+      "name": "cnae-9",
+      "width": 856
+    },
+    {
+      "host": "copper",
+      "name": "fabert",
+      "width": 800
+    },
+    {
+      "host": "copper",
+      "name": "kr-vs-kp",
+      "width": 36
+    },
+    {
+      "host": "copper",
+      "name": "segment",
+      "width": 18
+    },
+    {
+      "host": "dysprosium",
+      "name": "Airlines",
+      "width": 7
+    },
+    {
+      "host": "dysprosium",
+      "name": "Dionis",
+      "width": 60
+    },
+    {
+      "host": "dysprosium",
+      "name": "Amazon_employee_access",
+      "width": 9
+    },
+    {
+      "host": "dysprosium",
+      "name": "Helena",
+      "width": 27
+    },
+    {
+      "host": "dysprosium",
+      "name": "Robert",
+      "width": 7200
+    },
+    {
+      "host": "dysprosium",
+      "name": "connect-4",
+      "width": 42
+    },
+    {
+      "host": "dysprosium",
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "width": 6
+    },
+    {
+      "host": "dysprosium",
+      "name": "nomao",
+      "width": 118
+    },
+    {
+      "host": "dysprosium",
+      "name": "car",
+      "width": 6
+    },
+    {
+      "host": "dysprosium",
+      "name": "credit-g",
+      "width": 20
+    },
+    {
+      "host": "dysprosium",
+      "name": "jasmine",
+      "width": 144
+    },
+    {
+      "host": "dysprosium",
+      "name": "mfeat-factors",
+      "width": 216
+    },
+    {
+      "host": "dysprosium",
+      "name": "sylvine",
+      "width": 20
+    }
+  ],
+  "secondary_min_classes": 10,
+  "secondary_target": 0.99
+}

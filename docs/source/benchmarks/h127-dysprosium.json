@@ -1,0 +1,172 @@
+{
+  "host": "dysprosium",
+  "verified": 1567,
+  "manifest": "af8c9064f48bcde5eafb29d5d3d537a8e1a9ebaf501b6f03fd5599725e3180e7",
+  "records": [
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 315.93640772707295,
+          "initial": {
+            "rounds": 77,
+            "validation": 1.5141744260679606,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 77,
+          "loss": 1.3878344817063757,
+          "actual": 77
+        },
+        "bins": {
+          "fit": 165.0924669840606,
+          "initial": {
+            "rounds": 89,
+            "validation": 1.497950745073239,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 89,
+          "loss": 1.3791846313928242,
+          "actual": 89
+        },
+        "columns": {
+          "fit": 285.8707573710708,
+          "initial": {
+            "rounds": 77,
+            "validation": 1.4934131472454055,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 77,
+          "loss": 1.3820851473848694,
+          "actual": 77
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "bins": {
+          "fit": 149.6176309660077,
+          "initial": {
+            "rounds": 78,
+            "validation": 1.484114261555245,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 78,
+          "loss": 1.4107188291630215,
+          "actual": 78
+        },
+        "columns": {
+          "fit": 243.17372399393935,
+          "initial": {
+            "rounds": 62,
+            "validation": 1.4847473721773137,
+            "budget": 92
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 62,
+          "loss": 1.4399933126707931,
+          "actual": 62
+        },
+        "plain": {
+          "fit": 317.69045760203153,
+          "initial": {
+            "rounds": 74,
+            "validation": 1.5005400909039073,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 74,
+          "loss": 1.424724114881622,
+          "actual": 74
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "columns": {
+          "fit": 251.55992372788023,
+          "initial": {
+            "rounds": 56,
+            "validation": 1.4476509135488862,
+            "budget": 86
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 56,
+          "loss": 1.473597181964541,
+          "actual": 56
+        },
+        "plain": {
+          "fit": 277.98786811809987,
+          "initial": {
+            "rounds": 66,
+            "validation": 1.4367024573485012,
+            "budget": 96
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 66,
+          "loss": 1.4903018629734521,
+          "actual": 66
+        },
+        "bins": {
+          "fit": 153.142967303982,
+          "initial": {
+            "rounds": 81,
+            "validation": 1.474214239444002,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 81,
+          "loss": 1.4672453057756485,
+          "actual": 81
+        }
+      }
+    }
+  ]
+}

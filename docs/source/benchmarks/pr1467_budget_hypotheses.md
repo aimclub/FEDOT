@@ -7127,3 +7127,70 @@ Require a matched geometric ratio at most 0.99, at least six wins
 and no regression in either order group. This uses the pilot's
 own validation history, with no inference about the all-row refit.
 Two local tests passed. No training or external data.
+
+### H127, H128 and H133 results · 2026-12-25 UTC
+
+Dysprosium finished H127 at 08:59:31 UTC. No workers remained.
+The [last audit](h127-dysprosium.json) verified 1567 files. Across
+the three hosts all 18 jobs passed execution checks, totaling 128
+fits. Independent log arithmetic confirmed [both comparisons](h127-summary.json).
+On TRAIN, 63 bins gave fit ratio 0.761089 and loss ratio 0.994543,
+but Covertype reached 1.081457. Sampling 90% of features gave
+0.926943 and 0.995344 with Covertype at 1.020771. Both procedures
+failed their guards. Close unconditional use on the expensive panel.
+
+H133 after beb99e88 passed two host tests, verified the H122 manifest
+and 1543 files, and used only frozen TRAIN stopping histories.
+[Matched pilot ratios](h133-ruthenium.json) reproduced independently.
+At equal rounds 28 leaves lost to 128 on every fold, geometric ratio
+1.030125. The additional rounds contributed a factor of 0.724152
+for a final ratio of 0.745967. The matched ratios were 1.021566
+and 1.038755 in the two order groups. H133 failed. The support
+advantage in this pilot comparison depends on throughput.
+
+Dysprosium passed H131 preflight and started at 09:03:40 UTC,
+PID 287426 with 1568 verified files and manifest
+`1938b721131e120c9cce0f7604bca2a996451db8c3d6884b2fede820b13a33f3`.
+The parent and child paths matched. All 45 H117 pairs chose
+the same rate across policies, including 0.075 throughout Helena.
+
+## H134 and H135 · prospective width rule and interaction
+
+H127 paid almost the same time at 63 bins on Albert and Covertype
+with 71 and 54 features. The four tasks with 784 to 7200 features
+saved 17–49%. Histogram work scales with the number of bins across
+features. A table with at least 256 columns can have over 65,000
+histogram bins under the default. Actual bin counts may be lower.
+Use this fixed width criterion without screening further thresholds.
+
+[Plan](h134-wide-histograms-plan.json) from the initial H116 TRAIN
+booster headers. All eight qualifying tasks including four outside
+H127. Four other AMLB folds 1, 2, 6, 8. Use part 4 of the five-way
+TRAIN split with seed 104890, disjoint within each fold from H131
+and the earlier parts. Require at least 256 actual model features.
+Use the full H106 procedure per arm with its own validation decision
+and refit. Rotate execution order equally, export only the plain
+model for AMLB and ignore external outcomes.
+
+* H134 compares 63 bins to plain H106 in all 32 cases.
+* H135 asks whether compression preserves the joint leaf gains on
+  both wide tasks with at least ten classes, Robert and Fashion-MNIST.
+  Compare joint plus 63 bins with joint at 255 bins on eight pairs.
+  Also require combined loss ratio at most 0.99 against plain H106
+  without exceeding 1.02 on either task.
+
+Each comparison of bin counts must meet the H127 thresholds of
+0.90 fit time, 1.002 assessment loss and 1.02 worst task, with all
+pairs valid. Use geometric fold means then equal task weights.
+Same 324/3240/3600 s budgets, 3900+5 guard, one worker with eight
+threads, no retries and unchanged cutoff. Two local tests passed,
+one host-only skip. Require three host tests and an independent
+synthetic AMLB audit following H131 exit on each host.
+
+Ruthenium passed the three host tests, including a 260-column
+ten-class four-arm case. The first transport smoke stopped on an
+import before training because the AMLB child omits the stage root
+from its module path. Added an identical copy of the H127 helper
+alongside the new adapter in all three unstarted copies. Retained
+the original smoke evidence. The second smoke and six-fit audit
+passed with the same code.
