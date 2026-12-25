@@ -6507,3 +6507,33 @@ at most one. Require at least three tasks to improve on both
 samples. Exploratory sensitivity check on partly known evidence.
 Two synthetic tests passed including mismatched counts, missing
 folds, task harm and single-task dominance.
+
+### H149 · prospective cross-fitted temperature scaling · 2026-12-25 UTC
+
+H117 limits individual leaf updates. This can change predicted
+confidence even if the top class stays the same. Test whether a
+single fitted scale can reduce residual multiclass logloss without
+any new trees. Use [the frozen plan](h149-cross-temperature-plan.json)
+and H117 TRAIN assessment probabilities only. Check both the source
+manifest and earlier independent audit, recreate the original
+partition and reproduce each recorded loss before transforming
+probabilities. No outer files, booster fitting or extra inference.
+
+On each of the 45 stored cases randomly divide the held-out 20%
+of TRAIN into halves with seed 104949. Minimize logloss over a
+single inverse temperature in [0.5, 2] using 36 derivative bisections
+on one half. Apply it only on the other half, then swap roles.
+Pool predictions in original row order and require unchanged
+argmax. Independently validate the objective with a scalar solver
+and recompute probabilities by normalized powers. H117 joint vs
+itself is primary. Calibrating the plain arm is a diagnostic control.
+
+Require geometric ratio at most 0.99, at least 23 paired wins,
+no task above 1.02 and all leave-one-task-out ratios at most one.
+These are explored TRAIN rows. A pass would still require a usable
+source of calibration labels within the actual fit budget. Charge
+up to 300 seconds per host for each read-only analysis and audit,
+one process with eight threads after the host is released. Two
+local and two Dysprosium synthetic tests passed including held-out
+label perturbation and corrupted predictions. Dysprosium manifest
+`82f8993830a09a3abbd5fab5b17197b924e2542c134b9ab943994988dbba7e46`.

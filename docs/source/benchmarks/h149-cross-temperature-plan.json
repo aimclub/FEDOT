@@ -1,0 +1,61 @@
+{
+  "hypothesis": "H149",
+  "source": "adaptive-leaf-joint-20261225",
+  "audit": "h116-audit-20261225/h117-audit1.json",
+  "seed": 104949,
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "digests": {
+    "ruthenium": [
+      "1be9dcdfd5392f886534f8658b419c148b5d4a86714128a6c92c949e3d890d51",
+      "fe9f0dc424a7a752bbb7a72110d593244ed870dfa63f5d152795d5b340aab624"
+    ],
+    "copper": [
+      "70f09a610617c280298516d80262ac74b4699ab2bc43f24b7b25d3497ff65a9c",
+      "412de79411bf92494ed288684a90cc4856a71e77b4720c09bdcd51f6420de37e"
+    ],
+    "dysprosium": [
+      "b7d15ad7f75f388562917dbbd3723e1559bcda4253f4e2c2489300e705dd6549",
+      "63270aeadf1d9c2a3e15dd93bf80bb2376f28230ae2d99b2dbddef596e8bb228"
+    ]
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "tasks": [
+    "mfeat-factors",
+    "Fashion-MNIST",
+    "Helena",
+    "Robert",
+    "Volkert"
+  ],
+  "pairs": 45,
+  "arms": [
+    "plain",
+    "joint"
+  ],
+  "primary": "joint",
+  "target": 0.99,
+  "guard": 1.02,
+  "loo": 1,
+  "min_wins": 23,
+  "bounds": [
+    0.5,
+    2
+  ],
+  "bisections": 36,
+  "max_host_seconds": 300,
+  "threads": 8,
+  "cutoff": "2026-12-25T20:37:00Z"
+}
