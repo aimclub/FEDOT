@@ -1,0 +1,102 @@
+{
+  "tasks": [
+    {
+      "name": "mfeat-factors",
+      "suite": "small",
+      "openml_task_id": 12,
+      "host": "dysprosium",
+      "width": 216
+    },
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium",
+      "width": 784
+    },
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium",
+      "width": 27
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium",
+      "width": 7200
+    },
+    {
+      "name": "Volkert",
+      "suite": "medium",
+      "openml_task_id": 168331,
+      "host": "copper",
+      "width": 180
+    }
+  ],
+  "folds": [
+    0,
+    4,
+    9
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 15,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "target": 1.002,
+  "metric": "geometric mean of within-task geometric mean TRAIN assessment logloss ratios",
+  "cap": 100,
+  "split_seed": 104890,
+  "hypothesis": "H147",
+  "assess_part": 0,
+  "inner_folds": 5,
+  "joint": {
+    "path_smooth": 20,
+    "max_delta_step": 1
+  },
+  "baseline": "H138 rebuilt model",
+  "candidate": "Booster.refit on all development rows at native decay 0.9",
+  "task_guard": 1.02,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "source": {
+    "ruthenium": "b1dd26ebff780eaf26f5769b2d4c5d7c9a8fca9f02962956d0581f4202fd7181",
+    "copper": "857372b637c64fdf000c5eb69f950f0047cfb2230d153b6700c86ef85ec49485",
+    "dysprosium": "d0e1bf44f34a1f2c5968dda71acf462b935f6f3784be46ebb6245f6f82f30521"
+  },
+  "secondary_part": 0,
+  "secondary_split_seed": 104938,
+  "secondary_parts": 4,
+  "wide": 256,
+  "bins": 63,
+  "source_stage": "near-full-leaves-20261225",
+  "required_time_ratio": 0.9,
+  "decay_rate": 0.9
+}

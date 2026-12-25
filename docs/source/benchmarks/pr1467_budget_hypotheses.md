@@ -7602,3 +7602,29 @@ Copper passed all three tests including six procedures and a
 synthetic AMLB transport audit. The pre-output digest matched the
 saved model. Verified 1547 files against
 `20363852421fa1705f544a7703a8c99d5437fdb2c286824feda2eb4be6c7462b`.
+
+### H143 and H144 progress, H147 preflight failure · 2026-12-25 UTC
+
+[Dysprosium H143](h143-dysprosium.json) finished at 16:23:19 UTC.
+All 18 jobs passed audit. After ecd5666f Copper started H144 at
+15:25:56 UTC with PID 3586559. Verified the isolated runtime paths.
+
+H147 proposed using a leaf update to reclaim stopping rows without
+rebuilding splits after H138. The [unadmitted plan](h147-refresh-leaves-plan.json)
+covered 15 TRAIN cases with decay 0.9. Two local structural tests
+passed. The Dysprosium synthetic preflight failed with a native
+segmentation fault at lightgbm/basic.py line 5105 inside Booster.refit.
+The trace establishes the call site only. No cause attributed to
+any specific model parameter. No manifest, STARTED marker or jobs
+directory was created. **Closed before admission**, zero AMLB jobs
+and no performance or quality estimate.
+
+Retained the original preflight in refresh-leaves-20261225.
+The repository archive disables the native call, its test and
+queue launch. Both safe local tests still pass. Original SHA-256
+values for traceability follow.
+
+* preflight/test1.log `96fb2a2b677cf8b9a3c8727635632fd49cc559db27f62e040cebec2d4aea0494`
+* refresh_leaves.py `d3d4c2629aa7a7745388f30c795e6879a28a031022409082317854cfc33db2e9`
+* test_refresh_leaves.py `c0be6f26476de14484f4384d01a3331d411c6df5a0947a0e59a4a2acdbbe57db`
+* run_refresh_leaves.py `4820185ebc4eaf2dcb00a4d59a6d0bcd60579ac2f95f41776afdb2aa5dea5e0b`
