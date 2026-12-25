@@ -1,0 +1,74 @@
+{
+  "hypothesis": "H127",
+  "secondary": "H128",
+  "tasks": [
+    {
+      "name": "Fashion-MNIST",
+      "suite": "medium",
+      "openml_task_id": 146825,
+      "host": "ruthenium",
+      "median_pipeline_seconds": 209.2951496799942
+    },
+    {
+      "name": "Albert",
+      "suite": "large",
+      "openml_task_id": 189356,
+      "host": "ruthenium",
+      "median_pipeline_seconds": 183.21619053103495
+    },
+    {
+      "name": "guillermo",
+      "suite": "medium",
+      "openml_task_id": 168337,
+      "host": "copper",
+      "median_pipeline_seconds": 211.73676916054683
+    },
+    {
+      "name": "riccardo",
+      "suite": "medium",
+      "openml_task_id": 168338,
+      "host": "copper",
+      "median_pipeline_seconds": 134.29450970562175
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593,
+      "host": "copper",
+      "median_pipeline_seconds": 231.2741470320616
+    },
+    {
+      "name": "Robert",
+      "suite": "medium",
+      "openml_task_id": 168332,
+      "host": "dysprosium",
+      "median_pipeline_seconds": 370.8734289180138
+    }
+  ],
+  "folds": [
+    0,
+    4,
+    9
+  ],
+  "constraint": "1h8c",
+  "seed": 104732,
+  "split_seed": 104890,
+  "assessment_part": 3,
+  "inner_folds": 5,
+  "settings": {
+    "plain": {},
+    "bins": {
+      "max_bin": 63
+    },
+    "columns": {
+      "feature_fraction": 0.9
+    }
+  },
+  "required_time_ratio": 0.9,
+  "loss_limit": 1.002,
+  "task_guard": 1.02,
+  "max_pipeline": 324,
+  "max_training": 3240,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z"
+}

@@ -6934,3 +6934,39 @@ count is at least 1,000. Otherwise keep H104. Both branches retain
 the option to run a second pilot. Use the same 342 TRAIN records,
 unchanged H125 gate, no threshold search or additional training.
 Two tests cover the original boundary and fallback comparison.
+
+### H126 result and H127/H128 prospective TRAIN cost study · 2026-12-25 UTC
+
+[H126 failed](h126-summary.json) after 6425a6ff. The order changed
+in 108 cases. There were 159 extra pilots and 12 changed selections.
+The TRAIN ratio was 0.999992 against H104, worst task 1.003603,
+and 0.983789 against plain. Trees fell to 378,477 but rounds rose
+to 66,306. Keep the original H106 order. Close this family of
+ordering rules without tuning thresholds.
+
+H116 execution logs identify six tasks with ten successful candidate
+fits and median summed pipeline fit time at least 100 seconds.
+[Panel and settings](h127-histogram-throughput-plan.json) are
+determined from training time alone. Use part 3 of the same
+five-way stratified TRAIN split as H117 on AMLB folds 0, 4 and 9.
+Compare three full adaptive procedures. Each pays its own stopping
+pilot, any conditional proposal and its selected refit. Rotate order
+so each procedure is first once per task. Keep the H106 control
+export fixed and exclude AMLB scores from the analysis.
+
+* H127 uses 63 histogram bins rather than the native 255. This
+  transfers the histogram cost mechanism described in the
+  [LightGBM tuning guide](https://github.com/microsoft/LightGBM/blob/v4.7.0/docs/Parameters-Tuning.rst).
+* H128 isolates the 0.9 per-tree feature fraction from the
+  [AutoGluon GBM portfolio](https://github.com/autogluon/autogluon/blob/64bd5b4b6631da65cadd77860a5b0dbee899f7f3/tabular/src/autogluon/tabular/configs/hyperparameter_configs.py).
+  Both interventions keep the H106 row sampling, leaves and
+  validation policy. Never combine the interventions in this panel.
+
+Require 18 valid comparisons per intervention, geometric mean
+measured pipeline fit time ratio at most 0.90, geometric TRAIN
+assessment loss ratio at most 1.002 and no task above 1.02 loss.
+Use fold means in log space then equal task weights. Verify native
+settings and input hashes. Two local tests passed and one requires
+the host runtime. Require real synthetic fits, AMLB smoke and audit
+before release on each idle host. Same eight threads and
+324/3240/3600 s budgets, external guard and last-start cutoff.
