@@ -6662,3 +6662,54 @@ smoke, added the missing helper copy to the child import path
 and confirmed all four smoke fits with matching trees and arrays.
 Verified 1573 entries in multiclass-patience-v2-20261225,
 `3c861ef77f41052095b8a566fc63a1f7720d1843114d3a7f1e2885d778d92eae`.
+
+### H153 · audited TRAIN results · 2026-12-25 UTC
+
+After 652ad1da [Dysprosium H153](h153-dysprosium.json) ran from
+17:04:53 to 17:21:40 UTC with PID 321276. Verified the isolated
+parent and child paths, worker exit, all 1573 entries and all
+24 fits. All six pairs retained the same 48–51 rounds. Every pilot
+and refit had matching serialized tree sections and identical
+assessment probabilities. Maximum absolute difference along
+the common validation prefixes was 1.33e-15. **Passed** with 120
+fewer evaluated pilot rounds, equivalent to 12,000 trees, and
+a geometric fit time ratio of 0.922748. Both procedures used
+deterministic column-wise training. Results apply to Helena only.
+
+### H154 · prospective two-fit output test · 2026-12-25 UTC
+
+[Plan](h154-terminal-pair-plan.json) contingent on both H153
+and H145. In H153 a shorter stopping tail removed 20 iterations
+per pilot and saved 7.73% of the two-fit time. Test whether the
+remaining non-training cost can be reduced in both fits. On
+Helena use H153's ten-round patience, deterministic column-wise
+histograms and 81 s native cap on both sides. Compare normal
+outputs with suppressing only the unconsumed TRAIN prediction of
+each fresh single-node pipeline. Both calls must have no cache
+and no downstream consumer. Preserve all explicit evaluation
+predictions. The diagnostic observer hashes each booster on
+return from native training within the measured fit time.
+
+Use part 1 of the four-way split within H138's first 20% pool
+on AMLB folds 0, 1, 2, 4, 7 and 9. Alternate order. Require all
+six pairs, 24 valid fits with normal stopping and complete
+refits, one TRAIN prediction per normal fit and zero per
+omitted fit. Both pilots and refits must have exact matches for
+each pre-output and post-output model digest across arms, plus
+identical TRAIN assessment probability digests. Require geometric
+total pipeline fit ratio at most 0.90. No changes to the API,
+defaults or outside model code. One sequential worker and eight
+threads, same 324/3240/3600 s budgets, 3900 s external guard,
+no retries and no extension of the last-start cutoff.
+
+Corrected a local parser error before host tests. The first
+Dysprosium synthetic preflight failed after one fit because
+the diagnostic wrapped the estimator before the per-pilot
+endpoint recorder was installed. Retained the failed log
+`d8fcc1e9dabb7b057b2c814cbfa350fa641c495ad8def0be2a12989f4b0354fe`.
+In the new copy the observer forwards the active recorder.
+Two local tests passed with one skip. Three host tests and an
+audited four-fit transport smoke passed. Verified 1578 entries
+in terminal-pair-v2-20261225,
+`2efb79173c915c42e5cf9e87f23dea4ab82b6bb9a2e63ac9a88acd2db0725a1b`.
+No main H154 job before the independent H145 audit.
