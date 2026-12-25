@@ -1,0 +1,849 @@
+{
+  "host": "dysprosium",
+  "manifest": "1365213148334c7ef7a84c037db1079035269d0d08d7d61d6f007da793f93fb6",
+  "records": [
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.3287971866848238,
+      "assessments": {
+        "initial": {
+          "raw": 0.07679912374284713,
+          "scaled": 0.07275788663416205,
+          "n": 90,
+          "errors": 1,
+          "wrong_delta": 0.008778063571921792,
+          "right_delta": -0.012819300680606877
+        },
+        "refit": {
+          "raw": 0.08928094107045922,
+          "scaled": 0.09359151521396612,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.013170268541080311,
+          "right_delta": -0.008859694397573455
+        }
+      },
+      "pilot_fit": 1.1962081548990682,
+      "refit_fit": 1.1713002100586891,
+      "initial_sha": "ac87f560bfca3a416e266901ab7ab68ac1def21fd9f608d4ff0fb6a042488029"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9189052165638714,
+      "assessments": {
+        "initial": {
+          "raw": 2.678303699672741,
+          "scaled": 2.667904525658118,
+          "n": 2934,
+          "errors": 1871,
+          "wrong_delta": -0.04636312410702867,
+          "right_delta": 0.03596395009240532
+        },
+        "refit": {
+          "raw": 2.6555069536429396,
+          "scaled": 2.647227898757623,
+          "n": 2934,
+          "errors": 1853,
+          "wrong_delta": -0.045460173927973,
+          "right_delta": 0.037181119042656176
+        }
+      },
+      "pilot_fit": 38.597437395947054,
+      "refit_fit": 29.30395078100264,
+      "initial_sha": "98c778890c01249d044190952c00fb2133086cca6c2a0c18fa7725be0da7f71c"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8524911749154853,
+      "assessments": {
+        "initial": {
+          "raw": 1.357401567975083,
+          "scaled": 1.3455064605959723,
+          "n": 450,
+          "errors": 214,
+          "wrong_delta": -0.06095098109251459,
+          "right_delta": 0.04905587371340383
+        },
+        "refit": {
+          "raw": 1.3403443642068058,
+          "scaled": 1.3341767110335943,
+          "n": 450,
+          "errors": 225,
+          "wrong_delta": -0.052400060469353194,
+          "right_delta": 0.046232407296141594
+        }
+      },
+      "pilot_fit": 116.20023095898796,
+      "refit_fit": 121.71303193096537,
+      "initial_sha": "bc47ed1cbdb30e1c163a4b9ed5e9de6d0e7f59880eb22ce144133cd6bde55354"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2260567146913672,
+      "assessments": {
+        "initial": {
+          "raw": 0.11257125300999599,
+          "scaled": 0.11327552025765092,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.011677447563925079,
+          "right_delta": -0.01097318031627015
+        },
+        "refit": {
+          "raw": 0.11126049957360146,
+          "scaled": 0.11352917469349949,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.011869838290849977,
+          "right_delta": -0.009601163170951934
+        }
+      },
+      "pilot_fit": 1.4664439039770514,
+      "refit_fit": 1.1360663910163566,
+      "initial_sha": "db4ff7588c2fd6b73119425e5daff30c0ba85c3aee9e88aabd695cc1ca486329"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9262807520317438,
+      "assessments": {
+        "initial": {
+          "raw": 2.6652698279073253,
+          "scaled": 2.6577277687286656,
+          "n": 2934,
+          "errors": 1864,
+          "wrong_delta": -0.04090234857807218,
+          "right_delta": 0.03336028939941297
+        },
+        "refit": {
+          "raw": 2.645935854012513,
+          "scaled": 2.6406364353695984,
+          "n": 2934,
+          "errors": 1847,
+          "wrong_delta": -0.03979466917034728,
+          "right_delta": 0.03449525052743339
+        }
+      },
+      "pilot_fit": 39.666325161932036,
+      "refit_fit": 32.21987286605872,
+      "initial_sha": "35c03d1176923f3f3a25723f7026b1240fa9a609691f27879ccca94e175b15de"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8866715479562117,
+      "assessments": {
+        "initial": {
+          "raw": 1.358135042662962,
+          "scaled": 1.3466728059233517,
+          "n": 450,
+          "errors": 208,
+          "wrong_delta": -0.049395329790696475,
+          "right_delta": 0.03793309305108636
+        },
+        "refit": {
+          "raw": 1.334629214719113,
+          "scaled": 1.3291770890684211,
+          "n": 450,
+          "errors": 205,
+          "wrong_delta": -0.04539147690481441,
+          "right_delta": 0.039939351254122596
+        }
+      },
+      "pilot_fit": 119.3291751400102,
+      "refit_fit": 114.65646386099979,
+      "initial_sha": "810dab473221b51d9b107a8a7bfad3da3a40e9d6ca10827777faf812f17453ea"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.3482162417167274,
+      "assessments": {
+        "initial": {
+          "raw": 0.1215914672188581,
+          "scaled": 0.1251591190101202,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.018399234844235446,
+          "right_delta": -0.014831583052973336
+        },
+        "refit": {
+          "raw": 0.13410449280079517,
+          "scaled": 0.14180098454195922,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.022256553801085596,
+          "right_delta": -0.014560062059921554
+        }
+      },
+      "pilot_fit": 1.667106642969884,
+      "refit_fit": 1.5551865210290998,
+      "initial_sha": "a26850de1a5e70d7f028dab078931c4c046aa27c57e60b1d281ff3990e876a5c"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9325509513691941,
+      "assessments": {
+        "initial": {
+          "raw": 2.726118333370765,
+          "scaled": 2.7151765124355944,
+          "n": 2934,
+          "errors": 1867,
+          "wrong_delta": -0.041356056356257914,
+          "right_delta": 0.030414235421087336
+        },
+        "refit": {
+          "raw": 2.701591899489235,
+          "scaled": 2.6923648541137313,
+          "n": 2934,
+          "errors": 1871,
+          "wrong_delta": -0.03960593709844199,
+          "right_delta": 0.03037889172293792
+        }
+      },
+      "pilot_fit": 42.25618644396309,
+      "refit_fit": 28.20381933194585,
+      "initial_sha": "2b3b357b7dc78f3f8b2b433e9e0e05ddf5363abee90aff4342dfc6e137a7f78f"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8595697884047695,
+      "assessments": {
+        "initial": {
+          "raw": 1.3232325457006047,
+          "scaled": 1.3124616819280663,
+          "n": 450,
+          "errors": 203,
+          "wrong_delta": -0.05920676162497637,
+          "right_delta": 0.0484358978524381
+        },
+        "refit": {
+          "raw": 1.3255350130343067,
+          "scaled": 1.3189240442711136,
+          "n": 450,
+          "errors": 209,
+          "wrong_delta": -0.05606594886384261,
+          "right_delta": 0.049454980100649554
+        }
+      },
+      "pilot_fit": 117.30871822603513,
+      "refit_fit": 127.17842162703164,
+      "initial_sha": "0c1603117203ddecb603656e0345dab362508dd4fee5d008f430bcdd00baaf5d"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.1924299015263387,
+      "assessments": {
+        "initial": {
+          "raw": 0.1158852378266798,
+          "scaled": 0.11247642025483857,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.0072060269455996705,
+          "right_delta": -0.01061484451744089
+        },
+        "refit": {
+          "raw": 0.10825603964189666,
+          "scaled": 0.10716324193987276,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.007586131963603056,
+          "right_delta": -0.008678929665626991
+        }
+      },
+      "pilot_fit": 1.420420596958138,
+      "refit_fit": 1.0457023970084265,
+      "initial_sha": "8f7053e37a7d6331494fdfa74e73d1ff8d7e139e840b8b194db180fd98949cd1"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9290517840527173,
+      "assessments": {
+        "initial": {
+          "raw": 2.7025625493223866,
+          "scaled": 2.693172126030066,
+          "n": 2934,
+          "errors": 1892,
+          "wrong_delta": -0.04094406593964489,
+          "right_delta": 0.03155364264732399
+        },
+        "refit": {
+          "raw": 2.6866749299347474,
+          "scaled": 2.6791918007676747,
+          "n": 2934,
+          "errors": 1865,
+          "wrong_delta": -0.04016533994423446,
+          "right_delta": 0.03268221077716168
+        }
+      },
+      "pilot_fit": 38.31398455996532,
+      "refit_fit": 27.745443475083448,
+      "initial_sha": "b2ad8a84ac1cdc99bfecccf005aaff9754936b3cbbc39c1f37084515ac3a65a1"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8389624284718593,
+      "assessments": {
+        "initial": {
+          "raw": 1.3849422846343324,
+          "scaled": 1.3662083920414887,
+          "n": 450,
+          "errors": 208,
+          "wrong_delta": -0.07542844643337102,
+          "right_delta": 0.056694553840527025
+        },
+        "refit": {
+          "raw": 1.3423525055546037,
+          "scaled": 1.3369308843905563,
+          "n": 450,
+          "errors": 201,
+          "wrong_delta": -0.06382651334927548,
+          "right_delta": 0.05840489218522814
+        }
+      },
+      "pilot_fit": 115.86064184701536,
+      "refit_fit": 123.994421938085,
+      "initial_sha": "e90ae42c67b12170e36839b134f521f0031a5115101523aebfa9c260f57f8e23"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2631825489916082,
+      "assessments": {
+        "initial": {
+          "raw": 0.2460284609377403,
+          "scaled": 0.27613280859504175,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.043925291420618566,
+          "right_delta": -0.013820943763317148
+        },
+        "refit": {
+          "raw": 0.24251382614372627,
+          "scaled": 0.27766036050388576,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.04652749530557424,
+          "right_delta": -0.011380960945414766
+        }
+      },
+      "pilot_fit": 1.2216495530446991,
+      "refit_fit": 1.1622634809464216,
+      "initial_sha": "b95629d6e28f107bd57086ea284c8563108c1141d8936b4810b77fcce5caa21f"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9221784160436073,
+      "assessments": {
+        "initial": {
+          "raw": 2.7140258780232283,
+          "scaled": 2.7012244486324657,
+          "n": 2934,
+          "errors": 1869,
+          "wrong_delta": -0.04776271172564428,
+          "right_delta": 0.03496128233488151
+        },
+        "refit": {
+          "raw": 2.6862355637402495,
+          "scaled": 2.6768967838032847,
+          "n": 2934,
+          "errors": 1827,
+          "wrong_delta": -0.045953990504463915,
+          "right_delta": 0.036615210567499425
+        }
+      },
+      "pilot_fit": 39.63613866409287,
+      "refit_fit": 30.951178918941878,
+      "initial_sha": "f8fe0d10ee93d15665aae975c149eaad34bb0632acb1594f77e07c07cc86c398"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8562284002000524,
+      "assessments": {
+        "initial": {
+          "raw": 1.3420609186772958,
+          "scaled": 1.3368227675713116,
+          "n": 450,
+          "errors": 210,
+          "wrong_delta": -0.056675090294928274,
+          "right_delta": 0.051436939188943855
+        },
+        "refit": {
+          "raw": 1.3034574302834983,
+          "scaled": 1.3058890000006962,
+          "n": 450,
+          "errors": 207,
+          "wrong_delta": -0.04946312271056668,
+          "right_delta": 0.05189469242776477
+        }
+      },
+      "pilot_fit": 113.86409211892169,
+      "refit_fit": 111.1963744739769,
+      "initial_sha": "405e42d7b2e3dc98745ef65360aebdc7bc251df1d2cb81093eef80ddbfc087c7"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2854666143139184,
+      "assessments": {
+        "initial": {
+          "raw": 0.2469515421727459,
+          "scaled": 0.2778366747920904,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.045659539415491245,
+          "right_delta": -0.014774406796146722
+        },
+        "refit": {
+          "raw": 0.2580072098378168,
+          "scaled": 0.2974643049871609,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.052159443690753614,
+          "right_delta": -0.012702348541409433
+        }
+      },
+      "pilot_fit": 1.5790923399617895,
+      "refit_fit": 1.2000494919484481,
+      "initial_sha": "71d70c824cbe8cd18a6b6f927e706949896f3eecd0e3ab6dca35829bab55b717"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9271698873599235,
+      "assessments": {
+        "initial": {
+          "raw": 2.687685929428593,
+          "scaled": 2.6779726049136072,
+          "n": 2934,
+          "errors": 1855,
+          "wrong_delta": -0.04304628272114221,
+          "right_delta": 0.03333295820615673
+        },
+        "refit": {
+          "raw": 2.6599736671491,
+          "scaled": 2.6527837757321255,
+          "n": 2934,
+          "errors": 1836,
+          "wrong_delta": -0.04136798113041599,
+          "right_delta": 0.03417808971344132
+        }
+      },
+      "pilot_fit": 40.70928356505465,
+      "refit_fit": 27.833594877971336,
+      "initial_sha": "c0947bcc36ea8a14f9e304182de2c65ea414981e4482b9432feb60a10a4925a4"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8688974573997257,
+      "assessments": {
+        "initial": {
+          "raw": 1.3457670041900986,
+          "scaled": 1.3424960858677548,
+          "n": 450,
+          "errors": 211,
+          "wrong_delta": -0.04941165626294864,
+          "right_delta": 0.04614073794060482
+        },
+        "refit": {
+          "raw": 1.347177553283222,
+          "scaled": 1.347557501357577,
+          "n": 450,
+          "errors": 207,
+          "wrong_delta": -0.047812514395804875,
+          "right_delta": 0.04819246247015972
+        }
+      },
+      "pilot_fit": 114.89783989894204,
+      "refit_fit": 125.97994351095986,
+      "initial_sha": "a6827c2d94a461e44e6f12a7063b605995c760691bc367e064ccd3089876934e"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2826578253116168,
+      "assessments": {
+        "initial": {
+          "raw": 0.26733385836634177,
+          "scaled": 0.2972207123887828,
+          "n": 90,
+          "errors": 6,
+          "wrong_delta": 0.04535230335008877,
+          "right_delta": -0.015465449327647828
+        },
+        "refit": {
+          "raw": 0.2569454512798468,
+          "scaled": 0.2868921619710546,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.045054314638526716,
+          "right_delta": -0.015107603947318934
+        }
+      },
+      "pilot_fit": 1.2813917569583282,
+      "refit_fit": 1.1892026859568432,
+      "initial_sha": "f173670248e5e5d8bafea305f34851927f75790e1c95eefdf2503f1e58347fa6"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9360499117356085,
+      "assessments": {
+        "initial": {
+          "raw": 2.6597309965433062,
+          "scaled": 2.6526922955788668,
+          "n": 2934,
+          "errors": 1858,
+          "wrong_delta": -0.03589040591966347,
+          "right_delta": 0.028851704955223274
+        },
+        "refit": {
+          "raw": 2.6365173137547417,
+          "scaled": 2.631615124913329,
+          "n": 2934,
+          "errors": 1845,
+          "wrong_delta": -0.034724604200359784,
+          "right_delta": 0.029822415358946957
+        }
+      },
+      "pilot_fit": 37.89187682501506,
+      "refit_fit": 26.200009764987044,
+      "initial_sha": "5de24be695a013979c8818190354085811401a7eed4662c08742004409913d27"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8928298527935112,
+      "assessments": {
+        "initial": {
+          "raw": 1.303457634192037,
+          "scaled": 1.3060643242934162,
+          "n": 450,
+          "errors": 204,
+          "wrong_delta": -0.035644299517421235,
+          "right_delta": 0.038250989618800524
+        },
+        "refit": {
+          "raw": 1.316771292031371,
+          "scaled": 1.3218999837571321,
+          "n": 450,
+          "errors": 211,
+          "wrong_delta": -0.03427784309568708,
+          "right_delta": 0.03940653482144806
+        }
+      },
+      "pilot_fit": 128.42795525304973,
+      "refit_fit": 105.65997885703109,
+      "initial_sha": "b08e3e26763a6dc94c5ea85c9f2251af1b15c5e4d6819c3fe6f8e4d9f4ed1d92"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2231945733255998,
+      "assessments": {
+        "initial": {
+          "raw": 0.21713323473848692,
+          "scaled": 0.23540229548477992,
+          "n": 90,
+          "errors": 3,
+          "wrong_delta": 0.030550230445799815,
+          "right_delta": -0.01228116969950675
+        },
+        "refit": {
+          "raw": 0.22096295883354775,
+          "scaled": 0.2418786192737033,
+          "n": 90,
+          "errors": 4,
+          "wrong_delta": 0.03221943731120681,
+          "right_delta": -0.011303776871051234
+        }
+      },
+      "pilot_fit": 1.5391317559406161,
+      "refit_fit": 1.0979898249497637,
+      "initial_sha": "1e4c208d07107aa8531b39e422a37cf0da41bdb4dd3dc52f323e5067b9832c1c"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9139330887592223,
+      "assessments": {
+        "initial": {
+          "raw": 2.68603044313814,
+          "scaled": 2.671336243441662,
+          "n": 2934,
+          "errors": 1866,
+          "wrong_delta": -0.053222064973836566,
+          "right_delta": 0.03852786527735831
+        },
+        "refit": {
+          "raw": 2.662335169786047,
+          "scaled": 2.6511081134147787,
+          "n": 2934,
+          "errors": 1850,
+          "wrong_delta": -0.05081616611132039,
+          "right_delta": 0.039589109740052426
+        }
+      },
+      "pilot_fit": 40.20038796705194,
+      "refit_fit": 29.30876017396804,
+      "initial_sha": "297c675c14bbab377f4594bff1110b624e3e60a8e2b56d129fbe4718360fdec4"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8359673868581012,
+      "assessments": {
+        "initial": {
+          "raw": 1.317347489204079,
+          "scaled": 1.311951791625821,
+          "n": 450,
+          "errors": 207,
+          "wrong_delta": -0.06328402423062332,
+          "right_delta": 0.05788832665236509
+        },
+        "refit": {
+          "raw": 1.333744691301135,
+          "scaled": 1.331871127865784,
+          "n": 450,
+          "errors": 211,
+          "wrong_delta": -0.059957554123747925,
+          "right_delta": 0.058083990688396765
+        }
+      },
+      "pilot_fit": 119.00094369600993,
+      "refit_fit": 121.48813045991119,
+      "initial_sha": "6f3f090dd5f0f1ef647d8b9c1479b4af65cce7ca86f94ea6e931ba8d3c2d2e0b"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.1880683151939593,
+      "assessments": {
+        "initial": {
+          "raw": 0.2549925443557311,
+          "scaled": 0.2761729795008624,
+          "n": 90,
+          "errors": 5,
+          "wrong_delta": 0.031523807714228705,
+          "right_delta": -0.01034337256909749
+        },
+        "refit": {
+          "raw": 0.23413930859656926,
+          "scaled": 0.25440876820226066,
+          "n": 90,
+          "errors": 5,
+          "wrong_delta": 0.030758539013709698,
+          "right_delta": -0.010489079408018282
+        }
+      },
+      "pilot_fit": 1.1449359750840813,
+      "refit_fit": 1.23879994393792,
+      "initial_sha": "b8fcd7bd59cbe88750fc46ea0c26156e4d38fb91d94d2268e31b3bb24d592251"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9421420306425716,
+      "assessments": {
+        "initial": {
+          "raw": 2.7097791080073614,
+          "scaled": 2.7019079450309618,
+          "n": 2934,
+          "errors": 1888,
+          "wrong_delta": -0.03356859131488134,
+          "right_delta": 0.025697428338481817
+        },
+        "refit": {
+          "raw": 2.67161329885892,
+          "scaled": 2.666412329459023,
+          "n": 2934,
+          "errors": 1875,
+          "wrong_delta": -0.03152509527294543,
+          "right_delta": 0.026324125873048422
+        }
+      },
+      "pilot_fit": 40.24238528602291,
+      "refit_fit": 29.62579719896894,
+      "initial_sha": "62a1e683825dcebc0f23ac736ca35c9971d59e440ee672ce0f1c27a235bfcf84"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8218794952445023,
+      "assessments": {
+        "initial": {
+          "raw": 1.388963079662826,
+          "scaled": 1.3756849681048122,
+          "n": 450,
+          "errors": 212,
+          "wrong_delta": -0.07737684852657246,
+          "right_delta": 0.06409873696855879
+        },
+        "refit": {
+          "raw": 1.3267685129653966,
+          "scaled": 1.3326300279985102,
+          "n": 450,
+          "errors": 203,
+          "wrong_delta": -0.06267188149286505,
+          "right_delta": 0.06853339652597847
+        }
+      },
+      "pilot_fit": 120.32622979197185,
+      "refit_fit": 126.16928207897581,
+      "initial_sha": "8183be019c1516a490e2a7595d169a7d386b6e344d429c0575c6c45f0dd7dfdf"
+    }
+  ],
+  "parent": {
+    "audit": "37c7e8d43b2c251e7b847260df97f4c298e5c65f081bf24fb205965eca1b51c2",
+    "manifest": "1c3e2d3a34051c395b5a9b3dd37fb026337b7a05d9f2f46d1b75af1ad21dcfe1"
+  },
+  "seconds": 8.047964691999368,
+  "audit_seconds": 4.173341001034714
+}

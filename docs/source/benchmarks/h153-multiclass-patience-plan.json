@@ -1,0 +1,79 @@
+{
+  "tasks": [
+    {
+      "name": "Helena",
+      "suite": "medium",
+      "openml_task_id": 168329,
+      "host": "dysprosium",
+      "width": 27
+    }
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    8
+  ],
+  "hosts": [
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 6,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "target": 1,
+  "metric": "geometric mean of within-task geometric mean TRAIN assessment logloss ratios",
+  "cap": 100,
+  "split_seed": 104890,
+  "hypothesis": "H153",
+  "assess_part": 0,
+  "inner_folds": 5,
+  "joint": {
+    "path_smooth": 20,
+    "max_delta_step": 1
+  },
+  "baseline": "H138 with deterministic column histograms and 30 rounds patience",
+  "candidate": "1000 trees patience for 100 classes, 10 rounds",
+  "task_guard": 1,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "source": {
+    "ruthenium": "7e9dc837cbd785a02165edc456b289f313a35b4c840ef095bf92a4188bfccd63",
+    "copper": "878aa6456c3b561b6cc09f7b7a80acf6480d809fe409a1f54aabe78678ec9c49",
+    "dysprosium": "6bd9ea8a0fea8a9e4b87c0ca90628306d0caf5af05b53fddf4368353a5040318"
+  },
+  "secondary_part": 3,
+  "secondary_split_seed": 104938,
+  "secondary_parts": 4,
+  "wide": 256,
+  "bins": 63,
+  "controls": [
+    "plain",
+    "short"
+  ],
+  "required_time_ratio": 0.95,
+  "loss_limit": 1,
+  "native_cap": 81
+}
