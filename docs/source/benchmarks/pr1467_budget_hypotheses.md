@@ -6895,3 +6895,25 @@ The incumbent guard and all original checkpoints stay unchanged.
 Use only pinned H120 TRAIN prefixes, the same H90 assessment,
 charging and all H120 thresholds. This is exploratory since the
 asymmetry was observed on these data. Two tests passed. No fits.
+
+### H124 result and H125 prospective order test · 2026-12-25 UTC
+
+[H124](h124-summary.json) after 60a82138 preserved 28 of the 29
+choices H120 lost. It rejected 22 pilots, losing only Australian
+fold 0. Ratios were 1.000016 to H104 and 0.983813 to plain. It
+failed on cost. Second-pilot rounds fell from 11,357 to 10,449
+(8.00% vs 10% required), total rounds to 64,209. No cutoff search.
+
+On the same H90 development data, 27 of the 29 higher proposals
+that retained 100 rounds beat 0.1 in stopping validation. H125
+asks whether changing the order of whole pilots can avoid the cost
+of a comparison. Start with the higher available rate. If the
+pilot reaches 100 retained rounds, use it for the refit. Otherwise
+try the lower rate if one exists, compare retained validation losses
+and keep 0.1 on ties. Charge every evaluated pilot and one refit.
+No prefix screens. Require 342 pairs, fewer total nominal rounds
+and trees, geometric TRAIN assessment ratios at most 1.002 to H104
+and 0.99 to plain, and no task above 1.02 to H104. The published
+H120 TRAIN records and H90 assessment predictions suffice for every
+action. Two tests passed, including absence of a second score when
+skipping. No training, external adaptation or speed claim.
