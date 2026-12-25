@@ -1,0 +1,51 @@
+{
+  "hypothesis": "H139",
+  "secondary": "H140",
+  "task": {
+    "name": "Dionis",
+    "suite": "large",
+    "openml_task_id": 189355
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "constraint": "1h8c",
+  "seed": 104732,
+  "split_seed": 104922,
+  "assessment_part": 0,
+  "inner_folds": 5,
+  "pilot_fraction": 0.8,
+  "minimum": 20,
+  "classes": 355,
+  "callback_seconds": 81,
+  "max_pipeline": 324,
+  "max_training": 3240,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "arms": [
+    "fixed",
+    "omit",
+    "support",
+    "fast"
+  ],
+  "secondary_split": 104929,
+  "secondary_folds": 16,
+  "loss_limit": 0.99,
+  "secondary_part": 2,
+  "leaves": 34,
+  "uniform": 0.3,
+  "control": 0.85,
+  "host": "ruthenium",
+  "fixed_rounds": 20,
+  "paired_fit_limit": 0.85,
+  "clock_fit_limit": 1.0
+}
