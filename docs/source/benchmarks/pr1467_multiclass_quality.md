@@ -6576,3 +6576,38 @@ One local test passed with two host skips. Three tests passed on
 Dysprosium including an earlier synthetic H138 pilot with no new
 fits. Frozen 1575 entries including the inherited files and tests,
 manifest `1c3e2d3a34051c395b5a9b3dd37fb026337b7a05d9f2f46d1b75af1ad21dcfe1`.
+
+### H150 partial evidence and H151–H152 design · 2026-12-25 UTC
+
+[Dysprosium H150](h150-dysprosium.json) started at 16:51:51 UTC
+after 93cc81d9. It completed all 27 cases in 263.09 s plus 11.33 s
+for the independent audit. Helena improved in all nine pairs
+with ratio 0.997164. Robert improved in five with ratio 0.999032.
+On mfeat-factors the coefficient exceeded one in all nine cases.
+Only one pair improved and the ratio of 1.077807 already fails the
+task guard. Complete the other prespecified tasks regardless.
+
+[H151 and H152](h151-pilot-temperature-plan.json) use the same
+frozen stopping coefficients. H151 tests whether the benefit of
+temperature scaling is larger for the pilot that supplied the
+coefficient than for its refit. Use both sets of saved H138
+assessment predictions. Require scaled/raw pilot ratio below one
+and the geometric ratio of pilot effect to refit effect below one,
+favoring the pilot on at least 23 cases and at least three tasks.
+Also decompose each logloss difference by correct and incorrect
+top class. A difference can reflect changed learning data as well
+as stopping-set reuse. No unique causal attribution.
+
+H152 tests keeping the calibrated pilot in place of rebuilding
+the model on all development rows. Require loss ratio at most
+1.002 against the unscaled refit and at most 1.02 per task.
+Require geometric pipeline fit cost ratio at most 0.8. This
+component cost excludes computing the coefficient and inference.
+A pass would require a subsequent end-to-end timing test.
+
+Require 45 valid TRAIN pairs and original H138 and H150 evidence
+hashes. No additional fitting or threshold selection from these
+rows. Use a second process with a separate softmax implementation.
+Each process limited to 300 seconds on a released host. Two tests
+passed locally and on Dysprosium. Dysprosium manifest
+`1365213148334c7ef7a84c037db1079035269d0d08d7d61d6f007da793f93fb6`.

@@ -1,0 +1,469 @@
+{
+  "host": "dysprosium",
+  "manifest": "1c3e2d3a34051c395b5a9b3dd37fb026337b7a05d9f2f46d1b75af1ad21dcfe1",
+  "records": [
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.3287971866848238,
+      "stopping": 0.07934201055317787,
+      "raw": 0.08928094107045922,
+      "scaled": 0.09359151521396612,
+      "pilot_sha": "d60b3d35de71da8bfe023363afa63a2ca690000edf2497689ad9085cd8fe2620",
+      "input_sha": "fece052ee0458f555c8b512959ee05ab2398a76f61e3f506cbfd214e84b6c83e",
+      "saved": "c0e747290c0b302de36b99e44b46c52073a96f8f4e8ac9ad02ddad210e1ef88c"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9189052165638714,
+      "stopping": 2.6928904386149823,
+      "raw": 2.6555069536429396,
+      "scaled": 2.647227898757623,
+      "pilot_sha": "cf387d239154728928c4b9438c3b76c7f20ba8d4d7c4152b5e502fa8d44e639e",
+      "input_sha": "c4895c77d423ebe10df8228ac7383835018361ccea760eed3548052ee2e70f7b",
+      "saved": "363f58b84ec3e7df70170016cd96572aaf0a1e177df2a0f321b3613d419aa42e"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8524911749154853,
+      "stopping": 1.3738670307733156,
+      "raw": 1.3403443642068058,
+      "scaled": 1.3341767110335943,
+      "pilot_sha": "d98e3addb502fe0083d3ed14121967ade642ff6e88e905ab686fa6011fb4196b",
+      "input_sha": "af9f9150757da5dddf0d375e1883dc696981539f7d3dcb59bf03ab97fb849311",
+      "saved": "d16fdc88e32322020c951bd440ab40240a57900b4ac6873e057c8e0e2b738caa"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2260567146913672,
+      "stopping": 0.08943558815748223,
+      "raw": 0.11126049957360146,
+      "scaled": 0.11352917469349952,
+      "pilot_sha": "25838e9d5bb004abc8bff50403a4301a31c849d8ba44809e4275f6e70c8b2953",
+      "input_sha": "cb39b0916bcce4833b41d832e4649a0cb275d66832642b15be22e5dd1faf9a2a",
+      "saved": "f5deb17669e22f3361f9552b8bb6bbf0a57993d512bf3acea3da614a438ca406"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9262807520317438,
+      "stopping": 2.689386660410163,
+      "raw": 2.645935854012513,
+      "scaled": 2.640636435369599,
+      "pilot_sha": "95d4742772023fd006b88479dc5bb2b2bed71d65f3ef642d5ac2749384842a5a",
+      "input_sha": "244ee32c88cf7ef2f115b5dd370cd700c93c6bf23351794ba0de3e1880588e30",
+      "saved": "0e65da6edddb45988dd0dad4026ff92d206087821f973af1479554e12846ec1e"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8866715479562117,
+      "stopping": 1.3494514452581448,
+      "raw": 1.334629214719113,
+      "scaled": 1.3291770890684211,
+      "pilot_sha": "9962fa12477cb59b6faa945eb31e83dcf45940618ca523335cec0cf63c15b36c",
+      "input_sha": "1379195821081feac0c32f505aa88825e8806bb3963660b7f4d67f87865bcabf",
+      "saved": "00960e44b6d9fc8cd33ca2aa6a27e74250a383e1cb663504c3f388e9516d6130"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.3482162417167274,
+      "stopping": 0.08131080616138274,
+      "raw": 0.13410449280079517,
+      "scaled": 0.14180098454195922,
+      "pilot_sha": "5dc995116997af46aa9ab5e80e4408f1aa78df61ed3d0a093ee317da79c85ae8",
+      "input_sha": "18556dba11a95d9d7c22cad5813c4d29d4e64da4fcb44b89e5910ef273d7a0cb",
+      "saved": "c9c773ce889b69063eb0f29a8bf63bb160fad7199e752bc3055991a93ca49e03"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9325509513691941,
+      "stopping": 2.664292036548102,
+      "raw": 2.701591899489235,
+      "scaled": 2.6923648541137313,
+      "pilot_sha": "1abdfbbda3582acc9378629ab83da9c318e2b3eae1da3f8c79476367fa8d96d9",
+      "input_sha": "7269872840723a029177a787c6c96a8f9f61adadc4461d4ebfc3a1b4b89f7915",
+      "saved": "e2f26fb19fbe21d7da611f5f9a0c8ae7b095417bf5c50e26ef23db47d2623d3f"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8595697884047695,
+      "stopping": 1.3498564004103124,
+      "raw": 1.3255350130343067,
+      "scaled": 1.3189240442711136,
+      "pilot_sha": "ed207d679be1a2888e7ba50c109cf32cc811261c77f945bf746fdf78bc89ddcf",
+      "input_sha": "7d3e6e1ae6046cd976ec730eb048a73961a13315c6fdb69956f7ee2cbe224aaf",
+      "saved": "a0e5df8b527bdb13bff0bbb9f44e688e92e0a741644d813df0d8961e65c422ff"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.1924299015263387,
+      "stopping": 0.09485747666120026,
+      "raw": 0.10825603964189666,
+      "scaled": 0.10716324193987276,
+      "pilot_sha": "cc748ee205ee0f6f7cab99f784553fa2bc65c14a88d0ad2b27950cf891ca25ae",
+      "input_sha": "c6e9d989b3e860944e84e8ca86aba9628c610e0f9f8e47ff006c3251792cef46",
+      "saved": "162fb0e42dc73ac3962a4e3b1c8d8309bd46693712a34e12e0369a511cfc688c"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9290517840527173,
+      "stopping": 2.6920228710411864,
+      "raw": 2.6866749299347474,
+      "scaled": 2.679191800767675,
+      "pilot_sha": "277a50f7053187b3e63bed3e2786b088a332b2bd0f4ed516418e4f58c749a32c",
+      "input_sha": "15a518af4baf8900416df01363730dca01d1b9c9bb70eb8097e19dfa86b72a1a",
+      "saved": "d39fba0384928d6ea30995d283b9ed9bec4660b4626f664600669496718970b1"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8389624284718593,
+      "stopping": 1.3904576014876178,
+      "raw": 1.3423525055546037,
+      "scaled": 1.3369308843905565,
+      "pilot_sha": "b6d68b0a4bed9aaa94c27a3b3f50511c76346b0e0dda37801c4e2c4f93250cbf",
+      "input_sha": "7e0c7846ee623971a9e266ec4f710a038895464e934cb5b50e97979b2feb2bb0",
+      "saved": "c5f0f114eb68f79f919e2d13409876ff2297213bb7b6054de8af4c5a762f76ab"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2631825489916082,
+      "stopping": 0.1006022902981526,
+      "raw": 0.24251382614372627,
+      "scaled": 0.27766036050388576,
+      "pilot_sha": "698836969fefba7ea9d5194f441b31d80b412b086ff6f8c195c01fefaf0775c0",
+      "input_sha": "59a0056b75619e076656fd2a6124eb1e5af707ad8b3b1d86e3607c15756dd384",
+      "saved": "f84656e1c853de42ee46c75263f7e988f046afd18814ec5aa3840ef361b3e06c"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9221784160436073,
+      "stopping": 2.6718689842525016,
+      "raw": 2.6862355637402495,
+      "scaled": 2.6768967838032847,
+      "pilot_sha": "4d70eef13d7010b8fac10f4a2e90cb8729e968940458fcd0e6eedd59179d5328",
+      "input_sha": "21c7d8859521ccbb15788bf0114489772cf696907d36eafc8d0ba00974b2aae4",
+      "saved": "75aa2bfe28cdb4689f80eb1f272b6696703028e9b952b646d71ae0e91a79b380"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8562284002000524,
+      "stopping": 1.374528488754313,
+      "raw": 1.3034574302834983,
+      "scaled": 1.3058890000006962,
+      "pilot_sha": "7fc9b86e604b3600eac0521d1e4bd356e2fa733f279e55a12a805e80eaee2c07",
+      "input_sha": "313354c8c2b4d9e369230981ed5f80b471f73e69cf3bbbc3682ba501ea7a9cfd",
+      "saved": "7fb5b905e9d11912a8cffdd4a3c27ffd264d6a24201aabb40f5aac1791632cb3"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2854666143139184,
+      "stopping": 0.09806461691611496,
+      "raw": 0.2580072098378168,
+      "scaled": 0.2974643049871609,
+      "pilot_sha": "309901fc4dfbb6f61b941ef253f96cfaab789fdafec70cee5867a45f69b7f9d4",
+      "input_sha": "0af3b8418947894729354d58e6146e54f7b013878b0c5ee034dbe61d10277342",
+      "saved": "bc621687f2de6129879d5c1bbcda05bf4f69647ee6c79428dc5013bd61824fca"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9271698873599235,
+      "stopping": 2.671702767747072,
+      "raw": 2.6599736671491,
+      "scaled": 2.6527837757321255,
+      "pilot_sha": "4c5e272ab90d7df258badb0d9779cb17127ecc0990da0a9bf0a814c229d2a09b",
+      "input_sha": "ebf1d3781010453d66fd8dd3db8049c44e0df19dcd2d86c262591dd20366634d",
+      "saved": "9abcab3a13c1b14965a0a6cadd76b524a2e81f68a6f946c848f85cc57a487ef0"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8688974573997257,
+      "stopping": 1.3931815901647795,
+      "raw": 1.347177553283222,
+      "scaled": 1.347557501357577,
+      "pilot_sha": "593fdf6436184c0416ffeeccadc68781ae9eb87d6f3794249214035b2a46038b",
+      "input_sha": "d17bbdef3eeb1d8522432edc5886d2f127a0233160b4ef8d25a07e38de8a24e3",
+      "saved": "47fb985ea70c26ecf30a952f869a957a2246596de92c0dd5bbd4c94e881bb0cf"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2826578253116168,
+      "stopping": 0.0930084786157285,
+      "raw": 0.2569454512798468,
+      "scaled": 0.2868921619710546,
+      "pilot_sha": "d32bb40cbf5a322c8daa08ffe5b8c8911f4863952bfa7215fa5ca785d643ffea",
+      "input_sha": "226c120b334f08c85e8135a853fc587675793e263c0cbba05e4ee2a47a4b620f",
+      "saved": "f6c9510e1aeef57d882c12affc725019f8e87485e90374dfe08c8aa04d25ea52"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9360499117356085,
+      "stopping": 2.665663991759355,
+      "raw": 2.6365173137547417,
+      "scaled": 2.631615124913329,
+      "pilot_sha": "b47abf804baca4fc10ae68a3720711429574349423d1ffb738d146fc91ff725a",
+      "input_sha": "0de14645699f7de0c5d0fb1c4aa35aa01336352e84c87a4147c157b782ef8b58",
+      "saved": "ce0b2ed3bef814d99e54b8d850805085d62b0346f6bd51091e3eb3fbda7a0670"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8928298527935112,
+      "stopping": 1.4146601437072732,
+      "raw": 1.316771292031371,
+      "scaled": 1.3218999837571321,
+      "pilot_sha": "b92a49779215ef77003e39256cebb86498731b38f9fef823fb28ff7859e60acb",
+      "input_sha": "b1f95f32c678004c9b089bb1a6a5f6d86fd728b2f21e10a27eae35569a057a28",
+      "saved": "57aa85e8abafa75bef6b621651a5985ac94252b447a729fae8ec8b354ef672de"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.2231945733255998,
+      "stopping": 0.1005061366171791,
+      "raw": 0.22096295883354775,
+      "scaled": 0.24187861927370327,
+      "pilot_sha": "fb3c7eb5ef24108dbda2ad76c37586d6102dbcd8cfad50942360e6ab4a619fab",
+      "input_sha": "f1ac4f1567a7e52bf4419b0926da8283c3be2e93465e44e00f0032c4e15708c2",
+      "saved": "78617fd6b2849edc0cdec2320fd09e75d2ba049d0e82bb9c46070054edc584b7"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9139330887592223,
+      "stopping": 2.6668882248117147,
+      "raw": 2.662335169786047,
+      "scaled": 2.6511081134147787,
+      "pilot_sha": "ee69def76d2a5977004bc1cd9177599d43090ab2472ff4ee5a82da16ab44d877",
+      "input_sha": "5ff13af8eadce852561ffb49896b4b017573e5d3ed56341db062f83dd1a27476",
+      "saved": "9b4fe808d9f4cb5a36fbcc53c72232e8fccf25d482b3a2c00b6f78e96487cb7c"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8359673868581012,
+      "stopping": 1.3987592031622371,
+      "raw": 1.333744691301135,
+      "scaled": 1.331871127865784,
+      "pilot_sha": "03ab8a4d1220da111f470dae1a3012f909fcb83246fcfe361bfeaa66e2f5ad93",
+      "input_sha": "ec2c2a19100c4bee5454e2ad5b6935856b1e4a2834cba913a123af37ed2221c0",
+      "saved": "04ab4daad3eacab5f48fc59ee7ae75d8d67c0c05f7a5bea4a570f532d2300557"
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.1880683151939593,
+      "stopping": 0.10402752872183273,
+      "raw": 0.23413930859656926,
+      "scaled": 0.25440876820226066,
+      "pilot_sha": "c280119ffb8fd43ba1580ef0feedd2d72a3467dcf3feea10ba6f08eabed66cc4",
+      "input_sha": "7b8a8ca4cc49417c1f452673e4429147a6d22d7203dbace44f3bc2b0ecb7b0bf",
+      "saved": "e90b631f1567dfad0e5010df56ad87d07d1875952bf255035fe40f5df14d8bd1"
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.9421420306425716,
+      "stopping": 2.6626315307249886,
+      "raw": 2.67161329885892,
+      "scaled": 2.666412329459023,
+      "pilot_sha": "2565eab92af037ef017b3dab289daf8763fef776d45ae5c5655f7b361589fd74",
+      "input_sha": "b3632b2669047b8244f1d31c5583824b240c995c241e3ac3155c2f334d6de49d",
+      "saved": "0ace4a173c4a24b8e723bf7f616a9bfecfa793215c5f7cd13ce413b84ee39798"
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8218794952445023,
+      "stopping": 1.4084325009342507,
+      "raw": 1.3267685129653966,
+      "scaled": 1.3326300279985102,
+      "pilot_sha": "6b9940f36ba547d40f9ec4875ce2a50fc4bf376cf7b0f388eb4f2e0120131521",
+      "input_sha": "1974af761f8bf569459edffcb8b9fd674e9c40dcf538edb3dee312ff44f86395",
+      "saved": "57f012f7a0883c23deaae4bd66a995206f959e4a7cbfcc4bef111ac5de2c8839"
+    }
+  ],
+  "seconds": 263.09460846707225,
+  "audit_seconds": 11.334847174002789,
+  "timings": [
+    14.248938206001185,
+    2.894429057952948,
+    24.966248887008987,
+    0.4809192520333454,
+    2.7234875659924,
+    24.387613628059626,
+    0.9136055519338697,
+    2.5365610369481146,
+    22.513756593922153,
+    0.5205730861052871,
+    2.542415778967552,
+    22.626648774021305,
+    0.531202711048536,
+    2.7775201700860634,
+    24.304374795989133,
+    0.5277542660478503,
+    2.77709581295494,
+    23.650984607986175,
+    0.5111078890040517,
+    2.550053921993822,
+    22.280573716037907,
+    0.5152892830083147,
+    2.977458187029697,
+    24.638878412079066,
+    0.511973088956438,
+    2.6406117459991947,
+    23.40004812204279
+  ]
+}
