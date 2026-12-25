@@ -1,0 +1,444 @@
+{
+  "host": "ruthenium",
+  "verified": 1568,
+  "manifest": "040bdd72ce1d48586f727bee68d4c3b42ef25c349ef826f3d171ccea5dc065b7",
+  "records": [
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 1,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 5,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.07944830390900035,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.0794515042932552,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.051418622347418355,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 99,
+            "validation": 0.07770199869992968,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.04805130330982877,
+          "actual": 99
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "vehicle",
+        "suite": "small",
+        "fold": 1,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 609,
+      "k": 4,
+      "assess": 152,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 42,
+            "validation": 0.517398837525097,
+            "budget": 72
+          },
+          "extra": {
+            "rounds": 52,
+            "validation": 0.5046817202740204,
+            "budget": 82
+          },
+          "rate": 0.075,
+          "horizon": 52,
+          "loss": 0.5809747156011915,
+          "actual": 52
+        },
+        "joint": {
+          "initial": {
+            "rounds": 46,
+            "validation": 0.5031039696817012,
+            "budget": 76
+          },
+          "extra": {
+            "rounds": 69,
+            "validation": 0.5054669848197311,
+            "budget": 99
+          },
+          "rate": 0.1,
+          "horizon": 46,
+          "loss": 0.5835151702942842,
+          "actual": 46
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Shuttle",
+        "suite": "medium",
+        "fold": 1,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 41760,
+      "k": 7,
+      "assess": 10440,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 97,
+            "validation": 0.0011069091013261067,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 91,
+            "validation": 0.0010685195678617827,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 91,
+          "loss": 0.0010211394682394677,
+          "actual": 91
+        },
+        "joint": {
+          "initial": {
+            "rounds": 96,
+            "validation": 0.0010941245024650762,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.0012373339811397755,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 96,
+          "loss": 0.0010039574488392735,
+          "actual": 96
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 5,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.0784973053877097,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.07526151184294583,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.05433838613449149,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.07965767590941764,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.07226538392359877,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.05187425893391834,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "vehicle",
+        "suite": "small",
+        "fold": 5,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 609,
+      "k": 4,
+      "assess": 152,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 52,
+            "validation": 0.5112262325125696,
+            "budget": 82
+          },
+          "extra": {
+            "rounds": 51,
+            "validation": 0.5304415360990647,
+            "budget": 81
+          },
+          "rate": 0.1,
+          "horizon": 52,
+          "loss": 0.5535393090869668,
+          "actual": 52
+        },
+        "joint": {
+          "initial": {
+            "rounds": 54,
+            "validation": 0.49346117302230535,
+            "budget": 84
+          },
+          "extra": {
+            "rounds": 86,
+            "validation": 0.5122683206240988,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 54,
+          "loss": 0.5351983493685215,
+          "actual": 54
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Shuttle",
+        "suite": "medium",
+        "fold": 5,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 41760,
+      "k": 7,
+      "assess": 10440,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 98,
+            "validation": 0.0008211264366964383,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 99,
+            "validation": 0.0008513909873576221,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 98,
+          "loss": 0.0011209825249191055,
+          "actual": 98
+        },
+        "joint": {
+          "initial": {
+            "rounds": 89,
+            "validation": 0.0008030938893318752,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 99,
+            "validation": 0.0009893293671344465,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 89,
+          "loss": 0.0014461529640533068,
+          "actual": 89
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "dilbert",
+        "suite": "small",
+        "fold": 8,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "joint",
+      "n": 7200,
+      "k": 5,
+      "assess": 1800,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.0766967061085045,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.07699090879294841,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.04663906270425013,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.08074015347227649,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 94,
+            "validation": 0.07609251268476819,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 94,
+          "loss": 0.0442564225820296,
+          "actual": 94
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "vehicle",
+        "suite": "small",
+        "fold": 8,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 610,
+      "k": 4,
+      "assess": 152,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 57,
+            "validation": 0.4573128219253251,
+            "budget": 87
+          },
+          "extra": {
+            "rounds": 75,
+            "validation": 0.46732260489758887,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 57,
+          "loss": 0.543096366529489,
+          "actual": 57
+        },
+        "joint": {
+          "initial": {
+            "rounds": 59,
+            "validation": 0.4736287960467696,
+            "budget": 89
+          },
+          "extra": {
+            "rounds": 84,
+            "validation": 0.45925481148609293,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 84,
+          "loss": 0.5446739656125659,
+          "actual": 84
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Shuttle",
+        "suite": "medium",
+        "fold": 8,
+        "side": "transfer",
+        "seed": 104732
+      },
+      "status": "valid",
+      "chosen": "plain",
+      "n": 41760,
+      "k": 7,
+      "assess": 10440,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 52,
+            "validation": 0.001028895987726248,
+            "budget": 82
+          },
+          "extra": {
+            "rounds": 68,
+            "validation": 0.000912126235942899,
+            "budget": 98
+          },
+          "rate": 0.075,
+          "horizon": 68,
+          "loss": 0.0011345857884296397,
+          "actual": 68
+        },
+        "joint": {
+          "initial": {
+            "rounds": 97,
+            "validation": 0.0010844844539337254,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.0012225101234747053,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 97,
+          "loss": 0.0013566495368439637,
+          "actual": 97
+        }
+      }
+    }
+  ]
+}

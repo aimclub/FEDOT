@@ -1,0 +1,337 @@
+{
+  "host": "ruthenium",
+  "verified": 1567,
+  "manifest": "af23228bc4622d26f48e140803688c172a9e93c8323581d324cbc01dcdd6e34c",
+  "records": [
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 0,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 163.0838782240171,
+          "initial": {
+            "rounds": 82,
+            "validation": 0.26649846068870714,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 82,
+          "loss": 0.27097762722170654,
+          "actual": 82
+        },
+        "bins": {
+          "fit": 145.5626437109895,
+          "initial": {
+            "rounds": 82,
+            "validation": 0.26480794790820944,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 82,
+          "loss": 0.27176289345363686,
+          "actual": 82
+        },
+        "columns": {
+          "fit": 175.7638836420374,
+          "initial": {
+            "rounds": 82,
+            "validation": 0.2665228019857333,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 82,
+          "loss": 0.27200296694059994,
+          "actual": 82
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 0,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 306173,
+      "k": 2,
+      "assess": 76543,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 145.05178284889553,
+          "initial": {
+            "rounds": 88,
+            "validation": 0.5854417593427925,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 88,
+          "loss": 0.5841711132485103,
+          "actual": 88
+        },
+        "bins": {
+          "fit": 144.68818399705924,
+          "initial": {
+            "rounds": 93,
+            "validation": 0.5869894907229175,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 93,
+          "loss": 0.5854182520456839,
+          "actual": 93
+        },
+        "columns": {
+          "fit": 146.82678752811626,
+          "initial": {
+            "rounds": 97,
+            "validation": 0.5852098559673914,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 97,
+          "loss": 0.584645944021357,
+          "actual": 97
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 4,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 6,
+      "results": {
+        "bins": {
+          "fit": 135.42553463589866,
+          "initial": {
+            "rounds": 91,
+            "validation": 0.2758596405414492,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 91,
+          "loss": 0.27614831544549717,
+          "actual": 91
+        },
+        "columns": {
+          "fit": 173.92051478708163,
+          "initial": {
+            "rounds": 84,
+            "validation": 0.2743128206132704,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 84,
+          "loss": 0.27616612489132086,
+          "actual": 84
+        },
+        "plain": {
+          "fit": 176.52351620909758,
+          "initial": {
+            "rounds": 84,
+            "validation": 0.27638801833045634,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 84,
+          "loss": 0.27742404813932336,
+          "actual": 84
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 4,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 306173,
+      "k": 2,
+      "assess": 76543,
+      "fits": 6,
+      "results": {
+        "bins": {
+          "fit": 141.94038450799417,
+          "initial": {
+            "rounds": 93,
+            "validation": 0.586933835782089,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 93,
+          "loss": 0.5856984402470626,
+          "actual": 93
+        },
+        "columns": {
+          "fit": 144.3862987778848,
+          "initial": {
+            "rounds": 98,
+            "validation": 0.5849681865680385,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 98,
+          "loss": 0.584159362822312,
+          "actual": 98
+        },
+        "plain": {
+          "fit": 147.79417892510537,
+          "initial": {
+            "rounds": 94,
+            "validation": 0.585807087945001,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 94,
+          "loss": 0.5843832330195408,
+          "actual": 94
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 9,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 50400,
+      "k": 10,
+      "assess": 12600,
+      "fits": 6,
+      "results": {
+        "columns": {
+          "fit": 149.26853365497664,
+          "initial": {
+            "rounds": 63,
+            "validation": 0.2976788672389253,
+            "budget": 93
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 63,
+          "loss": 0.27743500892300715,
+          "actual": 63
+        },
+        "plain": {
+          "fit": 174.28871741495095,
+          "initial": {
+            "rounds": 78,
+            "validation": 0.29630522571743195,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 78,
+          "loss": 0.27130061313636655,
+          "actual": 78
+        },
+        "bins": {
+          "fit": 145.1277813250199,
+          "initial": {
+            "rounds": 75,
+            "validation": 0.2936195696677766,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 75,
+          "loss": 0.27270081962101855,
+          "actual": 75
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 9,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 306173,
+      "k": 2,
+      "assess": 76543,
+      "fits": 6,
+      "results": {
+        "columns": {
+          "fit": 142.60502714000177,
+          "initial": {
+            "rounds": 93,
+            "validation": 0.5854136941226615,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 93,
+          "loss": 0.583599794384391,
+          "actual": 93
+        },
+        "plain": {
+          "fit": 148.6617048989283,
+          "initial": {
+            "rounds": 92,
+            "validation": 0.5850346893223177,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 92,
+          "loss": 0.5834103273059253,
+          "actual": 92
+        },
+        "bins": {
+          "fit": 145.01279415900353,
+          "initial": {
+            "rounds": 92,
+            "validation": 0.5868628007362275,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 92,
+          "loss": 0.584691747893869,
+          "actual": 92
+        }
+      }
+    }
+  ]
+}
