@@ -1,0 +1,163 @@
+{
+  "host": "ruthenium",
+  "manifest": "282a617b49c480bccf53218153972635efb70639f5115b85cd934b3da691c499",
+  "records": [
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8494758905690105,
+      "stopping": 0.2696148148582585,
+      "raw": 0.2596964452191003,
+      "scaled": 0.2580016571389154,
+      "pilot_sha": "058f0adf611cb73aa8b583c3e5ac664fe5ee5c0bdfaede27becd43bcaa39cf96",
+      "input_sha": "532a2cb38a4bae3fadeeccd1f68b5a53fdfebd0ff75be9b027c58a4c9218c826",
+      "saved": "247017a59b120b017758c6762280292c41552046b43f1ab76f2f6e0f827acab0"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.842507831108378,
+      "stopping": 0.27088181448857906,
+      "raw": 0.2569309115354403,
+      "scaled": 0.2548869464027566,
+      "pilot_sha": "4d816bcad8bd4745a19b05110a42664183f8a735aa416e9efcf016c0585d80f4",
+      "input_sha": "7b9ddedb9f3b90ef548770938c1f256c54cb903940cd3b1e35edb7c5aea52da2",
+      "saved": "44a44efd6c48b235b0d6072c3b8fa8079732a455895cb4c45d414a56044faed5"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8478717874568247,
+      "stopping": 0.2650263840474222,
+      "raw": 0.25324294478566617,
+      "scaled": 0.25098429866078764,
+      "pilot_sha": "e3f9ac143b26ea3ec0f32d599bb0799b0958a868c43b3a708c27639c90da47fb",
+      "input_sha": "77b3e8745df230f9c042f0d154e2bf6fde67c7274f3e8679b76e3aaefdbfa8d7",
+      "saved": "f1be585c1680427a41707553a45dfdafc8369d3052d5dc04e9d46d896a13c7cf"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8578265019787068,
+      "stopping": 0.26766198857734236,
+      "raw": 0.2568562083075464,
+      "scaled": 0.2546630834569457,
+      "pilot_sha": "82b7240750f31cc152ba1cb438d07b02cb7cfff98a73ea421e50b00fbe21d6b5",
+      "input_sha": "11d02c5e6ef302710423be0877359bb901523199e27c65088ffa8097619f482c",
+      "saved": "7ebfb5767a4b526d73501e7625bce783f074e467f77fc27c3176d4b0f213cd47"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8646131088426046,
+      "stopping": 0.2689840211672592,
+      "raw": 0.2502195770467384,
+      "scaled": 0.24948939819874263,
+      "pilot_sha": "b16494211334da2d44cab8388b9587a61c9fe7cec2ed2e15cf9cf702afa07daf",
+      "input_sha": "c403eb16bd003664b4da2181894bb6d71408df2b2312aea8a1c5ebc0cb9038e6",
+      "saved": "96e8903243f96b981028760ebc9355fcc4b59d5c9d2a541f4645a77761b8eba8"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8406140206971031,
+      "stopping": 0.2745561782790699,
+      "raw": 0.2553754785020937,
+      "scaled": 0.253676830773762,
+      "pilot_sha": "2f8763d3071c73953599debe60eed816eeb112a952b0eb81ce17d3bfaa2228bb",
+      "input_sha": "394076b8fba41536029c353f2a137a3d2ef5abd0bf833fbf0d4b557da199e227",
+      "saved": "d68e6f926a792c6f0d84b3624e6a4016168d7553349e6aae21999bff6386ebc0"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8429271047752991,
+      "stopping": 0.27184977784095354,
+      "raw": 0.24113981749073135,
+      "scaled": 0.24147791448157874,
+      "pilot_sha": "47ac27556291dfa8696210d15e97371048932c48bbe4b4b2845eed9412152813",
+      "input_sha": "b35cf6a5c09b6c05abd9d2508d6c7b66b5c34c37b8650602b256e8fb6351f1ab",
+      "saved": "29bf8c21dd17ff601a4b7348bd6b318218def48970863cb54ccb07b11b17e153"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8614947048445174,
+      "stopping": 0.2684992396159538,
+      "raw": 0.24658676818509595,
+      "scaled": 0.24579769509041752,
+      "pilot_sha": "4ad42378c21f8f92d1b46be3a5cbb55a1b47218e38f57fc199f33407d0901786",
+      "input_sha": "262a23fc362c1ab8d40ef1b8f00040d17799f3aade0d772708557f3d43e6d49a",
+      "saved": "5b78ae6672f813608efe9b12d9c23474d07da3dda66f8ea955ca708f99bf2b9e"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8390422102856974,
+      "stopping": 0.26955503049700136,
+      "raw": 0.23486069606952806,
+      "scaled": 0.2354714368871926,
+      "pilot_sha": "0d51fb67ea0aaea0b9c1740054a7ed64fbffb9b30e5e50d9096737d195a127da",
+      "input_sha": "f18081bbb6a219cda51774821726ae2813cc9057e5479690a4330dbba41a6a61",
+      "saved": "751dec1ca6c5d12388cba60569ba9abe2d3cde2a2fdd545d5b6582e738d3bd38"
+    }
+  ],
+  "seconds": 470.3120499389479,
+  "audit_seconds": 12.164193582953885,
+  "timings": [
+    72.58418553392403,
+    49.0150227380218,
+    49.15628850797657,
+    48.355025872937404,
+    48.606302784057334,
+    48.53737239597831,
+    48.36191000207327,
+    48.718550074030645,
+    48.823603663011454
+  ]
+}

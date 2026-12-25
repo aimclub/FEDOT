@@ -1,0 +1,37 @@
+{
+  "h138": {
+    "ratio": 0.9562663081156544,
+    "tasks": {
+      "Fashion-MNIST": 0.9633680925379571,
+      "Helena": 0.9488249043580633,
+      "Robert": 0.9872344562865257,
+      "Volkert": 0.9967646893207345,
+      "mfeat-factors": 0.8890025172278561
+    },
+    "wins": 25,
+    "worst_leave_one_out": 0.973862898346103,
+    "passed": true
+  },
+  "h143": {
+    "ratio": 0.9812215188283567,
+    "tasks": {
+      "Fashion-MNIST": 0.968545358651605,
+      "Helena": 0.9506737993888245,
+      "Robert": 0.9735748397472211,
+      "Volkert": 0.9999660294936966,
+      "mfeat-factors": 1.0146803322474909
+    },
+    "wins": 23,
+    "worst_leave_one_out": 0.9890106056466781,
+    "passed": true
+  },
+  "stable_tasks": [
+    "Fashion-MNIST",
+    "Helena",
+    "Robert",
+    "Volkert"
+  ],
+  "matched": 30,
+  "both_win": 20,
+  "passed": true
+}

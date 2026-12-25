@@ -1,0 +1,163 @@
+{
+  "host": "copper",
+  "manifest": "7a465e9b2a53b4b3289f3d690f3e923fa4dce79170d32d215ec5133933b79e5e",
+  "records": [
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0835039637931914,
+      "stopping": 0.8742383211293546,
+      "raw": 0.8897850911928287,
+      "scaled": 0.8875593983585336,
+      "pilot_sha": "ecf8f9a66059e8447284b3682e76f50f1eca3ccfefc7b15bda10d734d96539ad",
+      "input_sha": "b529573582d3118580623d1318f93fc47ecc58e32d13f89740222c22049ecb92",
+      "saved": "6422471bfc54e3f54e3e2552fb9e35d4b67dfe265b0a42586f04ee046f209138"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0892773947525711,
+      "stopping": 0.8698730690478875,
+      "raw": 0.8999790993045262,
+      "scaled": 0.8975022363774033,
+      "pilot_sha": "d637190c616fd824f88ba9435e742679e7c4e833664d0d67dfe19f2c45236a15",
+      "input_sha": "ddcb28f7d2e482395399f065850d1e43d7cd20d5ba2259dffb22a76571ffc37c",
+      "saved": "ac36596ebaca50726936a6bb8e2e8acb8b568a292240bca27809309183088d9b"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0724107521491533,
+      "stopping": 0.8778615520340431,
+      "raw": 0.9046058006660281,
+      "scaled": 0.902465964828767,
+      "pilot_sha": "a6d03577a61fbbfa76b0cb0864e809d72ef678295bc267f8dbd946f7a0698f49",
+      "input_sha": "a6d099714f247799856d14d76d4709f5ead611a1ce03962bfef871519b7c15cc",
+      "saved": "6bdd78b9ee246620b95e674840831f6d0faf801e18873aa2b44e83f0bc6ffc3e"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0645927707191731,
+      "stopping": 0.8827299457123703,
+      "raw": 0.9007952548960445,
+      "scaled": 0.8990505982528227,
+      "pilot_sha": "f900cf94cc7d4bfa2b4dcc8e109876979b1d0f42dbe64cac42bb14c96e507877",
+      "input_sha": "14b14054ca4a19f112ef8dde27cb7e5d16f814d8e90cda54f6c6b19c1d75198a",
+      "saved": "a400f71656b047586948a8c7f872d37f60b4f7a2da285e79d2d8554fcb6f42e1"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0734899487251823,
+      "stopping": 0.8775256432848699,
+      "raw": 0.8940299685909127,
+      "scaled": 0.8922714662250223,
+      "pilot_sha": "c7574e9d78f7bebf4c0e9a2e3eedd041267ad75fed53d171b53967b015178e70",
+      "input_sha": "e81323463fce75bfa001949da53cce272442e89a74a2be2d845908278f16a620",
+      "saved": "4dd1f0d39401e718af4943ae70a46ea17f4107251c2184d842ec8e66e6f5fbf2"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0595436925905233,
+      "stopping": 0.8874037486098182,
+      "raw": 0.8727323432765279,
+      "scaled": 0.8697619542222929,
+      "pilot_sha": "9b4889f36ba637f93d80183fe5ecb4aeb8f5489dc3c29f77236db2ff02dd311d",
+      "input_sha": "d2809992714388fb75073d847dc51083d69d7b3fcd46bc5188e1f825149257f0",
+      "saved": "7597a41f3becee31b41ba4d0c8acd1370c1419fc6203c5f9412775292f1dfb45"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0707963069689868,
+      "stopping": 0.8785711048942066,
+      "raw": 0.87386937881244,
+      "scaled": 0.8706012196289583,
+      "pilot_sha": "c2d0320edae763f48a578e92d5c03378fabe79c018c0349b8e94b1537d0faf6b",
+      "input_sha": "c0f43c7c1ee6705e57c2e1a475b713308e0a9074631a84c7f1f8e9774649a044",
+      "saved": "d67c02558ab49743aa2a1aa815c4070d35f34b6deebbdb804985fc725c264bb9"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0639235609451134,
+      "stopping": 0.8899805202004741,
+      "raw": 0.8465280238109028,
+      "scaled": 0.8421626649997377,
+      "pilot_sha": "627bf43ac8ec5dc5117a6b8d51f0b7c059acd5d9fd750d8a35bf154ae3dbae8a",
+      "input_sha": "5d39c6b30bba3b2b2106afb324090eb24cfa519eb0489ff2379a290b82db9b82",
+      "saved": "28cab8e644f4dfd057ba6460a7193b29034e6e6ff0f517664d665e2f5aa21cb2"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.061481427776016,
+      "stopping": 0.8889140731190404,
+      "raw": 0.860117077248511,
+      "scaled": 0.856683794763613,
+      "pilot_sha": "cc7b9b9f47162763e760d661a4cdb81d241bf48c7ef24feec7e33aa1b7f3180d",
+      "input_sha": "c6372955778cc475d40cf72c3ff4e067655088d088ed8ad95c67860fa261b8d0",
+      "saved": "9e7cba581b537ec205e7a1703d57409226e2bef04ce88f97e2b52f646ccaed78"
+    }
+  ],
+  "seconds": 44.15142008999828,
+  "audit_seconds": 14.627390445093624,
+  "timings": [
+    20.51760848297272,
+    2.007240386097692,
+    2.0199679010547698,
+    2.230271223001182,
+    2.2263521919958293,
+    2.246275156037882,
+    2.1662511540343985,
+    2.00630976294633,
+    2.065635189996101
+  ]
+}

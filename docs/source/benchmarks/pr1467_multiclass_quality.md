@@ -6713,3 +6713,46 @@ audited four-fit transport smoke passed. Verified 1578 entries
 in terminal-pair-v2-20261225,
 `2efb79173c915c42e5cf9e87f23dea4ab82b6bb9a2e63ac9a88acd2db0725a1b`.
 No main H154 job before the independent H145 audit.
+
+## Final internal checks for H143 through H154, 25 December
+
+H143 finished at 17:43:29 UTC. All 1572 Ruthenium entries
+verified. The [30 observations](h143-summary.json) include
+180 fits on TRAIN. Sampling 30% of rows reduced the geometric
+fit ratio to 0.782885 against the regularized 85% arm, but its
+assessment logloss ratio was 1.073019 with losses on every task.
+H143 failed. [H148](h148-summary.json) passed its separate check
+of regularization at 85% versus plain on disjoint 5% assessment
+subsets over the same six folds. Ratios were 0.956266 and
+0.981222 with 25 and 23 wins out of 30 respectively, 20 in
+common. Four tasks improved on both subsets. The worst ratios
+after leaving one task out were 0.973863 and 0.989011.
+mfeat-factors went from 0.889003 to 1.014680.
+
+[H149](h149-summary.json) passed on 45 internal assessments.
+Cross-fitted temperature calibration on separate labels gave
+0.984642 for the joint arm (42 wins) and 0.985563 for plain
+(41 wins). Transferring a coefficient from stopping data to the
+refit in [H150](h150-summary.json) failed at 1.012777 despite
+31 wins, including a task ratio of 1.077807 on mfeat-factors.
+[H151 and H152](h151-summary.json) both failed. Calibration
+helped the pilot relatively more than the refit (0.992088,
+36 wins) but the pilot ratio itself was 1.004764. Keeping the
+calibrated pilot instead of refitting cost 0.499398 of the fit
+time and gave 1.018499 loss with only six wins. All values
+come from TRAIN. No further outer evaluation or deployment.
+
+[H144 on Copper](h144-copper.json) ended at 17:59 UTC with
+1547 entries verified. The independent audit found 57 valid
+runs and three fold 9 failures from disk quota exhaustion in
+AMLB (fast, support and omit). Even the fast run with diagnostic
+output is a failed job. No retries. H144, H145 and H146 all
+failed completeness. Before and after hashes were stable within
+each valid fit. With automatic histogram choice no pair had
+identical pre-output hashes in ten comparisons. With fixed
+deterministic settings all nine available pairs matched exactly
+on booster and probability hashes, with a fit ratio of 0.630319.
+The nine clocked pairs gave fit and assessment loss ratios of
+0.710419 and 0.640163. These partial results are descriptive.
+H154 was cancelled before launch because H145 did not pass,
+despite the separate H153 result.

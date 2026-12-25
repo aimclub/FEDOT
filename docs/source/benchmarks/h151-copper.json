@@ -1,0 +1,291 @@
+{
+  "host": "copper",
+  "manifest": "355fc1d982298e41669f122b9759e925ed7d3fa1abf3ebae211f1b9466085197",
+  "records": [
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0835039637931914,
+      "assessments": {
+        "initial": {
+          "raw": 0.9034735635290804,
+          "scaled": 0.9021053638335212,
+          "n": 2624,
+          "errors": 850,
+          "wrong_delta": 0.02139859254924503,
+          "right_delta": -0.022766792244804247
+        },
+        "refit": {
+          "raw": 0.8897850911928287,
+          "scaled": 0.8875593983585336,
+          "n": 2624,
+          "errors": 844,
+          "wrong_delta": 0.02099698834179091,
+          "right_delta": -0.023222681176086148
+        }
+      },
+      "pilot_fit": 23.81538110296242,
+      "refit_fit": 23.56782681099139,
+      "initial_sha": "1565b0176b5e586220cd1e0f96c48e1f65cb826d4ec3d59edf40f62d65ee5b0f"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0892773947525711,
+      "assessments": {
+        "initial": {
+          "raw": 0.9161351553946712,
+          "scaled": 0.9154246493510039,
+          "n": 2624,
+          "errors": 849,
+          "wrong_delta": 0.02381427476855789,
+          "right_delta": -0.024524780812225182
+        },
+        "refit": {
+          "raw": 0.8999790993045262,
+          "scaled": 0.8975022363774031,
+          "n": 2624,
+          "errors": 826,
+          "wrong_delta": 0.022736107851607346,
+          "right_delta": -0.02521297077873032
+        }
+      },
+      "pilot_fit": 9.805862882058136,
+      "refit_fit": 28.630640930030495,
+      "initial_sha": "438790c1027590c659f46b9d16a530880c99657ec4292ba9dc1153d463c9cb44"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0724107521491533,
+      "assessments": {
+        "initial": {
+          "raw": 0.9135254828724577,
+          "scaled": 0.912161908783898,
+          "n": 2624,
+          "errors": 856,
+          "wrong_delta": 0.018953987262602556,
+          "right_delta": -0.02031756135116222
+        },
+        "refit": {
+          "raw": 0.9046058006660281,
+          "scaled": 0.902465964828767,
+          "n": 2624,
+          "errors": 861,
+          "wrong_delta": 0.01808232698237661,
+          "right_delta": -0.020222162819637773
+        }
+      },
+      "pilot_fit": 22.880587280960754,
+      "refit_fit": 26.39840448705945,
+      "initial_sha": "986dd7a125ecb013c33a96bf9255c86b64d9d405e19e5c3880ddd405c0edb204"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0645927707191731,
+      "assessments": {
+        "initial": {
+          "raw": 0.9199248570989967,
+          "scaled": 0.9194889817329449,
+          "n": 2624,
+          "errors": 850,
+          "wrong_delta": 0.017774800711858742,
+          "right_delta": -0.018210676077910697
+        },
+        "refit": {
+          "raw": 0.9007952548960445,
+          "scaled": 0.8990505982528227,
+          "n": 2624,
+          "errors": 834,
+          "wrong_delta": 0.016751154851999024,
+          "right_delta": -0.018495811495220775
+        }
+      },
+      "pilot_fit": 10.338486055028625,
+      "refit_fit": 20.15921396308113,
+      "initial_sha": "53ff2b441ff2f1efc690f8312e37abaf0b9f7d2ae8f456d1bed3336bb19e78c4"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0734899487251823,
+      "assessments": {
+        "initial": {
+          "raw": 0.9072329791711043,
+          "scaled": 0.9064503009287967,
+          "n": 2624,
+          "errors": 822,
+          "wrong_delta": 0.020231991785233598,
+          "right_delta": -0.021014670027541208
+        },
+        "refit": {
+          "raw": 0.8940299685909127,
+          "scaled": 0.8922714662250223,
+          "n": 2624,
+          "errors": 812,
+          "wrong_delta": 0.019344960772616486,
+          "right_delta": -0.021103463138506782
+        }
+      },
+      "pilot_fit": 24.79870782396756,
+      "refit_fit": 25.278001555008814,
+      "initial_sha": "b37ca83eabb5d0b673437fe53897586d93b4ddfe85e3aedbb7cd9b1a287dbae5"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0595436925905233,
+      "assessments": {
+        "initial": {
+          "raw": 0.894126441778329,
+          "scaled": 0.8926223253497458,
+          "n": 2624,
+          "errors": 822,
+          "wrong_delta": 0.015858267268772153,
+          "right_delta": -0.017362383697355505
+        },
+        "refit": {
+          "raw": 0.8727323432765279,
+          "scaled": 0.8697619542222929,
+          "n": 2624,
+          "errors": 796,
+          "wrong_delta": 0.014762849305794846,
+          "right_delta": -0.01773323836002992
+        }
+      },
+      "pilot_fit": 10.05780363001395,
+      "refit_fit": 20.940833607921377,
+      "initial_sha": "b10e565b045e4ff22d8f2a152571e6e542eea0c63eb17160153691506b6023dc"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0707963069689868,
+      "assessments": {
+        "initial": {
+          "raw": 0.888995991037773,
+          "scaled": 0.8877636211732868,
+          "n": 2624,
+          "errors": 834,
+          "wrong_delta": 0.018746896564772093,
+          "right_delta": -0.019979266429258333
+        },
+        "refit": {
+          "raw": 0.87386937881244,
+          "scaled": 0.8706012196289583,
+          "n": 2624,
+          "errors": 806,
+          "wrong_delta": 0.017393894894224445,
+          "right_delta": -0.020662054077706233
+        }
+      },
+      "pilot_fit": 19.766568755963817,
+      "refit_fit": 24.888892974006012,
+      "initial_sha": "4b222e016bf1640fc40888a63165c851fd21285c9ec591404581e6e88f98391a"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.0639235609451134,
+      "assessments": {
+        "initial": {
+          "raw": 0.8677490265308675,
+          "scaled": 0.8650714932852868,
+          "n": 2624,
+          "errors": 802,
+          "wrong_delta": 0.016012482478787154,
+          "right_delta": -0.01869001572436778
+        },
+        "refit": {
+          "raw": 0.8465280238109028,
+          "scaled": 0.8421626649997377,
+          "n": 2624,
+          "errors": 787,
+          "wrong_delta": 0.014497932251100092,
+          "right_delta": -0.01886329106226506
+        }
+      },
+      "pilot_fit": 10.153960363008082,
+      "refit_fit": 22.570978060015477,
+      "initial_sha": "bc1f45e5a4c2ff5aa3310878ee5ae1e77e674ecd536f4e8683f682511384acd5"
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 1.061481427776016,
+      "assessments": {
+        "initial": {
+          "raw": 0.8778187828358188,
+          "scaled": 0.8756572028229019,
+          "n": 2624,
+          "errors": 810,
+          "wrong_delta": 0.015759197939403644,
+          "right_delta": -0.01792077795232058
+        },
+        "refit": {
+          "raw": 0.860117077248511,
+          "scaled": 0.856683794763613,
+          "n": 2624,
+          "errors": 785,
+          "wrong_delta": 0.014955160906174268,
+          "right_delta": -0.018388443391072085
+        }
+      },
+      "pilot_fit": 26.770184829016216,
+      "refit_fit": 18.739988023065962,
+      "initial_sha": "b908240eb23886e9c81d408b38ab56065c42252d02671fc2e46f26dfe52952ad"
+    }
+  ],
+  "parent": {
+    "audit": "f8cf683f47b8883243c311acec6ce6b9b58b933575940c151be151a9f2bcad0f",
+    "manifest": "7a465e9b2a53b4b3289f3d690f3e923fa4dce79170d32d215ec5133933b79e5e"
+  },
+  "seconds": 10.534890076029114,
+  "audit_seconds": 6.947273419937119
+}

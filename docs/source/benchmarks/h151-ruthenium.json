@@ -1,0 +1,291 @@
+{
+  "host": "ruthenium",
+  "manifest": "0c0b307827bfb111758d32ac6df35e6f1cf6d3b974ba97fd8afcb05aeab8c7ce",
+  "records": [
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8494758905690105,
+      "assessments": {
+        "initial": {
+          "raw": 0.2734289781141711,
+          "scaled": 0.26821969188046485,
+          "n": 3150,
+          "errors": 316,
+          "wrong_delta": -0.020843766186439565,
+          "right_delta": 0.015634479952733298
+        },
+        "refit": {
+          "raw": 0.2596964452191003,
+          "scaled": 0.2580016571389154,
+          "n": 3150,
+          "errors": 296,
+          "wrong_delta": -0.018260235937763356,
+          "right_delta": 0.016565447857578405
+        }
+      },
+      "pilot_fit": 92.58035945694428,
+      "refit_fit": 87.4117137939902,
+      "initial_sha": "c255db82da2d810b2b80dd47886a0c33566d098779b341ab8c9fed81f1722a87"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.842507831108378,
+      "assessments": {
+        "initial": {
+          "raw": 0.2786801885576747,
+          "scaled": 0.271753450259464,
+          "n": 3150,
+          "errors": 308,
+          "wrong_delta": -0.022908836366882054,
+          "right_delta": 0.015982098068671364
+        },
+        "refit": {
+          "raw": 0.2569309115354403,
+          "scaled": 0.2548869464027566,
+          "n": 3150,
+          "errors": 300,
+          "wrong_delta": -0.018978012730870526,
+          "right_delta": 0.016934047598186827
+        }
+      },
+      "pilot_fit": 84.86495511594694,
+      "refit_fit": 85.53707787406165,
+      "initial_sha": "f0527923f24ddd22a07a3126e7f346ff2eef99cf952731ade4d0750e347ca5c8"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8478717874568247,
+      "assessments": {
+        "initial": {
+          "raw": 0.26375725766206615,
+          "scaled": 0.2587518526428374,
+          "n": 3150,
+          "errors": 288,
+          "wrong_delta": -0.020785231010399315,
+          "right_delta": 0.015779825991170594
+        },
+        "refit": {
+          "raw": 0.25324294478566617,
+          "scaled": 0.2509842986607876,
+          "n": 3150,
+          "errors": 290,
+          "wrong_delta": -0.01861918691967885,
+          "right_delta": 0.016360540794800305
+        }
+      },
+      "pilot_fit": 94.27464058005717,
+      "refit_fit": 91.1316383110825,
+      "initial_sha": "ad1baa43c5a3fa891706836cb9fadc29105cf55565bd7d9a8099992212c6262b"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8578265019787068,
+      "assessments": {
+        "initial": {
+          "raw": 0.26113592912804107,
+          "scaled": 0.2576058989147594,
+          "n": 3150,
+          "errors": 305,
+          "wrong_delta": -0.01835260052178878,
+          "right_delta": 0.014822570308507109
+        },
+        "refit": {
+          "raw": 0.2568562083075464,
+          "scaled": 0.2546630834569457,
+          "n": 3150,
+          "errors": 306,
+          "wrong_delta": -0.017530258988245853,
+          "right_delta": 0.015337134137645191
+        }
+      },
+      "pilot_fit": 84.82578696205746,
+      "refit_fit": 86.8487967660185,
+      "initial_sha": "5456f91146ff06478f30498ae558ec3422eb6bb78b623074a9610d51d8e6935d"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8646131088426046,
+      "assessments": {
+        "initial": {
+          "raw": 0.26071467245636637,
+          "scaled": 0.25796187320023767,
+          "n": 3150,
+          "errors": 307,
+          "wrong_delta": -0.016817085436695283,
+          "right_delta": 0.014064286180566597
+        },
+        "refit": {
+          "raw": 0.2502195770467384,
+          "scaled": 0.24948939819874263,
+          "n": 3150,
+          "errors": 285,
+          "wrong_delta": -0.015626397938865406,
+          "right_delta": 0.014896219090869658
+        }
+      },
+      "pilot_fit": 95.31618942203932,
+      "refit_fit": 90.67122180899605,
+      "initial_sha": "3ac1e08305f98cefd6afc8ab11344fb549863e9c35f91a49b267dccedc71a261"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8406140206971031,
+      "assessments": {
+        "initial": {
+          "raw": 0.26135397042118086,
+          "scaled": 0.2569621970186284,
+          "n": 3150,
+          "errors": 299,
+          "wrong_delta": -0.02108653749207956,
+          "right_delta": 0.016694764089527084
+        },
+        "refit": {
+          "raw": 0.2553754785020937,
+          "scaled": 0.253676830773762,
+          "n": 3150,
+          "errors": 296,
+          "wrong_delta": -0.019193031571314346,
+          "right_delta": 0.017494383842982655
+        }
+      },
+      "pilot_fit": 89.05934650497511,
+      "refit_fit": 89.71117455500644,
+      "initial_sha": "ef5004cba359f391bb2c9cc6e4d261e338e9110755b3697503d477d184ef183e"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8429271047752991,
+      "assessments": {
+        "initial": {
+          "raw": 0.2506921388930621,
+          "scaled": 0.2483426652019429,
+          "n": 3150,
+          "errors": 298,
+          "wrong_delta": -0.018960352928171737,
+          "right_delta": 0.01661087923705254
+        },
+        "refit": {
+          "raw": 0.24113981749073135,
+          "scaled": 0.24147791448157874,
+          "n": 3150,
+          "errors": 284,
+          "wrong_delta": -0.016952587713501003,
+          "right_delta": 0.017290684704348372
+        }
+      },
+      "pilot_fit": 94.71875628095586,
+      "refit_fit": 87.33221503801178,
+      "initial_sha": "c37ec775262d503d051f4669948e49a673c8dce812c482295da735b298d3e23b"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8614947048445174,
+      "assessments": {
+        "initial": {
+          "raw": 0.25235786799402354,
+          "scaled": 0.2497739520311545,
+          "n": 3150,
+          "errors": 296,
+          "wrong_delta": -0.016991810456020398,
+          "right_delta": 0.014407894493151337
+        },
+        "refit": {
+          "raw": 0.24658676818509595,
+          "scaled": 0.24579769509041752,
+          "n": 3150,
+          "errors": 297,
+          "wrong_delta": -0.015536220393895782,
+          "right_delta": 0.014747147299217363
+        }
+      },
+      "pilot_fit": 82.77823366492521,
+      "refit_fit": 87.57257528800983,
+      "initial_sha": "e277fd045effd6a9919443374b408ce83eed82eaf44d6342afb0301c68cc54e7"
+    },
+    {
+      "job": {
+        "task": "Fashion-MNIST",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "beta": 0.8390422102856974,
+      "assessments": {
+        "initial": {
+          "raw": 0.24107820459696425,
+          "scaled": 0.2390983734669617,
+          "n": 3150,
+          "errors": 274,
+          "wrong_delta": -0.01887064061529838,
+          "right_delta": 0.016890809485295814
+        },
+        "refit": {
+          "raw": 0.23486069606952806,
+          "scaled": 0.2354714368871926,
+          "n": 3150,
+          "errors": 279,
+          "wrong_delta": -0.016853163084774567,
+          "right_delta": 0.017463903902439074
+        }
+      },
+      "pilot_fit": 94.05182806402445,
+      "refit_fit": 86.6188561579911,
+      "initial_sha": "f272e36aac5b7ccf6bdbf7edde96945c5599cd9d1832789a9528e086cda06b1e"
+    }
+  ],
+  "parent": {
+    "audit": "56f3cf8b14f439e3439555e838bd34009dc1db178acd3fd7624e7f9bddfcdca9",
+    "manifest": "282a617b49c480bccf53218153972635efb70639f5115b85cd934b3da691c499"
+  },
+  "seconds": 6.789072950021364,
+  "audit_seconds": 4.785898560076021
+}

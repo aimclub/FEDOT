@@ -1,0 +1,2606 @@
+{
+  "host": "copper",
+  "verified": 1547,
+  "manifest": "20363852421fa1705f544a7703a8c99d5437fdb2c286824feda2eb4be6c7462b",
+  "records": [
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 0
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 83.50662963406648,
+      "rounds": 20,
+      "loss": 0.8466675870558582,
+      "split": [
+        [
+          284672,
+          "aaba5257c915283cb1a371d9cb78ae03c37eebf8f9fdc912c9730aceaa978e00"
+        ],
+        [
+          71168,
+          "32109bae30ccc02efff294e686f1bdfdee54d40f55c804b7fea34ece0733dfac"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "3806990000926effaa079985c5a0abd49720f0b413d87ee74d42be19c70bf458"
+      ],
+      "hashes": {
+        "booster": "afaaeb11d41b0783d14c88260158c5830521396ca4dd42e2273861cfe4bc0dea",
+        "probabilities": "ac4c2e8735851fe83a6cbd90b0582187955a1a1d7cea701964d3325a5d2f63d9"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 30.645568373962305,
+      "returned_none": false,
+      "before": "afaaeb11d41b0783d14c88260158c5830521396ca4dd42e2273861cfe4bc0dea",
+      "observer_seconds": 0.15950664202682674,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 0
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 47.826071586925536,
+      "rounds": 20,
+      "loss": 0.8465808022297826,
+      "split": [
+        [
+          284672,
+          "aaba5257c915283cb1a371d9cb78ae03c37eebf8f9fdc912c9730aceaa978e00"
+        ],
+        [
+          71168,
+          "32109bae30ccc02efff294e686f1bdfdee54d40f55c804b7fea34ece0733dfac"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "3806990000926effaa079985c5a0abd49720f0b413d87ee74d42be19c70bf458"
+      ],
+      "hashes": {
+        "booster": "66b2733ccd80064ab9af3674af8a47c4040c41b68b01cdf0e15cdadc269e8fda",
+        "probabilities": "fadb602d2aacf486172fb2506de773c988a0981589a43d54d1702c6ab52f8e4b"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "66b2733ccd80064ab9af3674af8a47c4040c41b68b01cdf0e15cdadc269e8fda",
+      "observer_seconds": 0.1442096730461344,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 0
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 80.4745366401039,
+      "rounds": 20,
+      "loss": 0.8467952235476722,
+      "split": [
+        [
+          284672,
+          "aaba5257c915283cb1a371d9cb78ae03c37eebf8f9fdc912c9730aceaa978e00"
+        ],
+        [
+          71168,
+          "32109bae30ccc02efff294e686f1bdfdee54d40f55c804b7fea34ece0733dfac"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "3806990000926effaa079985c5a0abd49720f0b413d87ee74d42be19c70bf458"
+      ],
+      "hashes": {
+        "booster": "08b2a517bffcc5e7f55d15f4b4f073f2be726b2228add1d65fe7c425b6069cdb",
+        "probabilities": "a60bdf8280f3cfcdfa60d41c29ceb0af32237beb823f23a0fc17be3823e3c8e7"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 30.919350679032505,
+      "returned_none": false,
+      "before": "08b2a517bffcc5e7f55d15f4b4f073f2be726b2228add1d65fe7c425b6069cdb",
+      "observer_seconds": 0.14755059499293566,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 0
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 40.956556777935475,
+      "rounds": 20,
+      "loss": 0.8467952235476722,
+      "split": [
+        [
+          284672,
+          "aaba5257c915283cb1a371d9cb78ae03c37eebf8f9fdc912c9730aceaa978e00"
+        ],
+        [
+          71168,
+          "32109bae30ccc02efff294e686f1bdfdee54d40f55c804b7fea34ece0733dfac"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "3806990000926effaa079985c5a0abd49720f0b413d87ee74d42be19c70bf458"
+      ],
+      "hashes": {
+        "booster": "08b2a517bffcc5e7f55d15f4b4f073f2be726b2228add1d65fe7c425b6069cdb",
+        "probabilities": "a60bdf8280f3cfcdfa60d41c29ceb0af32237beb823f23a0fc17be3823e3c8e7"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "08b2a517bffcc5e7f55d15f4b4f073f2be726b2228add1d65fe7c425b6069cdb",
+      "observer_seconds": 0.10948564403224736,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 0
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 129.86660853901412,
+      "rounds": 28,
+      "loss": 0.9430077441416659,
+      "split": [
+        [
+          284672,
+          "aaba5257c915283cb1a371d9cb78ae03c37eebf8f9fdc912c9730aceaa978e00"
+        ],
+        [
+          71168,
+          "32109bae30ccc02efff294e686f1bdfdee54d40f55c804b7fea34ece0733dfac"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8501942586555755,
+      "assessment_sha": [
+        18729,
+        "3806990000926effaa079985c5a0abd49720f0b413d87ee74d42be19c70bf458"
+      ],
+      "hashes": {
+        "booster": "33e484b1eb01940d9e0eb208282a1ac4faaa433c0eabe2125a7f6b7aa1d62370",
+        "probabilities": "76ac5c869453d88242d11ab57e9716f61d5f823741f232d5a1290454b7a42acd"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 38.74802091892343,
+      "returned_none": false,
+      "before": "33e484b1eb01940d9e0eb208282a1ac4faaa433c0eabe2125a7f6b7aa1d62370",
+      "observer_seconds": 0.2620314130326733,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 0
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 87.73998468206264,
+      "rounds": 42,
+      "loss": 0.6366279752381258,
+      "split": [
+        [
+          284672,
+          "aaba5257c915283cb1a371d9cb78ae03c37eebf8f9fdc912c9730aceaa978e00"
+        ],
+        [
+          71168,
+          "32109bae30ccc02efff294e686f1bdfdee54d40f55c804b7fea34ece0733dfac"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000646357913669,
+      "assessment_sha": [
+        18729,
+        "3806990000926effaa079985c5a0abd49720f0b413d87ee74d42be19c70bf458"
+      ],
+      "hashes": {
+        "booster": "1ab80a841ae0fb6f046ba1da124fabbd32b02268c96e059a219e937bc2beeed7",
+        "probabilities": "2570893fe68bdb062854e14108f59ee4fdbfb3e59cb3587f2534b71975ac248c"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "1ab80a841ae0fb6f046ba1da124fabbd32b02268c96e059a219e937bc2beeed7",
+      "observer_seconds": 0.3006669479655102,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 1
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 69.26621694606729,
+      "rounds": 20,
+      "loss": 0.8470787359037866,
+      "split": [
+        [
+          284672,
+          "33d44f41c13d197716bbbc69d4e263299cfb6f91303089c1900e45b15380f92c"
+        ],
+        [
+          71168,
+          "dc37f51ab8ed9301efd6c508c4c65d60c7db613a43fdfd018bcb964431bffc27"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "c1439a4a8e754ea96df61d2d3a00e1dd9b84fdd1f47888f3f9157b366937bfa7"
+      ],
+      "hashes": {
+        "booster": "3935c0489edd78f138681cb1869b5f9db15e25dab3caf0bb32929481edd8d71c",
+        "probabilities": "efabe9ba359afac1eb8c2cf6cfef08ebf86c35b3360518c2404a811dbe6f49d8"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 28.226623370079324,
+      "returned_none": false,
+      "before": "3935c0489edd78f138681cb1869b5f9db15e25dab3caf0bb32929481edd8d71c",
+      "observer_seconds": 0.10790033300872892,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 1
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 87.73766738502309,
+      "rounds": 43,
+      "loss": 0.6357041306956348,
+      "split": [
+        [
+          284672,
+          "33d44f41c13d197716bbbc69d4e263299cfb6f91303089c1900e45b15380f92c"
+        ],
+        [
+          71168,
+          "dc37f51ab8ed9301efd6c508c4c65d60c7db613a43fdfd018bcb964431bffc27"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000119435701439,
+      "assessment_sha": [
+        18729,
+        "c1439a4a8e754ea96df61d2d3a00e1dd9b84fdd1f47888f3f9157b366937bfa7"
+      ],
+      "hashes": {
+        "booster": "02cac62d3dca4c8c925e20529c9922de3d84fe8671cfdd3d738b1bb3a3bad5d3",
+        "probabilities": "d400b9015aef0e9638e8135d1c7ba089745cb5101c8ce00f8ff4dfa988f3bc83"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "02cac62d3dca4c8c925e20529c9922de3d84fe8671cfdd3d738b1bb3a3bad5d3",
+      "observer_seconds": 0.33253557700663805,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 1
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 125.19390304898843,
+      "rounds": 27,
+      "loss": 0.937036857990527,
+      "split": [
+        [
+          284672,
+          "33d44f41c13d197716bbbc69d4e263299cfb6f91303089c1900e45b15380f92c"
+        ],
+        [
+          71168,
+          "dc37f51ab8ed9301efd6c508c4c65d60c7db613a43fdfd018bcb964431bffc27"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "c1439a4a8e754ea96df61d2d3a00e1dd9b84fdd1f47888f3f9157b366937bfa7"
+      ],
+      "hashes": {
+        "booster": "e84792ed50604c41a534002245f7c0389d6ae0edd92fb5c502b15dc315bae917",
+        "probabilities": "c5c0e529f65cf8153973d1e920383427148e4a0b35f2e24d7fde2bcb7788e780"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 36.80048466799781,
+      "returned_none": false,
+      "before": "e84792ed50604c41a534002245f7c0389d6ae0edd92fb5c502b15dc315bae917",
+      "observer_seconds": 0.22207525197882205,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 1
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 52.945197722991,
+      "rounds": 20,
+      "loss": 0.8481555364662563,
+      "split": [
+        [
+          284672,
+          "33d44f41c13d197716bbbc69d4e263299cfb6f91303089c1900e45b15380f92c"
+        ],
+        [
+          71168,
+          "dc37f51ab8ed9301efd6c508c4c65d60c7db613a43fdfd018bcb964431bffc27"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "c1439a4a8e754ea96df61d2d3a00e1dd9b84fdd1f47888f3f9157b366937bfa7"
+      ],
+      "hashes": {
+        "booster": "2ed177788dd08e136bfffd2e5830a4eb43e396c6f0923171c11c0a16defe841d",
+        "probabilities": "8d9d3a424312779382fa65ec941caeb160b79eb76817ef7f839c8d6f4db709f6"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "2ed177788dd08e136bfffd2e5830a4eb43e396c6f0923171c11c0a16defe841d",
+      "observer_seconds": 0.1471511439885944,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 1
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 83.85715827310923,
+      "rounds": 20,
+      "loss": 0.8481555364662563,
+      "split": [
+        [
+          284672,
+          "33d44f41c13d197716bbbc69d4e263299cfb6f91303089c1900e45b15380f92c"
+        ],
+        [
+          71168,
+          "dc37f51ab8ed9301efd6c508c4c65d60c7db613a43fdfd018bcb964431bffc27"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "c1439a4a8e754ea96df61d2d3a00e1dd9b84fdd1f47888f3f9157b366937bfa7"
+      ],
+      "hashes": {
+        "booster": "2ed177788dd08e136bfffd2e5830a4eb43e396c6f0923171c11c0a16defe841d",
+        "probabilities": "8d9d3a424312779382fa65ec941caeb160b79eb76817ef7f839c8d6f4db709f6"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 30.362016354920343,
+      "returned_none": false,
+      "before": "2ed177788dd08e136bfffd2e5830a4eb43e396c6f0923171c11c0a16defe841d",
+      "observer_seconds": 0.15379729797132313,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 1
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 49.12618936004583,
+      "rounds": 20,
+      "loss": 0.8482969985153112,
+      "split": [
+        [
+          284672,
+          "33d44f41c13d197716bbbc69d4e263299cfb6f91303089c1900e45b15380f92c"
+        ],
+        [
+          71168,
+          "dc37f51ab8ed9301efd6c508c4c65d60c7db613a43fdfd018bcb964431bffc27"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "c1439a4a8e754ea96df61d2d3a00e1dd9b84fdd1f47888f3f9157b366937bfa7"
+      ],
+      "hashes": {
+        "booster": "3fe733872cca5757123ab79485c6d2a1a38ecd87225ba5ca8338d49803a4cd07",
+        "probabilities": "d3080e46dbaa1cedf3d39f076eb81d4b45a40d3a06f3ef3354312738b61a49bb"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "3fe733872cca5757123ab79485c6d2a1a38ecd87225ba5ca8338d49803a4cd07",
+      "observer_seconds": 0.12936652300413698,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 2
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 78.12506010092329,
+      "rounds": 20,
+      "loss": 0.8445120742508916,
+      "split": [
+        [
+          284672,
+          "42eec60235a7d7c76d6dba501f145240e6c1f4bf4d93e08e9632ed43d5600b3a"
+        ],
+        [
+          71168,
+          "a422d7e6d64e6625f23dada308a75bfe413d645415e598ef0c61dc8deca0c1c5"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "f98f5f9dc853eecb609c3b190e63b1a53c55fb55c4c637d89a4f499152f334d0"
+      ],
+      "hashes": {
+        "booster": "3ec7a4d76d8590c5d494086a6347e909f8dd9b4f50c43615720dfd0e6c3fe75f",
+        "probabilities": "d801e291816997b609f3e5f3e7295fa32be8f78c463612bc1d2acb2e45486003"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 30.923073430079967,
+      "returned_none": false,
+      "before": "3ec7a4d76d8590c5d494086a6347e909f8dd9b4f50c43615720dfd0e6c3fe75f",
+      "observer_seconds": 0.14893630100414157,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 2
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 51.22203801502474,
+      "rounds": 20,
+      "loss": 0.8445120742508916,
+      "split": [
+        [
+          284672,
+          "42eec60235a7d7c76d6dba501f145240e6c1f4bf4d93e08e9632ed43d5600b3a"
+        ],
+        [
+          71168,
+          "a422d7e6d64e6625f23dada308a75bfe413d645415e598ef0c61dc8deca0c1c5"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "f98f5f9dc853eecb609c3b190e63b1a53c55fb55c4c637d89a4f499152f334d0"
+      ],
+      "hashes": {
+        "booster": "3ec7a4d76d8590c5d494086a6347e909f8dd9b4f50c43615720dfd0e6c3fe75f",
+        "probabilities": "d801e291816997b609f3e5f3e7295fa32be8f78c463612bc1d2acb2e45486003"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "3ec7a4d76d8590c5d494086a6347e909f8dd9b4f50c43615720dfd0e6c3fe75f",
+      "observer_seconds": 0.1283224590588361,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 2
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 123.41977881803177,
+      "rounds": 23,
+      "loss": 1.0064190912197892,
+      "split": [
+        [
+          284672,
+          "42eec60235a7d7c76d6dba501f145240e6c1f4bf4d93e08e9632ed43d5600b3a"
+        ],
+        [
+          71168,
+          "a422d7e6d64e6625f23dada308a75bfe413d645415e598ef0c61dc8deca0c1c5"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "f98f5f9dc853eecb609c3b190e63b1a53c55fb55c4c637d89a4f499152f334d0"
+      ],
+      "hashes": {
+        "booster": "d9bb70c8b8b861cf3691331ef01cf018d77c39a7ce679dd2f7e3ac37d8084b7f",
+        "probabilities": "e9de2a2ffb06494d0b0759e60790b7a03bc29bc574c44db5ea9d5c8163f590f3"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 35.66969504801091,
+      "returned_none": false,
+      "before": "d9bb70c8b8b861cf3691331ef01cf018d77c39a7ce679dd2f7e3ac37d8084b7f",
+      "observer_seconds": 0.12770184397231787,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 2
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 89.42768511897884,
+      "rounds": 37,
+      "loss": 0.6574808755750899,
+      "split": [
+        [
+          284672,
+          "42eec60235a7d7c76d6dba501f145240e6c1f4bf4d93e08e9632ed43d5600b3a"
+        ],
+        [
+          71168,
+          "a422d7e6d64e6625f23dada308a75bfe413d645415e598ef0c61dc8deca0c1c5"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.2999978923111511,
+      "assessment_sha": [
+        18729,
+        "f98f5f9dc853eecb609c3b190e63b1a53c55fb55c4c637d89a4f499152f334d0"
+      ],
+      "hashes": {
+        "booster": "a5f157aa106e51d049189a64fb888b81c12fa0dd706a34cbd9a02d139c1c67f6",
+        "probabilities": "44433af9cd11840c92e19e9d48beb444bb5ecf5de777c3d1f06f085e2a7bc56a"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "a5f157aa106e51d049189a64fb888b81c12fa0dd706a34cbd9a02d139c1c67f6",
+      "observer_seconds": 0.36808291997294873,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 2
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 80.4633909339318,
+      "rounds": 20,
+      "loss": 0.8467127140135854,
+      "split": [
+        [
+          284672,
+          "42eec60235a7d7c76d6dba501f145240e6c1f4bf4d93e08e9632ed43d5600b3a"
+        ],
+        [
+          71168,
+          "a422d7e6d64e6625f23dada308a75bfe413d645415e598ef0c61dc8deca0c1c5"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "f98f5f9dc853eecb609c3b190e63b1a53c55fb55c4c637d89a4f499152f334d0"
+      ],
+      "hashes": {
+        "booster": "ae9c9596b0f2f26319fb2c9a42ea46446abf9bd0b7a53cbc7b072dbf8db97d44",
+        "probabilities": "e21b4dd2f521349f6a61ecb8f13db33803b61be0bfbb4e5c7599e50faa77748d"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 27.92146219999995,
+      "returned_none": false,
+      "before": "ae9c9596b0f2f26319fb2c9a42ea46446abf9bd0b7a53cbc7b072dbf8db97d44",
+      "observer_seconds": 0.12020198802929372,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 2
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 51.7889384389855,
+      "rounds": 20,
+      "loss": 0.8496981391613918,
+      "split": [
+        [
+          284672,
+          "42eec60235a7d7c76d6dba501f145240e6c1f4bf4d93e08e9632ed43d5600b3a"
+        ],
+        [
+          71168,
+          "a422d7e6d64e6625f23dada308a75bfe413d645415e598ef0c61dc8deca0c1c5"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "f98f5f9dc853eecb609c3b190e63b1a53c55fb55c4c637d89a4f499152f334d0"
+      ],
+      "hashes": {
+        "booster": "1a24a994cad9df022b4bdfa3fee76fb74d42ef75e79ce0696f57167211273a26",
+        "probabilities": "105554a14a391c74311441b27afd32f05de20ea458d192bd0686c08a6b3f036b"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "1a24a994cad9df022b4bdfa3fee76fb74d42ef75e79ce0696f57167211273a26",
+      "observer_seconds": 0.12786398897878826,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 3
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 85.6186342680594,
+      "rounds": 20,
+      "loss": 0.8294975405852967,
+      "split": [
+        [
+          284672,
+          "d5c3b5d0eaf06fabb6c70bd5ee7580a2390e8d3d078d8e80ab409774d78704f8"
+        ],
+        [
+          71168,
+          "a238ba9a2c3a296b8f6bb7977da228ed702019291c7906093eec4369ecc5ee3e"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "41c74df8017866bfef1e1cc81327812ac7083376781ab1b741522864266cf62c"
+      ],
+      "hashes": {
+        "booster": "96228ef446851d76f2ae4a091116d3224280046e38f583bbc51ac887cd03623a",
+        "probabilities": "90e892e96348e767fb1723b7fad3af13c25e4dedcb2b9421214029097da5bed0"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 33.629303823108785,
+      "returned_none": false,
+      "before": "96228ef446851d76f2ae4a091116d3224280046e38f583bbc51ac887cd03623a",
+      "observer_seconds": 0.139669121010229,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 3
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 51.49496575293597,
+      "rounds": 20,
+      "loss": 0.8283186626411934,
+      "split": [
+        [
+          284672,
+          "d5c3b5d0eaf06fabb6c70bd5ee7580a2390e8d3d078d8e80ab409774d78704f8"
+        ],
+        [
+          71168,
+          "a238ba9a2c3a296b8f6bb7977da228ed702019291c7906093eec4369ecc5ee3e"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "41c74df8017866bfef1e1cc81327812ac7083376781ab1b741522864266cf62c"
+      ],
+      "hashes": {
+        "booster": "09a3a54b07fba805be7daa5a31b37158789b662fdb3ecf051c3cf1080d936320",
+        "probabilities": "a040e9a9890d8f3e0978e2d5b0f0d038d310a8e3cfe3386dd95195fba9adf377"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "09a3a54b07fba805be7daa5a31b37158789b662fdb3ecf051c3cf1080d936320",
+      "observer_seconds": 0.12639540107920766,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 3
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 83.01481579407118,
+      "rounds": 20,
+      "loss": 0.8289024666968599,
+      "split": [
+        [
+          284672,
+          "d5c3b5d0eaf06fabb6c70bd5ee7580a2390e8d3d078d8e80ab409774d78704f8"
+        ],
+        [
+          71168,
+          "a238ba9a2c3a296b8f6bb7977da228ed702019291c7906093eec4369ecc5ee3e"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "41c74df8017866bfef1e1cc81327812ac7083376781ab1b741522864266cf62c"
+      ],
+      "hashes": {
+        "booster": "07983c9735b4f1c0bcc7b68dfda96095675fbe53af1ed453aa8d9ea40701fc91",
+        "probabilities": "08a70703d89fd5389fdb40a065c8d47f2748d4d8e0a200b96a8ce3e9507b5865"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 29.114981282968074,
+      "returned_none": false,
+      "before": "07983c9735b4f1c0bcc7b68dfda96095675fbe53af1ed453aa8d9ea40701fc91",
+      "observer_seconds": 0.19301086303312331,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 3
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 88.97302075603511,
+      "rounds": 41,
+      "loss": 0.6229508734428645,
+      "split": [
+        [
+          284672,
+          "d5c3b5d0eaf06fabb6c70bd5ee7580a2390e8d3d078d8e80ab409774d78704f8"
+        ],
+        [
+          71168,
+          "a238ba9a2c3a296b8f6bb7977da228ed702019291c7906093eec4369ecc5ee3e"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000119435701439,
+      "assessment_sha": [
+        18729,
+        "41c74df8017866bfef1e1cc81327812ac7083376781ab1b741522864266cf62c"
+      ],
+      "hashes": {
+        "booster": "4a29d92492932f2f17d698b1099d409755eb9575ef2a19d319c434b0a99bf939",
+        "probabilities": "a2a27de558d5fdb06d41b1066e16083f711c47ffa6b7c4445e2c537f6fdc3157"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "4a29d92492932f2f17d698b1099d409755eb9575ef2a19d319c434b0a99bf939",
+      "observer_seconds": 0.3222185749327764,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 3
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 121.27600629499648,
+      "rounds": 22,
+      "loss": 1.012449823924582,
+      "split": [
+        [
+          284672,
+          "d5c3b5d0eaf06fabb6c70bd5ee7580a2390e8d3d078d8e80ab409774d78704f8"
+        ],
+        [
+          71168,
+          "a238ba9a2c3a296b8f6bb7977da228ed702019291c7906093eec4369ecc5ee3e"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "41c74df8017866bfef1e1cc81327812ac7083376781ab1b741522864266cf62c"
+      ],
+      "hashes": {
+        "booster": "f5ea662f843b9d9d475d97055220c476a0b319e9231220d3bce5c10b650385d4",
+        "probabilities": "8e2e13493f81bdc215887e84f5e3b732a160d22635a49cad8bf8f171d28cad1e"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 32.457306755008176,
+      "returned_none": false,
+      "before": "f5ea662f843b9d9d475d97055220c476a0b319e9231220d3bce5c10b650385d4",
+      "observer_seconds": 0.16654615593142807,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 3
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 55.555237378925085,
+      "rounds": 20,
+      "loss": 0.8294975405852967,
+      "split": [
+        [
+          284672,
+          "d5c3b5d0eaf06fabb6c70bd5ee7580a2390e8d3d078d8e80ab409774d78704f8"
+        ],
+        [
+          71168,
+          "a238ba9a2c3a296b8f6bb7977da228ed702019291c7906093eec4369ecc5ee3e"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "41c74df8017866bfef1e1cc81327812ac7083376781ab1b741522864266cf62c"
+      ],
+      "hashes": {
+        "booster": "96228ef446851d76f2ae4a091116d3224280046e38f583bbc51ac887cd03623a",
+        "probabilities": "90e892e96348e767fb1723b7fad3af13c25e4dedcb2b9421214029097da5bed0"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "96228ef446851d76f2ae4a091116d3224280046e38f583bbc51ac887cd03623a",
+      "observer_seconds": 0.15859424998052418,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 4
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 122.61295774602331,
+      "rounds": 24,
+      "loss": 0.969181571409309,
+      "split": [
+        [
+          284672,
+          "c3eceddf1a219f9e9776659dc076250d44977cd8b1e51b41e7e0662e2470e470"
+        ],
+        [
+          71168,
+          "e2f333f5a0b9a679a397e2d9ccad0ee452eb38548bdfcb36521c36c5536b0a69"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "7f91d342ebf28c90331fe4e241635130bf98cdd907104afc3a3cd682d2c312c3"
+      ],
+      "hashes": {
+        "booster": "34d6a1914354070bc4d83bb70bfc2ebe35f9308799fde5c374486f3878e5422e",
+        "probabilities": "8ca3d01eaba6d43c2d141c6de350683c5f1eb38426b2d60c5648eb1f5a3cc6cf"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 33.47139439196326,
+      "returned_none": false,
+      "before": "34d6a1914354070bc4d83bb70bfc2ebe35f9308799fde5c374486f3878e5422e",
+      "observer_seconds": 0.14931295497808605,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 4
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 88.65714510297403,
+      "rounds": 41,
+      "loss": 0.6136231242947637,
+      "split": [
+        [
+          284672,
+          "c3eceddf1a219f9e9776659dc076250d44977cd8b1e51b41e7e0662e2470e470"
+        ],
+        [
+          71168,
+          "e2f333f5a0b9a679a397e2d9ccad0ee452eb38548bdfcb36521c36c5536b0a69"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000119435701439,
+      "assessment_sha": [
+        18729,
+        "7f91d342ebf28c90331fe4e241635130bf98cdd907104afc3a3cd682d2c312c3"
+      ],
+      "hashes": {
+        "booster": "c7b80a1183b65620927f9fcf29a0015003ead19b845c5e71d818c0fbef546b3c",
+        "probabilities": "5d2e2ad6334363d16d37c3234ff9f8743450b4687a76e7a30789d3329c91a8c7"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "c7b80a1183b65620927f9fcf29a0015003ead19b845c5e71d818c0fbef546b3c",
+      "observer_seconds": 0.37397547194268554,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 4
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 79.21211060602218,
+      "rounds": 20,
+      "loss": 0.829194569043503,
+      "split": [
+        [
+          284672,
+          "c3eceddf1a219f9e9776659dc076250d44977cd8b1e51b41e7e0662e2470e470"
+        ],
+        [
+          71168,
+          "e2f333f5a0b9a679a397e2d9ccad0ee452eb38548bdfcb36521c36c5536b0a69"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "7f91d342ebf28c90331fe4e241635130bf98cdd907104afc3a3cd682d2c312c3"
+      ],
+      "hashes": {
+        "booster": "a367eb11adff9767ce312567017b060f5e633fc314aac01f9c9f29972bb1969e",
+        "probabilities": "2ca5cf3da86b971e1e2ed2d2c76837e07e7cf0a8c9b04031d4e81315b9956a36"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 28.92928279400803,
+      "returned_none": false,
+      "before": "a367eb11adff9767ce312567017b060f5e633fc314aac01f9c9f29972bb1969e",
+      "observer_seconds": 0.13031016406603158,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 4
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 43.99135392799508,
+      "rounds": 20,
+      "loss": 0.8293856714199973,
+      "split": [
+        [
+          284672,
+          "c3eceddf1a219f9e9776659dc076250d44977cd8b1e51b41e7e0662e2470e470"
+        ],
+        [
+          71168,
+          "e2f333f5a0b9a679a397e2d9ccad0ee452eb38548bdfcb36521c36c5536b0a69"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "7f91d342ebf28c90331fe4e241635130bf98cdd907104afc3a3cd682d2c312c3"
+      ],
+      "hashes": {
+        "booster": "cf736f1e3cad0bae95c995ef26a33f09610c2d581de28d3f65f159ba26124682",
+        "probabilities": "92f78a1927cfeee7039d6f8ba0a33a574ad1bbf81e9e6d8de93920bad15c9779"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "cf736f1e3cad0bae95c995ef26a33f09610c2d581de28d3f65f159ba26124682",
+      "observer_seconds": 0.12254580401349813,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 4
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 77.87051241309382,
+      "rounds": 20,
+      "loss": 0.819550973869762,
+      "split": [
+        [
+          284672,
+          "c3eceddf1a219f9e9776659dc076250d44977cd8b1e51b41e7e0662e2470e470"
+        ],
+        [
+          71168,
+          "e2f333f5a0b9a679a397e2d9ccad0ee452eb38548bdfcb36521c36c5536b0a69"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "7f91d342ebf28c90331fe4e241635130bf98cdd907104afc3a3cd682d2c312c3"
+      ],
+      "hashes": {
+        "booster": "6b9646a234d1b3827e8fa096652319bb879187f890d7bd9cb68f475e7e70a1a7",
+        "probabilities": "9c71281925c4c782ea8ca6314e91f301e6bb9f84f4116e0de0bcd1b0e97d5c38"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 28.670684484997764,
+      "returned_none": false,
+      "before": "6b9646a234d1b3827e8fa096652319bb879187f890d7bd9cb68f475e7e70a1a7",
+      "observer_seconds": 0.11287144897505641,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 4
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 52.98896147496998,
+      "rounds": 20,
+      "loss": 0.819550973869762,
+      "split": [
+        [
+          284672,
+          "c3eceddf1a219f9e9776659dc076250d44977cd8b1e51b41e7e0662e2470e470"
+        ],
+        [
+          71168,
+          "e2f333f5a0b9a679a397e2d9ccad0ee452eb38548bdfcb36521c36c5536b0a69"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "7f91d342ebf28c90331fe4e241635130bf98cdd907104afc3a3cd682d2c312c3"
+      ],
+      "hashes": {
+        "booster": "6b9646a234d1b3827e8fa096652319bb879187f890d7bd9cb68f475e7e70a1a7",
+        "probabilities": "9c71281925c4c782ea8ca6314e91f301e6bb9f84f4116e0de0bcd1b0e97d5c38"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "6b9646a234d1b3827e8fa096652319bb879187f890d7bd9cb68f475e7e70a1a7",
+      "observer_seconds": 0.1555831569712609,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 5
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 120.06007488910109,
+      "rounds": 24,
+      "loss": 1.0052992472006146,
+      "split": [
+        [
+          284672,
+          "3dd1fe01f6266c0a9f7b982d80cccac4726716b0ed4e5ce7814df6125620a7f8"
+        ],
+        [
+          71168,
+          "868e2f96fc9cf8b7a24bf8f3ba077b6c38e59d8fd04992674df6363af867a3b9"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "21a8989ac9f47a79a59407229bf427d2ae09576327e3b53921d8ff27798b31d8"
+      ],
+      "hashes": {
+        "booster": "c79325b41e270d1b60744cd4c547c9ef1baac741880d7db0152f40b267ff241a",
+        "probabilities": "a9b4d4d8eea4ce171538b3a5731227880199a03d4be2f238fd3ae6b29a5b92d8"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 32.06099262100179,
+      "returned_none": false,
+      "before": "c79325b41e270d1b60744cd4c547c9ef1baac741880d7db0152f40b267ff241a",
+      "observer_seconds": 0.15411975397728384,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 5
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 48.4355400740169,
+      "rounds": 20,
+      "loss": 0.8227785962538571,
+      "split": [
+        [
+          284672,
+          "3dd1fe01f6266c0a9f7b982d80cccac4726716b0ed4e5ce7814df6125620a7f8"
+        ],
+        [
+          71168,
+          "868e2f96fc9cf8b7a24bf8f3ba077b6c38e59d8fd04992674df6363af867a3b9"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "21a8989ac9f47a79a59407229bf427d2ae09576327e3b53921d8ff27798b31d8"
+      ],
+      "hashes": {
+        "booster": "f37a3ee2a30671fecc02d59781eea62255ebf168ba162a79b59af119dd7232f5",
+        "probabilities": "c7e1d447d980b06ac1a8028b9fcae9edaf9bbd2a350fad1dbf2d9f5d6e05b0f6"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "f37a3ee2a30671fecc02d59781eea62255ebf168ba162a79b59af119dd7232f5",
+      "observer_seconds": 0.11191792704630643,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 5
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 77.33604058797937,
+      "rounds": 20,
+      "loss": 0.8227785962538571,
+      "split": [
+        [
+          284672,
+          "3dd1fe01f6266c0a9f7b982d80cccac4726716b0ed4e5ce7814df6125620a7f8"
+        ],
+        [
+          71168,
+          "868e2f96fc9cf8b7a24bf8f3ba077b6c38e59d8fd04992674df6363af867a3b9"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "21a8989ac9f47a79a59407229bf427d2ae09576327e3b53921d8ff27798b31d8"
+      ],
+      "hashes": {
+        "booster": "f37a3ee2a30671fecc02d59781eea62255ebf168ba162a79b59af119dd7232f5",
+        "probabilities": "c7e1d447d980b06ac1a8028b9fcae9edaf9bbd2a350fad1dbf2d9f5d6e05b0f6"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 30.218443662044592,
+      "returned_none": false,
+      "before": "f37a3ee2a30671fecc02d59781eea62255ebf168ba162a79b59af119dd7232f5",
+      "observer_seconds": 0.12144760601222515,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 5
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 49.00533082999755,
+      "rounds": 20,
+      "loss": 0.8233397239015852,
+      "split": [
+        [
+          284672,
+          "3dd1fe01f6266c0a9f7b982d80cccac4726716b0ed4e5ce7814df6125620a7f8"
+        ],
+        [
+          71168,
+          "868e2f96fc9cf8b7a24bf8f3ba077b6c38e59d8fd04992674df6363af867a3b9"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "21a8989ac9f47a79a59407229bf427d2ae09576327e3b53921d8ff27798b31d8"
+      ],
+      "hashes": {
+        "booster": "4a87f1c9509bfe270b6f3419b1115f778c2d0d4a7fd100c63705eb843bd2ca08",
+        "probabilities": "53b179f34a748ed720619346d4cbdd087e6fd0d3414493cdb3de10b47c41db0a"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "4a87f1c9509bfe270b6f3419b1115f778c2d0d4a7fd100c63705eb843bd2ca08",
+      "observer_seconds": 0.17488289799075574,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 5
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 73.73488265799824,
+      "rounds": 20,
+      "loss": 0.8256074676719543,
+      "split": [
+        [
+          284672,
+          "3dd1fe01f6266c0a9f7b982d80cccac4726716b0ed4e5ce7814df6125620a7f8"
+        ],
+        [
+          71168,
+          "868e2f96fc9cf8b7a24bf8f3ba077b6c38e59d8fd04992674df6363af867a3b9"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "21a8989ac9f47a79a59407229bf427d2ae09576327e3b53921d8ff27798b31d8"
+      ],
+      "hashes": {
+        "booster": "41bcd52eff7407a87a1aadd904dcb3a21ba31a7854d49c68e402376ffc53e742",
+        "probabilities": "3941a0e7fb20c0537b4bb0f31fab3856bccfe31942e474e0a8fe9e2647cd9063"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 30.241205189959146,
+      "returned_none": false,
+      "before": "41bcd52eff7407a87a1aadd904dcb3a21ba31a7854d49c68e402376ffc53e742",
+      "observer_seconds": 0.14833024994004518,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 5
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 86.46979247604031,
+      "rounds": 42,
+      "loss": 0.6111734163586683,
+      "split": [
+        [
+          284672,
+          "3dd1fe01f6266c0a9f7b982d80cccac4726716b0ed4e5ce7814df6125620a7f8"
+        ],
+        [
+          71168,
+          "868e2f96fc9cf8b7a24bf8f3ba077b6c38e59d8fd04992674df6363af867a3b9"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000646357913669,
+      "assessment_sha": [
+        18729,
+        "21a8989ac9f47a79a59407229bf427d2ae09576327e3b53921d8ff27798b31d8"
+      ],
+      "hashes": {
+        "booster": "306348fb0240f7c769bcb6a5ff19f8a00dac70e499a96c95120b31eb934c58f3",
+        "probabilities": "7e4dd4cb2e71a5b523c670510c3af0275b631533bfd3a6aa64893c57f42ef0c0"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "306348fb0240f7c769bcb6a5ff19f8a00dac70e499a96c95120b31eb934c58f3",
+      "observer_seconds": 0.3905137099791318,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 6
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 80.16044560307637,
+      "rounds": 20,
+      "loss": 0.8379642317697373,
+      "split": [
+        [
+          284672,
+          "e2eb876c4d64cb8fa53d4bca7d92a819e61efc8f5f6e1488af1b6330de1447e8"
+        ],
+        [
+          71168,
+          "64131753907a9b843d70e3cd80ccfe0169f41f4918bc2cc536503aa84e925267"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a914806de709af886c4be3ef544bcb4ae2f092bce114ff27e3328ec74a24cf5d"
+      ],
+      "hashes": {
+        "booster": "18fa4da79e67f8922e8a3911068e90faecd7f2d74100e4cc766fa017877c83cb",
+        "probabilities": "33695e588ac8c370c5ab1843ceee9249dbe79e824edad23dd4b50dfa9e47557d"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 29.364356381003745,
+      "returned_none": false,
+      "before": "18fa4da79e67f8922e8a3911068e90faecd7f2d74100e4cc766fa017877c83cb",
+      "observer_seconds": 0.14626526599749923,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 6
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 49.73760732298251,
+      "rounds": 20,
+      "loss": 0.8371986145222446,
+      "split": [
+        [
+          284672,
+          "e2eb876c4d64cb8fa53d4bca7d92a819e61efc8f5f6e1488af1b6330de1447e8"
+        ],
+        [
+          71168,
+          "64131753907a9b843d70e3cd80ccfe0169f41f4918bc2cc536503aa84e925267"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a914806de709af886c4be3ef544bcb4ae2f092bce114ff27e3328ec74a24cf5d"
+      ],
+      "hashes": {
+        "booster": "193a7714be66e974c2e950a73620513552eae8c4bdc60e3b34f67db06f37dd60",
+        "probabilities": "caa2dad6a3aedf51aad526ffd259b183ffd9caca204afccea7d41bd063e70251"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "193a7714be66e974c2e950a73620513552eae8c4bdc60e3b34f67db06f37dd60",
+      "observer_seconds": 0.14680557197425514,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 6
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 76.97926670103334,
+      "rounds": 20,
+      "loss": 0.8393148437968055,
+      "split": [
+        [
+          284672,
+          "e2eb876c4d64cb8fa53d4bca7d92a819e61efc8f5f6e1488af1b6330de1447e8"
+        ],
+        [
+          71168,
+          "64131753907a9b843d70e3cd80ccfe0169f41f4918bc2cc536503aa84e925267"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a914806de709af886c4be3ef544bcb4ae2f092bce114ff27e3328ec74a24cf5d"
+      ],
+      "hashes": {
+        "booster": "e659c210788967183c071d0e5c45850b13c7c2bbac130b8805ec18dfcb6f48ee",
+        "probabilities": "58fa9dbb33d2c02e1755c59cdbe6d514d8a9ff126f3ab8effda181c72bb22326"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 28.96409001003485,
+      "returned_none": false,
+      "before": "e659c210788967183c071d0e5c45850b13c7c2bbac130b8805ec18dfcb6f48ee",
+      "observer_seconds": 0.12095039698760957,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 6
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 49.18380411504768,
+      "rounds": 20,
+      "loss": 0.8393148437968055,
+      "split": [
+        [
+          284672,
+          "e2eb876c4d64cb8fa53d4bca7d92a819e61efc8f5f6e1488af1b6330de1447e8"
+        ],
+        [
+          71168,
+          "64131753907a9b843d70e3cd80ccfe0169f41f4918bc2cc536503aa84e925267"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a914806de709af886c4be3ef544bcb4ae2f092bce114ff27e3328ec74a24cf5d"
+      ],
+      "hashes": {
+        "booster": "e659c210788967183c071d0e5c45850b13c7c2bbac130b8805ec18dfcb6f48ee",
+        "probabilities": "58fa9dbb33d2c02e1755c59cdbe6d514d8a9ff126f3ab8effda181c72bb22326"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "e659c210788967183c071d0e5c45850b13c7c2bbac130b8805ec18dfcb6f48ee",
+      "observer_seconds": 0.11775073502212763,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 6
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 123.94795665098354,
+      "rounds": 24,
+      "loss": 0.9986674400399006,
+      "split": [
+        [
+          284672,
+          "e2eb876c4d64cb8fa53d4bca7d92a819e61efc8f5f6e1488af1b6330de1447e8"
+        ],
+        [
+          71168,
+          "64131753907a9b843d70e3cd80ccfe0169f41f4918bc2cc536503aa84e925267"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "a914806de709af886c4be3ef544bcb4ae2f092bce114ff27e3328ec74a24cf5d"
+      ],
+      "hashes": {
+        "booster": "ab8d04f1ba25b5f7ddf23a9467400eac67e0cf0fe7e2eab8f440186b8b8c1de2",
+        "probabilities": "003ce4d0ff6153a680c3c355168e81e7a4578c9c032c706fa020009f3189e1c8"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 36.36289650097024,
+      "returned_none": false,
+      "before": "ab8d04f1ba25b5f7ddf23a9467400eac67e0cf0fe7e2eab8f440186b8b8c1de2",
+      "observer_seconds": 0.1466274729464203,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 6
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 87.74775449198205,
+      "rounds": 45,
+      "loss": 0.6182936089237633,
+      "split": [
+        [
+          284672,
+          "e2eb876c4d64cb8fa53d4bca7d92a819e61efc8f5f6e1488af1b6330de1447e8"
+        ],
+        [
+          71168,
+          "64131753907a9b843d70e3cd80ccfe0169f41f4918bc2cc536503aa84e925267"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000119435701439,
+      "assessment_sha": [
+        18729,
+        "a914806de709af886c4be3ef544bcb4ae2f092bce114ff27e3328ec74a24cf5d"
+      ],
+      "hashes": {
+        "booster": "16d12b9cea28eecd5d2ce4207b6812f66d3fc5a433031358941880a6afdd802f",
+        "probabilities": "6722819d9d437804b4d37a592cde7087864c93bb8ac8c2b4431f32f9aa01db01"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "16d12b9cea28eecd5d2ce4207b6812f66d3fc5a433031358941880a6afdd802f",
+      "observer_seconds": 0.405251839896664,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 7
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 76.12526114808861,
+      "rounds": 20,
+      "loss": 0.8135025831587828,
+      "split": [
+        [
+          284672,
+          "28cc61b5fefc9ce421887b3270a85a7646005ab5e5aac34167c9654c9fa6e0bd"
+        ],
+        [
+          71168,
+          "20eca42d99d3ec61ff4296e41f82dd850cac5f7fce1dbd395e0575f00055e315"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a5287cf8e8d6a483231e5c1399f1833f90e50189fb5f4e171c900089d1fe41b2"
+      ],
+      "hashes": {
+        "booster": "44c5c9d1a71068a893532d33a3ca86e456f02d0a20558c67a7f7118d30b6b954",
+        "probabilities": "5536a9c55b62059b2648ffdb9c36f5b36282898b625f8634ee2240f63c4ba72a"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 28.895083724986762,
+      "returned_none": false,
+      "before": "44c5c9d1a71068a893532d33a3ca86e456f02d0a20558c67a7f7118d30b6b954",
+      "observer_seconds": 0.11363427096512169,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 7
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 89.01842616696376,
+      "rounds": 45,
+      "loss": 0.5910924876788055,
+      "split": [
+        [
+          284672,
+          "28cc61b5fefc9ce421887b3270a85a7646005ab5e5aac34167c9654c9fa6e0bd"
+        ],
+        [
+          71168,
+          "20eca42d99d3ec61ff4296e41f82dd850cac5f7fce1dbd395e0575f00055e315"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000119435701439,
+      "assessment_sha": [
+        18729,
+        "a5287cf8e8d6a483231e5c1399f1833f90e50189fb5f4e171c900089d1fe41b2"
+      ],
+      "hashes": {
+        "booster": "143096a945e74fd707269157307edbffc887ef2e75adc6ddf0332d151b431a9f",
+        "probabilities": "12d1f61f5db542b37312cb36e87fab2e42ab3bf6c0bcb66673364ff60d77860c"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "143096a945e74fd707269157307edbffc887ef2e75adc6ddf0332d151b431a9f",
+      "observer_seconds": 0.3940613360609859,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 7
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 125.50123684597202,
+      "rounds": 26,
+      "loss": 0.9195099086751412,
+      "split": [
+        [
+          284672,
+          "28cc61b5fefc9ce421887b3270a85a7646005ab5e5aac34167c9654c9fa6e0bd"
+        ],
+        [
+          71168,
+          "20eca42d99d3ec61ff4296e41f82dd850cac5f7fce1dbd395e0575f00055e315"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "a5287cf8e8d6a483231e5c1399f1833f90e50189fb5f4e171c900089d1fe41b2"
+      ],
+      "hashes": {
+        "booster": "ac9f3d2a18512aa8e23cbf354da72ba5fd6b3f8b2badf32d6544bb7fe4029fe8",
+        "probabilities": "abddc80b6108483d47669b1d94ff0cb4a5d1ee9e182a01c39987eea9e8169255"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 36.93014287005644,
+      "returned_none": false,
+      "before": "ac9f3d2a18512aa8e23cbf354da72ba5fd6b3f8b2badf32d6544bb7fe4029fe8",
+      "observer_seconds": 0.27181949303485453,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 7
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 50.21311516792048,
+      "rounds": 20,
+      "loss": 0.8137001655955587,
+      "split": [
+        [
+          284672,
+          "28cc61b5fefc9ce421887b3270a85a7646005ab5e5aac34167c9654c9fa6e0bd"
+        ],
+        [
+          71168,
+          "20eca42d99d3ec61ff4296e41f82dd850cac5f7fce1dbd395e0575f00055e315"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a5287cf8e8d6a483231e5c1399f1833f90e50189fb5f4e171c900089d1fe41b2"
+      ],
+      "hashes": {
+        "booster": "0cc9b719e70c5245f02a5fbf8fcf1465f0b5dd71916219ee162ca7695ab0291f",
+        "probabilities": "43802c891e3f090b7ed48f67790295c4d6855500535eabb146c744666ddcbb9f"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "0cc9b719e70c5245f02a5fbf8fcf1465f0b5dd71916219ee162ca7695ab0291f",
+      "observer_seconds": 0.11208004702348262,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 7
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 78.76081481203437,
+      "rounds": 20,
+      "loss": 0.8137001655955587,
+      "split": [
+        [
+          284672,
+          "28cc61b5fefc9ce421887b3270a85a7646005ab5e5aac34167c9654c9fa6e0bd"
+        ],
+        [
+          71168,
+          "20eca42d99d3ec61ff4296e41f82dd850cac5f7fce1dbd395e0575f00055e315"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a5287cf8e8d6a483231e5c1399f1833f90e50189fb5f4e171c900089d1fe41b2"
+      ],
+      "hashes": {
+        "booster": "0cc9b719e70c5245f02a5fbf8fcf1465f0b5dd71916219ee162ca7695ab0291f",
+        "probabilities": "43802c891e3f090b7ed48f67790295c4d6855500535eabb146c744666ddcbb9f"
+      },
+      "native_rows": [
+        355840
+      ],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 29.509116907021962,
+      "returned_none": false,
+      "before": "0cc9b719e70c5245f02a5fbf8fcf1465f0b5dd71916219ee162ca7695ab0291f",
+      "observer_seconds": 0.11581627302803099,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 7
+      },
+      "status": "valid",
+      "n": 355840,
+      "k": 355,
+      "fit": 46.06594423390925,
+      "rounds": 20,
+      "loss": 0.8137030354411349,
+      "split": [
+        [
+          284672,
+          "28cc61b5fefc9ce421887b3270a85a7646005ab5e5aac34167c9654c9fa6e0bd"
+        ],
+        [
+          71168,
+          "20eca42d99d3ec61ff4296e41f82dd850cac5f7fce1dbd395e0575f00055e315"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "a5287cf8e8d6a483231e5c1399f1833f90e50189fb5f4e171c900089d1fe41b2"
+      ],
+      "hashes": {
+        "booster": "df458c6f894169681cc114a395df3b8e995ec887edcbadae144747dfb1175668",
+        "probabilities": "028f2cf6967350954a77abfa43f5a231d840883ce09618f5db41eda624c2f5f2"
+      },
+      "native_rows": [],
+      "requested": [
+        355840
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "df458c6f894169681cc114a395df3b8e995ec887edcbadae144747dfb1175668",
+      "observer_seconds": 0.1151959040435031,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 8
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 73.11836919095367,
+      "rounds": 20,
+      "loss": 0.803301945473929,
+      "split": [
+        [
+          284672,
+          "6a5247a3dbb18d1f5e26cb25cfc2bcebe1085508afb53c7e50498788132ab2a6"
+        ],
+        [
+          71169,
+          "fd990be22e0f51b46b3f51fdcd40146b8fa4cea4e8652c4a439f9a68bb6caac1"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "be01975151b86408ec50e2463627800d34c1940bc0cbc344472c83e05df3bd2f"
+      ],
+      "hashes": {
+        "booster": "e4402b335c030d9f95e342bbcba82101118d8dd6a42d65bba0334b6e46ab2e58",
+        "probabilities": "abc783428cba0f9e7a332a1b40722a4cc8195e5ccee2d711338462716f436568"
+      },
+      "native_rows": [
+        355841
+      ],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 27.704981882008724,
+      "returned_none": false,
+      "before": "e4402b335c030d9f95e342bbcba82101118d8dd6a42d65bba0334b6e46ab2e58",
+      "observer_seconds": 0.11329246300738305,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 8
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 48.389191267080605,
+      "rounds": 20,
+      "loss": 0.803301945473929,
+      "split": [
+        [
+          284672,
+          "6a5247a3dbb18d1f5e26cb25cfc2bcebe1085508afb53c7e50498788132ab2a6"
+        ],
+        [
+          71169,
+          "fd990be22e0f51b46b3f51fdcd40146b8fa4cea4e8652c4a439f9a68bb6caac1"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "be01975151b86408ec50e2463627800d34c1940bc0cbc344472c83e05df3bd2f"
+      ],
+      "hashes": {
+        "booster": "e4402b335c030d9f95e342bbcba82101118d8dd6a42d65bba0334b6e46ab2e58",
+        "probabilities": "abc783428cba0f9e7a332a1b40722a4cc8195e5ccee2d711338462716f436568"
+      },
+      "native_rows": [],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "e4402b335c030d9f95e342bbcba82101118d8dd6a42d65bba0334b6e46ab2e58",
+      "observer_seconds": 0.14660176902543753,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 8
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 127.07431674399413,
+      "rounds": 26,
+      "loss": 0.9433745141240668,
+      "split": [
+        [
+          284672,
+          "6a5247a3dbb18d1f5e26cb25cfc2bcebe1085508afb53c7e50498788132ab2a6"
+        ],
+        [
+          71169,
+          "fd990be22e0f51b46b3f51fdcd40146b8fa4cea4e8652c4a439f9a68bb6caac1"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.8502170919514388,
+      "assessment_sha": [
+        18729,
+        "be01975151b86408ec50e2463627800d34c1940bc0cbc344472c83e05df3bd2f"
+      ],
+      "hashes": {
+        "booster": "7c2796ce2d881a5425a062e167f48e60363c4eda80e6b8557c6931a7e978f81a",
+        "probabilities": "c812ee7f82272c71ef55d87b2a56f69e9927a78d4af37c1dc04c3a6455673855"
+      },
+      "native_rows": [
+        355841
+      ],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 38.66100761690177,
+      "returned_none": false,
+      "before": "7c2796ce2d881a5425a062e167f48e60363c4eda80e6b8557c6931a7e978f81a",
+      "observer_seconds": 0.1945440269773826,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 8
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 88.99018007493578,
+      "rounds": 42,
+      "loss": 0.6039552449822453,
+      "split": [
+        [
+          284672,
+          "6a5247a3dbb18d1f5e26cb25cfc2bcebe1085508afb53c7e50498788132ab2a6"
+        ],
+        [
+          71169,
+          "fd990be22e0f51b46b3f51fdcd40146b8fa4cea4e8652c4a439f9a68bb6caac1"
+        ]
+      ],
+      "stopped": true,
+      "fraction": 0.3000646357913669,
+      "assessment_sha": [
+        18729,
+        "be01975151b86408ec50e2463627800d34c1940bc0cbc344472c83e05df3bd2f"
+      ],
+      "hashes": {
+        "booster": "4510c123d8b5a8e37a77efbbd0ce0a81e02fa3c642e0e5defaf047c0ca5bb54a",
+        "probabilities": "c3709da9cb282dc3d1b999ef19e2e6341222302088d71cbbf026532adb338222"
+      },
+      "native_rows": [],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "4510c123d8b5a8e37a77efbbd0ce0a81e02fa3c642e0e5defaf047c0ca5bb54a",
+      "observer_seconds": 0.4221297590993345,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 8
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 71.30437179293949,
+      "rounds": 20,
+      "loss": 0.8064018919347146,
+      "split": [
+        [
+          284672,
+          "6a5247a3dbb18d1f5e26cb25cfc2bcebe1085508afb53c7e50498788132ab2a6"
+        ],
+        [
+          71169,
+          "fd990be22e0f51b46b3f51fdcd40146b8fa4cea4e8652c4a439f9a68bb6caac1"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "be01975151b86408ec50e2463627800d34c1940bc0cbc344472c83e05df3bd2f"
+      ],
+      "hashes": {
+        "booster": "d18e297248009a6ebad68be6b85756a16d07cf86f6276c37bf3f30800100196b",
+        "probabilities": "49c3bc6d871ae2b0a3c99bd3bef3b7ffed9d3070dd8f71592e10207e0bfb0a2c"
+      },
+      "native_rows": [
+        355841
+      ],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 26.705774110974744,
+      "returned_none": false,
+      "before": "d18e297248009a6ebad68be6b85756a16d07cf86f6276c37bf3f30800100196b",
+      "observer_seconds": 0.1132133670616895,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 8
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 51.8159753549844,
+      "rounds": 20,
+      "loss": 0.8061071527194444,
+      "split": [
+        [
+          284672,
+          "6a5247a3dbb18d1f5e26cb25cfc2bcebe1085508afb53c7e50498788132ab2a6"
+        ],
+        [
+          71169,
+          "fd990be22e0f51b46b3f51fdcd40146b8fa4cea4e8652c4a439f9a68bb6caac1"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "be01975151b86408ec50e2463627800d34c1940bc0cbc344472c83e05df3bd2f"
+      ],
+      "hashes": {
+        "booster": "dbd4116a6451357ec37caf4d755b2a91ddf945b5a6d2d11ad52bb015fe73d538",
+        "probabilities": "f08afe7786096cb02b8111deed404327d8fb794770a8b75b832a0373624f9553"
+      },
+      "native_rows": [],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "dbd4116a6451357ec37caf4d755b2a91ddf945b5a6d2d11ad52bb015fe73d538",
+      "observer_seconds": 0.11917312897276133,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fixed",
+        "fold": 9
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 76.00176050909795,
+      "rounds": 20,
+      "loss": 0.8172139376853627,
+      "split": [
+        [
+          284672,
+          "f1402e54483488133288049635dedad0b1c84d912dffba72bf5cb3dd97eb971e"
+        ],
+        [
+          71169,
+          "c0acbbd2a4db8a723e35f5fde1a88cb392310819ec829cf6b82765c778419589"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "ad8ac53c49bd5910359e1678b9d1058265aa8cea58416c5dd23a7ab9328258ef"
+      ],
+      "hashes": {
+        "booster": "8deba3a56619ff927ea0d06b17d8777e00227d463efd14953dcef5f98482ba91",
+        "probabilities": "dcfcb341983d1f0db096efca7d9c62c5a860e7208c6de6f358bdc9ab41076144"
+      },
+      "native_rows": [
+        355841
+      ],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 28.473772683995776,
+      "returned_none": false,
+      "before": "8deba3a56619ff927ea0d06b17d8777e00227d463efd14953dcef5f98482ba91",
+      "observer_seconds": 0.145827924949117,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto_omit",
+        "fold": 9
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 47.11115709191654,
+      "rounds": 20,
+      "loss": 0.8162287471135958,
+      "split": [
+        [
+          284672,
+          "f1402e54483488133288049635dedad0b1c84d912dffba72bf5cb3dd97eb971e"
+        ],
+        [
+          71169,
+          "c0acbbd2a4db8a723e35f5fde1a88cb392310819ec829cf6b82765c778419589"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "ad8ac53c49bd5910359e1678b9d1058265aa8cea58416c5dd23a7ab9328258ef"
+      ],
+      "hashes": {
+        "booster": "0c7590b37036ccbf3bdd118f706d53a3605657d35d3b08366f8567be24684366",
+        "probabilities": "98d717c04c03975aa7df6619cfc1e3a8add80d4c07b40a81e2e09b8d06b7cef2"
+      },
+      "native_rows": [],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 0.0,
+      "returned_none": true,
+      "before": "0c7590b37036ccbf3bdd118f706d53a3605657d35d3b08366f8567be24684366",
+      "observer_seconds": 0.14526559703517705,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "auto",
+        "fold": 9
+      },
+      "status": "valid",
+      "n": 355841,
+      "k": 355,
+      "fit": 75.03387290099636,
+      "rounds": 20,
+      "loss": 0.8161945453307513,
+      "split": [
+        [
+          284672,
+          "f1402e54483488133288049635dedad0b1c84d912dffba72bf5cb3dd97eb971e"
+        ],
+        [
+          71169,
+          "c0acbbd2a4db8a723e35f5fde1a88cb392310819ec829cf6b82765c778419589"
+        ]
+      ],
+      "stopped": false,
+      "fraction": 0.30021217401079137,
+      "assessment_sha": [
+        18729,
+        "ad8ac53c49bd5910359e1678b9d1058265aa8cea58416c5dd23a7ab9328258ef"
+      ],
+      "hashes": {
+        "booster": "3b704c032f0da5c50e0522a670456425c3ab112c0bc58923bb6624c156f91f24",
+        "probabilities": "e310a11f55644d3461a3f58ee6d311774756ca2fbd7fd00c144ae021f47b295d"
+      },
+      "native_rows": [
+        355841
+      ],
+      "requested": [
+        355841
+      ],
+      "prediction_seconds": 28.167496695998125,
+      "returned_none": false,
+      "before": "3b704c032f0da5c50e0522a670456425c3ab112c0bc58923bb6624c156f91f24",
+      "observer_seconds": 0.15156475000549108,
+      "stable": true
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "fast",
+        "fold": 9
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "support",
+        "fold": 9
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104732,
+        "side": "omit",
+        "fold": 9
+      },
+      "status": "failed"
+    }
+  ],
+  "summary": {
+    "complete": false
+  }
+}
