@@ -1,0 +1,582 @@
+{
+  "host": "copper",
+  "verified": 1567,
+  "manifest": "175787f35ede29f7d21338f89faeca0278a28add046cc2a2ed968de1fb0e7cac",
+  "records": [
+    {
+      "job": {
+        "task": "guillermo",
+        "suite": "medium",
+        "fold": 0,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 14400,
+      "k": 2,
+      "assess": 3600,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "fit": 195.5229809830198,
+          "initial": {
+            "rounds": 89,
+            "validation": 0.3853502981182568,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 89,
+          "loss": 0.3989198664905584,
+          "actual": 89
+        },
+        "bins": {
+          "fit": 151.9686612088699,
+          "initial": {
+            "rounds": 95,
+            "validation": 0.38267896846036165,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 95,
+          "loss": 0.39728424413326435,
+          "actual": 95
+        },
+        "columns": {
+          "fit": 181.31011598708574,
+          "initial": {
+            "rounds": 98,
+            "validation": 0.3889777170082478,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 98,
+          "loss": 0.3985655031143507,
+          "actual": 98
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "riccardo",
+        "suite": "medium",
+        "fold": 0,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 14400,
+      "k": 2,
+      "assess": 3600,
+      "fits": 9,
+      "results": {
+        "plain": {
+          "fit": 133.96653855696786,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.010836223561619578,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.005996547693720903,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.01007112771645679,
+          "actual": 100
+        },
+        "bins": {
+          "fit": 91.6336572029395,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.012023576811129826,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.00733415947978405,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.009105207025428077,
+          "actual": 100
+        },
+        "columns": {
+          "fit": 138.85443786205724,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.011386253374262583,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.006942682493860594,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.009404411353190863,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 0,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 418328,
+      "k": 7,
+      "assess": 104582,
+      "fits": 9,
+      "results": {
+        "plain": {
+          "fit": 194.83209482196253,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15198170587794158,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.1312174788792239,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12670369431069553,
+          "actual": 100
+        },
+        "bins": {
+          "fit": 211.42542919516563,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15863127413026346,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13807472098489268,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.1347506251722835,
+          "actual": 100
+        },
+        "columns": {
+          "fit": 223.4483813699335,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1541598874912985,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13777253206106435,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12900622179081683,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "guillermo",
+        "suite": "medium",
+        "fold": 4,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 14400,
+      "k": 2,
+      "assess": 3600,
+      "fits": 6,
+      "results": {
+        "bins": {
+          "fit": 140.61746167193633,
+          "initial": {
+            "rounds": 98,
+            "validation": 0.3966329292895471,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 98,
+          "loss": 0.39464972776788865,
+          "actual": 98
+        },
+        "columns": {
+          "fit": 175.84037180396263,
+          "initial": {
+            "rounds": 88,
+            "validation": 0.3962772686790704,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 88,
+          "loss": 0.40063997760334774,
+          "actual": 88
+        },
+        "plain": {
+          "fit": 179.11477545509115,
+          "initial": {
+            "rounds": 96,
+            "validation": 0.39420768672589646,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 96,
+          "loss": 0.3883048097082917,
+          "actual": 96
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "riccardo",
+        "suite": "medium",
+        "fold": 4,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 14400,
+      "k": 2,
+      "assess": 3600,
+      "fits": 9,
+      "results": {
+        "bins": {
+          "fit": 75.82889434113167,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.014347797914478174,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 99,
+            "validation": 0.008999831079190411,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 99,
+          "loss": 0.011185171008458684,
+          "actual": 99
+        },
+        "columns": {
+          "fit": 131.94106006296352,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.012642583130533567,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.008628685243722813,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.011758454165422524,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 142.5658665789524,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.013542397377948039,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 98,
+            "validation": 0.008842501456294498,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 98,
+          "loss": 0.014166529819318766,
+          "actual": 98
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 4,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 418329,
+      "k": 7,
+      "assess": 104582,
+      "fits": 9,
+      "results": {
+        "bins": {
+          "fit": 189.98451391491108,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.16133818268890193,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.14344597296412606,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.13880205389216246,
+          "actual": 100
+        },
+        "columns": {
+          "fit": 202.5104556789156,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15665620274654865,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13406009113211398,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12744070489191886,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 206.78763670299668,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15192662495687698,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.1306338588533745,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12784196067864614,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "guillermo",
+        "suite": "medium",
+        "fold": 9,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 14400,
+      "k": 2,
+      "assess": 3600,
+      "fits": 8,
+      "results": {
+        "columns": {
+          "fit": 169.67889986094087,
+          "initial": {
+            "rounds": 96,
+            "validation": 0.3950125662709247,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 96,
+          "loss": 0.3898205650856376,
+          "actual": 96
+        },
+        "plain": {
+          "fit": 291.8082433658419,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.3970297862076352,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 86,
+            "validation": 0.40000903014535744,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.3879931939300708,
+          "actual": 100
+        },
+        "bins": {
+          "fit": 240.93813075893559,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.39174573262277107,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 50,
+            "validation": 0.40409145392780643,
+            "budget": 80
+          },
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.3848050576961113,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "riccardo",
+        "suite": "medium",
+        "fold": 9,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 14400,
+      "k": 2,
+      "assess": 3600,
+      "fits": 9,
+      "results": {
+        "columns": {
+          "fit": 123.22610696300399,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.012619170303818818,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.009284923738666417,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.011982817337001081,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 138.93271691014525,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.012892754183428076,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.010209244415614611,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.011325003915963232,
+          "actual": 100
+        },
+        "bins": {
+          "fit": 79.22466807591263,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.014235038805967812,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.008815722215266008,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.011571922757708563,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Covertype",
+        "suite": "large",
+        "fold": 9,
+        "side": "histogram",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 418329,
+      "k": 7,
+      "assess": 104582,
+      "fits": 9,
+      "results": {
+        "columns": {
+          "fit": 198.26514559902716,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1544310207071995,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13288233151261244,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12784711621284708,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 212.44569780421443,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.15335166041865955,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.13157034538301488,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.12200051958027615,
+          "actual": 100
+        },
+        "bins": {
+          "fit": 207.2184201029595,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1603065026704904,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.14219650848027224,
+            "budget": 100
+          },
+          "rate": 0.15,
+          "horizon": 100,
+          "loss": 0.13363663978255752,
+          "actual": 100
+        }
+      }
+    }
+  ]
+}
