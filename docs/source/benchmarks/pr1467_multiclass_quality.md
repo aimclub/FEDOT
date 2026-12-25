@@ -5569,3 +5569,38 @@ Average log ratios over folds then tasks. Report changed choices
 and nominal tree cost separately. This is a prefix replay on
 explored TRAIN data. No new fits or wall-clock inference. Two
 local tests passed before extraction.
+
+## H121 · prospective native metric reconstruction · 2026-12-25 UTC
+
+H119 reached the new pilot and rejected the unbounded natural
+logarithm check on the earlier saved iteration, before any refit.
+LightGBM 4.7.0 [MultiLoglossMetric](https://github.com/microsoft/LightGBM/blob/v4.7.0/src/metric/multiclass_metric.hpp)
+floors the true-class probability at [kEpsilon](https://github.com/microsoft/LightGBM/blob/v4.7.0/include/LightGBM/meta.h),
+the float literal 1e-15f. On fold 0 the first 355 tree intercepts
+with leaf updates ranged from −6.26 to +29.55, making probabilities
+below that floor plausible. This is a new hypothesis about validation
+accounting. The two failed stages remain failed.
+
+Reconstruct FEDOT preprocessing and the same split without fitting.
+Verify both split fingerprints against both frozen pilots. On each
+eligible interrupted fold, compute raw and native losses on the
+previous and final 0.1 iterations and the final 0.075 iteration.
+Save true-class probabilities. Require the previous logged value and
+the observed alternative score to match within the original 1e-8
+tolerance using LightGBM's actual floor. Check the raw discrepancy
+separately. Never relax the tolerance. Only then perform the missing
+all-row fit at the original selected rate and number of iterations.
+Stop the remaining queue after any failure. Neither pilot may be
+trained again. Charge both prior processes against all three budgets.
+The final fit uses the same 81 s native limit and 324 s pipeline cap.
+No inference on validation rows is used to select anything beyond
+the original H106 choice. No outer result is used for adaptation.
+
+The [H119 audit](h119-dysprosium.json) verified 1547 files after
+queue exit at 04:41:21 UTC. All ten proposals were saved and all
+ten previous-round assertions failed. None reached a final fit.
+[H121 eligibility and hashes](h121-retained-score-refit-plan.json)
+cover the ten cases. Two local tests passed with one skip. All three
+passed on Dysprosium including an exact replay of the H119 synthetic
+selection with both pipeline and LightGBM fitting forbidden. The new
+1543-file stage manifest is `d051eb55c7c3f24c65a9a530a4aaf5e4c97d62371e7562a79426c896c083e7f8`.

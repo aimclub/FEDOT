@@ -7,8 +7,10 @@ from run_integrated_h106 import queue
 from summarize_rate_transfer import aggregate
 
 
-def summarize(reports, continued):
+def summarize(reports, continued, endpoint):
     assert continued['host'] == 'dysprosium' and continued['verified'] == 1547
+    assert endpoint['host'] == 'dysprosium' and endpoint['verified'] == 1543
+    assert len(continued['records']) == 10 and all(r['status'] == 'failed' for r in continued['records'])
     rows = {(r['task'], r['fold'], r['side']): r for report in reports for r in report['records']}
     assert len(rows) == 780
     ratios, multi, additions = {}, {}, {}
@@ -21,7 +23,7 @@ def summarize(reports, continued):
             if control['k'] > 2:
                 multi[task, fold] = ratios[task, fold]
     staged = []
-    for r in continued['records']:
+    for r in endpoint['records']:
         task, fold = r['job']['task'], r['job']['fold']
         assert task == 'Dionis' and (task, fold) not in ratios
         failed = rows[task, fold, 'candidate']
@@ -32,7 +34,7 @@ def summarize(reports, continued):
         for key in ('k', 'split', 'train_sha'):
             assert r[key] == control[key] == failed['partial'][key]
         assert control['label_sha'] == r['label_sha'] and control['rows'] == r['rows']
-        assert failed['wall'] == r['prior'] and r['job']['seed'] == control['seed']
+        assert failed['wall'] < r['prior'] and r['job']['seed'] == control['seed']
         assert failed['partial']['retained'] == r['initial']
         ratio = r['logloss']/control['logloss']
         additions[task, fold] = multi[task, fold] = ratios[task, fold] = ratio
@@ -47,5 +49,6 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     data = [json.loads((folder/f'h116-{h}.json').read_text()) for h in queue.HOSTS]
     continued = json.loads((folder/'h119-dysprosium.json').read_text())
-    with (folder/'h119-summary.json').open('x') as out:
-        json.dump(summarize(data, continued), out, indent=2, allow_nan=False)
+    endpoint = json.loads((folder/'h121-dysprosium.json').read_text())
+    with (folder/'h121-summary.json').open('x') as out:
+        json.dump(summarize(data, continued, endpoint), out, indent=2, allow_nan=False)

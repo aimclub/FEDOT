@@ -1,0 +1,107 @@
+{
+  "host": "dysprosium",
+  "verified": 1547,
+  "manifest": "89f4dfd3f28779d3a711d789de7a8fff5c15b80d386979dc334ad71945e5ddfa",
+  "records": [
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104916,
+        "side": "continue",
+        "fold": 0
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104917,
+        "side": "continue",
+        "fold": 1
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104918,
+        "side": "continue",
+        "fold": 2
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104919,
+        "side": "continue",
+        "fold": 3
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104920,
+        "side": "continue",
+        "fold": 4
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104921,
+        "side": "continue",
+        "fold": 5
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104922,
+        "side": "continue",
+        "fold": 6
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104923,
+        "side": "continue",
+        "fold": 7
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104924,
+        "side": "continue",
+        "fold": 8
+      },
+      "status": "failed"
+    },
+    {
+      "job": {
+        "task": "Dionis",
+        "suite": "large",
+        "seed": 104925,
+        "side": "continue",
+        "fold": 9
+      },
+      "status": "failed"
+    }
+  ]
+}
