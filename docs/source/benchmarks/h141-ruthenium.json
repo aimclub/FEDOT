@@ -1,0 +1,411 @@
+{
+  "host": "ruthenium",
+  "verified": 1570,
+  "manifest": "8f9417b274fb446e4c2e4faefd1c3f6de1ac4c0cb93e897b607a67556d9252fd",
+  "records": [
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 0,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 363580,
+      "k": 2,
+      "assess": 19136,
+      "fits": 8,
+      "results": {
+        "plain": {
+          "fit": 257.2880658899667,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.585541471982229,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5857608551650352,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.5840864981411957,
+          "actual": 99,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 252.3562904179562,
+          "initial": {
+            "rounds": 73,
+            "validation": 0.5983679769321586,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5952537596810482,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.5947161714457889,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 160.02466318989173,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.5939505131587164,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.5932436191750319,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 1,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 363580,
+      "k": 2,
+      "assess": 19136,
+      "fits": 8,
+      "results": {
+        "uniform": {
+          "fit": 255.85675988299772,
+          "initial": {
+            "rounds": 72,
+            "validation": 0.59886119695531,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 97,
+            "validation": 0.5969131656663565,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 97,
+          "loss": 0.5956401799874542,
+          "actual": 97,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 248.68597433704417,
+          "initial": {
+            "rounds": 89,
+            "validation": 0.5963306198293179,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.594268806388647,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.5935048468627375,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 171.4192242140416,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.5864107444641569,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.5856586929544513,
+          "actual": 100,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 2,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 363580,
+      "k": 2,
+      "assess": 19136,
+      "fits": 9,
+      "results": {
+        "scaled": {
+          "fit": 241.4216382150771,
+          "initial": {
+            "rounds": 83,
+            "validation": 0.5953819233818102,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5937028604664049,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.5952560341543376,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 262.8378331778804,
+          "initial": {
+            "rounds": 99,
+            "validation": 0.5855200178769001,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5860375871118569,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.5854586693267732,
+          "actual": 99,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 259.59358355787117,
+          "initial": {
+            "rounds": 63,
+            "validation": 0.5977619743142636,
+            "budget": 93
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5953832707255883,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.5977485637315696,
+          "actual": 100,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 5,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 363580,
+      "k": 2,
+      "assess": 19136,
+      "fits": 9,
+      "results": {
+        "plain": {
+          "fit": 256.73104222491384,
+          "initial": {
+            "rounds": 96,
+            "validation": 0.5845584704119469,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5852913518484404,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 96,
+          "loss": 0.5859151167726663,
+          "actual": 96,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 256.5161240360467,
+          "initial": {
+            "rounds": 66,
+            "validation": 0.5981167154808984,
+            "budget": 96
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5955714588801863,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.5972393702194909,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 255.0860133849783,
+          "initial": {
+            "rounds": 97,
+            "validation": 0.5942219048311458,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5938802405418412,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.594785527999556,
+          "actual": 100,
+          "leaves": 128
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 6,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 363580,
+      "k": 2,
+      "assess": 19136,
+      "fits": 9,
+      "results": {
+        "uniform": {
+          "fit": 263.6860341030406,
+          "initial": {
+            "rounds": 77,
+            "validation": 0.5968107129355181,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5946680605077204,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.594729240936068,
+          "actual": 100,
+          "leaves": 244
+        },
+        "scaled": {
+          "fit": 245.30766978592146,
+          "initial": {
+            "rounds": 92,
+            "validation": 0.5936964651449098,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5920308490870092,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 100,
+          "loss": 0.59195118694446,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 247.97989412909374,
+          "initial": {
+            "rounds": 89,
+            "validation": 0.5843732132707059,
+            "budget": 100
+          },
+          "extra": {
+            "rounds": 100,
+            "validation": 0.5845411425358179,
+            "budget": 100
+          },
+          "rate": 0.1,
+          "horizon": 89,
+          "loss": 0.5848297770237036,
+          "actual": 89,
+          "leaves": 244
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Albert",
+        "suite": "large",
+        "fold": 8,
+        "side": "rowbudget",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 363580,
+      "k": 2,
+      "assess": 19136,
+      "fits": 7,
+      "results": {
+        "scaled": {
+          "fit": 156.41397232713643,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.593957698315494,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.5926172519744451,
+          "actual": 100,
+          "leaves": 128
+        },
+        "plain": {
+          "fit": 164.46099683002103,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.5850286005177282,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.5841808409375162,
+          "actual": 100,
+          "leaves": 244
+        },
+        "uniform": {
+          "fit": 245.28905230085365,
+          "initial": {
+            "rounds": 65,
+            "validation": 0.5969824209640332,
+            "budget": 95
+          },
+          "extra": {
+            "rounds": 93,
+            "validation": 0.5955623589179561,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 93,
+          "loss": 0.593223684354302,
+          "actual": 93,
+          "leaves": 244
+        }
+      }
+    }
+  ]
+}
