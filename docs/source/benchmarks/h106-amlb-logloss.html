@@ -1,0 +1,73 @@
+<div id="h106-amlb-loss" lang="ru">
+  <style>
+    #h106-amlb-loss { color:var(--foreground); font-family:var(--font-sans) }
+    #h106-amlb-loss h3 { margin:0 0 6px; font-weight:500 }
+    #h106-amlb-loss .note { color:var(--muted-foreground); margin:0 0 12px }
+    #h106-amlb-loss svg { width:100%; display:block }
+    #h106-amlb-loss text { font-size:12px; fill:var(--foreground); font-variant-numeric:tabular-nums }
+    #h106-amlb-loss .heading { font-weight:500 }
+    #h106-amlb-loss .tick { stroke:var(--border); stroke-width:1 }
+  </style>
+  <h3>H106 и обычный LightGBM в FEDOT</h3>
+  <div class="note">Внешний logloss AMLB · 10 фолдов на задачу · меньше лучше</div>
+  <svg role="img" aria-label="Изменение среднего геометрического logloss. На 38 задачах с непрерывными запусками снижение на 9,54 процента. С учётом поэтапного расчёта Dionis снижение на 8,62 процента по 39 задачам."></svg>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('h106-amlb-loss');
+  const svg = root.querySelector('svg');
+  const groups = [
+    ['Непрерывные запуски', [['22 бинарные',-6.228775],['16 многоклассовых',-13.905309],['Все 38 задач',-9.541081]]],
+    ['С учётом поэтапного расчёта', [['Dionis отдельно',34.383421],['Все 39 задач',-8.618362]]]
+  ];
+  const rows = groups.flatMap(g=>g[1]);
+  function draw() {
+    const w = Math.floor(root.getBoundingClientRect().width);
+    if (!w) return;
+    const narrow = w < 520, left = narrow ? 3 : 154, right = w-3;
+    const top = 32, row = narrow ? 48 : 36;
+    const height = top + row*rows.length + groups.length*36 + 34;
+    svg.replaceChildren();
+    svg.setAttribute('viewBox',[0,0,w,height].join(' '));
+    svg.style.height = height+'px';
+    const mark = (tag,attrs,content) => {
+      const el = document.createElementNS(svg.namespaceURI,tag);
+      Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+      if (content !== undefined) el.textContent = content;
+      svg.appendChild(el);
+      return el;
+    };
+    const label = (x,y,value,anchor='start',cls='') => mark('text',{x,y,'text-anchor':anchor,class:cls},value);
+    const lo = Math.min(0,...rows.map(r=>r[1])), hi = Math.max(0,...rows.map(r=>r[1]));
+    const x = n=>left+66+(n-lo)*(right-left-132)/(hi-lo);
+    const zero = x(0);
+    label(3,14,'Задачи','start','axis-title').setAttribute('data-axis','y');
+    label(right,14,'Изменение logloss, %','end','axis-title').setAttribute('data-axis','x');
+    let y = top;
+    for (const [heading,items] of groups) {
+      label(3,y+13,heading,'start','heading');
+      y += 24;
+      mark('rect',{'data-chart-frame':'',x:left,y,width:right-left,height:row*items.length,fill:'none',stroke:'var(--border)'});
+      for (const [task,value] of items) {
+        const cy = y+(narrow?32:row/2);
+        const negative = value<0;
+        label(narrow?left+6:3,narrow?y+15:cy+4,task);
+        mark('line',{x1:zero,x2:zero,y1:narrow?cy-12:y,y2:narrow?cy+12:y+row,stroke:'var(--foreground)',opacity:.55});
+        mark('rect',{x:Math.min(x(value),zero),y:cy-6,height:12,width:Math.abs(x(value)-zero),fill:negative?'var(--chart-1)':'var(--chart-3)'});
+        label(x(value)+(negative?-5:5),cy+4,(negative?'−':'+')+Math.abs(value).toFixed(2).replace('.',',')+'%',negative?'end':'start');
+        y += row;
+      }
+      y += 12;
+    }
+    for (const t of [-10,0,20,30].filter(t=>t>=lo&&t<=hi)) label(x(t),y+9,String(t).replace('-','−'),'middle','scale');
+    const bounds = [];
+    for (const t of svg.querySelectorAll('text')) {
+      const b = t.getBBox();
+      if (t.classList.contains('scale') && bounds.some(a=>b.x<a.x+a.width+4 && b.x+b.width+4>a.x && b.y<a.y+a.height+4 && b.y+b.height+4>a.y)) t.remove();
+      else bounds.push(b);
+    }
+  }
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>

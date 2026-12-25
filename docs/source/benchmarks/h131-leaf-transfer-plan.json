@@ -1,0 +1,139 @@
+{
+  "tasks": [
+    {
+      "name": "dilbert",
+      "suite": "small",
+      "openml_task_id": 168909,
+      "host": "ruthenium",
+      "k": 5
+    },
+    {
+      "name": "vehicle",
+      "suite": "small",
+      "openml_task_id": 53,
+      "host": "ruthenium",
+      "k": 4
+    },
+    {
+      "name": "Shuttle",
+      "suite": "medium",
+      "openml_task_id": 146212,
+      "host": "ruthenium",
+      "k": 7
+    },
+    {
+      "name": "cnae-9",
+      "suite": "small",
+      "openml_task_id": 9981,
+      "host": "copper",
+      "k": 9
+    },
+    {
+      "name": "fabert",
+      "suite": "small",
+      "openml_task_id": 168910,
+      "host": "copper",
+      "k": 7
+    },
+    {
+      "name": "segment",
+      "suite": "small",
+      "openml_task_id": 146822,
+      "host": "copper",
+      "k": 7
+    },
+    {
+      "name": "Jannis",
+      "suite": "medium",
+      "openml_task_id": 168330,
+      "host": "copper",
+      "k": 4
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593,
+      "host": "copper",
+      "k": 7
+    },
+    {
+      "name": "car",
+      "suite": "small",
+      "openml_task_id": 146821,
+      "host": "dysprosium",
+      "k": 4
+    },
+    {
+      "name": "connect-4",
+      "suite": "medium",
+      "openml_task_id": 146195,
+      "host": "dysprosium",
+      "k": 3
+    },
+    {
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "suite": "medium",
+      "openml_task_id": 167119,
+      "host": "dysprosium",
+      "k": 3
+    }
+  ],
+  "folds": [
+    1,
+    5,
+    8
+  ],
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "constraint": "1h8c",
+  "job_count": 33,
+  "no_retries": true,
+  "seed": 104732,
+  "threads": 8,
+  "max_training": 3240,
+  "max_pipeline": 324,
+  "thresholds": [
+    5000,
+    10000,
+    20000,
+    50000,
+    100000,
+    300000
+  ],
+  "leaves": [
+    16,
+    32,
+    64,
+    32,
+    64,
+    128,
+    244
+  ],
+  "target": 0.99,
+  "metric": "geometric mean of within-task geometric mean TRAIN assessment logloss ratios",
+  "cap": 100,
+  "split_seed": 104890,
+  "hypothesis": "H131",
+  "assess_part": 2,
+  "inner_folds": 5,
+  "joint": {
+    "path_smooth": 20,
+    "max_delta_step": 1
+  },
+  "baseline": "H106",
+  "candidate": "H117 joint throughout",
+  "task_guard": 1.02,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "source": {
+    "ruthenium": "7e9dc837cbd785a02165edc456b289f313a35b4c840ef095bf92a4188bfccd63",
+    "copper": "878aa6456c3b561b6cc09f7b7a80acf6480d809fe409a1f54aabe78678ec9c49",
+    "dysprosium": "6bd9ea8a0fea8a9e4b87c0ca90628306d0caf5af05b53fddf4368353a5040318"
+  },
+  "secondary": "H132",
+  "secondary_candidate": "Select policy by minimum retained validation loss, ties keep H106",
+  "leave_one_out_limit": 1.0
+}

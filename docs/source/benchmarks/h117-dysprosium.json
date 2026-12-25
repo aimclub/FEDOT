@@ -1,0 +1,1159 @@
+{
+  "host": "dysprosium",
+  "verified": 1568,
+  "manifest": "b7d15ad7f75f388562917dbbd3723e1559bcda4253f4e2c2489300e705dd6549",
+  "records": [
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 0,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 62,
+            "validation": 0.22726682831834377,
+            "budget": 92
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 62,
+          "loss": 0.07513880432502673,
+          "actual": 62
+        },
+        "joint": {
+          "initial": {
+            "rounds": 51,
+            "validation": 0.2261683356678485,
+            "budget": 81
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 51,
+          "loss": 0.07372982119126821,
+          "actual": 51
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 0,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46941,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 33,
+            "validation": 2.792224126170432,
+            "budget": 63
+          },
+          "extra": {
+            "rounds": 46,
+            "validation": 2.7449128977240886,
+            "budget": 76
+          },
+          "rate": 0.075,
+          "horizon": 46,
+          "loss": 2.70864471549938,
+          "actual": 46
+        },
+        "joint": {
+          "initial": {
+            "rounds": 56,
+            "validation": 2.662691256432951,
+            "budget": 86
+          },
+          "extra": {
+            "rounds": 74,
+            "validation": 2.6536896393841856,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 74,
+          "loss": 2.619445465368658,
+          "actual": 74
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 1.4316525884423614,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 1.4760619201156069,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 75,
+            "validation": 1.3877701987286908,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 75,
+          "loss": 1.3942555023629097,
+          "actual": 75
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 1,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 53,
+            "validation": 0.20955777168987913,
+            "budget": 83
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 53,
+          "loss": 0.10220239925830603,
+          "actual": 53
+        },
+        "joint": {
+          "initial": {
+            "rounds": 65,
+            "validation": 0.2131540437208794,
+            "budget": 95
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 65,
+          "loss": 0.08985258976129877,
+          "actual": 65
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 1,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46941,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 33,
+            "validation": 2.807317503324902,
+            "budget": 63
+          },
+          "extra": {
+            "rounds": 43,
+            "validation": 2.7538732124539695,
+            "budget": 73
+          },
+          "rate": 0.075,
+          "horizon": 43,
+          "loss": 2.7179924153381134,
+          "actual": 43
+        },
+        "joint": {
+          "initial": {
+            "rounds": 50,
+            "validation": 2.6723987026505824,
+            "budget": 80
+          },
+          "extra": {
+            "rounds": 73,
+            "validation": 2.6640340095845754,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 73,
+          "loss": 2.6300089780304314,
+          "actual": 73
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 1,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 72,
+            "validation": 1.4419396302826037,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 72,
+          "loss": 1.4078911192157455,
+          "actual": 72
+        },
+        "joint": {
+          "initial": {
+            "rounds": 82,
+            "validation": 1.396591046712272,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 82,
+          "loss": 1.3875397159537612,
+          "actual": 82
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 2,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 53,
+            "validation": 0.23538060169966618,
+            "budget": 83
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 53,
+          "loss": 0.10970473836904823,
+          "actual": 53
+        },
+        "joint": {
+          "initial": {
+            "rounds": 70,
+            "validation": 0.21088376773724898,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 70,
+          "loss": 0.10647834163017597,
+          "actual": 70
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 2,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46941,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 32,
+            "validation": 2.7982265751708617,
+            "budget": 62
+          },
+          "extra": {
+            "rounds": 42,
+            "validation": 2.753836501393217,
+            "budget": 72
+          },
+          "rate": 0.075,
+          "horizon": 42,
+          "loss": 2.7007048807753082,
+          "actual": 42
+        },
+        "joint": {
+          "initial": {
+            "rounds": 56,
+            "validation": 2.678766898106664,
+            "budget": 86
+          },
+          "extra": {
+            "rounds": 74,
+            "validation": 2.660871748983636,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 74,
+          "loss": 2.608609504730668,
+          "actual": 74
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 2,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 99,
+            "validation": 1.4158479289058812,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 1.4186921392622558,
+          "actual": 99
+        },
+        "joint": {
+          "initial": {
+            "rounds": 90,
+            "validation": 1.3538935941468042,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 90,
+          "loss": 1.3752966859115914,
+          "actual": 90
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 4,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 61,
+            "validation": 0.18091626756089563,
+            "budget": 91
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 61,
+          "loss": 0.09867243649514457,
+          "actual": 61
+        },
+        "joint": {
+          "initial": {
+            "rounds": 69,
+            "validation": 0.17877228598570313,
+            "budget": 99
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 69,
+          "loss": 0.0961643877952025,
+          "actual": 69
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 4,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46941,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 31,
+            "validation": 2.8110348165473753,
+            "budget": 61
+          },
+          "extra": {
+            "rounds": 45,
+            "validation": 2.7681902202929676,
+            "budget": 75
+          },
+          "rate": 0.075,
+          "horizon": 45,
+          "loss": 2.7183248323940763,
+          "actual": 45
+        },
+        "joint": {
+          "initial": {
+            "rounds": 52,
+            "validation": 2.692022851287,
+            "budget": 82
+          },
+          "extra": {
+            "rounds": 78,
+            "validation": 2.6697231980065235,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 78,
+          "loss": 2.626275397307841,
+          "actual": 78
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 96,
+            "validation": 1.451249321027783,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 96,
+          "loss": 1.4654958771914641,
+          "actual": 96
+        },
+        "joint": {
+          "initial": {
+            "rounds": 92,
+            "validation": 1.402308462596226,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 92,
+          "loss": 1.367182601839725,
+          "actual": 92
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 5,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.1585163732231407,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.11587164380491886,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 92,
+            "validation": 0.14935395064573426,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 92,
+          "loss": 0.10597311939406057,
+          "actual": 92
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 5,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46941,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 31,
+            "validation": 2.806459879548013,
+            "budget": 61
+          },
+          "extra": {
+            "rounds": 40,
+            "validation": 2.7734210598907247,
+            "budget": 70
+          },
+          "rate": 0.075,
+          "horizon": 40,
+          "loss": 2.7315833051854455,
+          "actual": 40
+        },
+        "joint": {
+          "initial": {
+            "rounds": 52,
+            "validation": 2.684018943063221,
+            "budget": 82
+          },
+          "extra": {
+            "rounds": 73,
+            "validation": 2.675256331337972,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 73,
+          "loss": 2.633442641316875,
+          "actual": 73
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 5,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 71,
+            "validation": 1.4949524507236434,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 71,
+          "loss": 1.4475041311776995,
+          "actual": 71
+        },
+        "joint": {
+          "initial": {
+            "rounds": 75,
+            "validation": 1.459857323516558,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 75,
+          "loss": 1.4074843577494862,
+          "actual": 75
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 6,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 94,
+            "validation": 0.15603608302239114,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 94,
+          "loss": 0.1087831036911473,
+          "actual": 94
+        },
+        "joint": {
+          "initial": {
+            "rounds": 79,
+            "validation": 0.1483541985993945,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 79,
+          "loss": 0.1024524981183183,
+          "actual": 79
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 6,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46942,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 32,
+            "validation": 2.8316360030881653,
+            "budget": 62
+          },
+          "extra": {
+            "rounds": 41,
+            "validation": 2.7858382390001086,
+            "budget": 71
+          },
+          "rate": 0.075,
+          "horizon": 41,
+          "loss": 2.7056108115929254,
+          "actual": 41
+        },
+        "joint": {
+          "initial": {
+            "rounds": 52,
+            "validation": 2.7077410591681548,
+            "budget": 82
+          },
+          "extra": {
+            "rounds": 75,
+            "validation": 2.6928943864836667,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 75,
+          "loss": 2.614694860800494,
+          "actual": 75
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 6,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 63,
+            "validation": 1.4860402966147164,
+            "budget": 93
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 63,
+          "loss": 1.4776661316694744,
+          "actual": 63
+        },
+        "joint": {
+          "initial": {
+            "rounds": 77,
+            "validation": 1.441164776519948,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 77,
+          "loss": 1.4254052931403947,
+          "actual": 77
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 7,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 71,
+            "validation": 0.1259732759849263,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 71,
+          "loss": 0.12396385702864031,
+          "actual": 71
+        },
+        "joint": {
+          "initial": {
+            "rounds": 76,
+            "validation": 0.11713417885018058,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 76,
+          "loss": 0.11642091435534382,
+          "actual": 76
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 7,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46942,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 29,
+            "validation": 2.803760420745867,
+            "budget": 59
+          },
+          "extra": {
+            "rounds": 43,
+            "validation": 2.7565074241837952,
+            "budget": 73
+          },
+          "rate": 0.075,
+          "horizon": 43,
+          "loss": 2.710756790097814,
+          "actual": 43
+        },
+        "joint": {
+          "initial": {
+            "rounds": 54,
+            "validation": 2.6822175701454714,
+            "budget": 84
+          },
+          "extra": {
+            "rounds": 78,
+            "validation": 2.667850688531586,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 78,
+          "loss": 2.6175603615396255,
+          "actual": 78
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 7,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 75,
+            "validation": 1.4842811215650025,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 75,
+          "loss": 1.4404064154528922,
+          "actual": 75
+        },
+        "joint": {
+          "initial": {
+            "rounds": 76,
+            "validation": 1.4389386266616138,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 76,
+          "loss": 1.4038750320616333,
+          "actual": 76
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 8,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 88,
+            "validation": 0.11189931677833921,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 88,
+          "loss": 0.14794212221184122,
+          "actual": 88
+        },
+        "joint": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.11582721382797703,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.1496362059431724,
+          "actual": 100
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 8,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46942,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 29,
+            "validation": 2.8094547556173435,
+            "budget": 59
+          },
+          "extra": {
+            "rounds": 43,
+            "validation": 2.7568139147930046,
+            "budget": 73
+          },
+          "rate": 0.075,
+          "horizon": 43,
+          "loss": 2.720849335292325,
+          "actual": 43
+        },
+        "joint": {
+          "initial": {
+            "rounds": 55,
+            "validation": 2.686137843924206,
+            "budget": 85
+          },
+          "extra": {
+            "rounds": 72,
+            "validation": 2.6749964944534796,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 72,
+          "loss": 2.6392175886440694,
+          "actual": 72
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 8,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 78,
+            "validation": 1.462581132930114,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 78,
+          "loss": 1.4186988124465059,
+          "actual": 78
+        },
+        "joint": {
+          "initial": {
+            "rounds": 73,
+            "validation": 1.41939970258232,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 73,
+          "loss": 1.3806338794056738,
+          "actual": 73
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "mfeat-factors",
+        "suite": "small",
+        "fold": 9,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 1440,
+      "k": 10,
+      "assess": 360,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 100,
+            "validation": 0.09992759594486711,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.13142101492489777,
+          "actual": 100
+        },
+        "joint": {
+          "initial": {
+            "rounds": 99,
+            "validation": 0.09407147678968092,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 99,
+          "loss": 0.13006217853717392,
+          "actual": 99
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Helena",
+        "suite": "medium",
+        "fold": 9,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 46942,
+      "k": 100,
+      "assess": 11735,
+      "fits": 6,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 29,
+            "validation": 2.8217016867981113,
+            "budget": 59
+          },
+          "extra": {
+            "rounds": 42,
+            "validation": 2.7750509224042434,
+            "budget": 72
+          },
+          "rate": 0.075,
+          "horizon": 42,
+          "loss": 2.7221514893611296,
+          "actual": 42
+        },
+        "joint": {
+          "initial": {
+            "rounds": 53,
+            "validation": 2.700599380734259,
+            "budget": 83
+          },
+          "extra": {
+            "rounds": 74,
+            "validation": 2.6854789379114266,
+            "budget": 100
+          },
+          "rate": 0.075,
+          "horizon": 74,
+          "loss": 2.627680073886934,
+          "actual": 74
+        }
+      }
+    },
+    {
+      "job": {
+        "task": "Robert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "adaptive",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 7200,
+      "k": 10,
+      "assess": 1800,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "initial": {
+            "rounds": 81,
+            "validation": 1.4890107684530827,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 81,
+          "loss": 1.4405039081013216,
+          "actual": 81
+        },
+        "joint": {
+          "initial": {
+            "rounds": 85,
+            "validation": 1.4272671972014994,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 85,
+          "loss": 1.381013466127517,
+          "actual": 85
+        }
+      }
+    }
+  ]
+}
