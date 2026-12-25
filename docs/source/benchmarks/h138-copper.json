@@ -1,0 +1,394 @@
+{
+  "host": "copper",
+  "verified": 1570,
+  "manifest": "857372b637c64fdf000c5eb69f950f0047cfb2230d153b6700c86ef85ec49485",
+  "records": [
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 0,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 32.301646986976266,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8737157771590023,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8851656223614403,
+          "actual": 100
+        },
+        "joint": {
+          "fit": 47.38320791395381,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8742383211293546,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8897850911928287,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 1,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "joint": {
+          "fit": 38.43650381208863,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8698730690478875,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8999790993045262,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 34.24672288110014,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8768390732104303,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.90889858944604,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 2,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 25.25798146391753,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8782263740259665,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.9104276521741466,
+          "actual": 100
+        },
+        "joint": {
+          "fit": 49.278991768020205,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8778615520340431,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.9046058006660281,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 4,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "joint": {
+          "fit": 30.497700018109754,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8827299457123703,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.9007952548960445,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 38.62605695798993,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8855999232090385,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8957390669953926,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 5,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 29.55846296797972,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8897521978094642,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8941687430150994,
+          "actual": 100
+        },
+        "joint": {
+          "fit": 50.076709378976375,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8775256432848699,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8940299685909127,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 6,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "joint": {
+          "fit": 30.998637237935327,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8874037486098182,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8727323432765279,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 42.38835694792215,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.888192813501854,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8792181476171441,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 7,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 26.693290471099317,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8816194005387616,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8752333688224503,
+          "actual": 100
+        },
+        "joint": {
+          "fit": 44.65546172996983,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8785711048942066,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.87386937881244,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 8,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "joint": {
+          "fit": 32.72493842302356,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8899805202004741,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8465280238109028,
+          "actual": 100
+        },
+        "plain": {
+          "fit": 38.62018160906155,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8863735066001134,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8472157110852518,
+          "actual": 100
+        }
+      },
+      "width": 180
+    },
+    {
+      "job": {
+        "task": "Volkert",
+        "suite": "medium",
+        "fold": 9,
+        "side": "nearfull",
+        "seed": 104732
+      },
+      "status": "valid",
+      "n": 49855,
+      "k": 10,
+      "assess": 2624,
+      "fits": 4,
+      "results": {
+        "plain": {
+          "fit": 33.59757315705065,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8815381472642223,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.8657375127683795,
+          "actual": 100
+        },
+        "joint": {
+          "fit": 45.51017285208218,
+          "initial": {
+            "rounds": 100,
+            "validation": 0.8889140731190404,
+            "budget": 100
+          },
+          "extra": null,
+          "rate": 0.1,
+          "horizon": 100,
+          "loss": 0.860117077248511,
+          "actual": 100
+        }
+      },
+      "width": 180
+    }
+  ]
+}

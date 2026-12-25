@@ -7431,3 +7431,45 @@ identities, absence of splits, native settings, loss, predictions,
 one TRAIN output request and zero TRAIN probability calls.
 No retraining or change to the main auditor. Verified 1546 files
 under `14fdc095aa23202557f2733e4b7ee1506f267a316c33120c27a6cf021805a30a`.
+
+### H139 launch and H141–H142 prospective large-table transfer
+
+After ced8a3f8, H139 started at 13:11:35 UTC on Ruthenium, PID
+308080. The isolated paths and 1546 entries verified.
+
+H137 bought more iterations for a 355-class task with an early
+clock stop. Test whether a 30% random sample saves end-to-end
+pipeline fit time at larger row counts when H106 is free to use
+its full iteration schedule. Small samples per leaf could reduce
+quality. Test an additional correction for tree complexity.
+
+[Plan](h141-row-budget-plan.json) on all four H116 tasks with
+more than 100,000 TRAIN rows and fewer than 100 classes. This
+is the H68 boundary for 128 or more leaves. Use AMLB folds
+0, 1, 2, 5, 6, 8 and part 1 of the H138 subdivision. Hold out
+about 5% of TRAIN for assessment. All three arms get their own
+full H106 pilot decisions and refits. Keep the original rate
+proposal from the development size and unscaled leaf budget.
+
+* H141 reduces the per-round sample from 85% to 30%.
+* H142 also looks up H68 leaves at floor(n × 30 / 85), scaling
+  the nominal row count by the relative sample size. This uses
+  the frozen schedule and no new leaf values.
+
+Rotate order twice per task. Check actual native fractions in
+model headers and median root row counts within 0.03 of target
+on every large fit. Each alternative requires all 24 jobs,
+geometric pipeline fit time ratio at most 0.90, geometric
+assessment loss ratio at most 1.002, worst task at most 1.02.
+Keep external outcomes excluded. Eight threads, sequential after
+each host's prior queue exits, 324/3240/3600 s budgets, 3900+5
+external guard, no retries and unchanged cutoff. Two local tests
+passed, one host-only skip. Require three host tests and independent
+synthetic AMLB audit per host before release. Only the transport
+fixture with at most 90 rows may have no nonconstant trees.
+
+[Copper H138](h138-copper.json) completed at 13:14:26 UTC. After
+worker exit, 1570 entries verified and all nine jobs passed audit.
+The H141 host suite passed three tests including different leaf
+counts on real trees. The synthetic transport and nine-fit
+assessment audit also passed.

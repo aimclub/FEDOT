@@ -1,0 +1,73 @@
+{
+  "hypothesis": "H141",
+  "secondary": "H142",
+  "tasks": [
+    {
+      "name": "Albert",
+      "suite": "large",
+      "openml_task_id": 189356,
+      "host": "ruthenium",
+      "k": 2,
+      "n": 382716
+    },
+    {
+      "name": "MiniBooNE",
+      "suite": "medium",
+      "openml_task_id": 168335,
+      "host": "copper",
+      "k": 2,
+      "n": 117057
+    },
+    {
+      "name": "Covertype",
+      "suite": "large",
+      "openml_task_id": 7593,
+      "host": "copper",
+      "k": 7,
+      "n": 522910
+    },
+    {
+      "name": "Airlines",
+      "suite": "large",
+      "openml_task_id": 189354,
+      "host": "dysprosium",
+      "k": 2,
+      "n": 485444
+    }
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    8
+  ],
+  "constraint": "1h8c",
+  "seed": 104732,
+  "split_seed": 104890,
+  "assessment_part": 0,
+  "inner_folds": 5,
+  "settings": {
+    "plain": {
+      "bagging_fraction": 0.85
+    },
+    "uniform": {
+      "bagging_fraction": 0.3
+    },
+    "scaled": {
+      "bagging_fraction": 0.3,
+      "leaf_rule": "H68 at floor(n*30/85)"
+    }
+  },
+  "required_time_ratio": 0.9,
+  "loss_limit": 1.002,
+  "task_guard": 1.02,
+  "max_pipeline": 324,
+  "max_training": 3240,
+  "cutoff": "2026-12-25T20:37:00Z",
+  "deadline": "2026-12-25T22:07:48Z",
+  "secondary_part": 1,
+  "secondary_split_seed": 104938,
+  "secondary_parts": 4
+}
