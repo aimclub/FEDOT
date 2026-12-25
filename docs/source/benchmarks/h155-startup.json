@@ -1,0 +1,159 @@
+{
+  "revision": "2b288db88abc9ac8f840cbce1317885783ed3aa2",
+  "stage": "evolution-h106-v2-20261225",
+  "evidence": [
+    {
+      "utc": "2026-12-25T18:18:28Z",
+      "host": "ruthenium",
+      "manifest": "f33d8547a704b8a6475d8d4fb615bb8337de58cd052d70e2c27d8ab6f7d30d4b",
+      "markers": [],
+      "queue": {
+        "pid": 329983,
+        "host": "ruthenium",
+        "jobs": 260,
+        "utc": "2026-12-25T18:17:33Z"
+      },
+      "progress": {},
+      "processes": {
+        "worker": {
+          "pid": 329983,
+          "paths": [
+            "PYTHONPATH=STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        },
+        "parent": {
+          "pid": 329985,
+          "paths": [
+            "PYTHONPATH=STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        },
+        "child": {
+          "pid": 330023,
+          "paths": [
+            "PYTHONPATH=STAGE/harness:STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        }
+      },
+      "job": {
+        "task": "Australian",
+        "suite": "small",
+        "fold": 0,
+        "side": "baseline",
+        "seed": 105155
+      },
+      "start": "2026-12-25T18:17:35Z",
+      "job_sha": "c7f27864aa60863fffcfb593cb763b9f61a39de2bb1a3a7f8b1d34f06b8af847",
+      "job_markers": [],
+      "events": {
+        "installed": 1,
+        "fit_start": 1,
+        "complete": 5,
+        "compose_start": 1
+      },
+      "active_fits": 0,
+      "candidate_check": true
+    },
+    {
+      "utc": "2026-12-25T18:18:28Z",
+      "host": "copper",
+      "manifest": "629a84d96bcc81287b6ff8ac552ec55d00a540cb3cce4d4b98219f1d77bb93cc",
+      "markers": [],
+      "queue": {
+        "pid": 3641018,
+        "host": "copper",
+        "jobs": 260,
+        "utc": "2026-12-25T18:17:33Z"
+      },
+      "progress": {},
+      "processes": {
+        "worker": {
+          "pid": 3641018,
+          "paths": [
+            "PYTHONPATH=STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        },
+        "parent": {
+          "pid": 3641055,
+          "paths": [
+            "PYTHONPATH=STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        },
+        "child": {
+          "pid": 3641139,
+          "paths": [
+            "PYTHONPATH=STAGE/harness:STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        }
+      },
+      "job": {
+        "task": "blood-transfusion",
+        "suite": "small",
+        "fold": 0,
+        "side": "candidate",
+        "seed": 105155
+      },
+      "start": "2026-12-25T18:17:37Z",
+      "job_sha": "ed5080bbb5289dd38dac64ebdf97a05ea87a7620e172f62a5c3d70be6448f960",
+      "job_markers": [],
+      "events": {
+        "installed": 1,
+        "fit_start": 1,
+        "complete": 6,
+        "compose_start": 1
+      },
+      "active_fits": 6,
+      "candidate_check": true
+    },
+    {
+      "utc": "2026-12-25T18:18:28Z",
+      "host": "dysprosium",
+      "manifest": "d7081d0360bb2ccfff5369cc583e52c540c399c7cf2de3437102333eb29f79b4",
+      "markers": [],
+      "queue": {
+        "pid": 334929,
+        "host": "dysprosium",
+        "jobs": 260,
+        "utc": "2026-12-25T18:17:28Z"
+      },
+      "progress": {},
+      "processes": {
+        "worker": {
+          "pid": 334929,
+          "paths": [
+            "PYTHONPATH=STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        },
+        "parent": {
+          "pid": 334930,
+          "paths": [
+            "PYTHONPATH=STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        },
+        "child": {
+          "pid": 334972,
+          "paths": [
+            "PYTHONPATH=STAGE/harness:STAGE/vendor:STAGE/source:STAGE/harness"
+          ]
+        }
+      },
+      "job": {
+        "task": "car",
+        "suite": "small",
+        "fold": 0,
+        "side": "baseline",
+        "seed": 105155
+      },
+      "start": "2026-12-25T18:17:32Z",
+      "job_sha": "99bc5e2f20709897e20d7c9b809c59965751aea3b85e0edfb609189586e51aa3",
+      "job_markers": [],
+      "events": {
+        "installed": 1,
+        "fit_start": 1,
+        "complete": 6,
+        "compose_start": 1
+      },
+      "active_fits": 0,
+      "candidate_check": true
+    }
+  ]
+}

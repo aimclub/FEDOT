@@ -7946,3 +7946,25 @@ All 13 host tests passed per server. The first synthetic version
 mistook a FEDOT time limit for a tuning override. The correction
 and the Copper temporary storage change both precede the freeze.
 No benchmark jobs were started during preflight.
+
+## H155 live launch, 25 December 2026
+
+[Startup evidence](h155-startup.json) after prospective push
+`2b288db88abc9ac8f840cbce1317885783ed3aa2`. Dysprosium started
+at 18:17:28 UTC, Ruthenium and Copper at 18:17:33. All three
+shards verified 1524 hashes again. Observed one queue, benchmark
+parent and actual FEDOT child per host, expected isolated
+imports and no defaults overlay. All entered real composition
+on fold zero with seed 105155. Australian and car were baseline
+first. The blood-transfusion candidate recorded six completed
+H106 fits at the observation time. No terminal jobs or outer
+comparison at that snapshot.
+
+The separate local collector checks status hourly for up to
+13 days without changing training or restarting jobs. It reads
+the three independent reports only after all 780 jobs settle
+and verifies the transferred bytes and manifest identities.
+Two synthetic tests exercised the terminal summary and rejected
+early access. A live status-only probe confirmed all three
+worker PIDs. Collection depends on local uptime and connectivity.
+Remote queues and their per-host audits run independently.
