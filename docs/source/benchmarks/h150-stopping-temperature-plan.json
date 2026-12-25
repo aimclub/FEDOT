@@ -1,0 +1,72 @@
+{
+  "hypothesis": "H150",
+  "source": "near-full-leaves-20261225",
+  "audit": "h116-audit-20261225/h138-audit1.json",
+  "hosts": [
+    "ruthenium",
+    "copper",
+    "dysprosium"
+  ],
+  "digests": {
+    "ruthenium": [
+      "b1dd26ebff780eaf26f5769b2d4c5d7c9a8fca9f02962956d0581f4202fd7181",
+      "495ac514440155edae321ea5e9394f8233020c14c1804cf2c17cf76b4e19f2cc"
+    ],
+    "copper": [
+      "857372b637c64fdf000c5eb69f950f0047cfb2230d153b6700c86ef85ec49485",
+      "9c07d7f19a18787a9ccf442d86a8d7e1058bd5ac10ffffa10222ef1f07590999"
+    ],
+    "dysprosium": [
+      "d0e1bf44f34a1f2c5968dda71acf462b935f6f3784be46ebb6245f6f82f30521",
+      "00a347fb07df11c4046d7c3b0578d52bcb50639917f94f31e2a7d492b2ff617c"
+    ]
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "datasets": {
+    "mfeat-factors": [
+      12,
+      12
+    ],
+    "Fashion-MNIST": [
+      146825,
+      40996
+    ],
+    "Helena": [
+      168329,
+      41169
+    ],
+    "Robert": [
+      168332,
+      41165
+    ],
+    "Volkert": [
+      168331,
+      41166
+    ]
+  },
+  "pairs": 45,
+  "arm": "joint",
+  "target": 0.99,
+  "guard": 1.02,
+  "loo": 1,
+  "min_wins": 23,
+  "bounds": [
+    0.5,
+    2
+  ],
+  "bisections": 36,
+  "max_host_seconds": 3000,
+  "max_case_seconds": 324,
+  "threads": 8,
+  "cutoff": "2026-12-25T20:37:00Z"
+}

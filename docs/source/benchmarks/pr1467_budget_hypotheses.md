@@ -7702,3 +7702,42 @@ one process with eight threads after the host is released. Two
 local and two Dysprosium synthetic tests passed including held-out
 label perturbation and corrupted predictions. Dysprosium manifest
 `82f8993830a09a3abbd5fab5b17197b924e2542c134b9ab943994988dbba7e46`.
+
+### H149 partial evidence and H150 prospective transfer · 2026-12-25 UTC
+
+After cf6d3160 [Dysprosium H149](h149-dysprosium.json) finished
+27 cases in 19.73 s. A separate 9.00 s audit reproduced all
+results. Joint scaling gave TRAIN ratios 0.999263 on Helena and
+0.996991 on Robert, both with nine wins out of nine. On
+mfeat-factors the ratio was 0.943800 and six of nine pairs improved.
+The median inverse temperature was below one on the first two
+tasks and above one on the third. The full H149 gate is pending.
+
+[H150](h150-stopping-temperature-plan.json) asks whether a separate
+calibration subset can be avoided. Transfer a single coefficient
+fitted on the H138 joint pilot's existing stopping split to that
+case's stored joint refit. Use every H138 case, including any
+time-truncated refits. Keep the same inverse temperature bounds
+and solver as H149. This changes both the source of the coefficient
+and the development size relative to H149. Compare to the exact
+same untransformed refit. Do not select among temperatures using
+assessment labels. The stopping set already determined the horizon
+and can be optimistic.
+
+Read only feature columns from cached OpenML Parquet, use task
+TRAIN indices in original order and stored TRAIN targets. Verify
+the two original split fingerprints and full development fingerprint.
+Reject mismatches or pilot stopping logloss error above 1e-8.
+Verify the original refit loss within 1e-11, same top classes and
+all adjusted probabilities by normalized powers. Independently
+check the scalar optimum. No extra trees or access to outer labels.
+Require all 45 pairs, geometric ratio at most 0.99, at least 23
+wins, maximum task ratio 1.02 and all leave-one-task-out ratios
+at most one. Reconstructing the coefficient is limited to 324 s
+per case, 3240 s including prior H138 computation, 3000 s per host
+phase and the same cutoff. One sequential process, eight threads.
+
+One local test passed with two host skips. Three tests passed on
+Dysprosium including an earlier synthetic H138 pilot with no new
+fits. Frozen 1575 entries including the inherited files and tests,
+manifest `1c3e2d3a34051c395b5a9b3dd37fb026337b7a05d9f2f46d1b75af1ad21dcfe1`.
