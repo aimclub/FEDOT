@@ -7276,3 +7276,77 @@ so no post-warmup observations in that specific smoke. Verified
 
 * Ruthenium `08a2cd046ea0c3ea2dd5194294e83c47e6881b2339cfca3e217334c19f3f8837`.
 * Dysprosium `21da07832f130bf1ffc2c24f37b15646196ed39e23472698e3080cb2fe007d1d`.
+
+### H131 and H132 · audited TRAIN results · 2026-12-25 UTC
+
+[Copper](h131-copper.json) finished all 15 jobs at 11:28:32 UTC.
+The H131 checks covered 1568 files and all workers exited.
+[Across 33 paired assessments](h131-summary.json) both rules failed.
+The joint ratio was 1.010380, five task wins, six losses, worst
+1.148926 on Shuttle. Choosing by validation used joint in 13 cases,
+ratio 1.000490, five wins, three ties and three losses. It protected
+Covertype but Shuttle reached 1.088609. Worst leave-one-out ratios
+were 1.017055 and 1.006110. Nominal rounds were 7158 for H106, 7733
+for joint and 12096 for selection. The evaluation paid for 167 real
+fits. Independent scoring reproduced the results. Keep the 3–9
+class policy unchanged.
+
+Copper started H134 at 11:34:29 UTC, PID 3518624 after three tests
+and synthetic transport plus audit. Verified 1570 entries against
+`b57c062018871a7ab9016a19a41d312e5933c963a88d68419ed96ae9dcfe4159`. The isolated paths matched.
+The overall H134 comparison remains pending. All **eight** H135
+pairs are on the two completed hosts. Combined vs joint yielded
+geometric ratios 0.998868 for loss and 0.600986 for fit. Combined
+vs plain gave 0.972801 for loss and 0.760060 for fit. Neither
+task breached a guard. Confirm again in the all-host aggregation.
+
+### H136 and H137 · audited TRAIN results · 2026-12-25 UTC
+
+After 07d751dd [Ruthenium](h136-ruthenium.json) ran from 10:53:12
+to 11:58:02 UTC, PID 299445. [Dysprosium](h136-dysprosium.json)
+ran from 10:53:10 to 11:54:41 UTC, PID 293901. Both verified the
+isolated paths and 1542 entries each. Processes exited. All
+[30 jobs](h136-summary.json) met the sampling and clock checks.
+Separate host calculations reproduced the aggregate loss ratios.
+
+| Sampling vs H129 | TRAIN loss | Wins | Rounds | Pipeline fit time | Gate |
+| --- | ---: | ---: | ---: | ---: | --- |
+| H136 GOSS | 1.032169 | 1/10 | 1.181039 | 1.096594 | Fail |
+| H137 random 30% | 0.631416 | 10/10 | 1.591351 | 1.448427 | Pass |
+
+At the same 81 s native allowance the smaller random sample bought
+additional iterations. Its loss ratios by host were 0.624060 and
+0.638859. **Total pipeline fit time increased.** This includes the
+cost of handling a larger model after boosting. The gate targeted
+native rounds and predictive loss under a 324 s pipeline cap.
+
+## H138 · prospective high-class transfer at near-full size
+
+H117 improved five task means at 80% development size. H135
+indicates that joint regularization can coexist with histogram
+compression on both wide high-class tasks. Changing development
+size to 95% moves Helena across the 50,000-row boundary, changing
+the leaf schedule and the rate proposal. Test the combined decision
+at that scale, irrespective of how H134 turns out on other tasks.
+
+[Plan](h138-near-full-leaves-plan.json) on the H117 cohort of five
+tasks with 10–100 classes and its nine AMLB folds. For assessment
+use the first of four stratified parts with seed 104938 within part
+0 of the original five-way TRAIN split. Check disjointness with
+H117, H127 and H134 assessment rows in the same fold. The subset
+overlaps older development and H90 assessment data. Compare H106
+with H117 plus 63 bins only for at least 256 columns. Alternate
+order by fold position. Use native 81 s callbacks on both sides
+at 100 classes. Recompute the schedule and pay each independent
+selection and refit. Audit the actual model width category.
+No external scores or test rows enter the choice.
+
+Require 45 valid comparisons, geometric TRAIN assessment loss
+ratio at most 0.99, more task wins than losses, worst task at most
+1.02 and no leave-one-task-out ratio above one. Report full fit
+times separately. Same 324/3240/3600 s budgets, 3900+5 guard, one
+worker with eight threads, no retries or cutoff change. Two local
+tests passed with one host-only skip.
+
+Ruthenium and Dysprosium each passed three host tests and a
+six-fit synthetic AMLB transport audit before admission.

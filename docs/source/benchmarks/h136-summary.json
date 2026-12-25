@@ -1,0 +1,20 @@
+{
+  "valid": 30,
+  "complete": true,
+  "goss": {
+    "passed": false,
+    "observed": true,
+    "wins": 1,
+    "loss": 1.0321687050426298,
+    "rounds": 1.181038858236044,
+    "fit": 1.096594013992025
+  },
+  "uniform": {
+    "passed": true,
+    "observed": true,
+    "wins": 10,
+    "loss": 0.6314158469464931,
+    "rounds": 1.5913508116084085,
+    "fit": 1.4484269162367964
+  }
+}
