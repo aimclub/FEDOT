@@ -6917,3 +6917,20 @@ and 0.99 to plain, and no task above 1.02 to H104. The published
 H120 TRAIN records and H90 assessment predictions suffice for every
 action. Two tests passed, including absence of a second score when
 skipping. No training, external adaptation or speed claim.
+
+### H125 result and H126 prospective support routing · 2026-12-25 UTC
+
+[H125 failed](h125-summary.json) after b1130eaf. The higher-first
+order used 186 extra pilots versus 133, changing 13 choices. TRAIN
+ratios were 1.000041 to H104 and 0.983838 to plain. The worst task
+ratio to H104 was 1.003603. Nominal trees fell from 384,280 to
+383,235, but rounds rose from 65,139 to 67,710.
+
+H95 used expected class support to identify cases where training
+longer was affordable. H105 skipped important comparisons by using
+it to omit both pilots. H126 uses support only for **order**.
+Start at the higher rate when 85% of the smallest development class
+count is at least 1,000. Otherwise keep H104. Both branches retain
+the option to run a second pilot. Use the same 342 TRAIN records,
+unchanged H125 gate, no threshold search or additional training.
+Two tests cover the original boundary and fallback comparison.
