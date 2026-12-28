@@ -1,5 +1,6 @@
 """Pure, immutable decisions for complete cross-validation evaluation."""
 from dataclasses import dataclass
+from datetime import timedelta
 from enum import Enum
 from math import fsum, isfinite
 from typing import Optional, Protocol, Union, TYPE_CHECKING
@@ -144,6 +145,28 @@ class PipelineValidator(Protocol):
 def validate_pipeline(pipeline: 'Pipeline') -> ValidationResult:
     """Minimal evaluation boundary; task-specific rules remain in GOLEM."""
     return ValidationResult(()) if pipeline.nodes else ValidationResult(('pipeline has no nodes',))
+
+
+# A remainder this short cannot fit another case; the candidate is stopped instead.
+MINIMAL_SECONDS_FOR_EVALUATION_CASE = 1
+
+
+def remaining_evaluation_time(limit: Optional[timedelta], elapsed_seconds: float) -> Optional[timedelta]:
+    """Time left of one candidate's whole evaluation budget, or ``None`` when it is unlimited."""
+    if limit is None:
+        return None
+    return timedelta(seconds=limit.total_seconds() - elapsed_seconds)
+
+
+def is_evaluation_time_exhausted(remaining: Optional[timedelta]) -> bool:
+    return remaining is not None and remaining.total_seconds() <= MINIMAL_SECONDS_FOR_EVALUATION_CASE
+
+
+def bounded_time_constraint(fit_limit: Optional[timedelta], remaining: Optional[timedelta]) -> Optional[timedelta]:
+    """Limit of one fit call: its own limit capped by the rest of the candidate budget."""
+    if remaining is None:
+        return fit_limit
+    return remaining if fit_limit is None else min(fit_limit, remaining)
 
 
 def failure_from_exception(error: Exception, phase: FailureKind) -> EvaluationFailure:

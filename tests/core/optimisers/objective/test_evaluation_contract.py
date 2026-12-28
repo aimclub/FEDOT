@@ -1,6 +1,7 @@
 """Observable evaluator behavior, including failures after a successful fold."""
 from copy import deepcopy
 from dataclasses import FrozenInstanceError
+from datetime import timedelta
 from unittest.mock import Mock
 from types import SimpleNamespace
 
@@ -14,7 +15,8 @@ from fedot.core.data.tensor_data import TensorData
 from fedot.core.optimisers.objective.data_objective_eval import PipelineObjectiveEvaluateWithTensorData
 from fedot.core.optimisers.objective.evaluation_contracts import (
     EvaluationComplete, EvaluationIncomplete, EvaluationReused, FailureKind,
-    RetryPolicy, RetryableEvaluationError, ValidationResult,
+    RetryPolicy, RetryableEvaluationError, ValidationResult, bounded_time_constraint,
+    is_evaluation_time_exhausted, remaining_evaluation_time,
 )
 from fedot.core.optimisers.objective.metrics_objective import MetricsObjective
 from fedot.core.pipelines.node import PrimaryNode
@@ -420,3 +422,43 @@ def test_real_cpu_pipeline_complete_evaluation_does_not_mutate_data():
     assert not graph.is_fitted
     assert train == before
     assert train.preparation_state == before.preparation_state
+
+
+def test_time_helpers_bound_a_fit_by_the_rest_of_the_candidate_budget():
+    assert remaining_evaluation_time(None, 5.) is None
+    assert remaining_evaluation_time(timedelta(seconds=10), 4.) == timedelta(seconds=6)
+    assert not is_evaluation_time_exhausted(None)
+    assert is_evaluation_time_exhausted(timedelta(seconds=1))
+    assert not is_evaluation_time_exhausted(timedelta(seconds=1.5))
+    assert bounded_time_constraint(None, None) is None
+    assert bounded_time_constraint(timedelta(seconds=30), None) == timedelta(seconds=30)
+    assert bounded_time_constraint(None, timedelta(seconds=7)) == timedelta(seconds=7)
+    assert bounded_time_constraint(timedelta(seconds=30), timedelta(seconds=7)) == timedelta(seconds=7)
+
+
+class TimedPipeline(RecordingPipeline):
+    def fit(self, tensor_data, **options):
+        self.time_constraints = getattr(self, 'time_constraints', []) + [options['time_constraint']]
+        super().fit(tensor_data, **options)
+
+
+def test_candidate_time_limit_bounds_fold_fits_and_stops_before_the_next_fold(monkeypatch):
+    from fedot.core.optimisers.objective import data_objective_eval
+    # evaluation start, before fold 0, before fold 1
+    monkeypatch.setattr(data_objective_eval, 'monotonic', Mock(side_effect=[0, 4, 11]))
+    graph = TimedPipeline()
+    evaluate = evaluator(3, time_constraint=timedelta(seconds=30), evaluation_time_constraint=timedelta(seconds=10))
+
+    outcome = evaluate.evaluate_result(graph)
+
+    assert graph.time_constraints == [timedelta(seconds=6)]
+    assert isinstance(outcome, EvaluationIncomplete)
+    assert outcome.failure.kind is FailureKind.TIMEOUT
+    assert [fold.fold_id for fold in outcome.folds] == [0]
+    assert graph.model is None
+
+
+def test_unlimited_candidate_keeps_the_per_fit_limit():
+    graph = TimedPipeline()
+    assert isinstance(evaluator(2, time_constraint=timedelta(seconds=30)).evaluate_result(graph), EvaluationComplete)
+    assert graph.time_constraints == [timedelta(seconds=30)] * 2

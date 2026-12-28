@@ -89,6 +89,7 @@ class GPComposer(Composer):
             objective=self.optimizer.objective,
             data_producer=data_source_context.data_producer,
             time_constraint=self.composer_requirements.max_graph_fit_time,
+            evaluation_time_constraint=self.composer_requirements.evaluation_time_constraint,
             operations_cache=self.operations_cache,
             predictions_cache=self.predictions_cache,
             validation_blocks=data_source_context.validation_blocks,

@@ -1,9 +1,36 @@
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Union
+from datetime import timedelta
+from typing import Any, Callable, Dict, Optional, Union
 
 from golem.utilities.data_structures import ComparableEnum as Enum
 
 from fedot.core.repository.tasks import TaskTypesEnum
+
+
+# Boosting libraries that stop their native training loop at a fit_time_limit.
+NATIVE_TIME_LIMITED_OPERATIONS = frozenset({
+    'catboost', 'catboostreg',
+    'lgbm', 'lgbmreg',
+    'xgboost', 'xgboostreg',
+})
+# Share of a timed pipeline execution given to boosting fits; the rest is kept for other nodes and predictions.
+NATIVE_FIT_TIME_FRACTION = 0.9
+MINIMAL_NATIVE_FIT_SECONDS = 0.1
+
+
+def is_native_time_limited(operation_type: str) -> bool:
+    return operation_type.split('/', 1)[0] in NATIVE_TIME_LIMITED_OPERATIONS
+
+
+def native_fit_time_limit(time_constraint: timedelta, boosting_nodes: int, fits: int = 1) -> Optional[float]:
+    """Seconds for one boosting fit when ``fits`` sequential pipeline fits share ``time_constraint``.
+
+    Python timeouts cannot interrupt compiled training loops; a native limit lets them stop cleanly.
+    """
+    if boosting_nodes < 1:
+        return None
+    seconds = time_constraint.total_seconds() * NATIVE_FIT_TIME_FRACTION / (boosting_nodes * fits)
+    return max(MINIMAL_NATIVE_FIT_SECONDS, seconds)
 
 
 class OutputModeEnum(Enum):

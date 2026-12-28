@@ -144,6 +144,17 @@ def test_plan_final_fit_respects_history_and_pipeline_fit_state():
     ).action is FinalFitAction.finalize_ensemble
 
 
+def test_plan_final_fit_refits_an_untuned_split_fit_pipeline_from_scratch():
+    plan = plan_final_fit(None, pipeline_is_fitted=True, was_tuned=False)
+    assert plan.action is FinalFitAction.fit_pipeline_on_full_data
+    assert plan.discard_fitted_state is True
+
+    unfitted = plan_final_fit(_FakeHistory(is_empty_value=False), pipeline_is_fitted=False, was_tuned=False)
+    assert unfitted.action is FinalFitAction.fit_pipeline_on_full_data
+    assert unfitted.discard_fitted_state is False
+    assert plan_final_fit(None, pipeline_is_fitted=True, was_tuned=True).action is FinalFitAction.skip
+
+
 def test_build_composer_execution_plan_is_typed_and_deterministic():
     plan = build_composer_execution_plan(
         with_tuning=True,

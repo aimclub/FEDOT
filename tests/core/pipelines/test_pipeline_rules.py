@@ -1,8 +1,12 @@
+from datetime import timedelta
+
 import pytest
 
 from fedot.core.pipelines.pipeline_rules import (
     OutputModeEnum,
     build_pipeline_postprocess_plan,
+    is_native_time_limited,
+    native_fit_time_limit,
     normalize_output_mode,
     resolve_pipeline_predict_modes,
 )
@@ -75,3 +79,17 @@ def test_validate_pipeline_output_mode_rejects_flattened_for_classification():
             OutputModeEnum.FLATTENED,
             task_type=TaskTypesEnum.classification,
         )
+
+
+def test_native_fit_time_limit_splits_the_budget_between_boosting_fits():
+    assert native_fit_time_limit(timedelta(seconds=100), boosting_nodes=2) == pytest.approx(45.)
+    # cross-fitting runs the pipeline once per fold within the same budget
+    assert native_fit_time_limit(timedelta(seconds=100), boosting_nodes=2, fits=3) == pytest.approx(15.)
+    assert native_fit_time_limit(timedelta(seconds=100), boosting_nodes=0) is None
+    assert native_fit_time_limit(timedelta(milliseconds=1), boosting_nodes=1) == 0.1
+
+
+def test_native_time_limited_operations_include_boosting_variants_only():
+    assert is_native_time_limited('lgbm') and is_native_time_limited('catboostreg')
+    assert is_native_time_limited('xgboost/custom')
+    assert not is_native_time_limited('rf')

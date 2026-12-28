@@ -29,12 +29,14 @@ class PipelineOOFObjectiveEvaluate(PipelineObjectiveEvaluateWithTensorData):
                  retry_policy: RetryPolicy = RetryPolicy(),
                  validator: PipelineValidator = validate_pipeline,
                  cache_namespace: str = 'fedot-evaluation-v1',
-                 result_cache_size: int = 256):
+                 result_cache_size: int = 256,
+                 evaluation_time_constraint: Optional[timedelta] = None):
         super().__init__(
             objective, data_producer=None, time_constraint=time_constraint,
             eval_n_jobs=eval_n_jobs, do_unfit=do_unfit, retry_policy=retry_policy,
             validator=validator, expected_folds=1, cache_namespace=cache_namespace,
             result_cache_size=result_cache_size,
+            evaluation_time_constraint=evaluation_time_constraint,
             evaluation_strategy=OOFEvaluationStrategy(tensor_data, cv_folds, random_seed))
 
     @property

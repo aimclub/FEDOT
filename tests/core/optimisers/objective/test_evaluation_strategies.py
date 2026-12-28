@@ -1,6 +1,7 @@
 """Shared scoring and lifecycle guarantees across ordinary folds and cross-fitting."""
 from copy import deepcopy
 from dataclasses import replace
+from datetime import timedelta
 from unittest.mock import Mock
 
 import numpy as np
@@ -180,6 +181,24 @@ def test_public_metric_fallback_is_preserved_outside_strict_evaluation(data, mon
         Accuracy.get_value(graph, data, prediction_source=graph)
     with pytest.raises(ValueError, match='bad metric'):
         MetricsObjective(Accuracy.get_value).evaluate_strict(graph, reference_data=data)
+
+
+@pytest.mark.parametrize('evaluation_limit, expected_budget', [(None, 30), (20, 20), (60, 30)])
+def test_oof_budget_is_capped_by_the_candidate_evaluation_limit(data, monkeypatch, evaluation_limit, expected_budget):
+    """OOF is one case: its K-fit budget is also bounded by the whole-candidate limit."""
+    evaluation_time = None if evaluation_limit is None else timedelta(seconds=evaluation_limit)
+    evaluator, graph = evaluation('oof', data, MetricsObjective([Accuracy.get_value]),
+                                  time_constraint=timedelta(seconds=10), evaluation_time_constraint=evaluation_time)
+    budgets = []
+    original_cross_fit = Pipeline.cross_fit
+
+    def cross_fit(self, tensor_data, cv_folds, **kwargs):
+        budgets.append(kwargs['time_constraint'])
+        return original_cross_fit(self, tensor_data, cv_folds, **kwargs)
+
+    monkeypatch.setattr(Pipeline, 'cross_fit', cross_fit)
+    assert isinstance(evaluator.evaluate_result(graph), EvaluationComplete)
+    assert timedelta(seconds=expected_budget - 1) < budgets[0] <= timedelta(seconds=expected_budget)
 
 
 def test_oof_source_serves_prepared_modes_without_inference_or_training(data):

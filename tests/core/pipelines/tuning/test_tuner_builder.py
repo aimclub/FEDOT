@@ -84,6 +84,22 @@ def test_tuner_builder_build_uses_tensor_splitter_boundary(monkeypatch):
     assert tuner.kwargs['objective_evaluate'] == 'objective-evaluate'
 
 
+def test_tuner_builder_passes_history_and_candidate_limit(monkeypatch):
+    from datetime import timedelta
+
+    requests = _capture_requests(monkeypatch)
+    history = object()
+    builder = (TunerBuilder(Task(TaskTypesEnum.regression))
+               .with_history(history)
+               .with_evaluation_time_constraint(timedelta(seconds=40)))
+    builder.tuner_class = _FakeTuner
+
+    tuner = builder.build(_tensor_data())
+
+    assert tuner.kwargs['history'] is history
+    assert requests[0].evaluation_time_constraint == timedelta(seconds=40)
+
+
 def test_tuner_builder_uses_composer_oof_evaluation(monkeypatch):
     requests = _capture_requests(monkeypatch)
     requirements = PipelineComposerRequirements(cv_folds=3, evaluation_mode='oof', random_seed=5)

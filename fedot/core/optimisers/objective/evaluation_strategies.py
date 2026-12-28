@@ -1,13 +1,15 @@
 """Execution differences behind the shared candidate evaluation lifecycle."""
 from dataclasses import dataclass
+from datetime import timedelta
 from functools import partial
-from typing import Callable, Dict, Protocol
+from typing import Callable, Dict, Optional, Protocol
 
 from fedot.core.caching.evaluation_context import TensorDataCacheContext, preparation_identity, tensor_data_identity
 from fedot.core.caching.normalization import stable_hash
 from fedot.core.composer.metrics import ComplexityMetric, QualityMetric
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.data.split.cv_folds import TensorDataFoldSource
+from fedot.core.optimisers.objective.evaluation_contracts import bounded_time_constraint
 from fedot.extensions.registry import registered_extensions_identity
 
 
@@ -34,8 +36,12 @@ class EvaluationStrategy(Protocol):
     def cases(self, evaluator, candidate_id: str) -> tuple[EvaluationCase | FoldEvaluationCase, ...]:
         ...
 
-    def execute(self, evaluator, graph, case: EvaluationCase | FoldEvaluationCase, score, prediction_cache):
-        """Prepare predictions and invoke the shared score within the execution budget."""
+    def execute(self, evaluator, graph, case: EvaluationCase | FoldEvaluationCase, score, prediction_cache,
+                remaining: Optional[timedelta] = None):
+        """Prepare predictions and invoke the shared score within the execution budget.
+
+        ``remaining`` is what is left of the candidate's whole evaluation budget (``None``: unlimited).
+        """
         ...
 
 
@@ -60,11 +66,12 @@ class FoldEvaluationStrategy:
         return tuple(FoldEvaluationCase(partial(tuple, (train, test)), context.key)
                      for (train, test), context in zip(folds, contexts))
 
-    def execute(self, evaluator, graph, case, score, prediction_cache):
+    def execute(self, evaluator, graph, case, score, prediction_cache, remaining=None):
         train, reference = case.get_data()
         prepared = evaluator.prepare_graph(
             graph, train, case.cache_key, evaluator._eval_n_jobs,
-            prediction_cache=prediction_cache)
+            prediction_cache=prediction_cache,
+            time_constraint=bounded_time_constraint(evaluator._time_constraint, remaining))
         return score(prepared, reference, prepared)
 
 
@@ -107,13 +114,14 @@ class OOFEvaluationStrategy:
                 raise ValueError('OOF pipeline evaluation supports only FEDOT repository metrics.')
         return tuple(dict.fromkeys(modes))
 
-    def execute(self, evaluator, graph, case, score, prediction_cache):
+    def execute(self, evaluator, graph, case, score, prediction_cache, remaining=None):
         output_modes = self._output_modes(evaluator._objective)
 
         def score_result(worker, result):
             return score(worker, result.reference, OOFPredictionSource(result.predictions))
 
-        budget = None if evaluator._time_constraint is None else evaluator._time_constraint * self.cv_folds
+        fits_budget = None if evaluator._time_constraint is None else evaluator._time_constraint * self.cv_folds
+        budget = bounded_time_constraint(fits_budget, remaining)
         return graph.cross_fit(
             case.reference_data, self.cv_folds, output_modes=output_modes, time_constraint=budget,
             n_jobs=evaluator._eval_n_jobs, random_seed=self.random_seed, on_result=score_result)

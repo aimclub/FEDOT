@@ -44,6 +44,7 @@ class EvaluationRequest:
     tensor_data: Optional[TensorData] = None
     cv_folds: Optional[int] = None
     random_seed: int = 42
+    evaluation_time_constraint: Optional[timedelta] = None
 
     def __post_init__(self):
         if self.evaluation_mode is PipelineEvaluationMode.oof:
@@ -84,13 +85,15 @@ def build_evaluator(request: EvaluationRequest) -> EvaluationService:
             retry_policy=request.retry_policy,
             validator=request.validator,
             cache_namespace=request.cache_namespace,
+            evaluation_time_constraint=request.evaluation_time_constraint,
         )
     return PipelineObjectiveEvaluateWithTensorData(
         request.objective, request.data_producer, time_constraint=request.time_constraint,
         validation_blocks=request.validation_blocks, operations_cache=request.operations_cache,
         predictions_cache=request.predictions_cache, eval_n_jobs=request.eval_n_jobs,
         retry_policy=request.retry_policy, validator=request.validator,
-        expected_folds=request.expected_folds, cache_namespace=request.cache_namespace)
+        expected_folds=request.expected_folds, cache_namespace=request.cache_namespace,
+        evaluation_time_constraint=request.evaluation_time_constraint)
 
 
 @dataclass(frozen=True)

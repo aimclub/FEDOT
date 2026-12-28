@@ -29,6 +29,8 @@ class ChunkedEnsemblePlan:
 @dataclass(frozen=True)
 class FinalFitPlan:
     action: 'FinalFitAction'
+    # The pipeline is fitted on a part of the data (the initial assumption's split) and must be refitted.
+    discard_fitted_state: bool = False
 
 
 class FinalFitAction(Enum):
@@ -91,12 +93,15 @@ def plan_chunked_ensemble(should_run_sampling_stage: bool,
 
 def plan_final_fit(history: Optional[Any],
                    pipeline_is_fitted: bool,
-                   is_pipeline_ensemble: bool = False) -> FinalFitPlan:
+                   is_pipeline_ensemble: bool = False,
+                   was_tuned: bool = True) -> FinalFitPlan:
+    """Decide the final fit; an untuned pipeline may still be the initial assumption fitted on a split."""
     if is_pipeline_ensemble:
         return FinalFitPlan(action=FinalFitAction.finalize_ensemble)
 
-    if history_has_records(history) or not pipeline_is_fitted:
-        return FinalFitPlan(action=FinalFitAction.fit_pipeline_on_full_data)
+    if history_has_records(history) or not pipeline_is_fitted or not was_tuned:
+        return FinalFitPlan(action=FinalFitAction.fit_pipeline_on_full_data,
+                            discard_fitted_state=pipeline_is_fitted and not was_tuned)
 
     return FinalFitPlan(
         action=FinalFitAction.skip,
