@@ -10,6 +10,7 @@ from fedot.core.pipelines.verification_rules import (
     has_no_conflicts_with_data_flow,
     has_no_data_flow_conflicts_in_ts_pipeline,
     has_primary_nodes,
+    has_supported_operations,
     only_non_lagged_operations_are_primary,
     has_correct_data_sources,
     has_parent_contain_single_resample,
@@ -407,3 +408,17 @@ def test_multitask_rule_accepts_operations_excluded_by_default_tags():
         pipeline = Pipeline(second)
 
         assert has_no_conflicts_during_multitask(pipeline)
+
+
+def test_pipeline_with_unsupported_operation_raise_exception():
+    # Issue #460: a typo'd operation name must fail validation, not fit time.
+    pipeline = Pipeline(PipelineNode(operation_type='qwerqwerqwer'))
+    with pytest.raises(ValueError, match='unsupported operations'):
+        has_supported_operations(pipeline)
+
+
+def test_pipeline_with_supported_operations_correct():
+    assert has_supported_operations(valid_pipeline())
+    # Postfix ids (e.g. from deserialised pipelines) resolve to the base name.
+    pipeline = Pipeline(PipelineNode(operation_type='logit/1'))
+    assert has_supported_operations(pipeline)
