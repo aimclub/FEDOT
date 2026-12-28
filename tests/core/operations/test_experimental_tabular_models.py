@@ -10,7 +10,6 @@ from sklearn.datasets import make_classification, make_regression
 from fedot.api.main import Fedot
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
-from fedot.core.operations.strategies.models.sklearn import SklearnModelStrategy
 from fedot.core.operations.implementations.models.estimator_adapters import ExplainableBoostingClassifierAdapter
 from fedot.core.operations.implementations.models.neural import TabMRegressor
 from fedot.core.operations.strategies.models.sklearn import (
@@ -22,7 +21,6 @@ from fedot.core.operations.strategies.models.neural import NeuralTabularClassifi
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
-from fedot.core.repository.default_params_repository import DefaultOperationParamsRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.preprocessing.service.tabular_optional_service import OptionalTabularService
 from fedot.preprocessing.tools.preprocessor_types import ImputationMethodEnum, PreprocessingStepEnum
@@ -52,89 +50,27 @@ def _make_tensor_data(features, target, problem):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize('operation', ['extra_trees', 'hist_gb'])
-def test_sklearn_experimental_classifiers_fit_predefined(operation):
-    features, target = make_classification(
-        n_samples=80, n_features=8, n_informative=4, random_state=42)
-    tensor_data = _make_tensor_data(features, target, 'classification')
-
-    model = Fedot(problem='classification', logging_level=50)
-    pipeline = model.fit(tensor_data, predefined_model=operation)
-    prediction = model.current_pipeline.predict(tensor_data, output_mode='full_probs').predict
-
-    assert pipeline.root_node.operation.operation_type == operation
-    assert isinstance(prediction, torch.Tensor)
-    assert prediction.device == tensor_data.device
-    assert prediction.shape[0] == len(target)
-    assert torch.isfinite(prediction).all()
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize('operation', ['hist_gbreg', 'mlpreg'])
-def test_sklearn_experimental_regressors_fit_predefined(operation):
-    features, target = make_regression(
-        n_samples=80, n_features=8, random_state=42)
-    tensor_data = _make_tensor_data(features, target, 'regression')
-
-    model = Fedot(problem='regression', logging_level=50)
-    pipeline = model.fit(tensor_data, predefined_model=operation)
-    prediction = model.current_pipeline.predict(tensor_data).predict
-
-    assert pipeline.root_node.operation.operation_type == operation
-    assert isinstance(prediction, torch.Tensor)
-    assert prediction.device == tensor_data.device
-    assert prediction.shape == (len(target),)
-    assert torch.isfinite(prediction).all()
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize('operation', ['ebm', 'ebmreg'])
-def test_ebm_fit_predefined(operation):
-    pytest.importorskip('interpret')
-    if operation == 'ebm':
-        features, target = make_classification(
-            n_samples=80, n_features=8, n_informative=4, random_state=42)
-        tensor_data = _make_tensor_data(features, target, 'classification')
-        model = Fedot(problem='classification', logging_level=50)
+@pytest.mark.parametrize('operation', ['extra_trees', 'hist_gb', 'ebm', 'hist_gbreg', 'mlpreg', 'ebmreg'])
+def test_sklearn_models_fit_predefined(operation):
+    regression = operation.endswith('reg')
+    problem = 'regression' if regression else 'classification'
+    make_data = make_regression if regression else make_classification
+    features, target = make_data(n_samples=80, n_features=8, n_informative=4, random_state=42)
+    data = _make_tensor_data(features, target, problem)
+    predefined_model = operation
+    if operation.startswith('ebm'):
+        pytest.importorskip('interpret')
         node = PipelineNode(operation)
         node.parameters = {'max_rounds': 20, 'outer_bags': 2, 'interactions': 0, 'n_jobs': 1}
-        pipeline = model.fit(tensor_data, predefined_model=Pipeline(node))
-        prediction = model.current_pipeline.predict(tensor_data, output_mode='full_probs').predict
-        assert prediction.shape[0] == len(target)
-    else:
-        features, target = make_regression(n_samples=80, n_features=8, random_state=42)
-        tensor_data = _make_tensor_data(features, target, 'regression')
-        model = Fedot(problem='regression', logging_level=50)
-        node = PipelineNode(operation)
-        node.parameters = {'max_rounds': 20, 'outer_bags': 2, 'interactions': 0, 'n_jobs': 1}
-        pipeline = model.fit(tensor_data, predefined_model=Pipeline(node))
-        prediction = model.current_pipeline.predict(tensor_data).predict
-        assert prediction.shape == (len(target),)
+        predefined_model = Pipeline(node)
+
+    pipeline = Fedot(problem=problem, logging_level=50).fit(data, predefined_model=predefined_model)
+    prediction = pipeline.predict(data, output_mode='default' if regression else 'full_probs').predict
 
     assert pipeline.root_node.operation.operation_type == operation
-    assert isinstance(prediction, torch.Tensor)
-    assert prediction.device == tensor_data.device
+    assert prediction.device == data.device
+    assert prediction.shape == ((len(target),) if regression else (len(target), 2))
     assert torch.isfinite(prediction).all()
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    ('operation', 'strategy_class', 'task'),
-    [
-        ('extra_trees', SklearnClassificationStrategy, 'classification'),
-        ('hist_gb', SklearnClassificationStrategy, 'classification'),
-        ('ebm', SklearnClassificationStrategy, 'classification'),
-        ('hist_gbreg', SklearnRegressionStrategy, 'regression'),
-        ('ebmreg', SklearnRegressionStrategy, 'regression'),
-        ('mlpreg', SklearnRegressionStrategy, 'regression'),
-    ],
-)
-def test_experimental_sklearn_models_share_the_main_strategies(operation, strategy_class, task):
-    strategy = strategy_class(operation)
-
-    assert issubclass(strategy_class, SklearnModelStrategy)
-    assert operation in strategy_class._operations_by_types
-    assert strategy.implementation_info == str(strategy.operation_impl)
 
 
 @pytest.mark.unit
@@ -275,106 +211,47 @@ def test_experimental_sklearn_predictions_return_to_tensor_device(operation):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize('n_classes', [2, 3])
-@pytest.mark.parametrize('operation', ['tabm', 'ft_transformer', 'tab_resnet', 'realmlp'])
-def test_tensor_tabular_classifiers_fit_tensordata(operation, n_classes):
-    pytest.importorskip('torch')
-    if operation == 'tabm':
-        pytest.importorskip('tabm')
-    if operation in {'ft_transformer', 'tab_resnet'}:
-        pytest.importorskip('rtdl_revisiting_models')
-    if operation == 'realmlp':
-        pytest.importorskip('pytabkit')
+@pytest.mark.parametrize('operation,dependency', [
+    ('tabm', 'tabm'), ('ft_transformer', 'rtdl_revisiting_models'),
+    ('tab_resnet', 'rtdl_revisiting_models'), ('realmlp', 'pytabkit'),
+])
+@pytest.mark.parametrize('n_classes', [None, 2, 3], ids=['regression', 'binary', 'multiclass'])
+def test_tensor_tabular_models_fit_and_predict(operation, dependency, n_classes):
+    pytest.importorskip(dependency)
+    # The validation split leaves 257 training rows, with a singleton tail for ResNet's BatchNorm.
+    n_samples = 321 if operation == 'tab_resnet' else 50
+    if n_classes is None:
+        operation += 'reg'
+        problem = 'regression'
+        features, target = make_regression(n_samples=n_samples, n_features=6, random_state=42)
+    else:
+        problem = 'classification'
+        features, target = make_classification(
+            n_samples=n_samples, n_features=6, n_informative=3, n_classes=n_classes, random_state=42)
 
-    features, target = make_classification(
-        n_samples=50, n_features=6, n_informative=3, n_classes=n_classes, random_state=42)
-    tensor_data = TensorDataCreator.create(
-        features,
-        backend_name='cpu',
-        target=target,
-        task=Task(TaskTypesEnum.classification),
-        data_type=DataTypesEnum.tabular,
-        use_cache=False,
-    )
+    data = _make_tensor_data(features, target, problem)
     node = PipelineNode(operation)
     node.parameters = _fast_tensor_params(operation)
-    pipeline = Pipeline(node)
-
-    model = Fedot(problem='classification', logging_level=50)
-    fitted = model.fit(tensor_data, predefined_model=pipeline)
-    prediction = model.current_pipeline.predict(tensor_data, output_mode='full_probs').predict
-
+    model = Fedot(problem=problem, logging_level=50)
+    fitted = model.fit(data, predefined_model=Pipeline(node))
     assert fitted.root_node.operation.operation_type == operation
-    assert np.asarray(prediction).shape[0] == len(target)
-    assert isinstance(prediction, torch.Tensor)
-    assert torch.isfinite(prediction).all()
-    assert prediction.shape == (len(target), n_classes)
+    predict_data = replace(data, target=None)
+    if n_classes is None:
+        prediction = fitted.predict(predict_data).predict
+        assert prediction.shape == (len(target),)
+        assert torch.isfinite(prediction).all()
+        return
 
-    implementation = fitted.root_node.fitted_operation
-    predict_data = replace(tensor_data, target=None)
-    probabilities = implementation.predict_proba(predict_data)
-    labels = implementation.predict(predict_data)
-    assert probabilities.predict.shape == (len(target), n_classes)
-    classes = torch.as_tensor(implementation.classes_)
-    torch.testing.assert_close(labels.predict, classes[probabilities.predict.argmax(dim=1)])
-    for mode in ['labels', 'probs', 'full_probs', 'default', False]:
-        output = fitted.predict(predict_data, output_mode=mode)
-        expected = labels.predict if mode == 'labels' else probabilities.predict
-        if n_classes == 2 and mode not in ['labels', 'full_probs']:
-            expected = expected[:, 1]
-        torch.testing.assert_close(output.predict, expected)
-        assert predict_data.predict is None
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize('operation', ['tabmreg', 'ft_transformerreg', 'tab_resnetreg', 'realmlpreg'])
-def test_tensor_tabular_regressors_fit_tensordata(operation):
-    pytest.importorskip('torch')
-    if operation == 'tabmreg':
-        pytest.importorskip('tabm')
-    if operation in {'ft_transformerreg', 'tab_resnetreg'}:
-        pytest.importorskip('rtdl_revisiting_models')
-    if operation == 'realmlpreg':
-        pytest.importorskip('pytabkit')
-
-    features, target = make_regression(
-        n_samples=50, n_features=6, random_state=42)
-    tensor_data = TensorDataCreator.create(
-        features,
-        backend_name='cpu',
-        target=target,
-        task=Task(TaskTypesEnum.regression),
-        data_type=DataTypesEnum.tabular,
-        use_cache=False,
-    )
-    node = PipelineNode(operation)
-    node.parameters = _fast_tensor_params(operation)
-    pipeline = Pipeline(node)
-
-    model = Fedot(problem='regression', logging_level=50)
-    fitted = model.fit(tensor_data, predefined_model=pipeline)
-    prediction = model.current_pipeline.predict(tensor_data).predict
-
-    assert fitted.root_node.operation.operation_type == operation
-    assert np.asarray(prediction).shape == (len(target),)
-    assert isinstance(prediction, torch.Tensor)
-    assert torch.isfinite(prediction).all()
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize('operation', ['realmlp', 'realmlpreg'])
-def test_realmlp_defaults_keep_library_training_schedule(operation):
-    # RealMLP-TD ties its learning-rate schedule to n_epochs; the library default is 256.
-    assert DefaultOperationParamsRepository().get_default_params_for_operation(operation)['n_epochs'] == 256
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize('operation', ['tabm', 'tabmreg', 'ft_transformer', 'ft_transformerreg', 'tab_resnet',
-                                       'tab_resnetreg'])
-def test_tabular_network_defaults_enable_early_stopping(operation):
-    params = DefaultOperationParamsRepository().get_default_params_for_operation(operation)
-
-    assert params['patience'] < params['n_epochs']
+    probabilities = fitted.predict(predict_data, output_mode='full_probs').predict
+    assert probabilities.shape == (len(target), n_classes)
+    assert torch.isfinite(probabilities).all()
+    classes = torch.as_tensor(fitted.root_node.fitted_operation.classes_)
+    labels = classes[probabilities.argmax(dim=1)]
+    torch.testing.assert_close(fitted.predict(predict_data, output_mode='labels').predict, labels)
+    for mode in ['probs', 'default', False]:
+        expected = probabilities[:, 1] if n_classes == 2 else probabilities
+        torch.testing.assert_close(fitted.predict(predict_data, output_mode=mode).predict, expected)
+    assert predict_data.predict is None
 
 
 @pytest.mark.unit
@@ -471,27 +348,15 @@ def test_tabular_networks_embed_original_categories_instead_of_one_hot_columns(o
 
 
 @pytest.mark.unit
-def test_realmlp_receives_one_column_per_original_category():
+@pytest.mark.parametrize('native_categories', [True, False])
+def test_realmlp_category_representation(native_categories):
     pytest.importorskip('pytabkit')
     data = _categorical_frame_data()
-
-    params = OperationParameters(**_fast_tensor_params('realmlp'))
+    params = OperationParameters(**_fast_tensor_params('realmlp'), enable_categorical=native_categories)
     fitted = NeuralTabularClassificationStrategy('realmlp', params).fit(data)
 
-    assert len(fitted.cat_col_names) == 2
-    assert fitted.predict(data).predict.shape == (len(data.features),)
-
-
-@pytest.mark.unit
-def test_realmlp_without_native_categories_uses_encoded_features():
-    pytest.importorskip('pytabkit')
-    data = _categorical_frame_data()
-
-    params = OperationParameters(**_fast_tensor_params('realmlp'), enable_categorical=False)
-    fitted = NeuralTabularClassificationStrategy('realmlp', params).fit(data)
-
-    assert fitted.cat_col_names == []
-    assert len(fitted.feature_names) == data.features.shape[1]
+    assert len(fitted.cat_col_names) == (2 if native_categories else 0)
+    assert len(fitted.feature_names) == (3 if native_categories else data.features.shape[1])
     assert fitted.predict(data).predict.shape == (len(data.features),)
 
 

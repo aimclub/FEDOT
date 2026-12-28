@@ -1,4 +1,4 @@
-"""Compare pre/post patch-3 prediction on the same fitted neural model."""
+"""Compare host and device postprocessing on the same fitted neural model."""
 import argparse
 import copy
 import json
@@ -80,10 +80,6 @@ def compare(model, data, family, classification, warmup=3, repeats=10):
     device = data.features.device
     if device != model.device_:
         raise ValueError('Benchmark requires the same model and data device')
-    raw = model._predict_raw(data)
-    if not isinstance(raw, torch.Tensor) or raw.device != device:
-        raise RuntimeError('Apply patch #3 before running this benchmark')
-    del raw
     # The previous fit stored target scaling as host floats, not CUDA tensors.
     legacy_model = copy.copy(model)
     if not classification:
@@ -99,9 +95,9 @@ def compare(model, data, family, classification, warmup=3, repeats=10):
     max_error = float((expected - actual).abs().max().item())
     if classification:
         # Also check original class labels, independently of timed probabilities.
-        indices = expected.argmax(dim=1).cpu().numpy()
-        labels = torch.as_tensor(model.classes_[indices], device=device)
+        labels = torch.as_tensor(model.classes_, device=device)[expected.argmax(dim=1)]
         torch.testing.assert_close(model.predict(data).predict, labels, rtol=0, atol=0)
+        del labels
     del expected, actual
     for _ in range(warmup):
         before()
@@ -199,7 +195,7 @@ def main(argv=None):
                               'torch': str(torch.__version__), 'numpy': np.__version__,
                               'cuda_runtime': torch.version.cuda,
                               'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None},
-              'protocol': 'same fitted model; legacy CPU postprocessing vs patched production prediction',
+              'protocol': 'same fitted model; legacy CPU postprocessing vs current prediction',
               'cases': []}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for family in args.models:

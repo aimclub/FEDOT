@@ -28,8 +28,10 @@ def tensor_cv_indices(data: TensorData, cv_folds: int, *, shuffle: bool = False,
 
     Validation folds partition all rows exactly once. Stratification balances
     joint target classes across folds; singletons are rejected because a full
-    OOF pass cannot retain their class in every training subset. Explicitly
-    non-stratified classification splits must also retain all classes in train.
+    OOF pass cannot retain their class in every training subset. A class with
+    fewer rows than ``cv_folds`` reduces the number of folds to its size, so every
+    validation fold contains every class. Explicitly non-stratified classification
+    splits must also retain all classes in train.
     """
     if not supports_tensor_cv(data):
         raise ValueError('TensorData CV supports tabular classification and regression.')
@@ -47,6 +49,7 @@ def tensor_cv_indices(data: TensorData, cv_folds: int, *, shuffle: bool = False,
         _, groups, counts = torch.unique(data.target, dim=0, return_inverse=True, return_counts=True)
         if bool((counts < 2).any()):
             raise ValueError('Stratified CV requires at least two rows per class; singletons cannot be cross-fitted.')
+        cv_folds = min(cv_folds, int(counts.min()))
         grouped = order[torch.argsort(groups[order], stable=True)]
         assignment.scatter_(0, grouped, rows % cv_folds)
     else:

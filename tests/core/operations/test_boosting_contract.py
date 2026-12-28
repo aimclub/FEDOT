@@ -371,6 +371,21 @@ def test_xgboost_cuda_output_matches_sklearn_without_numpy_roundtrip(case):
                 assert strategy.predict(fitted, data).predict.device == data.device
 
 
+@pytest.mark.parametrize('use_eval_set', [False, True])
+@pytest.mark.parametrize('labels', [(1, 2), (3, 5, 9)])
+def test_xgboost_predicts_original_labels_that_are_not_zero_based(labels, use_eval_set):
+    data = numeric_data()
+    positions = torch.arange(len(data.features)) % len(labels)
+    data.target = torch.tensor(labels, dtype=torch.float32)[positions]
+    strategy = BoostingClassificationStrategy('xgboost', parameters('xgboost', use_eval_set=use_eval_set))
+    fitted = strategy.fit(data)
+
+    predicted = fitted.predict(data)
+    assert set(predicted.tolist()) <= set(labels)
+    torch.testing.assert_close(predicted.long(), data.target[fitted.predict_proba(data).argmax(dim=1)].long())
+    assert fitted.predict_proba(data).shape == (len(data.features), len(labels))
+
+
 @pytest.mark.parametrize('operation', ['catboost', 'lgbm'])
 def test_native_categories_keep_numeric_block_of_directly_constructed_data(operation):
     """A container built without numerical_idx still exposes every non-categorical column to the library."""

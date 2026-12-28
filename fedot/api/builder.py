@@ -441,6 +441,8 @@ class FedotBuilder:
             use_optional_preprocessing: bool = DEFAULT_VALUE,
             sampling_config: Dict[str, Any] = DEFAULT_VALUE,
             chunked_ensemble_config: Dict[str, Any] = DEFAULT_VALUE,
+            use_cache: bool = DEFAULT_VALUE,
+            tensor_data_config: Dict[str, Any] = DEFAULT_VALUE,
     ) -> FedotBuilder:
         """ Sets parameters of input data preprocessing.
 
@@ -461,6 +463,10 @@ class FedotBuilder:
             chunked_ensemble_config: optional configuration of chunked ensemble validation and aggregation.
                 Used only when sampling stage runs in ``chunking`` mode.
 
+            use_cache: whether FEDOT may use the disk cache.
+
+            tensor_data_config: default data creation options for ``Fedot.create_data``.
+
         Returns:
             :class:`FedotBuilder` instance.
         """
@@ -470,6 +476,8 @@ class FedotBuilder:
             use_optional_preprocessing=use_optional_preprocessing,
             sampling_config=sampling_config,
             chunked_ensemble_config=chunked_ensemble_config,
+            use_cache=use_cache,
+            tensor_data_config=tensor_data_config,
         )
         return self
 

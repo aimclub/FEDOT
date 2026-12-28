@@ -361,9 +361,20 @@ class FedotXGBoostImplementation(BoostingImplementation):
 
 
 class FedotXGBoostClassificationImplementation(FedotXGBoostImplementation):
+    """XGBoost accepts only class labels ``0..K-1``, unlike the other classifiers, which encode labels themselves.
+    The model is fitted on the positions of the labels in ``classes_`` and predicts the original labels."""
+
     def __init__(self, params: Optional[OperationParameters] = None):
         super().__init__(params)
         self.model = XGBClassifier(**self.model_params)
+
+    def _prepare_target(self, data: TensorData):
+        target = super()._prepare_target(data)
+        return torch.searchsorted(self.classes_.to(target.device), target.contiguous())
+
+    def predict(self, data: TensorData) -> torch.Tensor:
+        positions = super().predict(data)
+        return self.classes_.to(positions.device)[positions.long()].to(positions.dtype)
 
 
 class FedotXGBoostRegressionImplementation(FedotXGBoostImplementation):
@@ -487,9 +498,9 @@ class FedotCatBoostImplementation(BoostingImplementation):
 
     def fit(self, data: TensorData):
         train, evaluation = self._training_data(data)
-        train_pool = self._prepare_features(train, with_target=True)
-        self.features_names = train_pool.get_feature_names()
         with _rejected_by_library('CatBoost', CatBoostError):
+            train_pool = self._prepare_features(train, with_target=True)
+            self.features_names = train_pool.get_feature_names()
             if evaluation is not None:
                 self.model.fit(train_pool, eval_set=self._prepare_features(evaluation, with_target=True),
                                **self._fit_callback_params())

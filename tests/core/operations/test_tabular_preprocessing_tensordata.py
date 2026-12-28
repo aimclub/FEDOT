@@ -119,6 +119,15 @@ def test_polynomial_features_preserve_original_category_sources_and_names():
     assert set(output.idx_mapping[pos] for pos in range(3, output.features.shape[1])).isdisjoint({0, 1, 2})
 
 
+def test_repeated_polynomial_features_keep_feature_names_unique():
+    source = data()
+    first, second = (PreprocessingDataOperationStrategy('poly_features') for _ in range(2))
+    once = first.predict(first.fit(source), source)
+    twice = second.predict(second.fit(once), once)
+
+    assert len(set(twice.features_names)) == len(twice.features_names) == twice.features.shape[1]
+
+
 @pytest.mark.parametrize('operation', ['scaling', 'normalization', 'poly_features'])
 def test_unified_transform_runs_before_a_tensor_model(operation):
     transform = PipelineNode(operation)

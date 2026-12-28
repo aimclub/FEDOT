@@ -462,3 +462,15 @@ def test_unlimited_candidate_keeps_the_per_fit_limit():
     graph = TimedPipeline()
     assert isinstance(evaluator(2, time_constraint=timedelta(seconds=30)).evaluate_result(graph), EvaluationComplete)
     assert graph.time_constraints == [timedelta(seconds=30)] * 2
+
+
+def test_expected_fit_error_is_reported_to_the_configured_collector(monkeypatch, tmp_path):
+    import json
+    from fedot.utilities.debug import FIT_ERROR_REPORT_DIR_ENV
+
+    monkeypatch.setenv(FIT_ERROR_REPORT_DIR_ENV, str(tmp_path))
+    assert not evaluator(1).evaluate(RecordingPipeline([ValueError('bad fold')])).valid
+
+    report, = [json.loads(path.read_text()) for path in tmp_path.glob('*.json')]
+    assert report['exception_type'] == 'builtins.ValueError'
+    assert report['message'] == 'bad fold' and report['graph_id'] == 'recording-pipeline'

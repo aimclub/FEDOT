@@ -2,7 +2,6 @@ from fedot.preprocessing.tools.preprocessor_types import EmbeddingMethodEnum
 from fedot.core.utils import fedot_project_root
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
-from fedot.core.backend.backend import Backend
 import os
 
 import numpy as np
@@ -84,7 +83,6 @@ def test_create_from_numpy_cupy():
     Checks that NumPy data is converted into CUDA feature/target tensors and default
     last-column target extraction preserves sample count."""
 
-    Backend().set("gpu")
     features = np.random.rand(100, 10)
 
     td = TensorDataCreator.create(

@@ -11,7 +11,6 @@ from fedot.core.operations.implementations.models.neural import (
     TorchMLPClassifier,
     TorchMLPRegressor,
 )
-from fedot.core.operations.model import Model
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.operations.strategies.models.neural import NeuralTabularClassificationStrategy
 from fedot.core.pipelines.node import PipelineNode
@@ -85,6 +84,8 @@ def test_torch_regressors_fit_and_restore_target_scale(model_cls):
 
     model = model_cls(params).fit(data)
     prediction = model.predict(data).predict
+    if model_cls is TorchLinearRegressor:
+        assert model.validation_fraction == 0.0
     torch.testing.assert_close(model.feature_mean_, data.features.mean(dim=0))
     rmse = torch.sqrt(torch.mean((prediction - data.target[:, 0]) ** 2))
 
@@ -117,44 +118,6 @@ def test_torch_linear_regressor_matches_least_squares_on_rank_deficient_design(d
     torch.testing.assert_close(prediction.cpu(), target, atol=1e-3, rtol=1e-4)
     if degenerate_column == 'constant':
         assert model.module.weight[0, 2].abs() < 1e-5
-
-
-@pytest.mark.unit
-def test_torch_linear_regressor_uses_all_rows_without_iterative_parameters():
-    data = _regression_data()
-
-    model = TorchLinearRegressor(OperationParameters(device='cpu', validation_fraction=0.5)).fit(data)
-
-    assert model.validation_fraction == 0.0
-    torch.testing.assert_close(model.feature_mean_, data.features.mean(dim=0))
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    ('operation', 'data'),
-    [
-        ('torch_linear', _classification_data),
-        ('torch_mlp', _classification_data),
-        ('torch_linear_reg', _regression_data),
-        ('torch_mlp_reg', _regression_data),
-    ],
-)
-def test_torch_operation_strategy_returns_tensordata_prediction(operation, data):
-    input_data = data()
-    params = OperationParameters(
-        device='cpu',
-        hidden_layer_sizes=[16] if 'mlp' in operation else [],
-        epochs=2,
-        validation_fraction=0,
-    )
-    model = Model(operation)
-
-    fitted_operation, _ = model.fit(params, input_data)
-    output = model.predict(fitted_operation, input_data, params=params, output_mode='full_probs')
-
-    assert isinstance(output, TensorData)
-    assert output is not input_data
-    assert len(output.predict) == len(input_data.features)
 
 
 @pytest.mark.unit

@@ -1,18 +1,19 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Dict, Optional, Sequence
 
 import numpy as np
 import pandas as pd
+import torch
 
 from fedot.core.composer.metrics import Accuracy, F1, Logloss, MSE, R2, RMSE, ROCAUC
 from fedot.core.data.input_data.data import InputData
-from fedot.core.data.input_data.data import OutputData
+from fedot.core.data.split.data_split import train_test_data_setup
+from fedot.core.data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
-from fedot.core.optimisers.objective.data_source_splitter import DataSourceSplitter
 
 
 @dataclass(frozen=True)
@@ -59,14 +60,13 @@ def calculate_validation_metrics(
 
 
 def prepare_chunked_ensemble_validation(train_data: InputData, plan: Any) -> ChunkedEnsembleValidationData:
-    data_producer = DataSourceSplitter(
-        cv_folds=None,
+    ensemble_train_data, validation_data = train_test_data_setup(
+        train_data,
         split_ratio=plan.train_split_ratio,
         shuffle=True,
         stratify=True,
         random_seed=plan.validation_split_seed,
-    ).build(train_data)
-    ensemble_train_data, validation_data = next(data_producer())
+    )
     class_representatives = (
         select_one_sample_per_class(ensemble_train_data)
         if plan.should_select_class_representatives
@@ -163,25 +163,18 @@ def _prepare_proba_for_roc_auc(y_true: np.ndarray, y_proba: np.ndarray) -> np.nd
     return y_proba
 
 
-def _metric_reference_data(y_true: np.ndarray, task_type: TaskTypesEnum) -> InputData:
-    return InputData(
-        idx=np.arange(len(y_true)),
-        features=np.empty((len(y_true), 0)),
-        target=y_true,
+def _metric_reference_data(y_true: np.ndarray, task_type: TaskTypesEnum) -> TensorData:
+    return TensorData(
+        idx=torch.arange(len(y_true)),
+        features=torch.zeros((len(y_true), 1)),
+        target=torch.as_tensor(y_true),
         task=Task(task_type),
         data_type=DataTypesEnum.table,
     )
 
 
-def _metric_output_data(reference: InputData, prediction: np.ndarray) -> OutputData:
-    return OutputData(
-        idx=reference.idx,
-        features=reference.features,
-        target=reference.target,
-        task=reference.task,
-        data_type=reference.data_type,
-        predict=prediction,
-    )
+def _metric_output_data(reference: TensorData, prediction: np.ndarray) -> TensorData:
+    return replace(reference, predict=torch.as_tensor(prediction))
 
 
 def _take_single_row(values: Any, position: int) -> Any:

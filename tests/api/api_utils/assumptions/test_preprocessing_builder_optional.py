@@ -8,7 +8,7 @@ from fedot.core.repository.tasks import TaskTypesEnum
 
 
 def _tensor_data(features: np.ndarray):
-    return TensorDataCreator.create(features, backend_name='cpu')
+    return TensorDataCreator.create(features, backend_name='cpu', without_target=True)
 
 
 @pytest.mark.unit

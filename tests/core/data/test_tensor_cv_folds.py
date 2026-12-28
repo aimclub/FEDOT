@@ -118,3 +118,17 @@ def test_valid_non_stratified_classification_preserves_the_requested_split(devic
             tensor_cv_indices(data, 2, stratify=False), KFold(2).split(range(8))):
         torch.testing.assert_close(train, torch.as_tensor(expected_train, device=device))
         torch.testing.assert_close(test, torch.as_tensor(expected_test, device=device))
+
+
+def test_stratified_folds_are_reduced_to_the_rarest_class_size():
+    """A class with three rows cannot be in every validation fold of five; three folds keep it there."""
+    target = torch.tensor([0] * 10 + [1] * 10 + [2] * 3)
+    data = TensorData(Task(TaskTypesEnum.classification), 'tabular', torch.arange(46.).reshape(23, 2),
+                      target=target)
+
+    folds = tensor_cv_indices(data, 5, shuffle=True, stratify=True)
+
+    assert len(folds) == 3
+    for _, test in folds:
+        assert set(target[test].tolist()) == {0, 1, 2}
+    assert len(tensor_cv_indices(data, 5, shuffle=True, stratify=False)) == 5

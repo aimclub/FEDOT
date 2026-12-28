@@ -1,6 +1,7 @@
 import zipfile
 
 import numpy as np
+import pytest
 import pandas as pd
 import torch
 
@@ -48,3 +49,13 @@ def test_export_import_api_correctly(tmp_path):
     assert torch.equal(new_api.prediction.predict, expected)
     assert torch.equal(new_api.predict(FEATURES).predict, expected)
     assert new_api.train_data is not None and new_api.test_data is not None
+
+
+def test_import_of_a_csv_project_names_the_fedot_version_to_use(tmp_path):
+    path_to_zip = tmp_path / 'old_project.zip'
+    with zipfile.ZipFile(path_to_zip, 'w') as zip_object:
+        zip_object.writestr('pipeline/pipeline.json', '{}')
+        zip_object.writestr('train_data.csv', 'idx,feature,target\n0,1,0\n')
+
+    with pytest.raises(ValueError, match=r'Import it with FEDOT 0\.7\.5'):
+        import_project_from_zip(path_to_zip)

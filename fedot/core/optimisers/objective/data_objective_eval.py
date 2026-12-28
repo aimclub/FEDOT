@@ -30,6 +30,7 @@ from fedot.core.optimisers.objective.evaluation_contracts import (
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.optimisers.objective.evaluation_strategies import EvaluationStrategy, FoldEvaluationStrategy
 from fedot.core.optimisers.objective.metrics_objective import MetricsObjective
+from fedot.utilities.debug import report_pipeline_fit_error
 
 TensorDataSource = Callable[[], Iterable[Tuple[TensorData, TensorData]]]
 DataSource = TensorDataSource
@@ -185,6 +186,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                     operations = snapshot_operations(graph)
         except EXPECTED_ERRORS as error:
             failure = failure_from_exception(error, phase)
+            report_pipeline_fit_error(graph.descriptive_id, error)
         finally:
             # Unexpected exceptions also release state, then propagate unchanged.
             retain = not self._do_unfit and final_fold and failure is None and metrics and sys.exc_info()[0] is None

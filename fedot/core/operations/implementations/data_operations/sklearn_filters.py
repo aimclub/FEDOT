@@ -144,7 +144,12 @@ class IsolationForestRegImplementation(FilterImplementation):
 
     def _get_inlier_mask(self, data: TensorData) -> torch.Tensor:
         prediction = self.operation.predict(as_numpy(data.features))
-        return as_torch(prediction, device=data.device) == 1
+        mask = as_torch(prediction, device=data.device) == 1
+        if not bool(mask.any()):
+            # Small intermediate data can be all outliers; an empty output would break the next node.
+            self.log.info('Isolation Forest found no inliers. Return all objects')
+            return torch.ones_like(mask)
+        return mask
 
 
 class IsolationForestClassImplementation(IsolationForestRegImplementation):

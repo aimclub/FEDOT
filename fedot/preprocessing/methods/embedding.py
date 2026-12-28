@@ -161,5 +161,6 @@ class TransformerEmbedder(AbstractPreprocessingHandler):
         features = xp.hstack((features, embeddings_all))
 
         data.features = features
+        data.new_cols_dict = {column: block.shape[1] for column, block in zip(self.features_idx, embedding_parts)}
 
         return data
