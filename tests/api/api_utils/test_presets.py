@@ -51,23 +51,15 @@ def available_dependencies(monkeypatch):
     monkeypatch.setattr(execution, 'discover_execution_environment', snapshot)
 
 
-def test_fast_train_keeps_its_logical_models_when_device_changes(available_dependencies):
-    preset = OperationsPreset(Task(TaskTypesEnum.classification), 'fast_train')
-    cpu = preset.filter_operations_by_preset(data_device=torch.device('cpu'))
-    gpu = preset.filter_operations_by_preset(data_device=torch.device('cuda:0'))
-    assert cpu == gpu
-    assert {'rf', 'knn', 'logit'} <= set(cpu)
-    assert 'minibatchsgd' not in gpu
-    assert OperationTypesRepository('model').repository_name == 'model_repository.json'
-
-
 @pytest.mark.parametrize('task_type', [TaskTypesEnum.classification, TaskTypesEnum.regression])
-@pytest.mark.parametrize('preset_name', ['best_quality', 'auto', 'stable'])
-def test_general_presets_do_not_depend_on_the_data_device(available_dependencies, task_type, preset_name):
+@pytest.mark.parametrize('preset_name', ['best_quality', 'auto', 'stable', 'fast_train'])
+def test_presets_do_not_depend_on_the_data_device(available_dependencies, task_type, preset_name):
     preset = OperationsPreset(Task(task_type), preset_name)
     cpu = preset.filter_operations_by_preset(data_device=torch.device('cpu'))
     gpu = preset.filter_operations_by_preset(data_device=torch.device('cuda:0'))
     assert cpu == gpu
+    if task_type is TaskTypesEnum.classification and preset_name == 'fast_train':
+        assert {'rf', 'knn', 'logit'} <= set(cpu)
     assert {'cd', 'elasticnet', 'mbsgdcregr', 'minibatchsgd'}.isdisjoint(gpu)
 
 

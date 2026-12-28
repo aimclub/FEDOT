@@ -44,6 +44,8 @@ def test_pipeline_cross_fit_returns_aligned_modes_without_publishing_fold_models
 
     assert isinstance(result, CrossFitResult)
     assert len(calls) == 6
+    torch.testing.assert_close(result.predictions['labels'].predict.long(),
+                               result.predictions['full_probs'].predict.argmax(dim=1))
     assert result.predictions['labels'].predict.shape == (30,)
     assert result.predictions['full_probs'].predict.shape == (30, 2)
     assert all(np.array_equal(output.idx, data.idx) for output in result.predictions.values())

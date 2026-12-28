@@ -18,7 +18,8 @@ def run_api_explain_example(visualization=False, timeout=None, with_tuning=True)
     # Building simple pipeline
     model = Fedot(problem='classification',
                   timeout=timeout, with_tuning=with_tuning)
-    model.fit(features=train_data, target=target_name, predefined_model='rf')
+    train = model.create_data(train_data, target=target_name)
+    model.fit(train, predefined_model='rf')
 
     # Current pipeline explaining
     explainer = model.explain(

@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from examples.simple.regression.regression_with_tuning import get_regression_dataset
+from fedot import create_data
 from fedot.core.data.input_data.data import InputData, OutputData
 from fedot.core.data.merge.data_merger import DataMerger
 from fedot.core.data.multimodal.supplementary_data import SupplementaryData
@@ -167,15 +168,7 @@ def test_data_merge_in_pipeline():
     x_train, y_train, x_test, y_test = get_regression_dataset(features_options=features_options,
                                                               samples_amount=100,
                                                               features_amount=5)
-    # Define regression task
-    task = Task(TaskTypesEnum.regression)
-
-    # Prepare data to train the model
-    train_input = InputData(idx=np.arange(0, len(x_train)),
-                            features=x_train,
-                            target=y_train,
-                            task=task,
-                            data_type=DataTypesEnum.table)
+    train_input = create_data(x_train, target=y_train, task='regression')
 
     # Fit and predict
     pipeline.fit_from_scratch(train_input)

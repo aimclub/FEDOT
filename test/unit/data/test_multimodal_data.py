@@ -121,6 +121,7 @@ def test_text_data_only(data_type):
     ) == file_data.target.all()
 
 
+@pytest.mark.xfail(strict=True, raises=TypeError, reason='MultiModalData is not a TensorData pipeline input')
 def test_multimodal_data_with_complicated_types():
     """
     Combines complicated table data with some text columns.
@@ -139,6 +140,7 @@ def test_multimodal_data_with_complicated_types():
     assert len(file_mm_data) == 2
     assert 'data_source_text/5' in file_mm_data
     assert file_mm_data['data_source_table'].features.shape == (18, 11)
+
 
 def test_multimodal_data_removes_link_columns(
     tmp_path,

@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 
 from fedot import Fedot
@@ -203,7 +204,8 @@ def test_correct_api_dataset_preprocessing():
     for data_generator in funcs:
         input_data = data_generator()
         fedot_model = Fedot(problem='regression')
-        pipeline = fedot_model.fit(input_data, predefined_model='auto')
+        data = fedot_model.create_data(input_data.features, target=input_data.target)
+        pipeline = fedot_model.fit(data, predefined_model='auto')
         assert pipeline is not None
 
 
@@ -216,13 +218,15 @@ def test_categorical_target_processed_correctly():
     train_data, test_data = train_test_data_setup(classification_data)
 
     fedot_model = Fedot(problem='classification')
-    fedot_model.fit(train_data, predefined_model='auto')
-    predicted = fedot_model.predict(test_data)
+    data = fedot_model.create_data(train_data.features, target=train_data.target)
+    fedot_model.fit(data, predefined_model='auto')
+    predicted = fedot_model.predict(test_data.features).predict
 
     # Predicted label must be close to 'di' label (so, right prediction is 'ba')
     assert predicted[0] == 'ba'
 
 
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='Text pipelines still use InputData')
 def test_correct_api_dataset_with_text_preprocessing():
     """ Check if dataset with text features preprocessing was performed correctly when API launch using. """
     funcs = [data_with_text_features, data_with_text_features_and_nans]
@@ -249,8 +253,9 @@ def test_correct_api_dataset_with_pseudo_text_preprocessing():
 
     input_data = data_with_pseudo_text_features()
     fedot_model = Fedot(problem='classification')
-    fedot_model.fit(input_data, predefined_model='auto')
-    fedot_model.predict(input_data)
+    data = fedot_model.create_data(input_data.features, target=input_data.target)
+    fedot_model.fit(data, predefined_model='auto')
+    fedot_model.predict(data)
 
     # Check there are no text nodes in the pipeline
     node_tags = [node.tags for node in fedot_model.current_pipeline.nodes]

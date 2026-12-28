@@ -206,7 +206,7 @@ class MultiModalData(Dict[str, InputData]):
             column
             for column in text_columns
             if column not in link_columns
-               and column not in sparse_columns
+            and column not in sparse_columns
         ]
 
         data_text = (

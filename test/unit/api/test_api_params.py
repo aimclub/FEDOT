@@ -2,6 +2,8 @@ import dataclasses
 from typing import Optional
 
 import pytest
+
+from fedot.validation.errors import FedotInvalidKeysError
 from golem.core.optimisers.genetic.gp_optimizer import EvoGraphOptimizer
 from golem.core.optimisers.genetic.gp_params import GPAlgorithmParameters
 from golem.core.optimisers.genetic.operators.inheritance import GeneticSchemeTypesEnum
@@ -118,5 +120,5 @@ def test_sampling_config_is_accepted_and_preserved():
 def test_sampling_config_rejects_invalid_schema_in_api_params_repository():
     params_repository = get_api_params_repository(TaskTypesEnum.classification)
 
-    with pytest.raises(ValueError, match='Unknown keys'):
+    with pytest.raises(FedotInvalidKeysError, match='Unknown keys'):
         params_repository.apply_default_params({'sampling_config': {'strategy_kind': 'subset', 'unknown': 1}})

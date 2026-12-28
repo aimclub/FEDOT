@@ -9,24 +9,21 @@ def run_classification_example(
     train_data_path = f'{fedot_project_root()}/examples/real_cases/data/scoring/scoring_train.csv'
     test_data_path = f'{fedot_project_root()}/examples/real_cases/data/scoring/scoring_test.csv'
 
-    if run_baseline:
-        baseline_model = Fedot(
-            problem=problem, timeout=timeout, use_stats=use_stats)
-        baseline_model.fit(features=train_data_path,
-                           target='target', predefined_model='rf')
-
-        baseline_model.predict(features=test_data_path)
-        print(baseline_model.get_metrics())
-
     auto_model = Fedot(
         problem=problem, timeout=timeout, n_jobs=-1, preset=preset, max_pipeline_fit_time=5,
         metric=['roc_auc', 'precision'],
         with_tuning=with_tuning, use_stats=use_stats)
-    auto_model.fit(features=train_data_path, target='target')
-    prediction = auto_model.predict_proba(features=test_data_path)
+    train = auto_model.create_data(train_data_path, target='target')
+    test = auto_model.create_data(test_data_path, target='target', from_data=train)
 
-    # we can control the rounding of metrics
-    print(auto_model.get_metrics(rounding_order=4))
+    if run_baseline:
+        baseline_model = Fedot(problem=problem, timeout=timeout, use_stats=use_stats)
+        baseline_model.fit(train, predefined_model='rf')
+        print(baseline_model.get_metrics(test))
+
+    auto_model.fit(train)
+    prediction = auto_model.predict_proba(test)
+    print(auto_model.get_metrics(test, rounding_order=4))
     if visualization:
         auto_model.plot_prediction()
     return prediction

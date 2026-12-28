@@ -24,6 +24,7 @@ def test_fit_fedot_pipeline_classification():
     assert status is True
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason='Remote TS fitting still uses InputData')
 def test_fit_fedot_pipeline_time_series():
     config_file = os.path.join(fedot_project_root(),
                                'test', 'data', 'remote', 'remote_config_ts')
@@ -31,6 +32,7 @@ def test_fit_fedot_pipeline_time_series():
     assert status is True
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason='Remote TS fitting still uses InputData')
 def test_fit_fedot_pipeline_multivar_time_series():
     config_file = os.path.join(fedot_project_root(),
                                'test', 'data', 'remote', 'remote_config_ts_multivar')

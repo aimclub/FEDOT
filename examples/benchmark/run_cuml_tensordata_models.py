@@ -8,7 +8,6 @@ import time
 from pathlib import Path
 from typing import Sequence
 
-import numpy as np
 import pandas as pd
 import torch
 
@@ -30,13 +29,14 @@ from examples.benchmark.run_openml_foundational import (  # noqa: E402
     _require_openml,
     _to_xy_split,
 )
+from fedot.core.backend.array_conversions import as_numpy  # noqa: E402
 from fedot.core.pipelines.node import PipelineNode  # noqa: E402
 from fedot.core.pipelines.pipeline import Pipeline  # noqa: E402
 from fedot.preprocessing.service.tabular_optional_service import OptionalTabularService  # noqa: E402
 from fedot.preprocessing.tools.preprocessor_types import PreprocessingStepEnum  # noqa: E402
 
 
-DEFAULT_RESULT_PATH = ROOT_DIR / 'docs' / 'dev' / 'cuml_tensordata_benchmark_2026_09_08.csv'
+DEFAULT_RESULT_PATH = ROOT_DIR / 'examples' / 'benchmark' / 'results' / 'cuml_tensordata.csv'
 CLASSIFICATION_OPERATIONS = {'logit', 'rf', 'svc', 'knn', 'bernb'}
 REGRESSION_OPERATIONS = {'linear', 'ridge', 'lasso', 'rfr', 'knnreg'}
 MODEL_PARAMETERS = {
@@ -77,12 +77,6 @@ def _synchronize(engine: str):
         torch.cuda.synchronize()
 
 
-def _to_numpy(value):
-    if isinstance(value, torch.Tensor):
-        return value.detach().cpu().numpy()
-    return np.asarray(value)
-
-
 def _build_pipeline(operation: str) -> Pipeline:
     node = PipelineNode(operation)
     node.parameters = MODEL_PARAMETERS[operation]
@@ -97,10 +91,10 @@ def _run_pipeline(engine: str, operation: str, problem: str, train_data, test_da
     if problem == 'classification':
         labels = pipeline.predict(test_data, output_mode='labels').predict
         probabilities = pipeline.predict(test_data, output_mode='full_probs').predict
-        result = (_to_numpy(labels), _to_numpy(probabilities))
+        result = (as_numpy(labels), as_numpy(probabilities))
     else:
         prediction = pipeline.predict(test_data, output_mode='default').predict
-        result = _to_numpy(prediction)
+        result = as_numpy(prediction)
     _synchronize(engine)
     elapsed = time.perf_counter() - started
     return result, elapsed

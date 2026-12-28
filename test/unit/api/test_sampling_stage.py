@@ -1,5 +1,7 @@
 import numpy as np
 import pytest
+
+from fedot.validation.errors import FedotInvalidKeysError, FedotValidationError
 from sklearn.datasets import make_classification
 
 from fedot.api.sampling_stage.config import validate_sampling_config
@@ -56,7 +58,7 @@ def _classification_input(n_samples: int = 120, n_features: int = 8) -> InputDat
 
 
 def test_sampling_config_rejects_unknown_keys():
-    with pytest.raises(ValueError, match='Unknown keys'):
+    with pytest.raises(FedotInvalidKeysError, match='Unknown keys'):
         validate_sampling_config({'strategy_kind': 'subset', 'unknown_key': 1})
 
 
@@ -150,9 +152,10 @@ def test_fail_fast_when_optional_dependency_is_missing(monkeypatch):
                               total_timeout_minutes=5.0)
 
 
-def test_sampling_config_rejects_unsorted_candidate_ratios():
-    with pytest.raises(ValueError, match='sorted in ascending order'):
-        validate_sampling_config({'strategy_kind': 'subset', 'candidate_ratios': [0.5, 0.2]})
+def test_sampling_config_recovers_from_unsorted_candidate_ratios():
+    default = validate_sampling_config({'strategy_kind': 'subset'})
+    config = validate_sampling_config({'strategy_kind': 'subset', 'candidate_ratios': [0.5, 0.2]})
+    assert config.candidate_ratios == default.candidate_ratios
 
 
 def test_dynamic_cap_for_infinite_timeout_uses_absolute_stage_cap():
@@ -168,13 +171,14 @@ def test_dynamic_cap_for_infinite_timeout_uses_absolute_stage_cap():
 
 
 def test_sampling_config_rejects_non_dict_value():
-    with pytest.raises(ValueError, match='dictionary or None'):
+    with pytest.raises(FedotValidationError, match='dictionary or None'):
         validate_sampling_config('not_a_dict')
 
 
-def test_sampling_config_rejects_invalid_validation_size_range():
-    with pytest.raises(ValueError, match='validation_size'):
-        validate_sampling_config({'strategy_kind': 'subset', 'validation_size': 1.0})
+def test_sampling_config_recovers_from_invalid_validation_size_range():
+    default = validate_sampling_config({'strategy_kind': 'subset'})
+    config = validate_sampling_config({'strategy_kind': 'subset', 'validation_size': 1.0})
+    assert config.validation_size == default.validation_size
 
 
 def test_sampling_executor_uses_resolved_strategy_object_by_kind():

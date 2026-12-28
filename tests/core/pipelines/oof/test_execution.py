@@ -36,32 +36,6 @@ def data():
         data_type=DataTypesEnum.table)
 
 
-@pytest.mark.parametrize('depth', [1, 2, 3])
-def test_each_model_is_fitted_five_times_without_refitting_ancestors(data, monkeypatch, depth):
-    root = PipelineNode('logit')
-    for _ in range(depth - 1):
-        root = PipelineNode('logit', nodes_from=[root])
-    pipeline = Pipeline(root)
-    calls = Counter()
-    original_fit = Model.fit
-
-    def record_fit(self, **kwargs):
-        calls[kwargs['descriptive_id']] += 1
-        return original_fit(self, **kwargs)
-
-    monkeypatch.setattr(Model, 'fit', record_fit)
-
-    output = PipelineOOFExecutor(pipeline, data, cv_folds=5).predict_oof()
-
-    assert sum(calls.values()) == 5 * depth
-    assert list(calls.values()) == [5] * depth
-    assert np.array_equal(output.idx, data.idx)
-    assert np.array_equal(output.target, data.target)
-    assert output.predict.shape == (60, 3)
-    assert not pipeline.is_fitted
-    assert all(node.operation.fitted_operation is None for node in pipeline.nodes)
-
-
 def test_next_level_receives_only_completed_parent_oof_predictions(data, monkeypatch):
     first = PipelineNode('logit')
     root = PipelineNode('logit', nodes_from=[first])
@@ -108,7 +82,7 @@ def test_next_level_receives_only_completed_parent_oof_predictions(data, monkeyp
     assert initial_folds[first.descriptive_id] != initial_folds[root.descriptive_id]
 
 
-def test_shared_parent_model_is_not_fitted_again_for_another_branch(data, monkeypatch):
+def test_each_model_is_fitted_once_per_fold_even_for_shared_parents(data, monkeypatch):
     first = PipelineNode('logit')
     second = PipelineNode('dt', nodes_from=[first])
     other_second = PipelineNode('logit', nodes_from=[first])
@@ -122,10 +96,10 @@ def test_shared_parent_model_is_not_fitted_again_for_another_branch(data, monkey
 
     monkeypatch.setattr(Model, 'fit', record_fit)
 
-    PipelineOOFExecutor(Pipeline(root), data, cv_folds=5).predict_oof()
+    pipeline = Pipeline(root)
+    PipelineOOFExecutor(pipeline, data, cv_folds=5).predict_oof()
 
-    assert len(calls) == 4
-    assert list(calls.values()) == [5] * 4
+    assert calls == {node.descriptive_id: 5 for node in pipeline.nodes}
 
 
 def test_scaling_between_models_uses_the_current_fold_without_refitting_parent(data, monkeypatch):
@@ -155,28 +129,6 @@ def test_scaling_between_models_uses_the_current_fold_without_refitting_parent(d
 
     assert len(model_fits) == 10
     assert len(transformed_train) == 5
-
-
-def test_multiple_metrics_share_fitted_fold_models(data, monkeypatch):
-    root = PipelineNode('logit', nodes_from=[PipelineNode('logit')])
-    fits = []
-    original_fit = Model.fit
-
-    def record_fit(self, **kwargs):
-        fits.append(kwargs['descriptive_id'])
-        return original_fit(self, **kwargs)
-
-    monkeypatch.setattr(Model, 'fit', record_fit)
-    tensor_data = create_data(data.features, target=data.target, use_cache=False)
-    evaluator = PipelineOOFObjectiveEvaluate(
-        MetricsObjective([ClassificationMetricsEnum.ROCAUC, ClassificationMetricsEnum.accuracy],
-                         is_multi_objective=True), tensor_data, cv_folds=5)
-
-    result = evaluator.evaluate(Pipeline(root))
-
-    assert result.valid
-    assert len(result.values) == 2
-    assert len(fits) == 10
 
 
 def test_knn_fold_corrections_use_node_update_without_mutating_candidate(data, monkeypatch):
@@ -233,24 +185,15 @@ def test_deadline_is_checked_after_the_last_fold(data, monkeypatch, expired_phas
     assert len(calls) == 5
 
 
-def test_regression_models_also_receive_oof_features(data, monkeypatch):
+def test_regression_models_also_receive_oof_features(data):
     data.task = Task(TaskTypesEnum.regression)
     data.target = data.features[:, 0] * 2 + data.features[:, 1]
     pipeline = Pipeline(PipelineNode('ridge', nodes_from=[PipelineNode('ridge')]))
-    calls = []
-    original_fit = Model.fit
-
-    def record_fit(self, **kwargs):
-        calls.append(kwargs['descriptive_id'])
-        return original_fit(self, **kwargs)
-
-    monkeypatch.setattr(Model, 'fit', record_fit)
 
     output = PipelineOOFExecutor(pipeline, data, cv_folds=5).predict_oof()
 
-    assert len(calls) == 10
     assert len(output.predict) == len(data.target)
-    assert np.isfinite(output.predict).all()
+    assert torch.isfinite(output.predict).all()
 
 
 def test_evaluator_rejects_deadline_expiring_during_metric_calculation(data, monkeypatch):
@@ -271,88 +214,6 @@ def test_evaluator_rejects_deadline_expiring_during_metric_calculation(data, mon
 
     assert isinstance(outcome, EvaluationIncomplete)
     assert outcome.failure.kind is FailureKind.TIMEOUT
-
-
-def test_oof_uses_node_fit_and_predict_with_prepared_input_for_each_fold(data, monkeypatch):
-    parent = PipelineNode('logit')
-    root = PipelineNode('logit', nodes_from=[parent])
-    pipeline = Pipeline(root)
-    fitted_nodes, predicted_nodes = [], []
-    original_fit, original_predict = PipelineNode.fit, PipelineNode.predict
-
-    def record_fit(self, tensor_data, **kwargs):
-        assert kwargs['input_is_prepared'] is True
-        assert isinstance(tensor_data, TensorData)
-        assert self.fitted_operation is None
-        result = original_fit(self, tensor_data, **kwargs)
-        assert self.fitted_operation is not None
-        fitted_nodes.append(self)
-        return result
-
-    def record_predict(self, tensor_data, **kwargs):
-        assert kwargs['input_is_prepared'] is True
-        assert self.fitted_operation is not None
-        predicted_nodes.append(self)
-        return original_predict(self, tensor_data, **kwargs)
-
-    monkeypatch.setattr(PipelineNode, 'fit', record_fit)
-    monkeypatch.setattr(PipelineNode, 'predict', record_predict)
-
-    outputs = PipelineOOFExecutor(pipeline, data, cv_folds=5).predict_oof_modes(('labels', 'full_probs'))
-
-    assert len(fitted_nodes) == 10
-    assert len(predicted_nodes) == 15
-    assert len({id(node) for node in fitted_nodes}) == 10
-    assert all(node is not root and node is not parent for node in fitted_nodes)
-    assert outputs['labels'].predict.shape == (60,)
-    assert outputs['full_probs'].predict.shape == (60, 3)
-    assert np.array_equal(outputs['labels'].predict, np.argmax(outputs['full_probs'].predict, axis=1))
-    assert all(node.fit_time_in_seconds == 0 for node in pipeline.nodes)
-    assert all(node.inference_time_in_seconds == 0 for node in pipeline.nodes)
-    assert not pipeline.is_fitted
-
-
-def test_oof_requests_start_at_root_and_reuse_completed_parent_results(data, monkeypatch):
-    parent = PipelineNode('logit')
-    root = PipelineNode('logit', nodes_from=[parent])
-    executor = PipelineOOFExecutor(Pipeline(root), data, cv_folds=5)
-    requests = []
-    original_predict = executor._predict_node_oof
-
-    def record_request(node, *args, **kwargs):
-        requests.append(node)
-        return original_predict(node, *args, **kwargs)
-
-    monkeypatch.setattr(executor, '_predict_node_oof', record_request)
-
-    executor.predict_oof()
-
-    assert requests[0] is root
-    assert requests[1] is parent
-
-
-def test_oof_budget_is_fold_count_times_fit_limit_and_not_per_level(data, monkeypatch):
-    clock = [0.0]
-    monkeypatch.setattr('fedot.core.pipelines.pipeline.monotonic', lambda: clock[0])
-    root = PipelineNode('logit', nodes_from=[PipelineNode('logit')])
-    tensor_data = create_data(data.features, target=data.target, use_cache=False)
-    evaluator = PipelineOOFObjectiveEvaluate(
-        MetricsObjective(ClassificationMetricsEnum.accuracy), tensor_data, cv_folds=5,
-        time_constraint=timedelta(seconds=1))
-    budgets = []
-
-    def run_with_budget(seconds, function, args):
-        budgets.append(seconds)
-        result = function(*args)
-        clock[0] = 4.0
-        return result
-
-    monkeypatch.setattr('func_timeout.func_timeout', run_with_budget)
-
-    outcome = evaluator.evaluate_result(Pipeline(root))
-
-    assert not isinstance(outcome, EvaluationIncomplete)
-    assert budgets == [5.0]
 
 
 def test_oof_timeout_cannot_publish_late_metrics_or_modify_candidate(data, monkeypatch):

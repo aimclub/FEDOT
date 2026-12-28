@@ -5,6 +5,7 @@ from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
+from fedot import create_data
 from fedot.core.data.input_data.data import InputData
 from fedot.core.data.split.data_split import train_test_data_setup
 from fedot.core.operations.model import Model
@@ -55,8 +56,9 @@ def test_eval_strategy_logreg(data_setup):
     expected_result = test_skl_model.predict(test.features)
 
     test_model_node = PipelineNode(operation_type='logit')
-    test_model_node.fit(input_data=train)
-    actual_result = test_model_node.predict(input_data=test)
+    train = create_data(train.features, target=train.target, task=train.task)
+    test_model_node.fit(train)
+    actual_result = test_model_node.predict(create_data(test.features, from_data=train))
 
     assert len(actual_result.predict) == len(expected_result)
 

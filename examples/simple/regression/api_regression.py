@@ -1,9 +1,9 @@
 import logging
 
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
 from fedot import Fedot
-from fedot.core.data.input_data.data import InputData
-from fedot.core.data.split.data_split import train_test_data_setup
-from fedot.core.repository.tasks import TaskTypesEnum, Task
 from fedot.core.utils import fedot_project_root
 
 
@@ -11,9 +11,7 @@ def run_regression_example(visualise: bool = False, with_tuning: bool = True,
                            timeout: float = 2., preset: str = 'auto', use_stats: bool = False):
     data_path = f'{fedot_project_root()}/examples/real_cases/data/cholesterol/cholesterol.csv'
 
-    data = InputData.from_csv(data_path,
-                              task=Task(TaskTypesEnum.regression))
-    train, test = train_test_data_setup(data)
+    train_rows, test_rows = train_test_split(pd.read_csv(data_path), test_size=0.2, shuffle=False)
     problem = 'regression'
 
     composer_params = {'history_dir': 'custom_history_dir',
@@ -21,12 +19,14 @@ def run_regression_example(visualise: bool = False, with_tuning: bool = True,
     auto_model = Fedot(problem=problem, seed=42, timeout=timeout, logging_level=logging.FATAL,
                        with_tuning=with_tuning, **composer_params)
 
-    auto_model.fit(features=train, target='target')
-    prediction = auto_model.predict(features=test)
+    train = auto_model.create_data(train_rows, target='target')
+    auto_model.fit(train)
+    test = auto_model.create_data(test_rows, target='target', from_data=train)
+    prediction = auto_model.predict(test).predict
     if visualise:
         auto_model.history.save('saved_regression_history.json')
         auto_model.plot_prediction()
-    print(auto_model.get_metrics())
+    print(auto_model.get_metrics(test))
     return prediction
 
 

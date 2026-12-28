@@ -11,6 +11,7 @@ from typing import Iterable, Optional, Sequence
 
 import numpy as np
 import pandas as pd
+from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import (
     accuracy_score,
     f1_score,
@@ -123,7 +124,7 @@ def _collect_metrics(
     y_pred = np.asarray(prediction).reshape(-1)
 
     if problem == "classification":
-        proba = np.asarray(automl.predict_proba(features=X_test, probs_for_all_classes=True))
+        proba = np.asarray(automl.predict_proba(X_test, probs_for_all_classes=True))
         n_classes = pd.Series(y_true).nunique(dropna=False)
         metrics = {
             "f1_macro": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
@@ -271,8 +272,12 @@ def _run_single_task(
     )
 
     predefined_model = operation_name
-    automl.fit(features=X_train, target=y_train, predefined_model=predefined_model)
-    prediction = automl.predict(features=X_test)
+    if problem == 'classification':
+        encoder = LabelEncoder().fit(y_train)
+        y_train, y_test = encoder.transform(y_train), encoder.transform(y_test)
+    train = automl.create_data(X_train, target=y_train)
+    automl.fit(train, predefined_model=predefined_model)
+    prediction = automl.predict(X_test).predict
     metrics = _collect_metrics(
         automl=automl,
         problem=problem,

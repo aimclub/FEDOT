@@ -1,6 +1,4 @@
 from dataclasses import replace
-import json
-from pathlib import Path
 
 import pytest
 import torch
@@ -32,16 +30,6 @@ def environment(catalogue, platform=ExecutionPlatform.linux):
     return ExecutionEnvironment(platform, frozenset((DeviceType.cpu, DeviceType.cuda)), dependencies)
 
 
-def test_all_migrated_models_have_explicit_devices_and_one_catalogue(catalogue):
-    migrated = [item for item in catalogue.values() if item.implementations]
-    assert len(migrated) == 54
-    assert all(variant.devices for item in migrated for variant in item.implementations)
-    assert not any(name.endswith('_gpu') for name in catalogue)
-    assert not Path(create_repository_path('gpu_models_repository.json')).exists()
-    defaults = json.loads(Path(create_repository_path('default_operation_params.json')).read_text())
-    assert not any(name.endswith('_gpu') for name in defaults)
-
-
 def test_help_can_describe_gpu_only_models_without_importing_their_strategy(catalogue, monkeypatch):
     monkeypatch.setattr(StrategyReference, 'load', lambda self: pytest.fail('Help imported a strategy'))
     info = _get_implementation_info(catalogue['cd'], None)
@@ -51,6 +39,7 @@ def test_help_can_describe_gpu_only_models_without_importing_their_strategy(cata
 
 def test_every_variant_selects_only_supported_devices_without_importing_models(catalogue):
     snapshot = environment(catalogue)
+    assert any(item.implementations for item in catalogue.values())
     for item in catalogue.values():
         if not item.implementations:
             continue

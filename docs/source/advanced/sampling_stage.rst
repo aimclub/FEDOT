@@ -1,7 +1,12 @@
 Sampling Stage Before AutoML Search
 ===================================
 
-FEDOT supports an optional ``sampling_stage`` in ``Fedot.fit()``.
+.. note::
+
+    This page documents the legacy ``InputData`` path. Tabular ``TensorData``
+    training currently skips this stage.
+
+The legacy API supports an optional ``sampling_stage`` in ``Fedot.fit()``.
 This stage runs before evolutionary pipeline composition and can reduce
 training set size for classification/regression tabular tasks.
 

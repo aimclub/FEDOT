@@ -65,6 +65,7 @@ def test_normalize_chunked_ensemble_config_uses_validator_result():
         'ensemble_params': {'alpha': 0.5},
         'batch_size': 512,
         'min_successful_chunks': 1,
+        'reuse_previous_best_initial_population': False,
     }
     assert normalize_chunked_ensemble_config(None, lambda _: config) is None
 

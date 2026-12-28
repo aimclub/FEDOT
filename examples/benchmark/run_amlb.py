@@ -486,6 +486,7 @@ def _run_fedot_mode(dataset: LoadedDataset,
                     sampling_config: Optional[Mapping[str, Any]],
                     mode_dir: Path) -> Dict[str, Any]:
     from fedot import Fedot
+    from fedot.core.backend.array_conversions import as_numpy
 
     mode_dir.mkdir(parents=True, exist_ok=True)
     history_dir = mode_dir / 'composer_history'
@@ -514,21 +515,21 @@ def _run_fedot_mode(dataset: LoadedDataset,
     model = Fedot(**fedot_params)
 
     fit_started = perf_counter()
-    model.fit(features=dataset.x_train, target=dataset.y_train)
+    train = model.create_data(dataset.x_train, target=dataset.y_train)
+    model.fit(train)
     fit_seconds = perf_counter() - fit_started
 
     predict_started = perf_counter()
-    raw_prediction = model.predict(features=dataset.x_test)
+    test = model.create_data(dataset.x_test, from_data=train)
+    raw_prediction = model.predict(test).predict
     predict_seconds = perf_counter() - predict_started
 
-    prediction = np.asarray(raw_prediction).reshape(-1)
+    prediction = as_numpy(raw_prediction).reshape(-1)
 
     probabilities: Optional[np.ndarray] = None
     if dataset.spec.task_type == 'classification':
         try:
-            raw_probabilities = model.predict_proba(
-                features=dataset.x_test, probs_for_all_classes=True)
-            probabilities = np.asarray(raw_probabilities)
+            probabilities = as_numpy(model.predict_proba(test, probs_for_all_classes=True))
         except Exception:
             probabilities = None
 

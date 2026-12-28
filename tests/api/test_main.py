@@ -200,23 +200,17 @@ def test_log_applied_chunked_ensemble_config_reports_full_applied_config():
     model.log.info = captured['info'].append
     model.log.warning = captured['warning'].append
 
-    model._log_applied_config(
-        ChunkedEnsembleConfig(
-            validation_size=0.3,
-            validation_split_seed=11,
-            ensemble_method=EnsembleMethod.weighted,
-            ensemble_params={'temperature': 0.5},
-            batch_size=2048,
-            min_successful_chunks=2,
-        ),
-        label='chunked ensemble',
+    config = ChunkedEnsembleConfig(
+        validation_size=0.3,
+        validation_split_seed=11,
+        ensemble_method=EnsembleMethod.weighted,
+        ensemble_params={'temperature': 0.5},
+        batch_size=2048,
+        min_successful_chunks=2,
     )
+    model._log_applied_config(config, label='chunked ensemble')
 
-    assert captured['info'] == [
-        "Applied chunked ensemble config: {'validation_size': 0.3, 'validation_split_seed': 11, "
-        "'ensemble_method': 'weighted', 'ensemble_params': {'temperature': 0.5}, "
-        "'batch_size': 2048, 'min_successful_chunks': 2}"
-    ]
+    assert captured['info'] == [f'Applied chunked ensemble config: {config.to_dict()}']
     assert captured['warning'] == []
 
 

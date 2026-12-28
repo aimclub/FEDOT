@@ -9,6 +9,7 @@ from golem.core.dag.graph_verifier import GraphVerifier
 from golem.core.dag.verification_rules import DEFAULT_DAG_RULES
 from golem.core.optimisers.graph import OptNode
 
+from fedot import create_data
 from fedot.core.operations.operation import Operation
 from fedot.core.pipelines.adapters import PipelineAdapter
 from fedot.core.pipelines.node import PipelineNode
@@ -98,7 +99,7 @@ def test_preds_before_and_after_convert_equal():
     # Generate data
     input_data = get_synthetic_regression_data(n_samples=10, n_features=2,
                                                random_state=2021)
-    # Init fit
+    input_data = create_data(input_data.features, target=input_data.target, task=input_data.task)
     pipeline.fit(input_data)
     init_preds = pipeline.predict(input_data)
 

@@ -104,28 +104,20 @@ FEDOT предоставляет возможность использовать
 
 FEDOT предоставляет высокоуровневый API, который удобно использовать. API может использоваться для задач классификации, регрессии и прогнозирования временных рядов.
 
-Чтобы использовать API, выполните следующие действия:
-
-1. Импортируйте класс ``Fedot``
-
-.. code-block:: python
-
- from fedot.api.main import Fedot
-
-2. Инициализируйте объект FEDOT и задайте тип задачи моделирования. Объект предоставит интерфейс fit/predict:
-
-- ``Fedot.fit()`` запускает оптимизацию и возвращает получившийся составной пайплайн;
-- ``Fedot.predict()`` прогнозирует целевые значения для заданных входных данных, используя уже полученный пайплайн;
-- ``Fedot.get_metrics()`` оценивает качество предсказаний с использованием выбранных показателей.
-
-В качестве источников входных данных могут использоваться массивы NumPy, датафреймы Pandas и путь к файлу. В приведенном ниже примере ``x_train``, ``y_train`` и ``x_test`` являются ``numpy.ndarray()``:
+Подготовьте обучающую и тестовую выборки с помощью ``model.create_data()``. Аргумент ``from_data=train``
+применяет к тестовым данным кодирование, полученное при подготовке обучающей выборки.
+``fit()`` возвращает выбранный пайплайн, а поле ``predict`` результата содержит тензор предсказаний.
 
 .. code-block:: python
+
+    from fedot import Fedot
 
     model = Fedot(problem='classification', timeout=5, preset='best_quality', n_jobs=-1)
-    model.fit(features=x_train, target=y_train)
-    prediction = model.predict(features=x_test)
-    metrics = model.get_metrics(target=y_test)
+    train = model.create_data(x_train, target=y_train)
+    pipeline = model.fit(train)
+    test = model.create_data(x_test, target=y_test, from_data=train)
+    prediction = model.predict(test).predict
+    metrics = model.get_metrics(test)
 
 Более подробная информация об API доступна в `документации <https://fedot.readthedocs.io/en/latest/api/api.html>`__, а более сложные примеры показаны `в этом разделе <https://github.com/aimclub/FEDOT/tree/master/examples/advanced>`__.
 

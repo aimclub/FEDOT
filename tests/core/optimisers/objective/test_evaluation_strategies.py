@@ -128,6 +128,7 @@ def test_metric_failure_is_retried_and_success_reused_by_common_lifecycle(data, 
     assert reused.original is outcome
     assert len(calls) == calls_before_reuse
     evaluator.clear_results()
+    assert evaluator.last_outcome is None
     assert isinstance(evaluator.evaluate_result(graph), EvaluationComplete)
 
 
@@ -187,8 +188,9 @@ def test_public_metric_fallback_is_preserved_outside_strict_evaluation(data, mon
 def test_oof_budget_is_capped_by_the_candidate_evaluation_limit(data, monkeypatch, evaluation_limit, expected_budget):
     """OOF is one case: its K-fit budget is also bounded by the whole-candidate limit."""
     evaluation_time = None if evaluation_limit is None else timedelta(seconds=evaluation_limit)
-    evaluator, graph = evaluation('oof', data, MetricsObjective([Accuracy.get_value]),
-                                  time_constraint=timedelta(seconds=10), evaluation_time_constraint=evaluation_time)
+    evaluator, _ = evaluation('oof', data, MetricsObjective([Accuracy.get_value]),
+                              time_constraint=timedelta(seconds=10), evaluation_time_constraint=evaluation_time)
+    graph = Pipeline(PipelineNode('logit', nodes_from=[PipelineNode('logit')]))
     budgets = []
     original_cross_fit = Pipeline.cross_fit
 
@@ -198,6 +200,7 @@ def test_oof_budget_is_capped_by_the_candidate_evaluation_limit(data, monkeypatc
 
     monkeypatch.setattr(Pipeline, 'cross_fit', cross_fit)
     assert isinstance(evaluator.evaluate_result(graph), EvaluationComplete)
+    assert len(budgets) == 1
     assert timedelta(seconds=expected_budget - 1) < budgets[0] <= timedelta(seconds=expected_budget)
 
 
