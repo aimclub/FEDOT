@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import timedelta
 from typing import Optional, Sequence
 
 from golem.core.optimisers.optimization_parameters import GraphRequirements
@@ -22,6 +23,7 @@ class PipelineComposerRequirements(GraphRequirements):
     :param cv_folds: number of cross-validation folds
     :param evaluation_mode: candidate evaluation mode (data split or out-of-fold)
     :param random_seed: seed of the validation split (hold-out, CV and OOF folds)
+    :param evaluation_time_constraint: limit on the whole evaluation of one candidate (all folds)
     """
 
     primary: Sequence[str] = tuple()
@@ -29,6 +31,7 @@ class PipelineComposerRequirements(GraphRequirements):
     cv_folds: Optional[int] = None
     evaluation_mode: PipelineEvaluationMode = PipelineEvaluationMode.default
     random_seed: int = 42
+    evaluation_time_constraint: Optional[timedelta] = None
 
     def __post_init__(self):
         super().__post_init__()

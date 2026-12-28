@@ -81,6 +81,9 @@ dist/
 test/unit/test_log.log
 test/unit/catboost_info
 
+# samples for multimodal
+/examples/data/multimodal/*.jpeg
+/examples/data/multimodal/*.json
 local/
 
 # Sampling zoo folder
@@ -107,3 +110,7 @@ cache/
 
 # Understand-Anything directory
 .ua/
+
+# experiment folder
+/experiment/
+.venv

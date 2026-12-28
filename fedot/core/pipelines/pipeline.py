@@ -43,6 +43,13 @@ from fedot.utilities.composer_timer import fedot_composer_timer
 
 ERROR_PREFIX = 'Invalid pipeline configuration:'
 
+_NATIVE_TIME_LIMITED_OPERATIONS = frozenset({
+    'catboost', 'catboostreg',
+    'lgbm', 'lgbmreg',
+    'xgboost', 'xgboostreg',
+})
+_NATIVE_FIT_TIME_FRACTION = 0.9
+
 
 @dataclass(frozen=True)
 class _PipelineExecutionResult:
@@ -210,6 +217,43 @@ class Pipeline(GraphDelegate, Serializable):
         finally:
             if session is not None:
                 session.close()
+
+    def _set_default_native_fit_time_limits(self, time_constraint: timedelta) -> list:
+        """Bound native boosting fits that otherwise ignore Python timeouts.
+
+        ``func_timeout`` remains the pipeline-level guard, while native
+        callbacks let XGBoost, LightGBM and CatBoost stop cleanly inside their
+        compiled training loops. Ten percent of the pipeline allowance is kept
+        for non-booster nodes and train prediction. The remaining time is split
+        between boosting nodes, and an explicit ``fit_time_limit`` is preserved.
+
+        Returns the nodes changed by this method together with their original
+        parameters so the caller can restore them after the fit.
+        """
+        total_seconds = time_constraint.total_seconds()
+        if total_seconds <= 0:
+            return []
+
+        boosting_nodes = [
+            node for node in self.nodes
+            if node.operation.operation_type.split('/', 1)[0]
+            in _NATIVE_TIME_LIMITED_OPERATIONS
+        ]
+        if not boosting_nodes:
+            return []
+
+        per_node_seconds = max(
+            0.1,
+            total_seconds * _NATIVE_FIT_TIME_FRACTION / len(boosting_nodes),
+        )
+        updated_nodes = []
+        for node in boosting_nodes:
+            parameters = dict(node.parameters or {})
+            if parameters.get('fit_time_limit') is not None:
+                continue
+            updated_nodes.append((node, parameters))
+            node.parameters = {**parameters, 'fit_time_limit': per_node_seconds}
+        return updated_nodes
 
     @property
     def is_fitted(self) -> bool:
