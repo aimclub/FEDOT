@@ -307,6 +307,28 @@ def test_cacher_indexes_and_traces_tensor_data_without_saving_tensor_artifact(is
 
 
 @pytest.mark.unit
+def test_cacher_continues_shared_trace_without_rewriting_it(isolated_cache_dir):
+    cacher = Cacher(index_db=CacheIndexDB(), use_cache=False)
+    parent = _make_tensor_data_for_cache()
+    cacher.cache_tensor_data(output_data=parent, input_hash="raw", operation_hash="plan-0",
+                             trace_stage="obligatory_preprocessing")
+
+    children = []
+    for operation_hash in ("plan-1", "plan-2"):
+        child = _make_tensor_data_for_cache()
+        child.trace_uuid = parent.trace_uuid
+        cacher.cache_tensor_data(output_data=child, input_hash=parent.fingerprint, operation_hash=operation_hash,
+                                 trace_stage="optional_preprocessing")
+        children.append(TraceBuilder.from_trace_uuid(child.trace_uuid))
+
+    parent_trace = TraceBuilder.from_trace_uuid(parent.trace_uuid)
+    assert [stage.stage for stage in parent_trace.stages] == ["obligatory_preprocessing"]
+    assert len({parent.trace_uuid, *(child.trace_id for child in children)}) == 3
+    for child, operation_hash in zip(children, ("plan-1", "plan-2")):
+        assert [stage.operation_hash for stage in child.stages] == ["plan-0", operation_hash]
+
+
+@pytest.mark.unit
 def test_cacher_indexes_preprocessing_model_without_saving_artifact(isolated_cache_dir):
     index_db = CacheIndexDB()
     cacher = Cacher(index_db=index_db, use_cache=False)

@@ -34,10 +34,7 @@ from fedot.core.pipelines.pipeline_rules import (
     resolve_pipeline_predict_modes,
     OutputModeEnum,
 )
-from fedot.core.pipelines.schemas import (
-    validate_pipeline_is_fitted,
-    validate_single_root_node,
-)
+from fedot.core.pipelines.schemas import validate_pipeline_is_fitted
 from fedot.core.pipelines.template import PipelineTemplate
 from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.core.visualisation.pipeline_specific_visuals import PipelineVisualizer
@@ -324,7 +321,9 @@ class Pipeline(GraphDelegate, Serializable):
             return None
         root = [node for node in self.nodes
                 if not any(self.node_children(node))]
-        validate_single_root_node(len(root))
+        if len(root) > 1:
+            # A ValueError lets the graph verifier reject a mutated multi-root graph instead of crashing the search
+            raise ValueError(f'{ERROR_PREFIX} More than 1 root_nodes in pipeline')
         return root[0]
 
     @property

@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 import torch
 
-from fedot.core.caching.inmemory_operations import save_preprocessing_model
+from fedot.core.caching.inmemory_operations import _atomic_save, save_preprocessing_model
 from fedot.core.caching.normalization import prepare_value_for_torch_save
 from fedot.core.caching.rules import SaverNotFoundError
 from fedot.core.caching.cache_saver import Saver
@@ -173,3 +173,16 @@ def test_save_preprocessing_model_saves_local_custom_class_with_cloudpickle():
     assert response.kind == "preprocessing_model"
     assert response.path.exists()
     assert restored.__class__.__name__ == "LocalCustomPreprocessor"
+
+
+@pytest.mark.unit
+def test_atomic_save_accepts_identical_artifact_written_concurrently(tmp_path):
+    final_path = tmp_path / "artifact.pt"
+
+    def writer(path: Path) -> None:
+        path.write_bytes(b"content")
+        final_path.write_bytes(b"content")  # another process finishes first
+
+    assert _atomic_save(final_path, writer)
+    assert final_path.read_bytes() == b"content"
+    assert [path.name for path in tmp_path.iterdir()] == ["artifact.pt"]

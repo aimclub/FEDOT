@@ -73,6 +73,13 @@ def test_operations_execution_scope_follows_tensor_data(target, expected):
     assert resolve_operations_execution_scope(_tensor_data(target)) == expected
 
 
+def test_operations_execution_scope_marks_tabular_missing_values():
+    data = _tensor_data(torch.zeros(4))
+    data.features[1, 0] = float('nan')
+    assert resolve_operations_execution_scope(data).missing_values
+    assert not resolve_operations_execution_scope(_tensor_data(torch.zeros(4))).missing_values
+
+
 @pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA is unavailable')
 def test_operations_execution_scope_uses_the_tensor_data_device():
     scope = resolve_operations_execution_scope(_tensor_data(torch.zeros(4)).to('cuda:0'))

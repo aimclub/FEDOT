@@ -4,13 +4,15 @@ from golem.core.dag.linked_graph_node import LinkedGraphNode
 
 from fedot.core.operations.atomized_model import AtomizedModel
 from fedot.core.operations.model import Model
+from fedot.core.operations.strategies.data_operations.optional_config import build_optional_strategy
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.tensor_input_rules import resolve_decompose_parents
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_types_repository import OperationTypesRepository, get_all_operations_for_task, \
-    get_operations_for_task, atomized_model_type
+    get_operation_type_from_id, get_operations_for_task, atomized_model_type
 from fedot.core.repository.tasks import Task, TaskTypesEnum
+from fedot.preprocessing.tools.preprocessor_types import PreprocessingStepEnum
 
 ERROR_PREFIX = 'Invalid pipeline configuration:'
 
@@ -394,3 +396,22 @@ def __node_branch_contains_filtering(node: LinkedGraphNode, filtering_parents_pe
     filtering_parents_per_node[node] = parents_with_filtering
 
     return bool(parents_with_filtering) or "filtering" in node.operation.metadata.tags
+
+
+def has_imputation_before_missing_values(pipeline: Pipeline):
+    """Tabular features with missing values reach operations only through an imputing optional preprocessing.
+
+    ``resample`` only selects rows, so it may stand before the imputation.
+    """
+    def imputes(node) -> bool:
+        return (get_operation_type_from_id(node.operation.operation_type) == 'optional_preprocessing'
+                and PreprocessingStepEnum.imputation in build_optional_strategy(DataTypesEnum.tabular, node.parameters))
+
+    def receives_imputed(node) -> bool:
+        return imputes(node) or (bool(node.nodes_from) and all(map(receives_imputed, node.nodes_from)))
+
+    if not all(receives_imputed(node) for node in pipeline.nodes
+               if get_operation_type_from_id(node.operation.operation_type) != 'resample'):
+        raise ValueError(f'{ERROR_PREFIX} The training data has missing values: every path from the data must '
+                         f'start with optional_preprocessing that imputes them')
+    return True

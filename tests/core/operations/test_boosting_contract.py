@@ -413,3 +413,22 @@ def test_catboost_fits_named_tables_with_a_single_feature_kind(categorical_idx):
     fitted = strategy.fit(data)
     assert fitted.features_names == ['first', 'second']
     assert strategy.predict(fitted, data).predict.shape == (60,)
+
+
+@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm'])
+def test_boosting_model_receives_the_requested_thread_count(operation):
+    params = OperationParameters.from_operation_type(operation, n_jobs=1, use_eval_set=False)
+    implementation = BoostingClassificationStrategy(operation, params).operation_impl(params.copy())
+
+    threads = implementation.model_params['thread_count' if operation == 'catboost' else 'n_jobs']
+    assert threads == 1
+
+
+def test_lightgbm_rejecting_the_parameters_is_a_failed_fit_not_a_crash():
+    params = parameters('lgbmreg', objective='tweedie')
+    implementation = BoostingRegressionStrategy('lgbmreg', params).operation_impl(params.copy())
+    data = numeric_data(regression=True)
+    data = replace(data, target=data.target - 10)
+
+    with pytest.raises(ValueError, match='LightGBM rejected'):
+        implementation.fit(data)

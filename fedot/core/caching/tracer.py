@@ -1,4 +1,5 @@
 import json
+import os
 import uuid
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -213,15 +214,7 @@ class TraceBuilder:
         trace_path = self._trace_path(self.trace_id)
         trace_path.parent.mkdir(parents=True, exist_ok=True)
 
-        with open(trace_path, "w", encoding="utf-8") as file:
-            json.dump(
-                normalize_for_hash(asdict(manifest)),
-                file,
-                ensure_ascii=False,
-                indent=2,
-                sort_keys=True,
-            )
-
+        _write_manifest(trace_path, normalize_for_hash(asdict(manifest)))
         return trace_path
 
     @staticmethod
@@ -270,14 +263,7 @@ class TraceBuilder:
             }
             manifest["trace_hash"] = stable_hash(trace_payload)
 
-            with open(trace_path, "w", encoding="utf-8") as file:
-                json.dump(
-                    normalize_for_hash(manifest),
-                    file,
-                    ensure_ascii=False,
-                    indent=2,
-                    sort_keys=True,
-                )
+            _write_manifest(trace_path, normalize_for_hash(manifest))
 
     @staticmethod
     def _trace_path(trace_uuid: str) -> Path:
@@ -299,3 +285,11 @@ class TraceBuilder:
                 for model_data in stage_data.get("models", [])
             ],
         )
+
+
+def _write_manifest(trace_path: Path, manifest: dict) -> None:
+    """Replace the manifest atomically so concurrent readers never see a partial file."""
+    tmp_path = trace_path.with_name(f"{trace_path.name}.{uuid.uuid4().hex}.tmp")
+    with open(tmp_path, "w", encoding="utf-8") as file:
+        json.dump(manifest, file, ensure_ascii=False, indent=2, sort_keys=True)
+    os.replace(tmp_path, trace_path)

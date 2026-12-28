@@ -38,8 +38,8 @@ def _atomic_save(
         attempts: Number of write attempts before giving up.
 
     Returns:
-        ``True`` when this call created ``final_path`` or it already existed.
-        ``False`` when a concurrent writer won the race or all attempts failed.
+        ``True`` when ``final_path`` exists after the call, ``False`` when all attempts failed.
+        Keys are content hashes, so a file written by a concurrent process has the same content.
     """
     final_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -58,12 +58,10 @@ def _atomic_save(
         try:
             writer(tmp_path)
 
-            # If another process saved the same hash while we were writing,
-            # do not overwrite it. Just remove our temp file.
+            # Another process saved the same content while we were writing.
             if final_path.exists():
                 tmp_path.unlink(missing_ok=True)
-                logger.warning(f"Failed to save cache file: {final_path} because of parallel write")
-                return False
+                return True
 
             os.replace(tmp_path, final_path)
             logger.info(f"Saved cache file: {final_path}")

@@ -3,7 +3,9 @@ from typing import Any, Union
 
 from golem.core.log import LoggerAdapter
 
+from fedot.api.api_utils.api_params_rules import resolve_operations_execution_scope
 from fedot.api.api_utils.assumptions.assumptions_builder import AssumptionsBuilder
+from fedot.api.api_utils.assumptions.preprocessing_builder import PreprocessingBuilder
 from fedot.core.data.input_data.data import InputData
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
@@ -25,6 +27,7 @@ class PredefinedModel:
         self.pipeline = self._get_pipeline()
 
     def _get_pipeline(self) -> Pipeline:
+        missing_values = resolve_operations_execution_scope(self.data).missing_values
         if isinstance(self.predefined_model, Pipeline):
             pipelines = self.predefined_model
         elif self.predefined_model == 'auto':
@@ -33,9 +36,13 @@ class PredefinedModel:
                 self.data,
                 use_optional_preprocessing=self.use_optional_preprocessing,
             ).from_operations().build()[0]
+        elif isinstance(self.predefined_model, str) and not missing_values:
+            pipelines = Pipeline(PipelineNode(self.predefined_model))
         elif isinstance(self.predefined_model, str):
-            model = PipelineNode(self.predefined_model)
-            pipelines = Pipeline(model)
+            # with missing values a bare model is rejected, so it gets the imputing preprocessing like assumptions
+            pipelines = PreprocessingBuilder.builder(
+                self.data.task.task_type, self.data, use_optional_preprocessing=self.use_optional_preprocessing,
+            ).add_node(self.predefined_model).build()
         else:
             raise ValueError(
                 f'{type(self.predefined_model)} is not supported as Fedot model')
@@ -46,7 +53,8 @@ class PredefinedModel:
                 "Pipeline verification for AtomizedModel currently unavailable")
         else:
             verify_pipeline(
-                pipelines, task_type=self.data.task.task_type, raise_on_failure=True)
+                pipelines, task_type=self.data.task.task_type, raise_on_failure=True,
+                missing_values=missing_values)
 
         return pipelines
 

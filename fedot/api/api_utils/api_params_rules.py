@@ -5,6 +5,7 @@ import torch
 
 from fedot.core.constants import AUTO_PRESET_NAME, DEFAULT_FORECAST_LENGTH
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskParams, TaskTypesEnum, TsForecastingParams
 from fedot.validation.context import ValidationContext
 from fedot.validation.errors import FedotValidationError
@@ -14,15 +15,21 @@ from fedot.api.api_utils.schemas import validate_problem, validate_timeout_gener
 
 @dataclass(frozen=True)
 class OperationsExecutionScope:
-    """Where candidate operations will execute; filters the operation pool by available implementations."""
+    """Where candidate operations will execute and what they receive.
+
+    Filters the operation pool by available implementations; ``missing_values`` (tabular features
+    with NaN) requires candidates to impute them before other operations.
+    """
     device: torch.device = torch.device('cpu')
     multi_output: bool = False
+    missing_values: bool = False
 
 
 def resolve_operations_execution_scope(data: Any) -> OperationsExecutionScope:
     """TensorData executes on its own device; legacy containers execute on CPU with single-output filtering."""
     if isinstance(data, TensorData):
-        return OperationsExecutionScope(data.device, is_multi_output_target(data))
+        missing_values = data.data_type == DataTypesEnum.tabular and bool(torch.isnan(data.features).any())
+        return OperationsExecutionScope(data.device, is_multi_output_target(data), missing_values)
     return OperationsExecutionScope()
 
 
