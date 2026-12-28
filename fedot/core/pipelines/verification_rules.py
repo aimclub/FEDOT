@@ -7,7 +7,7 @@ from fedot.core.operations.model import Model
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
-from fedot.core.repository.operation_types_repository import OperationTypesRepository, get_all_operations_for_task, \
+from fedot.core.repository.operation_types_repository import OperationTypesRepository, get_all_operations_for_task, get_operation_type_from_id, \
     get_operations_for_task, atomized_model_type
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
@@ -17,6 +17,34 @@ ERROR_PREFIX = 'Invalid pipeline configuration:'
 def has_correct_operations_for_task(pipeline: Pipeline, task_type: Optional[TaskTypesEnum] = None):
     if task_type and task_type not in pipeline.root_node.operation.acceptable_task_types:
         raise ValueError(f'{ERROR_PREFIX} Pipeline has incorrect operations positions')
+    return True
+
+
+def has_supported_operations(pipeline: Pipeline):
+    """Check that every node names an operation known to the repositories.
+
+    A typo in a user-supplied operation name (e.g. ``PipelineNode('lenear')``)
+    otherwise creates a node silently and only fails at fit time (issue #460).
+    Validating once per pipeline keeps node creation cheap, as discussed there.
+    Atomized pipelines are checked recursively. Note this must not touch
+    ``node.operation.metadata``: that property itself raises for unknown
+    operations, which is exactly the case being reported here.
+    """
+    supported = {operation.id for operation in OperationTypesRepository(operation_type='all').operations}
+    supported.add(atomized_model_type())
+    supported.add('custom')
+    unsupported = []
+    for node in pipeline.nodes:
+        if isinstance(node.operation, AtomizedModel):
+            has_supported_operations(node.operation.pipeline)
+            continue
+        operation_name = get_operation_type_from_id(node.operation.operation_type)
+        if operation_name not in supported:
+            unsupported.append(node.operation.operation_type)
+    if unsupported:
+        raise ValueError(
+            f"{ERROR_PREFIX} Pipeline contains unsupported operations: {sorted(set(unsupported))}. "
+            f"Check the operation names for typos.")
     return True
 
 
