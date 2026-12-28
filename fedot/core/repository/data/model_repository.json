@@ -628,7 +628,8 @@
         "interpretable",
         "boosting",
         "non_multi",
-        "non_linear"
+        "non_linear",
+        "non-default"
       ]
     },
     "ebmreg": {
@@ -646,7 +647,8 @@
         "interpretable",
         "boosting",
         "non_multi",
-        "non_linear"
+        "non_linear",
+        "non-default"
       ]
     },
     "kmeans": {
@@ -1201,7 +1203,7 @@
           "requires": ["torch", "tabm"]
         }
       },
-      "tags": ["tabm", "tensor-only"]
+      "tags": ["tabm", "tensor-only", "non-default"]
     },
     "tabmreg": {
       "meta": "tensor_tabular_regr",
@@ -1212,7 +1214,7 @@
           "requires": ["torch", "tabm"]
         }
       },
-      "tags": ["tabm", "tensor-only"]
+      "tags": ["tabm", "tensor-only", "non-default"]
     },
     "realmlp": {
       "meta": "tensor_tabular_class",
@@ -1223,7 +1225,7 @@
           "requires": ["torch", "pytabkit"]
         }
       },
-      "tags": ["realmlp", "tensor-only"]
+      "tags": ["realmlp", "tensor-only", "non-default"]
     },
     "realmlpreg": {
       "meta": "tensor_tabular_regr",
@@ -1234,7 +1236,7 @@
           "requires": ["torch", "pytabkit"]
         }
       },
-      "tags": ["realmlp", "tensor-only"]
+      "tags": ["realmlp", "tensor-only", "non-default"]
     },
     "ft_transformer": {
       "meta": "tensor_tabular_class",

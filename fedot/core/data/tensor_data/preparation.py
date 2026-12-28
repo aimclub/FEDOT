@@ -8,6 +8,7 @@ from collections import Counter
 
 import cloudpickle
 import numpy as np
+import torch
 
 from fedot.core.backend.backend import Backend
 from fedot.core.backend.array_conversions import torch_to_xp
@@ -178,14 +179,16 @@ class PreparationRuntime:
 
         Snapshot bytes belong to trusted training state, not an external data
         format. Decoder errors must remain visible rather than falling back to
-        potentially unrelated cache entries.
+        potentially unrelated cache entries. Numeric labels, predicted as float,
+        return to their training dtype.
         """
         if predict is None:
             return predict
         fitted = next((step for step in state.steps if
                        step.step == PreprocessingStepEnum.target_encoding.value), None)
         if fitted is None:
-            return predict
+            label_dtype = state.schema.label_dtype
+            return predict if label_dtype is None else predict.to(getattr(torch, label_dtype))
         handler = cloudpickle.loads(fitted.handler_state)
         with Backend().override(state.backend_name):
             xp = Backend().xp

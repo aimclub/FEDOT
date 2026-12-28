@@ -1,11 +1,11 @@
 from copy import deepcopy
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple, Union
 
 from fedot.core.backend.backend import Backend
 from fedot.core.data.common.enums import StateEnum
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
-from fedot.core.data.tensor_data.contracts import TensorDataContractError
+from fedot.core.data.tensor_data.contracts import TensorDataContractError, TrainingPreparation
 from fedot.core.data.tensor_data.rules import normalize_data_type, normalize_state, normalize_task
 
 
@@ -20,8 +20,18 @@ def _resolve_target_argument(target: Any, target_idx: Any) -> Tuple[Any, Any]:
     return target, target_idx
 
 
+def _training_preparation(from_data: Union[TensorData, TrainingPreparation, None]) -> Optional[TrainingPreparation]:
+    if from_data is None or isinstance(from_data, TrainingPreparation):
+        return from_data
+    if not isinstance(from_data, TensorData):
+        raise TypeError(
+            f'from_data must be TensorData or TrainingPreparation, got {type(from_data).__name__}.'
+        )
+    return TrainingPreparation.of(from_data)
+
+
 def _resolve_from_data(
-    from_data: Optional[TensorData],
+    from_data: Optional[TrainingPreparation],
     *,
     task: Any,
     data_type: Any,
@@ -40,11 +50,6 @@ def _resolve_from_data(
         if data_type is not None:
             resolved['data_type'] = data_type
         return resolved
-
-    if not isinstance(from_data, TensorData):
-        raise TypeError(
-            f'from_data must be TensorData, got {type(from_data).__name__}.'
-        )
 
     if normalize_state(resolved.get('state', StateEnum.PREDICT)) != StateEnum.PREDICT:
         raise TensorDataContractError(
@@ -79,14 +84,15 @@ def _build_create_data_kwargs(
     *,
     target: Any = None,
     target_idx: Any = None,
-    backend: str = Backend.DEFAULT_NAME,
+    backend: Optional[str] = None,
     task: Any = None,
     data_type: Any = None,
-    from_data: Optional[TensorData] = None,
+    from_data: Union[TensorData, TrainingPreparation, None] = None,
     **options: Any,
 ) -> Tuple[str, Dict[str, Any]]:
     resolved_target, resolved_target_idx = _resolve_target_argument(
         target, target_idx)
+    from_data = _training_preparation(from_data)
     spec_kwargs = _resolve_from_data(
         from_data,
         task=task,
@@ -98,6 +104,10 @@ def _build_create_data_kwargs(
     if resolved_target_idx is not None:
         spec_kwargs['target_idx'] = resolved_target_idx
 
+    if backend is None:
+        # predict-time data follows the training device: a model fitted on CUDA predicts on CUDA
+        backend = Backend.CUDA_NAME if from_data is not None and from_data.device.type == 'cuda' else \
+            Backend.DEFAULT_NAME
     return Backend.normalize_name(backend), spec_kwargs
 
 
@@ -105,10 +115,10 @@ def create_data(
     features: Any,
     target: Any = None,
     *,
-    backend: str = Backend.DEFAULT_NAME,
+    backend: Optional[str] = None,
     task: Any = None,
     data_type: Any = None,
-    from_data: Optional[TensorData] = None,
+    from_data: Union[TensorData, TrainingPreparation, None] = None,
     target_idx: Any = None,
     **options: Any,
 ) -> TensorData:
@@ -121,13 +131,14 @@ def create_data(
     Args:
         features: Features matrix, dataframe, or path supported by the data readers.
         target: Target values, or a column name (``str``) to extract from ``features``.
-        backend: Compute backend, ``'cpu'`` (default) or ``'gpu'``.
+        backend: Compute backend, ``'cpu'`` or ``'gpu'``. Defaults to the device of ``from_data``, else ``'cpu'``.
         task: FEDOT task or task name. Defaults to classification when omitted.
         data_type: Data type or alias (e.g. ``'tabular'``, ``'time_series'``).
-        from_data: Training :class:`TensorData` whose fitted preparation is reused
-            without fitting new handlers. Columns must match the training schema
-            in order and width. Task/type or preparation overrides must not
-            conflict. Legacy instances with only a trace UUID remain supported.
+        from_data: Training :class:`TensorData` (or its :class:`TrainingPreparation`, e.g.
+            ``Fedot.train_preparation``) whose fitted preparation is reused without fitting
+            new handlers. Columns must match the training schema in order and width.
+            Task/type or preparation overrides must not conflict. Legacy instances with
+            only a trace UUID remain supported.
         target_idx: Target column index/name when not using ``target=<column name>``.
         **options: Extra :class:`~fedot.core.data.tensor_data.data_spec.DataSpec`
             options (``encoding_strategy``, ``ts_orientation``, ``use_cache``, …).
@@ -164,10 +175,10 @@ def create_data_lazy(
     features: Any,
     target: Any = None,
     *,
-    backend: str = Backend.DEFAULT_NAME,
+    backend: Optional[str] = None,
     task: Any = None,
     data_type: Any = None,
-    from_data: Optional[TensorData] = None,
+    from_data: Union[TensorData, TrainingPreparation, None] = None,
     target_idx: Any = None,
     **options: Any,
 ):

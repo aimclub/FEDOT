@@ -14,6 +14,7 @@ from fedot.api.api_utils.schemas import raise_from_assumption_fit_error
 from fedot.api.time import ApiTime
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.data.tensor_data import TensorData
+from fedot.core.operations.operation import _eval_strategy_for_task
 from fedot.core.optimisers.objective.data_source_splitter import DataSourceSplitter
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.utilities.memory import MemoryAnalytics
@@ -49,6 +50,12 @@ class AssumptionsHandler:
             .from_operations(available_operations)
             .build(),
         )
+
+    def load_operations(self, pipeline: Pipeline):
+        """Import the libraries of the pipeline operations, so the one-off import is not counted as fit time."""
+        for node in pipeline.nodes:
+            _eval_strategy_for_task(node.operation.operation_type, self.data.task.task_type,
+                                    node.operation.operations_repo)
 
     def fit_assumption_and_check_correctness(
             self,

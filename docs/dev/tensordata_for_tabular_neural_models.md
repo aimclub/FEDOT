@@ -41,11 +41,12 @@ The native pool contains:
   classification/regression variants.
 
 These models and the `hist_gb`, `ebm` and `extra_trees` families belong to the
-default composer pool (`best_quality`, `auto`), except `ft_transformer`, which
-fits too long without a dataset-size based selection and is tagged
-`non-default` (used only via `predefined_model` or `available_operations`).
+default composer pool (`best_quality`, `auto`), except `ft_transformer`, `tabm`,
+`realmlp` and `ebm`: one fit takes tens of seconds and stalls a whole generation,
+so without a dataset-size based selection they are tagged `non-default` (used only
+via `predefined_model` or `available_operations`).
 `fast_train` adds only the fast ones (`torch_mlp*`, `torch_linear*`, `hist_gb*`,
-`extra_trees`); `stable` leaves out `tabm`, `realmlp` and `tab_resnet`.
+`extra_trees`); `stable` leaves out `tab_resnet`.
 `tabm`, `rtdl-revisiting-models`, `pytabkit` and `interpret-core` (for `ebm`)
 are `extra` dependencies: operations whose declared `requires` cannot be
 imported are removed from the search pool before composing.

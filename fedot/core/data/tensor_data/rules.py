@@ -107,6 +107,16 @@ class DataReaderNotFoundError(ValueError):
     """Raised when no DataReader matches the provided source."""
 
 
+def classification_label_dtype(task: Task, target: Any) -> Optional[str]:
+    """Dtype name of numeric classification labels, kept for decoding label predictions.
+
+    String labels are decoded by their target encoding, and other tasks predict values, not labels.
+    """
+    if task.task_type is not TaskTypesEnum.classification or target is None or target.dtype.kind not in 'iufb':
+        return None
+    return target.dtype.name
+
+
 def normalize_backend_name(backend_name: str) -> str:
     if not isinstance(backend_name, str):
         raise TypeError(f'backend_name must be str, got {type(backend_name)}')

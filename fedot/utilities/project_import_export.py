@@ -4,26 +4,30 @@ from pathlib import Path
 from typing import Optional, Tuple, Union
 
 import golem.core.paths
+import torch
 from golem.core.log import LoggerAdapter, default_log
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 
-from fedot.core.data.input_data.data import InputData
+from fedot.core.caching.inmemory_operations import load_pt_file
+from fedot.core.caching.normalization import build_tensor_data_payload
+from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.pipelines.pipeline import Pipeline
 
 DEFAULT_PATH = Path(golem.core.paths.default_data_dir())
 DEFAULT_PROJECTS_PATH = DEFAULT_PATH.joinpath('projects')
 
 
-def export_project_to_zip(zip_name: Union[str, Path], pipeline: Pipeline, train_data: InputData, test_data: InputData,
-                          opt_history: Optional[OptHistory] = None, log_file_name: str = 'log.txt'):
+def export_project_to_zip(zip_name: Union[str, Path], pipeline: Pipeline, train_data: TensorData,
+                          test_data: TensorData, opt_history: Optional[OptHistory] = None,
+                          log_file_name: str = 'log.txt'):
     """
-    Convert pipeline to JSON, data to csv, compress them to zip
+    Convert pipeline to JSON, data to torch files, compress them to zip
     archive and save to 'DEFAULT_PROJECTS_PATH/projects' with logs.
 
     :param zip_name: absolute or relative path the zip file with exported project
     :param pipeline: pipeline object to export
-    :param train_data: train InputData object to export
-    :param test_data: test InputData object to export
+    :param train_data: train TensorData object to export
+    :param test_data: test TensorData object to export, prepared with the train data
     :param opt_history: history of model optimisation to export (if available)
     :param log_file_name: name of the file with log to export
     """
@@ -38,8 +42,8 @@ def export_project_to_zip(zip_name: Union[str, Path], pipeline: Pipeline, train_
         absolute_folder_path, 'pipeline', 'pipeline.json')
     pipeline.save(pipeline_path, is_datetime_in_path=False,
                   create_subdir=False)
-    train_data.to_csv(absolute_folder_path.joinpath('train_data.csv'))
-    test_data.to_csv(absolute_folder_path.joinpath('test_data.csv'))
+    torch.save(build_tensor_data_payload(train_data), absolute_folder_path.joinpath('train_data.pt'))
+    torch.save(build_tensor_data_payload(test_data), absolute_folder_path.joinpath('test_data.pt'))
     if opt_history is not None:
         opt_history.save(Path(absolute_folder_path, 'opt_history.json'))
 
@@ -55,14 +59,14 @@ def export_project_to_zip(zip_name: Union[str, Path], pipeline: Pipeline, train_
         f'The exported project was saved on the path: {absolute_zip_path}')
 
 
-def import_project_from_zip(zip_path: str) -> Tuple[Pipeline, InputData, InputData, OptHistory]:
+def import_project_from_zip(zip_path: str) -> Tuple[Pipeline, TensorData, TensorData, OptHistory]:
     """
     Unzipping zip file. Zip file should contain:
     - pipeline.json: json performance,
-    - train_data.csv: csv with first line which contains task_type and data_type of train InputData object,
-    - test_data.csv: csv with first line which contains task_type and data_type of test InputData object.
+    - train_data.pt: train TensorData object,
+    - test_data.pt: test TensorData object.
 
-    Created Pipeline and InputData objects. Ready to work with it.
+    Created Pipeline and TensorData objects. Ready to work with it.
 
     :param zip_path: path to zip archive
     :return imported classes
@@ -85,10 +89,10 @@ def import_project_from_zip(zip_path: str) -> Tuple[Pipeline, InputData, InputDa
         for file in files:
             if file == 'pipeline.json':
                 pipeline = Pipeline.from_serialized(os.path.join(root, file))
-            elif file == 'train_data.csv':
-                train_data = InputData.from_csv(os.path.join(root, file))
-            elif file == 'test_data.csv':
-                test_data = InputData.from_csv(os.path.join(root, file))
+            elif file == 'train_data.pt':
+                train_data = load_pt_file(os.path.join(root, file))
+            elif file == 'test_data.pt':
+                test_data = load_pt_file(os.path.join(root, file))
             elif file == 'opt_history.json':
                 opt_history = OptHistory.load(os.path.join(root, file))
 

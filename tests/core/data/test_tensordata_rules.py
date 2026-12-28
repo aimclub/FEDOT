@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 
 from fedot.validation.errors import FedotValidationError
@@ -12,6 +13,7 @@ from fedot.core.data.tensor_data.rules import (
     build_load_data_spec_normalization,
     build_raw_conversion_plan,
     build_tabular_file_load_plan,
+    classification_label_dtype,
     normalize_array_target_reference,
     normalize_backend_name,
     normalize_dataloader_kwargs,
@@ -23,7 +25,7 @@ from fedot.core.data.tensor_data.rules import (
 )
 from fedot.core.data.common.enums import StateEnum, TSOrientationEnum
 from fedot.core.repository.dataset_types import DataTypesEnum
-from fedot.core.repository.tasks import TaskTypesEnum
+from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 
 @pytest.mark.unit
@@ -300,3 +302,16 @@ def test_build_load_data_spec_normalization_normalizes_index_fields_by_default_s
     assert normalization.ts_terms_idx is None
     assert normalization.categorical_idx is None  # Not declared: fit detects categorical columns.
     assert normalization.numerical_idx == []
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('task_type, target, expected', [
+    (TaskTypesEnum.classification, np.array([[3], [5]]), 'int64'),
+    (TaskTypesEnum.classification, np.array([True, False]), 'bool'),
+    (TaskTypesEnum.classification, np.array([0., 1.]), 'float64'),
+    (TaskTypesEnum.classification, np.array(['a', 'b'], dtype=object), None),
+    (TaskTypesEnum.classification, None, None),
+    (TaskTypesEnum.regression, np.array([3, 5]), None),
+])
+def test_classification_label_dtype_keeps_only_numeric_classification_labels(task_type, target, expected):
+    assert classification_label_dtype(Task(task_type), target) == expected

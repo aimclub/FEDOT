@@ -8,14 +8,14 @@ from fedot.core.repository.operation_types_repository import get_all_operations_
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 POOLED = {
-    TaskTypesEnum.classification: ['torch_mlp', 'hist_gb', 'ebm', 'extra_trees', 'tabm', 'realmlp', 'tab_resnet'],
-    TaskTypesEnum.regression: ['torch_linear_reg', 'torch_mlp_reg', 'hist_gbreg', 'ebmreg', 'tabmreg', 'realmlpreg',
-                               'tab_resnetreg'],
+    TaskTypesEnum.classification: ['torch_mlp', 'hist_gb', 'extra_trees', 'tab_resnet'],
+    TaskTypesEnum.regression: ['torch_linear_reg', 'torch_mlp_reg', 'hist_gbreg', 'tab_resnetreg'],
 }
-# FT-Transformer fits too long without dataset-size based selection; mlpreg is deprecated.
+# FT-Transformer, TabM, RealMLP and EBM fit too long for the generation-wide search without dataset-size based
+# selection; mlpreg is deprecated.
 EXPLICIT_ONLY = {
-    TaskTypesEnum.classification: ['ft_transformer'],
-    TaskTypesEnum.regression: ['ft_transformerreg', 'mlpreg'],
+    TaskTypesEnum.classification: ['ft_transformer', 'tabm', 'realmlp', 'ebm'],
+    TaskTypesEnum.regression: ['ft_transformerreg', 'tabmreg', 'realmlpreg', 'ebmreg', 'mlpreg'],
 }
 FAST_TRAIN = {'torch_linear', 'torch_linear_reg', 'torch_mlp', 'torch_mlp_reg', 'hist_gb', 'hist_gbreg', 'extra_trees'}
 NOT_STABLE = {'tabm', 'tabmreg', 'realmlp', 'realmlpreg', 'tab_resnet', 'tab_resnetreg'}

@@ -1,7 +1,9 @@
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Optional
 
 from fedot.api.api_utils.schemas import TensorMetricsExecutionSchema
+from fedot.core.data.common.types import PathType
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.optimisers.objective.data_source_splitter import DEFAULT_SPLIT_SEED
 from fedot.validation.boundaries import load_validated
@@ -162,3 +164,13 @@ def resolve_predict_proba_mode(probs_for_all_classes: bool) -> str:
 
 def resolve_forecast_horizon(requested_horizon: Optional[int], forecast_length: int) -> int:
     return forecast_length if requested_horizon is None else requested_horizon
+
+
+TRAIN_PREPARATION_FILE = 'train_preparation.pkl'
+
+
+def train_preparation_path(model_path: PathType) -> Path:
+    """The training preparation lies in the pipeline folder: ``model_path`` itself, or the folder of its ``json``."""
+    model_path = Path(model_path)
+    folder = model_path.parent if model_path.suffix == '.json' else model_path
+    return folder / TRAIN_PREPARATION_FILE

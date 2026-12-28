@@ -564,3 +564,71 @@ def test_main_facade_final_fit_refits_on_original_train_data_without_copy():
 
     assert len(fitted_with) == 1 and fitted_with[0] is model.train_data
     torch.testing.assert_close(model.train_data.features, original_features)
+
+
+@pytest.mark.parametrize('backend', ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(
+    not torch.cuda.is_available(), reason='CUDA unavailable'))])
+def test_predict_prepares_raw_features_like_training_data_and_rejects_foreign_data(backend):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    target = np.array([0, 1, 0, 1, 0, 1, 0, 1])
+    train = create_data(features, target=target, backend=backend, use_cache=False)
+    model = Fedot(problem='classification')
+    model.fit(train, predefined_model='logit')
+
+    raw = model.predict(features[features.city == 'b'])
+    prepared = model.predict(create_data(features[features.city == 'b'], from_data=train))
+
+    assert raw.predict.device.type == backend
+    assert torch.equal(raw.predict, prepared.predict)
+    with pytest.raises(ValueError, match='from_data=train_data'):
+        model.predict(create_data(features[features.city == 'b'], use_cache=False))
+
+
+def test_saved_model_predicts_raw_features_after_load_and_keeps_the_trace_check(tmp_path):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    train = create_data(features, target=np.array([0, 1, 0, 1, 0, 1, 0, 1]), use_cache=False)
+    model = Fedot(problem='classification')
+    model.fit(train, predefined_model='logit')
+    expected = model.predict(features).predict
+    model.save(tmp_path / 'model')
+
+    loaded = Fedot(problem='classification')
+    loaded.load(tmp_path / 'model')
+
+    assert torch.equal(loaded.predict(features).predict, expected)
+    with pytest.raises(ValueError, match='from_data=train_data'):
+        loaded.predict(create_data(features, use_cache=False))
+
+
+def test_pipeline_saved_without_fedot_predicts_only_prepared_data(tmp_path):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    train = create_data(features, target=np.array([0, 1, 0, 1, 0, 1, 0, 1]), use_cache=False)
+    model = Fedot(problem='classification')
+    model.fit(train, predefined_model='logit')
+    model.current_pipeline.save(tmp_path / 'pipeline', create_subdir=False)
+
+    loaded = Fedot(problem='classification')
+    loaded.load(tmp_path / 'pipeline')
+
+    assert loaded.predict(create_data(features, from_data=train)).predict.shape == (8,)
+    with pytest.raises(ValueError, match='training data preparation'):
+        loaded.predict(features)
+
+
+@pytest.mark.parametrize('labels', [np.array([3, 5] * 4), np.array(['x', 'y'] * 4)])
+def test_predict_returns_labels_like_the_training_labels(labels):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    model = Fedot(problem='classification')
+    model.fit(create_data(features, target=labels, use_cache=False), predefined_model='logit')
+
+    prediction = model.predict(features).predict
+
+    if labels.dtype.kind == 'i':
+        assert prediction.dtype == torch.int64
+        assert set(prediction.tolist()) <= {3, 5}
+    else:
+        assert set(prediction.tolist()) <= {'x', 'y'}

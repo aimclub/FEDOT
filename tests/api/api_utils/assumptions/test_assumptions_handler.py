@@ -151,3 +151,19 @@ def test_fit_assumption_and_check_correctness_raises_on_failure(monkeypatch):
 
     with pytest.raises(ValueError, match='tensor boom'):
         handler.fit_assumption_and_check_correctness(pipeline)
+
+
+def test_load_operations_imports_every_node_strategy_for_the_data_task(monkeypatch):
+    from fedot.core.pipelines.node import PipelineNode
+    from fedot.core.pipelines.pipeline import Pipeline
+    from fedot.core.repository.tasks import Task, TaskTypesEnum
+
+    loaded = []
+    monkeypatch.setattr(handler_module, '_eval_strategy_for_task',
+                        lambda operation_type, task_type, repo: loaded.append((operation_type, task_type)))
+    pipeline = Pipeline(PipelineNode('logit', nodes_from=[PipelineNode('catboost')]))
+    handler = AssumptionsHandler(SimpleNamespace(task=Task(TaskTypesEnum.classification)))
+
+    handler.load_operations(pipeline)
+
+    assert sorted(loaded) == [('catboost', TaskTypesEnum.classification), ('logit', TaskTypesEnum.classification)]
