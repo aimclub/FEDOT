@@ -116,6 +116,8 @@ class Fedot:
             instead of OneHot encoder if summary cardinality of categorical features is high.
             Default value is ``False``.
 
+        gpu_jobs: concurrent CUDA workers for CPU-resident tabular CV search. Defaults to 0.
+
         n_jobs: num of ``n_jobs`` for parallelization (set to ``-1`` to use all cpu's). Defaults to ``-1``.
 
         use_cache: whether TensorData / caching helpers may use disk cache. Defaults to ``True``.

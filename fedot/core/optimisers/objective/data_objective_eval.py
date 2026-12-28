@@ -1,6 +1,7 @@
 """Effectful evaluator; decisions and outcomes live in evaluation_contracts."""
 import sys
 from collections import OrderedDict
+from copy import copy
 from dataclasses import replace
 from datetime import timedelta
 from functools import partial
@@ -90,6 +91,31 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         self._fold_context_version = None
         self._fold_context_templates = ()
         self.last_outcome: Optional[EvaluationOutcome] = None
+
+    @property
+    def parallel_folds(self) -> Optional[TensorDataFoldSource]:
+        """Only independent CPU-resident CV cases can be distributed across workers.
+
+        A single deadline, retained fit or custom strategy needs the full lifecycle.
+        A CUDA-resident dataset already determines placement for the entire graph.
+        """
+        source = self._data_producer
+        if (isinstance(source, TensorDataFoldSource) and source.data.device.type == 'cpu'
+                and type(self._evaluation_strategy) is FoldEvaluationStrategy and self._do_unfit
+                and self._evaluation_time_constraint is None and self._eval_n_jobs == 1
+                and self.expected_folds in (None, len(source.indices))):
+            return source
+        return None
+
+    def for_fold(self, index: int, cuda_operations: frozenset[str]):
+        """Share the source and lifecycle, preserving the original fold's cache identity."""
+        worker = copy(self)
+        worker._evaluation_strategy = FoldEvaluationStrategy(index)
+        worker.expected_folds = 1
+        worker._completed = OrderedDict()
+        if cuda_operations:
+            worker.cache_namespace = stable_hash((self.cache_namespace, 'cuda', sorted(cuda_operations)))
+        return worker
 
     def evaluate(self, graph: Pipeline) -> Fitness:
         outcome = self.evaluate_result(graph)

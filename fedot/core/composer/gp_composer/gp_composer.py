@@ -21,7 +21,9 @@ from fedot.core.optimisers.objective.data_source_context import (
 )
 from fedot.core.optimisers.objective.data_source_context import build_internal_composer_tensor_data_source_context
 from fedot.core.data.tensor_data import TensorData
-from fedot.core.optimisers.evaluation_hooks import EvaluationRequest, EvolutionHooks, configure_golem_evaluation
+from fedot.core.optimisers.evaluation_hooks import (
+    EvaluationRequest, EvolutionHooks, configure_golem_evaluation, evaluation_session,
+)
 
 
 class GPComposer(Composer):
@@ -108,7 +110,8 @@ class GPComposer(Composer):
 
         # Finally, run optimization process
         try:
-            opt_result = self.optimizer.optimise(objective_function)
+            with evaluation_session(self.optimizer, objective_evaluator, self.composer_requirements):
+                opt_result = self.optimizer.optimise(objective_function)
         finally:
             objective_evaluator.clear_results()
 

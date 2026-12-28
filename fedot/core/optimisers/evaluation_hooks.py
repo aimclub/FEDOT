@@ -1,4 +1,5 @@
 """Typed public composition hooks, implemented without GOLEM private methods."""
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Optional, Protocol
@@ -6,6 +7,7 @@ from typing import Optional, Protocol
 from golem.core.optimisers.genetic.evaluation import MultiprocessingDispatcher, SequentialDispatcher
 from golem.core.optimisers.objective.objective import Objective
 from golem.core.optimisers.fitness import Fitness
+from golem.utilities.utilities import determine_n_jobs
 
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
@@ -147,3 +149,31 @@ def configure_golem_evaluation(optimizer, hooks: EvolutionHooks):
             raise TypeError('GOLEM reproducer must expose reproduce_uncontrolled')
         optimizer.reproducer = BoundedReproduction(
             optimizer.reproducer, hooks.reproduction, lambda: optimizer.graph_optimizer_params.pop_size)
+
+
+@contextmanager
+def evaluation_session(optimizer, evaluator, requirements):
+    """Own fold workers only for local, independent CV evaluations."""
+    dispatcher = getattr(optimizer, 'eval_dispatcher', None)
+    if (not isinstance(dispatcher, UniqueEvaluationDispatcher)
+            or not isinstance(dispatcher.delegate, ContractEvaluationDispatcher)
+            or type(evaluator) is not PipelineObjectiveEvaluateWithTensorData
+            or requirements.collect_intermediate_metric or evaluator.parallel_folds is None):
+        yield
+        return
+
+    delegate = dispatcher.delegate
+    jobs = determine_n_jobs(delegate.jobs, delegate.logger)
+    if jobs == 1:
+        yield
+        return
+
+    from fedot.core.optimisers.fold_scheduler import FoldScheduler
+
+    scheduler = FoldScheduler(jobs, requirements.gpu_jobs, evaluator)
+    delegate.fold_scheduler = scheduler
+    try:
+        yield
+    finally:
+        delegate.fold_scheduler = None
+        scheduler.close()

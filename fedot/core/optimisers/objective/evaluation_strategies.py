@@ -48,12 +48,16 @@ class EvaluationStrategy(Protocol):
 class FoldEvaluationStrategy:
     """One ordinary pipeline fit per pair supplied by holdout or CV."""
 
+    def __init__(self, fold: Optional[int] = None):
+        self.fold = fold
+
     def cases(self, evaluator, candidate_id):
         producer = evaluator._data_producer
         if isinstance(producer, TensorDataFoldSource):
             preparation_id = preparation_identity(producer.data)
             cases = []
-            for index in range(len(producer.indices)):
+            indices = range(len(producer.indices)) if self.fold is None else (self.fold,)
+            for index in indices:
                 context = TensorDataCacheContext(
                     data_id=producer.evaluation_data_version, preparation_id=preparation_id,
                     fold_id=index, candidate_id=candidate_id, namespace=evaluator.cache_namespace,

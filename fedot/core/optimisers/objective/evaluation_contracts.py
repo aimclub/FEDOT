@@ -94,7 +94,11 @@ class EvaluationComplete:
 
     @property
     def metrics(self) -> tuple[float, ...]:
-        return tuple(fsum(values) / self.expected_folds for values in zip(*(f.metrics for f in self.folds)))
+        return mean_fold_metrics(tuple(f.metrics for f in self.folds))
+
+
+def mean_fold_metrics(metrics: tuple[tuple[float, ...], ...]) -> tuple[float, ...]:
+    return tuple(fsum(column) / len(metrics) for column in zip(*metrics, strict=True))
 
 
 @dataclass(frozen=True)

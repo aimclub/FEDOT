@@ -383,6 +383,7 @@ class FedotBuilder:
             max_pipeline_fit_time: Optional[int] = DEFAULT_VALUE,
             collect_intermediate_metric: bool = DEFAULT_VALUE,
             *, evaluation_mode: Union[PipelineEvaluationMode, str] = DEFAULT_VALUE,
+            gpu_jobs: int = DEFAULT_VALUE,
     ) -> FedotBuilder:
         """ Sets parameters of ML pipelines quality evaluation.
 
@@ -406,6 +407,8 @@ class FedotBuilder:
                     - pipeline complexity (task-independent) -> \
                         :class:`~fedot.core.repository.metrics_repository.ComplexityMetricsEnum`
 
+            gpu_jobs: concurrent CUDA workers for CPU-resident tabular CV search. Defaults to 0.
+
             evaluation_mode: pipeline evaluation mode: ``'default'`` for the standard data-split evaluation
                 or ``'oof'`` for layer-wise out-of-fold evaluation. Defaults to ``'default'``.
 
@@ -428,6 +431,7 @@ class FedotBuilder:
         self.__update_params(
             metric=metric,
             evaluation_mode=evaluation_mode,
+            gpu_jobs=gpu_jobs,
             cv_folds=cv_folds,
             max_pipeline_fit_time=max_pipeline_fit_time,
             collect_intermediate_metric=collect_intermediate_metric,
