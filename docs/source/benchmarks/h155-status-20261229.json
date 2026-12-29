@@ -1,0 +1,363 @@
+[
+  {
+    "utc": "2026-12-29T09:33:49Z",
+    "manifest": "f33d8547a704b8a6475d8d4fb615bb8337de58cd052d70e2c27d8ab6f7d30d4b",
+    "markers": [],
+    "queue": {
+      "pid": 329983,
+      "host": "ruthenium",
+      "jobs": 260,
+      "utc": "2026-12-25T18:17:33Z"
+    },
+    "progress": {
+      "completed": 126,
+      "failed": 0,
+      "total": 260
+    },
+    "processes": {
+      "worker": {
+        "pid": 329983,
+        "isolated": true
+      },
+      "parent": {
+        "pid": 2070876,
+        "isolated": true
+      },
+      "child": {
+        "pid": 2070924,
+        "isolated": true
+      }
+    },
+    "job": {
+      "task": "Shuttle",
+      "suite": "medium",
+      "fold": 4,
+      "side": "candidate",
+      "seed": 105159
+    },
+    "start": "2026-12-29T09:31:48Z",
+    "job_markers": [],
+    "success_pairs": 63,
+    "candidate": 63,
+    "tried": 63,
+    "kept": 19,
+    "errors": [],
+    "removed": 126,
+    "mean_s": 2485,
+    "last26_s": 2383
+  },
+  {
+    "utc": "2026-12-29T09:33:49Z",
+    "manifest": "629a84d96bcc81287b6ff8ac552ec55d00a540cb3cce4d4b98219f1d77bb93cc",
+    "markers": [],
+    "queue": {
+      "pid": 3641018,
+      "host": "copper",
+      "jobs": 260,
+      "utc": "2026-12-25T18:17:33Z"
+    },
+    "progress": {
+      "completed": 113,
+      "failed": 12,
+      "total": 260
+    },
+    "processes": {
+      "parent": {
+        "pid": 1977944,
+        "isolated": true
+      },
+      "child": {
+        "pid": 1978069,
+        "isolated": true
+      },
+      "worker": {
+        "pid": 3641018,
+        "isolated": true
+      }
+    },
+    "job": {
+      "task": "riccardo",
+      "suite": "medium",
+      "fold": 4,
+      "side": "baseline",
+      "seed": 105159
+    },
+    "start": "2026-12-29T09:14:34Z",
+    "job_markers": [],
+    "success_pairs": 55,
+    "candidate": 57,
+    "tried": 57,
+    "kept": 23,
+    "errors": [
+      [
+        "medium.guillermo.fold0.baseline",
+        943,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold0.candidate",
+        936,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold1.candidate",
+        1161,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold1.baseline",
+        1056,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "small.segment.fold2.baseline",
+        2350,
+        0,
+        false,
+        [
+          "NoResultError",
+          "ValueError",
+          "error"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold2.baseline",
+        857,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold2.candidate",
+        984,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "small.segment.fold3.candidate",
+        3725,
+        0,
+        false,
+        [
+          "AssertionError"
+        ],
+        "AssertionError"
+      ],
+      [
+        "medium.guillermo.fold3.candidate",
+        992,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold3.baseline",
+        828,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold4.baseline",
+        911,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ],
+      [
+        "medium.guillermo.fold4.candidate",
+        1034,
+        0,
+        false,
+        [
+          "CalledProcessError",
+          "ValueError",
+          "exit status 137"
+        ],
+        "ValueError"
+      ]
+    ],
+    "removed": 125,
+    "mean_s": 2494,
+    "last26_s": 2586,
+    "guillermo_oom": [
+      {
+        "job": "medium.guillermo.fold0.baseline",
+        "python_pid": 3984269,
+        "seconds_before_exit": 20.6,
+        "anon_rss_gib": 22.71,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold0.candidate",
+        "python_pid": 3988228,
+        "seconds_before_exit": 16.6,
+        "anon_rss_gib": 22.61,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold1.baseline",
+        "python_pid": 318224,
+        "seconds_before_exit": 19.4,
+        "anon_rss_gib": 22.75,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold1.candidate",
+        "python_pid": 312859,
+        "seconds_before_exit": 41.4,
+        "anon_rss_gib": 22.56,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold2.baseline",
+        "python_pid": 838972,
+        "seconds_before_exit": 18.5,
+        "anon_rss_gib": 22.73,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold2.candidate",
+        "python_pid": 842771,
+        "seconds_before_exit": 16.0,
+        "anon_rss_gib": 22.65,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold3.baseline",
+        "python_pid": 1378745,
+        "seconds_before_exit": 8.7,
+        "anon_rss_gib": 22.75,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold3.candidate",
+        "python_pid": 1374559,
+        "seconds_before_exit": 13.5,
+        "anon_rss_gib": 22.64,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold4.baseline",
+        "python_pid": 1889987,
+        "seconds_before_exit": 18.8,
+        "anon_rss_gib": 22.72,
+        "pid_found_in_log": false
+      },
+      {
+        "job": "medium.guillermo.fold4.candidate",
+        "python_pid": 1893947,
+        "seconds_before_exit": 41.8,
+        "anon_rss_gib": 22.62,
+        "pid_found_in_log": false
+      }
+    ],
+    "segment_baseline_fold2": "XGBoost category absent from training",
+    "segment_candidate_fold3": {
+      "duration": 3715.1,
+      "training_duration": 3675.1
+    }
+  },
+  {
+    "utc": "2026-12-29T09:33:48Z",
+    "manifest": "d7081d0360bb2ccfff5369cc583e52c540c399c7cf2de3437102333eb29f79b4",
+    "markers": [],
+    "queue": {
+      "pid": 334929,
+      "host": "dysprosium",
+      "jobs": 260,
+      "utc": "2026-12-25T18:17:28Z"
+    },
+    "progress": {
+      "completed": 121,
+      "failed": 0,
+      "total": 260
+    },
+    "processes": {
+      "worker": {
+        "pid": 334929,
+        "isolated": true
+      },
+      "parent": {
+        "pid": 2298550,
+        "isolated": true
+      },
+      "child": {
+        "pid": 2298586,
+        "isolated": true
+      }
+    },
+    "job": {
+      "task": "jungle_chess_2pcs_raw_endgame_complete",
+      "suite": "medium",
+      "fold": 4,
+      "side": "candidate",
+      "seed": 105159
+    },
+    "start": "2026-12-29T09:03:59Z",
+    "job_markers": [],
+    "success_pairs": 60,
+    "candidate": 60,
+    "tried": 60,
+    "kept": 7,
+    "errors": [],
+    "removed": 121,
+    "mean_s": 2574,
+    "last26_s": 2585
+  }
+]
