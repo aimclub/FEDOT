@@ -24,7 +24,8 @@ class ApiTime:
         self.tuning_spend_time = datetime.timedelta(minutes=0)
 
         self.assumption_fit_spend_time = datetime.timedelta(minutes=0)
-        self.assumption_fit_spend_time_single_fold = datetime.timedelta(minutes=0)
+        self.assumption_fit_spend_time_single_fold = datetime.timedelta(
+            minutes=0)
 
     def __define_timeouts_for_stages(self):
         """ Determine timeouts for tuning and composing """

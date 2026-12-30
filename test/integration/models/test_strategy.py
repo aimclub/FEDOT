@@ -1,11 +1,11 @@
 import numpy as np
-import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import roc_auc_score as roc_auc, mean_squared_error, r2_score
 
-from fedot.core.data.data import InputData
-from fedot.core.data.data_split import train_test_data_setup
-from fedot.core.operations.evaluation.text import SkLearnTextVectorizeStrategy
+from fedot import create_data
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.split.data_split import train_test_data_setup
+from fedot.core.operations.strategies.data_operations.text import SklearnTextVectorizationStrategy
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.pipeline_builder import PipelineBuilder
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -27,8 +27,8 @@ def test_vectorize_tfidf_strategy():
                           target=[0, 1, 0], data_type=DataTypesEnum.text,
                           task=Task(TaskTypesEnum.classification))
 
-    vectorizer = SkLearnTextVectorizeStrategy(operation_type='tfidf',
-                                              params=None)
+    vectorizer = SklearnTextVectorizationStrategy(operation_type='tfidf',
+                                                  params=None)
 
     vectorizer_fitted = vectorizer.fit(train_data)
 
@@ -48,7 +48,8 @@ def test_boosting_classification_operation():
     )
 
     for model_name in model_names:
-        pipeline = PipelineBuilder().add_node(model_name, params={'n_jobs': -1}).build()
+        pipeline = PipelineBuilder().add_node(
+            model_name, params={'n_jobs': -1}).build()
         pipeline.fit(train_data)
         predicted_output = pipeline.predict(test_data, output_mode='labels')
         metric = roc_auc(test_data.target, predicted_output.predict)
@@ -60,7 +61,8 @@ def test_boosting_classification_operation():
 
 def test_boosting_regression_operation():
     n_samples = 2000
-    data = get_synthetic_regression_data(n_samples=n_samples, n_features=10, random_state=42)
+    data = get_synthetic_regression_data(
+        n_samples=n_samples, n_features=10, random_state=42)
     train_data, test_data = train_test_data_setup(data)
 
     model_names = OperationTypesRepository().suitable_operation(
@@ -81,10 +83,14 @@ def test_boosting_regression_operation():
 
 def run_tabpfn(
         model_name: str,
-        train_data: pd.DataFrame,
-        test_data: pd.DataFrame,
+        train_data: InputData,
+        test_data: InputData,
         task: str,
 ):
+    train_data = create_data(
+        train_data.features, target=train_data.target, task=train_data.task, backend='cpu', use_cache=False)
+    test_data = create_data(
+        test_data.features, target=test_data.target, from_data=train_data, backend='cpu', use_cache=False)
     try:
         pipeline = PipelineBuilder().add_node(model_name).build()
         pipeline.fit(train_data)
@@ -118,7 +124,8 @@ def test_tabpfn_classification_operation():
 
 def test_tabpfn_regression_operation():
     n_samples = 100
-    data = get_synthetic_regression_data(n_samples=n_samples, n_features=4, random_state=42)
+    data = get_synthetic_regression_data(
+        n_samples=n_samples, n_features=4, random_state=42)
     train_data, test_data = train_test_data_setup(data)
 
     model_names = OperationTypesRepository().suitable_operation(

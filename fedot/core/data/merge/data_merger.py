@@ -1,13 +1,22 @@
+import functools
+from dataclasses import replace
 from typing import List, Iterable, Union, Optional
 
 import numpy as np
+import torch
 
 from golem.core.log import default_log
 from golem.utilities.data_structures import are_same_length
 
-from fedot.core.data.array_utilities import find_common_elements, atleast_2d, atleast_4d, flatten_extra_dim
-from fedot.core.data.data import OutputData, InputData
+from fedot.core.data.common.array_utils import find_common_elements, atleast_2d, atleast_4d, flatten_extra_dim
+from fedot.core.data.input_data.data import OutputData, InputData
+from fedot.core.data.merge.rules import TensorMergeInputPlan, plan_tensor_merge_input
 from fedot.core.data.merge.supplementary_data_merger import SupplementaryDataMerger
+from fedot.core.data.schemas import validate_tensor_data_merge_data_type
+from fedot.core.data.tensor_data.row_operations import (
+    align_row_labels, align_sampled_row_labels, row_label_codes, take_rows,
+)
+from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 
 
@@ -30,7 +39,8 @@ class DataMerger:
     def __init__(self, outputs: List['OutputData'], data_type: DataTypesEnum = None):
         self.log = default_log(self)
         self.outputs = outputs
-        self.data_type = data_type or DataMerger.get_datatype_for_merge(output.data_type for output in outputs)
+        self.data_type = data_type or DataMerger.get_datatype_for_merge(
+            output.data_type for output in outputs)
 
         # Ensure outputs are of equal length, find common index if it is not
         idx_list = [np.asarray(output.idx) for output in outputs]
@@ -46,7 +56,8 @@ class DataMerger:
         """ Construct appropriate data merger for the outputs. """
 
         # Ensure outputs can be merged
-        data_type = DataMerger.get_datatype_for_merge(output.data_type for output in outputs)
+        data_type = DataMerger.get_datatype_for_merge(
+            output.data_type for output in outputs)
         if data_type is None:
             raise ValueError("Can't merge different data types")
 
@@ -78,7 +89,8 @@ class DataMerger:
         merged_features = self.merge_predicts(mergeable_predicts)
         merged_features = self.postprocess_predicts(merged_features)
 
-        updated_metadata = SupplementaryDataMerger(self.outputs, self.main_output).merge()
+        updated_metadata = SupplementaryDataMerger(
+            self.outputs, self.main_output).merge()
 
         return InputData(idx=common_idx, features=merged_features, target=filtered_main_target,
                          task=self.main_output.task, data_type=self.data_type,
@@ -94,7 +106,8 @@ class DataMerger:
         # if target has the same form as index
         #  then it makes sense to extract target with common indices
         if filtered_main_target is not None and len(self.main_output.idx) == len(filtered_main_target):
-            filtered_main_target = self.select_common(self.main_output.idx, filtered_main_target)
+            filtered_main_target = self.select_common(
+                self.main_output.idx, filtered_main_target)
         return filtered_main_target
 
     def find_common_predicts(self) -> List[np.array]:
@@ -109,11 +122,14 @@ class DataMerger:
         if any(is_forecast_indices):
             # Cut prediction length to minimum length
             predict_len = min(len(output.predict) for output in self.outputs)
-            common_predicts = [output.predict[:predict_len] for output in self.outputs]
+            common_predicts = [output.predict[:predict_len]
+                               for output in self.outputs]
         else:
-            common_predicts = [self.select_common(output.idx, output.predict) for output in self.outputs]
+            common_predicts = [self.select_common(
+                output.idx, output.predict) for output in self.outputs]
             if not are_same_length(common_predicts):
-                raise ValueError('Indices of merged data are not equal and not unique. Check validity of the pipeline.')
+                raise ValueError(
+                    'Indices of merged data are not equal and not unique. Check validity of the pipeline.')
         return common_predicts
 
     def preprocess_predicts(self, predicts: List[np.array]) -> List[np.array]:
@@ -147,10 +163,228 @@ class DataMerger:
         priority_output = next((output for output in outputs
                                 if output.supplementary_data.is_main_target), None)
         if not priority_output:
-            flow_lengths = [output.supplementary_data.data_flow_length for output in outputs]
+            flow_lengths = [
+                output.supplementary_data.data_flow_length for output in outputs]
             i_priority_secondary = np.argmin(flow_lengths)
             priority_output = outputs[i_priority_secondary]
         return priority_output
+
+
+class TensorDataMerger:
+    """
+    Merges TensorData objects from parent nodes into a TensorData for the next node.
+
+    TensorData runtime has no TensorOutputData. A model parent exposes its result
+    through ``predict`` while a data-operation parent exposes transformed
+    ``features``. The merged values become features for the next node and
+    ``predict`` is cleared.
+    """
+
+    def __init__(self, outputs: List[TensorData], parent_is_models: Optional[List[bool]] = None,
+                 main_output_index: Optional[int] = None):
+        if not outputs:
+            raise ValueError('No TensorData outputs to merge')
+        if parent_is_models is not None and len(parent_is_models) != len(outputs):
+            raise ValueError(
+                'Each TensorData output must have one parent operation role')
+        self.outputs = outputs
+        roles = parent_is_models or [None] * len(outputs)
+        self.input_plans = [
+            plan_tensor_merge_input(
+                output.predict is not None, parent_is_model)
+            for output, parent_is_model in zip(outputs, roles)
+        ]
+        self.main_index = self._find_main_index(outputs) if main_output_index is None else main_output_index
+        self.main_output = outputs[self.main_index]
+        self.data_type = DataMerger.get_datatype_for_merge(
+            output.data_type for output in outputs)
+        validate_tensor_data_merge_data_type(self.data_type)
+        # A sampled branch owns the row layout, independently of the branch that owns the objective.
+        self.layout_index = next((index for index, output in enumerate(outputs) if output.row_origin_idx is not None),
+                                 self.main_index)
+        self._positions = self._align_rows()
+        layout = outputs[self.layout_index]
+        self.common_indices = self._select_rows(self.layout_index, layout.idx)
+        self.common_row_origin_idx = self._select_rows(self.layout_index, layout.row_origin_idx)
+
+    def merge(self) -> TensorData:
+        merged_features = self.merge_features(self.find_common_features())
+        metadata = self._categorical_metadata(merged_features)
+        return replace(
+            self.main_output,
+            idx=self.common_indices,
+            row_origin_idx=self.common_row_origin_idx,
+            features=merged_features,
+            target=self.merge_target(),
+            predict=None,
+            fingerprint=None,
+            **metadata,
+        )
+
+    def aligned_output(self, index: int) -> TensorData:
+        """Return one parent's row-aligned data with its own feature metadata."""
+        output = self.outputs[index]
+        return replace(output, idx=self.common_indices,
+                       row_origin_idx=self.common_row_origin_idx,
+                       features=self._select_rows(index, output.features),
+                       predict=self._select_rows(index, output.predict),
+                       target=self._select_rows(index, output.target),
+                       categorical_features=self._select_rows(index, output.categorical_features),
+                       fingerprint=None)
+
+    def _categorical_metadata(self, merged_features):
+        # Current feature-column metadata describes tabular matrices. Preserve
+        # the existing layout for deferred multidimensional TS/image runtime.
+        if merged_features.ndim != 2 and not any(output.categorical_features is not None for output in self.outputs):
+            return {}
+        if len(self.outputs) == 1 and not self.input_plans[0].use_predict:
+            return {'categorical_features': self._select_rows(
+                self.main_index, self.main_output.categorical_features)}
+
+        # Branches may represent the same original source differently (for
+        # example with/without imputation). Give each branch its own source IDs.
+        mapping, categorical, values, source_ids = {}, [], [], []
+        encoding_steps = []
+        offset, next_source = 0, 0
+        for index, (output, plan) in enumerate(zip(self.outputs, self.input_plans)):
+            tensor = self._merge_input(output, plan)
+            width = tensor.reshape(tensor.shape[0], -1).shape[1]
+            if plan.use_predict:
+                sources = dict(enumerate(range(width)))
+                cats = []
+            else:
+                sources = output.idx_mapping or dict(enumerate(range(width)))
+                cats = list(output.categorical_idx)
+            identifiers = {source: next_source + i for i, source in enumerate(dict.fromkeys(sources.values()))}
+            next_source += len(identifiers)
+            mapping.update({offset + pos: identifiers[source] for pos, source in sources.items()})
+            categorical.extend(offset + pos for pos in cats)
+            active = {sources[pos] for pos in cats}
+            for col, source in enumerate(output.categorical_source_idx):
+                if not plan.use_predict and source in active:
+                    values.append(self._select_rows(index, output.categorical_features[:, col:col + 1]))
+                    source_ids.append(identifiers[source])
+            if not plan.use_predict and output.preparation_state is not None:
+                for fitted in output.preparation_state.encoding_steps:
+                    selected = [(index, identifiers[source]) for index, source in
+                                zip(fitted.indices, fitted.source_indices) if source in active]
+                    if selected:
+                        encoding_steps.append(replace(fitted, indices=tuple(index for index, _ in selected),
+                                                      source_indices=tuple(source for _, source in selected)))
+            offset += width
+        state = self.main_output.preparation_state
+        if state is not None:
+            state = replace(state, categorical_steps=tuple(encoding_steps))
+        return dict(idx_mapping=mapping, categorical_idx=categorical,
+                    numerical_idx=[pos for pos in range(merged_features.shape[1]) if pos not in categorical],
+                    categorical_features=np.hstack(values) if values else None,
+                    categorical_source_idx=source_ids, features_names=None, preparation_state=state)
+
+    def _align_rows(self) -> Optional[tuple[torch.Tensor, ...]]:
+        """Row positions per branch in the layout branch's row order; ``None`` keeps all rows as is.
+
+        Without sampling the main branch's order is kept. With sampling, copies keep
+        their individual idx and ordinary branches are expanded by original labels.
+        """
+        sampled = [output.row_origin_idx is not None for output in self.outputs]
+        if not any(sampled) and any(output.idx is None for output in self.outputs):
+            self._check_equal_rows([output.features for output in self.outputs])
+            return None
+        labels = [output.idx if output.idx is not None else torch.arange(len(output.features), device=output.device)
+                  for output in self.outputs]
+        origins = [output.row_origin_idx for output, is_sampled in zip(self.outputs, sampled) if is_sampled]
+        codes = row_label_codes(labels + origins, self.outputs[self.layout_index].device)
+        if any(sampled):
+            origin_codes = iter(codes[len(labels):])
+            positions = align_sampled_row_labels(
+                codes[:len(labels)], [next(origin_codes) if is_sampled else None for is_sampled in sampled],
+                self.layout_index)
+        else:
+            positions = align_row_labels(codes, self.layout_index)
+        if positions is not None and len(positions[self.layout_index]) == 0:
+            raise DataMergeError('There are no common indices for TensorData outputs')
+        return positions
+
+    def find_common_features(self) -> List[torch.Tensor]:
+        """Branch inputs on common rows, on the main output's device and floating dtype."""
+        features = [
+            self._select_rows(index, self._merge_input(output, plan))
+            for index, (output, plan) in enumerate(zip(self.outputs, self.input_plans))
+        ]
+        self._check_equal_rows(features)
+        main = features[self.main_index]
+        dtype = main.dtype if main.is_floating_point() else functools.reduce(
+            torch.promote_types, (feature.dtype for feature in features))
+        features = [feature.to(device=main.device, dtype=dtype) for feature in features]
+        return self._normalize_feature_shapes(features)
+
+    @staticmethod
+    def _merge_input(output: TensorData, plan: TensorMergeInputPlan) -> torch.Tensor:
+        return output.predict if plan.use_predict else output.features
+
+    def merge_target(self) -> Optional[torch.Tensor]:
+        target = self.main_output.target
+        if target is None:
+            return None
+        if self.main_output.idx is None or len(self.main_output.idx) != len(target):
+            return target
+        return self._select_rows(self.main_index, target)
+
+    @staticmethod
+    def merge_features(features: List[torch.Tensor]) -> torch.Tensor:
+        return torch.cat(features, dim=-1)
+
+    def _select_rows(self, index: int, value):
+        """Rows of branch ``index`` that take part in the merge, in the merged order."""
+        if value is None or self._positions is None:
+            return value
+        return take_rows(value, self._positions[index])
+
+    @staticmethod
+    def _check_equal_rows(tensors: List[torch.Tensor]):
+        row_counts = [tensor.shape[0] for tensor in tensors]
+        if len(set(row_counts)) != 1:
+            raise ValueError(
+                f"Can't merge TensorData objects with different row counts: {row_counts}")
+
+    @staticmethod
+    def _normalize_feature_shapes(features: List[torch.Tensor]) -> List[torch.Tensor]:
+        """Normalize TensorData branch outputs before concatenation.
+
+        Contract:
+        - all tensors must have equal sample count in dim 0 (validated earlier);
+        - 1D tensors are promoted to 2D as ``[n_samples, 1]``;
+        - if branch shapes are incompatible for ``torch.cat(..., dim=-1)``,
+          tensors are flattened to ``[n_samples, -1]``.
+        """
+        normalized = [TensorDataMerger._atleast_2d_tensor(
+            tensor) for tensor in features]
+        if TensorDataMerger._can_cat_by_last_axis(normalized):
+            return normalized
+        return [tensor.reshape(tensor.shape[0], -1) for tensor in normalized]
+
+    @staticmethod
+    def _atleast_2d_tensor(tensor: torch.Tensor) -> torch.Tensor:
+        while tensor.ndim < 2:
+            tensor = tensor.unsqueeze(-1)
+        return tensor
+
+    @staticmethod
+    def _can_cat_by_last_axis(features: List[torch.Tensor]) -> bool:
+        if not features:
+            return True
+        base_shape = features[0].shape[:-1]
+        return all(tensor.shape[:-1] == base_shape for tensor in features[1:])
+
+    @staticmethod
+    def _find_main_index(outputs: List[TensorData]) -> int:
+        """Choose branch metadata holder for merged TensorData.
+
+        TensorData runtime has no SupplementaryData, so main output selection
+        falls back to the first branch with available target. If all targets are
+        absent, the first branch is used.
+        """
+        return next((index for index, output in enumerate(outputs) if output.target is not None), 0)
 
 
 class ImageDataMerger(DataMerger):
@@ -161,9 +395,11 @@ class ImageDataMerger(DataMerger):
 
         # And check image sizes
         img_wh = [predict.shape[1:3] for predict in reshaped_predicts]
-        invalid_sizes = len(set(img_wh)) > 1  # Can merge only images of the same size
+        # Can merge only images of the same size
+        invalid_sizes = len(set(img_wh)) > 1
         if invalid_sizes:
-            raise ValueError("Can't merge images of different sizes: " + str(img_wh))
+            raise ValueError(
+                "Can't merge images of different sizes: " + str(img_wh))
 
         return reshaped_predicts
 
@@ -179,7 +415,8 @@ class TextDataMerger(DataMerger):
 
     def merge_predicts(self, predicts: List[np.array]) -> np.array:
         if any(len(pred.shape) > 2 for pred in predicts):
-            raise ValueError('Merge of arrays with more than 2 dimensions is not supported')
+            raise ValueError(
+                'Merge of arrays with more than 2 dimensions is not supported')
         if len(predicts) > 1:
             predicts = [predict.astype(str) for predict in predicts]
             result = predicts[0]

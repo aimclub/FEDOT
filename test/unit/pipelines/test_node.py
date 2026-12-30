@@ -5,8 +5,9 @@ from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
-from fedot.core.data.data import InputData
-from fedot.core.data.data_split import train_test_data_setup
+from fedot import create_data
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.split.data_split import train_test_data_setup
 from fedot.core.operations.model import Model
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -55,8 +56,9 @@ def test_eval_strategy_logreg(data_setup):
     expected_result = test_skl_model.predict(test.features)
 
     test_model_node = PipelineNode(operation_type='logit')
-    test_model_node.fit(input_data=train)
-    actual_result = test_model_node.predict(input_data=test)
+    train = create_data(train.features, target=train.target, task=train.task)
+    test_model_node.fit(train)
+    actual_result = test_model_node.predict(create_data(test.features, from_data=train))
 
     assert len(actual_result.predict) == len(expected_result)
 
@@ -110,7 +112,8 @@ def test_node_return_correct_operation_info():
 
 
 @pytest.mark.parametrize('params, expected_params', [(DEFAULT_PARAMS_STUB, {"family": "gaussian", "link": "identity"}),
-                                                     ({}, {"family": "gaussian", "link": "identity"}),
+                                                     ({}, {"family": "gaussian",
+                                                      "link": "identity"}),
                                                      ({NESTED_PARAMS_LABEL: {'family': 'gaussian', 'link': 'log'}},
                                                       {'family': 'gaussian', 'link': 'log'}),
                                                      ({'family': 'inverse_gaussian', 'link': 'inverse_power'},

@@ -21,6 +21,8 @@ classifiers = [
 ]
 dependencies = [
     "thegolem @ git+https://github.com/aimclub/GOLEM.git@602536101f93ed02ad9cbe0e4f9059c5cc1ba9db",
+    "torch>=2.0.0,<3.0.0; python_version < '3.13' or python_version >= '3.14'",
+    "torch>=2.0.0,<2.12.0; python_version >= '3.13' and python_version < '3.14'",
     "numpy>=1.16.0,<2.0.0,!=1.24.0; python_version < '3.13'",
     "numpy>=2.1,<3.0.0; python_version >= '3.13'",
     "pandas>=1.3.0,<3.0.0",
@@ -40,6 +42,7 @@ dependencies = [
     "scikit-learn>=1.0.0,<1.7.0; python_version < '3.13'",
     "scikit-learn>=1.7.0,<2.0.0; python_version >= '3.13'",
     "sktime>=0.16.1,<2.0.0",
+    "sentence-transformers==3.0.1",
     "hyperopt==0.2.7",
     "optuna>=3.2.0,<5.0.0",
     "SALib>=1.3.0,<2.0.0",
@@ -55,9 +58,17 @@ dependencies = [
     "fsspec>=2024,<2027",
     "pytest>=6.2.0,<10.0.0",
     "testfixtures>=6.18.0,<9.0.0",
+    "marshmallow>=3.20,<4",
+    "pymonad==2.4.0",
+    "python-dotenv>=1,<2",
+    "cloudpickle>=3,<4",
+    "sampling-zoo>=0.1.0,<1.0.0",
 ]
 
 [project.optional-dependencies]
+test = [
+    "hypothesis>=6,<7",
+]
 docs = [
     "setuptools>=77,<81",
     "sphinx==5.3.0",
@@ -74,9 +85,12 @@ extra = [
     # Keras 3.16 requires NumPy 2 semantics while these Python versions use NumPy 1.x.
     "keras>=2.8.0,<3.16.0; python_version < '3.13'",
     "tensorflow>=2.20.0,<2.22.0; python_version >= '3.13' and python_version < '3.14'",
-    "torch>=1.9.0,<3.0.0; python_version < '3.13' or python_version >= '3.14'",
-    "torch>=1.9.0,<2.12.0; python_version >= '3.13' and python_version < '3.14'",
     "tabpfn>=2.0.0,<=2.2.1; python_version < '3.13'",
+    "tabicl==2.0.3",
+    "interpret-core>=0.7.8,<0.8.0",
+    "rtdl-revisiting-models>=0.0.2,<0.1.0",
+    "tabm>=0.0.3,<0.1.0",
+    "pytabkit>=1.6.0,<2.0.0",
     "opencv-python>=4.5.5.64,<5.0.0",
     "Pillow>=8.2.0,<13.0.0",
     "gensim==4.3.2; python_version < '3.13'",
@@ -92,6 +106,12 @@ profilers = [
     "gprof2dot==2021.2.21",
     "objgraph==3.5.0",
     "memory_profiler==0.61.0",
+]
+# CUDA 12.x stack for Backend("gpu"), cuML model engines, and GPU tests.
+gpu = [
+    "cupy-cuda12x==13.5.1",
+    "cudf-cu12==25.8.0",
+    "cuml-cu12==25.8.0",
 ]
 
 [project.urls]

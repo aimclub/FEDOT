@@ -1,40 +1,54 @@
 {
   "metadata": {
     "custom_class": {
+      "requires": ["sklearn"],
       "accepted_node_types": [
         "any"
       ],
       "description": "Implementations of the custom classification models",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.classification",
-        "FedotClassificationStrategy"
+        "fedot.core.operations.strategies.models.adapters",
+        "AdapterClassificationStrategy"
       ],
       "tags": [
         "ml",
-        "custom"
+        "custom",
+        "tensor-only"
       ],
       "tasks": "[TaskTypesEnum.classification]"
     },
     "custom_regr": {
+      "requires": ["sklearn"],
       "accepted_node_types": [
         "any"
       ],
       "description": "Implementations of the custom regression models",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.regression",
-        "FedotRegressionStrategy"
+        "fedot.core.operations.strategies.models.adapters",
+        "AdapterRegressionStrategy"
       ],
       "tags": [
         "ml",
-        "custom"
+        "custom",
+        "tensor-only"
       ],
       "tasks": "[TaskTypesEnum.regression]"
+    },
+    "keras_class": {
+      "accepted_node_types": ["any"],
+      "description": "Legacy TensorFlow/Keras classification models",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.image]",
+      "output_type": "[DataTypesEnum.table]",
+      "strategies": ["fedot.core.operations.strategies.models.keras", "KerasClassificationStrategy"],
+      "tags": ["ml", "custom"],
+      "tasks": "[TaskTypesEnum.classification]"
     },
     "sklearn_class": {
       "accepted_node_types": [
@@ -42,33 +56,123 @@
       ],
       "description": "Implementations of the classification models from scikit-learn framework",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.classification",
-        "SkLearnClassificationStrategy"
+        "fedot.core.operations.strategies.models.sklearn",
+        "SklearnClassificationStrategy"
       ],
+      "requires": ["sklearn"],
       "tags": [
         "ml",
-        "sklearn"
+        "sklearn",
+        "tensor-only"
       ],
       "tasks": "[TaskTypesEnum.classification]"
     },
+    "cuml_class": {
+      "strategies": [
+        "fedot.core.operations.strategies.models.cuml",
+        "CuMLClassificationStrategy"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "cuml",
+        "cupy"
+      ],
+      "tasks": "[TaskTypesEnum.classification]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "accepted_node_types": [
+        "any"
+      ],
+      "tags": [
+        "ml",
+        "cuML",
+        "tensor-only"
+      ]
+    },
+    "cuml_clust": {
+      "tasks": "[TaskTypesEnum.clustering]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "accepted_node_types": [
+        "any"
+      ],
+      "strategies": [
+        "fedot.core.operations.strategies.models.cuml",
+        "CuMLClusteringStrategy"
+      ],
+      "tags": [
+        "ml",
+        "cuML",
+        "tensor-only"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "cuml",
+        "cupy"
+      ]
+    },
+    "simple_class": {
+      "accepted_node_types": [
+        "any"
+      ],
+      "description": "Lightweight classification models for TensorData runtime",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "strategies": [
+        "fedot.core.operations.strategies.models.neural",
+        "NeuralTabularClassificationStrategy"
+      ],
+      "tags": [
+        "ml",
+        "torch",
+        "neural"
+      ],
+      "tasks": "[TaskTypesEnum.classification]"
+    },
+    "simple_regr": {
+      "accepted_node_types": [
+        "any"
+      ],
+      "description": "Lightweight regression models for TensorData runtime",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "strategies": [
+        "fedot.core.operations.strategies.models.neural",
+        "NeuralTabularRegressionStrategy"
+      ],
+      "tags": [
+        "ml",
+        "torch",
+        "neural"
+      ],
+      "tasks": "[TaskTypesEnum.regression]"
+    },
     "sklearn_clust": {
+      "requires": ["sklearn"],
       "accepted_node_types": [
         "any"
       ],
       "description": "Implementations of the clustering models from scikit-learn framework",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.clustering",
-        "SkLearnClusteringStrategy"
+        "fedot.core.operations.strategies.models.sklearn",
+        "SklearnClusteringStrategy"
       ],
       "tags": [
         "ml",
-        "sklearn"
+        "sklearn",
+        "tensor-only"
       ],
       "tasks": "[TaskTypesEnum.clustering]"
     },
@@ -78,18 +182,44 @@
       ],
       "description": "Implementations of the regression models from scikit-learn framework",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.regression",
-        "SkLearnRegressionStrategy"
+        "fedot.core.operations.strategies.models.sklearn",
+        "SklearnRegressionStrategy"
       ],
+      "requires": ["sklearn"],
       "tags": [
         "ml",
         "sklearn",
-        "composition"
+        "composition",
+        "tensor-only"
       ],
       "tasks": "[TaskTypesEnum.regression, TaskTypesEnum.ts_forecasting]"
+    },
+    "cuml_regr": {
+      "strategies": [
+        "fedot.core.operations.strategies.models.cuml",
+        "CuMLRegressionStrategy"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "cuml",
+        "cupy"
+      ],
+      "tasks": "[TaskTypesEnum.regression]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "accepted_node_types": [
+        "any"
+      ],
+      "tags": [
+        "ml",
+        "cuML",
+        "tensor-only"
+      ]
     },
     "boosting_class": {
       "accepted_node_types": [
@@ -100,7 +230,7 @@
       "input_type": "[DataTypesEnum.table]",
       "output_type": "[DataTypesEnum.table]",
       "strategies": [
-        "fedot.core.operations.evaluation.boostings",
+        "fedot.core.operations.strategies.models.boosting",
         "BoostingClassificationStrategy"
       ],
       "tags": [
@@ -119,7 +249,7 @@
       "input_type": "[DataTypesEnum.table]",
       "output_type": "[DataTypesEnum.table]",
       "strategies": [
-        "fedot.core.operations.evaluation.boostings",
+        "fedot.core.operations.strategies.models.boosting",
         "BoostingRegressionStrategy"
       ],
       "tags": [
@@ -135,13 +265,14 @@
       ],
       "description": "TabPFN implementations for classification problems",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.tabpfn",
+        "fedot.core.operations.strategies.models.foundation",
         "TabPFNClassificationStrategy"
       ],
       "tags": [
+        "tensor-only",
         "neural",
         "non_linear",
         "tabpfn",
@@ -156,17 +287,104 @@
       ],
       "description": "TabPFN implementations for regression problems",
       "forbidden_node_types": "[]",
-      "input_type": "[DataTypesEnum.table]",
-      "output_type": "[DataTypesEnum.table]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
       "strategies": [
-        "fedot.core.operations.evaluation.tabpfn",
+        "fedot.core.operations.strategies.models.foundation",
         "TabPFNRegressionStrategy"
       ],
       "tags": [
+        "tensor-only",
         "neural",
         "non_linear",
         "tabpfn",
         "non-default",
+        "cpu"
+      ],
+      "tasks": "[TaskTypesEnum.regression]"
+    },
+    "tabicl_class": {
+      "accepted_node_types": [
+        "any"
+      ],
+      "description": "TabICL implementations for classification problems",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "strategies": [
+        "fedot.core.operations.strategies.models.foundation",
+        "TabICLClassificationStrategy"
+      ],
+      "tags": [
+        "tensor-only",
+        "neural",
+        "non_linear",
+        "tabicl",
+        "non-default",
+        "cpu"
+      ],
+      "tasks": "[TaskTypesEnum.classification]"
+    },
+    "tabicl_regr": {
+      "accepted_node_types": [
+        "any"
+      ],
+      "description": "TabICL implementations for regression problems",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.tabular]",
+      "output_type": "[DataTypesEnum.tabular]",
+      "strategies": [
+        "fedot.core.operations.strategies.models.foundation",
+        "TabICLRegressionStrategy"
+      ],
+      "tags": [
+        "tensor-only",
+        "neural",
+        "non_linear",
+        "tabicl",
+        "non-default",
+        "cpu"
+      ],
+      "tasks": "[TaskTypesEnum.regression]"
+    },
+    "tensor_tabular_class": {
+      "accepted_node_types": [
+        "any"
+      ],
+      "description": "Experimental TensorData-only tabular neural classification models",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.table]",
+      "output_type": "[DataTypesEnum.table]",
+      "strategies": [
+        "fedot.core.operations.strategies.models.neural",
+        "NeuralTabularClassificationStrategy"
+      ],
+      "tags": [
+        "ml",
+        "neural",
+        "non_linear",
+        "tensor-only",
+        "cpu"
+      ],
+      "tasks": "[TaskTypesEnum.classification]"
+    },
+    "tensor_tabular_regr": {
+      "accepted_node_types": [
+        "any"
+      ],
+      "description": "Experimental TensorData-only tabular neural regression models",
+      "forbidden_node_types": "[]",
+      "input_type": "[DataTypesEnum.table]",
+      "output_type": "[DataTypesEnum.table]",
+      "strategies": [
+        "fedot.core.operations.strategies.models.neural",
+        "NeuralTabularRegressionStrategy"
+      ],
+      "tags": [
+        "ml",
+        "neural",
+        "non_linear",
+        "tensor-only",
         "cpu"
       ],
       "tasks": "[TaskTypesEnum.regression]"
@@ -176,8 +394,8 @@
       "input_type": "[DataTypesEnum.ts]",
       "output_type": "[DataTypesEnum.table]",
       "strategies": [
-        "fedot.core.operations.evaluation.time_series",
-        "FedotTsForecastingStrategy"
+        "fedot.core.operations.strategies.models.forecasting",
+        "ForecastingStrategy"
       ],
       "tags": [
         "time_series"
@@ -189,7 +407,7 @@
       "input_type": "[DataTypesEnum.ts, DataTypesEnum.table, DataTypesEnum.text]",
       "output_type": "[DataTypesEnum.table]",
       "strategies": [
-        "fedot.core.operations.evaluation.custom",
+        "fedot.core.operations.strategies.models.custom",
         "CustomModelStrategy"
       ],
       "tags": [
@@ -201,6 +419,13 @@
   "operations": {
     "adareg": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["fast_train", "ts", "*tree"],
       "tags": [
         "boosting",
@@ -251,6 +476,17 @@
     },
     "bernb": {
       "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train"],
       "tags": [
         "deprecated",
@@ -262,6 +498,14 @@
     },
     "catboost": {
       "meta": "boosting_class",
+      "implementations": {
+        "catboost": {
+          "meta": "boosting_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["catboost"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "simple", "boosting"
@@ -269,6 +513,14 @@
     },
     "catboostreg": {
       "meta": "boosting_regr",
+      "implementations": {
+        "catboost": {
+          "meta": "boosting_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["catboost"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "simple", "boosting"
@@ -276,6 +528,13 @@
     },
     "dt": {
       "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["fast_train", "*tree"],
       "tags": [
         "deprecated",
@@ -287,6 +546,13 @@
     },
     "dtreg": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["fast_train", "ts", "*tree"],
       "tags": [
         "deprecated",
@@ -297,6 +563,13 @@
     },
     "gbr": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "deprecated",
@@ -306,13 +579,108 @@
         "non-default"
       ]
     },
+    "hist_gb": {
+      "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
+      "presets": ["fast_train", "*tree"],
+      "tags": [
+        "tree",
+        "non_multi",
+        "non_linear",
+        "boosting"
+      ]
+    },
+    "hist_gbreg": {
+      "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
+      "presets": ["fast_train", "*tree"],
+      "tags": [
+        "tree",
+        "non_multi",
+        "non_linear",
+        "boosting"
+      ]
+    },
+    "ebm": {
+      "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "requires": ["sklearn", "interpret"],
+          "supports_multi_output": true
+        }
+      },
+      "presets": ["*tree"],
+      "tags": [
+        "interpretable",
+        "boosting",
+        "non_multi",
+        "non_linear",
+        "non-default"
+      ]
+    },
+    "ebmreg": {
+      "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "requires": ["sklearn", "interpret"],
+          "supports_multi_output": true
+        }
+      },
+      "presets": ["*tree"],
+      "tags": [
+        "interpretable",
+        "boosting",
+        "non_multi",
+        "non_linear",
+        "non-default"
+      ]
+    },
     "kmeans": {
       "meta": "sklearn_clust",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_clust",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_clust",
+          "devices": ["cuda"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["fast_train"],
       "tags": ["linear"]
     },
     "knn": {
       "meta": "custom_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "custom_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train"],
       "tags": [
         "simple",
@@ -322,6 +690,17 @@
     },
     "knnreg": {
       "meta": "custom_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "custom_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train", "ts"],
       "tags": [
         "simple",
@@ -331,6 +710,17 @@
     },
     "lasso": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train", "ts"],
       "tags": [
         "simple",
@@ -340,6 +730,12 @@
     },
     "lda": {
       "meta": "custom_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "custom_class",
+          "devices": ["cpu"]
+        }
+      },
       "presets": ["fast_train"],
       "tags": [
         "deprecated", "discriminant", "linear", "correct_params", "non-default"
@@ -347,12 +743,28 @@
     },
     "lgbm": {
       "meta": "boosting_class",
+      "implementations": {
+        "lightgbm": {
+          "meta": "boosting_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["lightgbm"],
+          "supports_multi_output": true
+        }
+      },
       "tags": [
         "tree", "non_linear", "boosting"
       ]
     },
     "lgbmreg": {
       "meta": "boosting_regr",
+      "implementations": {
+        "lightgbm": {
+          "meta": "boosting_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["lightgbm"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "tree", "non_multi", "non_linear", "boosting"
@@ -360,6 +772,17 @@
     },
     "linear": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train", "ts"],
       "tags": [
         "simple", "linear", "interpretable"
@@ -367,6 +790,17 @@
     },
     "logit": {
       "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train"],
       "tags": [
         "simple",
@@ -375,16 +809,121 @@
         "non_multi"
       ]
     },
+    "torch_linear": {
+      "meta": "simple_class",
+      "implementations": {
+        "torch": {
+          "meta": "simple_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch"]
+        }
+      },
+      "presets": ["fast_train"],
+      "tags": [
+        "simple",
+        "linear",
+        "neural",
+        "torch",
+        "non_multi"
+      ]
+    },
+    "torch_linear_reg": {
+      "meta": "simple_regr",
+      "implementations": {
+        "torch": {
+          "meta": "simple_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch"]
+        }
+      },
+      "presets": ["fast_train"],
+      "tags": [
+        "simple",
+        "linear",
+        "neural",
+        "torch",
+        "non_multi"
+      ]
+    },
+    "torch_mlp": {
+      "meta": "simple_class",
+      "implementations": {
+        "torch": {
+          "meta": "simple_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch"]
+        }
+      },
+      "presets": ["fast_train"],
+      "tags": [
+        "neural",
+        "non_linear",
+        "torch",
+        "non_multi"
+      ]
+    },
+    "torch_mlp_reg": {
+      "meta": "simple_regr",
+      "implementations": {
+        "torch": {
+          "meta": "simple_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch"]
+        }
+      },
+      "presets": ["fast_train"],
+      "tags": [
+        "neural",
+        "non_linear",
+        "torch",
+        "non_multi"
+      ]
+    },
     "mlp": {
       "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "tags": [
         "deprecated",
         "neural",
         "non_linear"
       ]
     },
+    "mlpreg": {
+      "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
+      "tags": [
+        "deprecated",
+        "neural",
+        "non_multi",
+        "non_linear",
+        "non-default"
+      ]
+    },
     "multinb": {
       "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train"],
       "tags": [
         "deprecated",
@@ -396,6 +935,12 @@
     },
     "qda": {
       "meta": "custom_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "custom_class",
+          "devices": ["cpu"]
+        }
+      },
       "presets": ["fast_train"],
       "tags": [
         "deprecated",
@@ -406,16 +951,61 @@
     },
     "rf": {
       "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": ["cuda"]
+        }
+      },
+      "presets": ["fast_train", "*tree"],
+      "tags": ["tree", "non_linear"]
+    },
+    "extra_trees": {
+      "meta": "sklearn_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["fast_train", "*tree"],
       "tags": ["tree", "non_linear"]
     },
     "rfr": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train", "*tree"],
       "tags": ["tree", "non_linear"]
     },
     "ridge": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": ["cuda"]
+        }
+      },
       "presets": ["fast_train", "ts"],
       "tags": [
         "simple",
@@ -437,6 +1027,13 @@
     },
     "sgdr": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["fast_train", "ts"],
       "tags": [
         "deprecated", "non_multi", "non_linear"
@@ -503,6 +1100,17 @@
     },
     "svc": {
       "meta": "custom_class",
+      "implementations": {
+        "sklearn": {
+          "meta": "custom_class",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        },
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": ["cuda"]
+        }
+      },
       "tags": [
         "deprecated",
         "no_prob",
@@ -512,6 +1120,13 @@
     },
     "svr": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "tags": [
         "deprecated",
         "non_multi",
@@ -520,6 +1135,13 @@
     },
     "treg": {
       "meta": "sklearn_regr",
+      "implementations": {
+        "sklearn": {
+          "meta": "sklearn_regr",
+          "devices": ["cpu"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "tree",
@@ -529,6 +1151,14 @@
     },
     "xgboost": {
       "meta": "boosting_class",
+      "implementations": {
+        "xgboost": {
+          "meta": "boosting_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["xgboost"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "tree", "non_linear", "boosting"
@@ -536,13 +1166,21 @@
     },
     "xgboostreg": {
       "meta": "boosting_regr",
+      "implementations": {
+        "xgboost": {
+          "meta": "boosting_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["xgboost"],
+          "supports_multi_output": true
+        }
+      },
       "presets": ["*tree"],
       "tags": [
         "tree", "non_multi", "non_linear", "boosting"
       ]
     },
     "cnn": {
-      "meta": "custom_class",
+      "meta": "keras_class",
       "tags": [
         "deep", "non-default", "non_linear"
       ],
@@ -556,13 +1194,206 @@
           "non-default"
         ]
 	},
+    "tabm": {
+      "meta": "tensor_tabular_class",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "tabm"]
+        }
+      },
+      "tags": ["tabm", "tensor-only", "non-default"]
+    },
+    "tabmreg": {
+      "meta": "tensor_tabular_regr",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "tabm"]
+        }
+      },
+      "tags": ["tabm", "tensor-only", "non-default"]
+    },
+    "realmlp": {
+      "meta": "tensor_tabular_class",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "pytabkit"]
+        }
+      },
+      "tags": ["realmlp", "tensor-only", "non-default"]
+    },
+    "realmlpreg": {
+      "meta": "tensor_tabular_regr",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "pytabkit"]
+        }
+      },
+      "tags": ["realmlp", "tensor-only", "non-default"]
+    },
+    "ft_transformer": {
+      "meta": "tensor_tabular_class",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "rtdl_revisiting_models"]
+        }
+      },
+      "tags": ["ft-transformer", "tensor-only", "non-default"]
+    },
+    "ft_transformerreg": {
+      "meta": "tensor_tabular_regr",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "rtdl_revisiting_models"]
+        }
+      },
+      "tags": ["ft-transformer", "tensor-only", "non-default"]
+    },
+    "tab_resnet": {
+      "meta": "tensor_tabular_class",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "rtdl_revisiting_models"]
+        }
+      },
+      "tags": ["resnet", "tensor-only"]
+    },
+    "tab_resnetreg": {
+      "meta": "tensor_tabular_regr",
+      "implementations": {
+        "torch": {
+          "meta": "tensor_tabular_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["torch", "rtdl_revisiting_models"]
+        }
+      },
+      "tags": ["resnet", "tensor-only"]
+    },
     "tabpfn": {
       "meta": "tabpfn_class",
+      "implementations": {
+        "tabpfn": {
+          "meta": "tabpfn_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["tabpfn"]
+        }
+      },
       "tags": ["non_auto"]
     },
     "tabpfnreg": {
       "meta": "tabpfn_regr",
+      "implementations": {
+        "tabpfn": {
+          "meta": "tabpfn_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["tabpfn"]
+        }
+      },
       "tags": ["non_auto"]
+    },
+    "tabicl": {
+      "meta": "tabicl_class",
+      "implementations": {
+        "tabicl": {
+          "meta": "tabicl_class",
+          "devices": ["cpu", "cuda"],
+          "requires": ["tabicl"]
+        }
+      },
+      "tags": ["non_auto"]
+    },
+    "tabiclreg": {
+      "meta": "tabicl_regr",
+      "implementations": {
+        "tabicl": {
+          "meta": "tabicl_regr",
+          "devices": ["cpu", "cuda"],
+          "requires": ["tabicl"]
+        }
+      },
+      "tags": ["non_auto"]
+    },
+    "cd": {
+      "meta": "cuml_regr",
+      "implementations": {
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": [
+            "cuda"
+          ]
+        }
+      },
+      "presets": [],
+      "tags": [
+        "linear",
+        "non_multi",
+        "non-default"
+      ]
+    },
+    "elasticnet": {
+      "meta": "cuml_regr",
+      "implementations": {
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": [
+            "cuda"
+          ]
+        }
+      },
+      "presets": [],
+      "tags": [
+        "linear",
+        "non_multi",
+        "non-default"
+      ]
+    },
+    "mbsgdcregr": {
+      "meta": "cuml_regr",
+      "implementations": {
+        "cuml": {
+          "meta": "cuml_regr",
+          "devices": [
+            "cuda"
+          ]
+        }
+      },
+      "presets": [],
+      "tags": [
+        "linear",
+        "non_multi",
+        "non-default"
+      ]
+    },
+    "minibatchsgd": {
+      "meta": "cuml_class",
+      "implementations": {
+        "cuml": {
+          "meta": "cuml_class",
+          "devices": [
+            "cuda"
+          ]
+        }
+      },
+      "presets": [],
+      "tags": [
+        "no_prob",
+        "linear",
+        "non_multi",
+        "non-default"
+      ]
     }
   }
 }

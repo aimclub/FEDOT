@@ -1,7 +1,14 @@
 from copy import copy
 from typing import Optional
 
+from fedot.api.api_utils.assumptions.assumption_rules import (
+    exclude_operations,
+    finalize_operations,
+    merge_preset_operations,
+    parse_preset_spec,
+)
 from fedot.api.time import ApiTime
+from fedot.core.operations.operation_execution import filter_available_operations
 from fedot.core.constants import BEST_QUALITY_PRESET_NAME, \
     FAST_TRAIN_PRESET_NAME, AUTO_PRESET_NAME
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -21,7 +28,8 @@ class OperationsPreset:
         # Is there a modification in preset or not
         self.modification_using = False
 
-    def composer_params_based_on_preset(self, api_params: dict, data_type: Optional[DataTypesEnum] = None) -> dict:
+    def composer_params_based_on_preset(self, api_params: dict, data_type: Optional[DataTypesEnum] = None,
+                                        data_device=None, multi_output: bool = False) -> dict:
         """ Return composer parameters dictionary with appropriate operations
         based on defined preset
         """
@@ -33,63 +41,77 @@ class OperationsPreset:
         if self.preset_name is not None and api_params.get('available_operations') is None:
             available_operations = self.filter_operations_by_preset(data_type)
             updated_params['available_operations'] = available_operations
+        elif self.preset_name is not None:
+            parse_preset_spec(self.preset_name)
+
+        if data_device is not None and updated_params.get('available_operations') is not None:
+            updated_params['available_operations'] = self.filter_available_operations(
+                updated_params['available_operations'], data_device, multi_output)
 
         return updated_params
 
-    def filter_operations_by_preset(self, data_type: Optional[DataTypesEnum] = None):
+    def filter_operations_by_preset(self, data_type: Optional[DataTypesEnum] = None,
+                                    data_device=None, multi_output: bool = False):
         """ Filter operations by preset, remove "heavy" operations and save
         appropriate ones
         """
-        preset_name = self.preset_name
-        if AUTO_PRESET_NAME in preset_name:
-            available_operations = get_operations_for_task(self.task, data_type, mode='all')
-            return available_operations
+        preset_spec = parse_preset_spec(self.preset_name)
 
-        # TODO remove workaround
-        # Use best_quality preset but exclude several operations
-        if 'stable' in self.preset_name:
-            # Use best_quality preset but exclude several operations
-            preset_name = BEST_QUALITY_PRESET_NAME
+        if preset_spec.use_auto:
+            available_operations = get_operations_for_task(
+                self.task, data_type, mode='all')
+            return (self.filter_available_operations(available_operations, data_device, multi_output)
+                    if data_device is not None else available_operations)
+
         excluded = ['mlp', 'svc', 'svr', 'arima', 'exog_ts', 'text_clean',
-                    'lda', 'qda', 'lgbm', 'one_hot_encoding',
-                    'resample', 'stl_arima']
+                    'lda', 'qda', 'lgbm', 'polyfit',
+                    'resample', 'stl_arima',
+                    # experimental tabular networks with optional dependencies
+                    'tabm', 'tabmreg', 'realmlp', 'realmlpreg', 'tab_resnet', 'tab_resnetreg']
         excluded_tree = []
 
-        if '*' in preset_name:
-            self.modification_using = True
-            # The modification has been added
-            preset_name, modification = preset_name.split('*')
-            modification = ''.join(('*', modification))
-
-            mod_operations = get_operations_for_task(self.task, data_type, mode='all', preset=modification)
-
-        # Get operations
-        available_operations = get_operations_for_task(self.task, data_type, mode='all', preset=preset_name)
-
+        self.modification_using = preset_spec.modification is not None
+        base_operations = get_operations_for_task(
+            self.task,
+            data_type,
+            mode='all',
+            preset=preset_spec.base_preset,
+        )
         if self.modification_using:
-            # Find subsample of operations
-            filtered_operations = set(available_operations).intersection(set(mod_operations))
-            available_operations = list(filtered_operations)
+            mod_operations = get_operations_for_task(
+                self.task,
+                data_type,
+                mode='all',
+                preset=preset_spec.modification,
+            )
+            available_operations = list(merge_preset_operations(base_operations, mod_operations))
+        else:
+            available_operations = base_operations
 
-        # Exclude "heavy" operations if necessary
-        if 'stable' in self.preset_name:
-            available_operations = self.new_operations_without_heavy(excluded, available_operations)
+        if preset_spec.use_stable:
+            available_operations = list(
+                exclude_operations(available_operations, excluded))
 
-        if 'gpu' in self.preset_name:
-            repository = OperationTypesRepository().assign_repo('model', 'gpu_models_repository.json')
-            available_operations = repository.suitable_operation(task_type=self.task.task_type, data_type=data_type)
+        available_operations = finalize_operations(available_operations, excluded_tree)
+        return (self.filter_available_operations(available_operations, data_device, multi_output)
+                if data_device is not None else available_operations)
 
-        filtered_operations = set(available_operations).difference(set(excluded_tree))
-        available_operations = list(filtered_operations)
-
-        return sorted(available_operations)
+    def filter_available_operations(self, operation_names, data_device, multi_output: bool = False):
+        repository = OperationTypesRepository('all')
+        metadata = {operation.id: operation for operation in repository.operations}
+        known = [metadata[name] for name in operation_names if name in metadata]
+        available = {operation.id for operation in filter_available_operations(
+            known, self.task.task_type, data_device, multi_output)}
+        # Extension operations have their own capabilities; keep their existing query path.
+        result = [name for name in operation_names if name not in metadata or name in available]
+        if not result:
+            raise ValueError(f'No operations are available for TensorData on {data_device}.')
+        return result
 
     @staticmethod
     def new_operations_without_heavy(excluded_operations, available_operations) -> list:
         """ Create new list without heavy operations """
-        available_operations = [_ for _ in available_operations if _ not in excluded_operations]
-
-        return available_operations
+        return list(exclude_operations(available_operations, excluded_operations))
 
 
 def change_preset_based_on_initial_fit(timer: ApiTime, n_jobs: int) -> str:

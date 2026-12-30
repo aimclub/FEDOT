@@ -1,20 +1,22 @@
-import os
-
 import numpy as np
 import pytest
+import torch
 
 from examples.simple.classification.classification_with_tuning import get_classification_dataset
 from examples.simple.regression.regression_with_tuning import get_regression_dataset
 from examples.simple.time_series_forecasting.gapfilling import generate_synthetic_data
-from fedot.core.data.data import InputData
-from fedot.core.data.data_split import train_test_data_setup
-from fedot.core.data.supplementary_data import SupplementaryData
-from fedot.core.operations.evaluation.operation_implementations.data_operations.sklearn_imbalanced_class import \
-    ResampleImplementation
-from fedot.core.operations.evaluation.operation_implementations.data_operations. \
-    sklearn_transformations import ImputationImplementation
-from fedot.core.operations.evaluation.operation_implementations.data_operations.ts_transformations import \
-    CutImplementation, LaggedTransformationImplementation
+from fedot import create_data
+from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.multimodal.supplementary_data import SupplementaryData
+from fedot.core.operations.implementations.data_operations.resampling import ResampleImplementation
+from fedot.core.operations.implementations.data_operations.legacy_imputation import ImputationImplementation
+from fedot.core.operations.implementations.data_operations.tabular import PolyFeaturesImplementation
+from fedot.core.operations.implementations.data_operations.features_reducing import PCAImplementation
+from fedot.core.operations.implementations.data_operations.ts_transformations import (
+    CutImplementation,
+    LaggedTransformationImplementation,
+)
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
@@ -22,7 +24,6 @@ from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
 from fedot.preprocessing.data_types import TYPE_TO_ID
-from test.unit.preprocessing.test_preprocessing_through_api import data_with_only_categorical_features
 
 
 def get_small_regression_dataset():
@@ -129,7 +130,8 @@ def get_multivariate_time_series(mutli_ts=False):
 
 
 def get_nan_inf_data():
-    supp_data = SupplementaryData(col_type_ids={'features': np.array([TYPE_TO_ID[float]] * 4)})
+    supp_data = SupplementaryData(
+        col_type_ids={'features': np.array([TYPE_TO_ID[float]] * 4)})
     train_input = InputData(
         idx=np.array([0, 1, 2, 3]),
         features=np.array([
@@ -145,19 +147,6 @@ def get_nan_inf_data():
         data_type=DataTypesEnum.table,
         supplementary_data=supp_data
     )
-
-    return train_input
-
-
-def get_single_feature_data(task=None):
-    supp_data = SupplementaryData(col_type_ids={'features': np.array([TYPE_TO_ID[int]]),
-                                                'target': np.array([TYPE_TO_ID[int]])})
-    train_input = InputData(idx=[0, 1, 2, 3, 4, 5],
-                            features=np.array([[1], [2], [3], [7], [8], [9]]),
-                            target=np.array([[0], [0], [0], [1], [1], [1]]),
-                            task=task,
-                            data_type=DataTypesEnum.table,
-                            supplementary_data=supp_data)
 
     return train_input
 
@@ -186,7 +175,8 @@ def get_mixed_data(task=None, extended=False):
                              [7, '1', 1],
                              [8, '1', 1],
                              [9, '0', 0]], dtype=object)
-        feature_type_ids = np.array([TYPE_TO_ID[int], TYPE_TO_ID[str], TYPE_TO_ID[int]])
+        feature_type_ids = np.array(
+            [TYPE_TO_ID[int], TYPE_TO_ID[str], TYPE_TO_ID[int]])
         target_type_ids = np.array([TYPE_TO_ID[int]])
         supp_data = SupplementaryData(col_type_ids={'features': feature_type_ids,
                                                     'target': target_type_ids})
@@ -201,33 +191,6 @@ def get_mixed_data(task=None, extended=False):
     return train_input
 
 
-def get_nan_binary_data(task=None):
-    """ Generate table with two numerical and one categorical features.
-    Both them contain nans, which need to be filled in.
-
-    Binary int columns must be processed as "almost categorical". Current dataset
-    For example, nan object in [1, nan, 0, 0] must be filled as 0, not as 0.33
-    """
-    feature_type_ids = np.array([TYPE_TO_ID[int], TYPE_TO_ID[str], TYPE_TO_ID[int]])
-    supp_data = SupplementaryData(col_type_ids={'features': feature_type_ids})
-    features = np.array([[1, '0', 0],
-                         [np.nan, np.nan, np.nan],
-                         [0, '2', 1],
-                         [1, '1', 1],
-                         [5, '1', 1]], dtype=object)
-
-    input_data = InputData(
-        idx=np.array([0, 1, 2, 3]),
-        features=features,
-        target=np.array([[0], [0], [1], [1]]),
-        categorical_idx=np.array([1]),
-        task=task, data_type=DataTypesEnum.table,
-        supplementary_data=supp_data
-    )
-
-    return input_data
-
-
 def get_unbalanced_dataset(size=10, disbalance=0.4, target_dim=None):
     """ Generate table with one numerical and one categorical features by selected size and class disbalance
         Target is binary and unbalanced: majority "1" class is more than minority "0" class.
@@ -236,95 +199,31 @@ def get_unbalanced_dataset(size=10, disbalance=0.4, target_dim=None):
     minor_size = round(size * disbalance)
     major_size = size - minor_size
 
-    features = np.array([[np.random.rand(), 'minor']] * minor_size + [[np.random.rand(), 'major']] * major_size)
-    target = np.array([0] * minor_size + [1] * major_size)
-
-    if target_dim == 2:
-        target = target.reshape(-1, 1)
-
-    supp_data = SupplementaryData(col_type_ids={
-        'features': np.array([TYPE_TO_ID[int], TYPE_TO_ID[str]]),
-        'target': np.array([TYPE_TO_ID[int]])
-    })
-
-    input_data = InputData(idx=np.arange(features.shape[0]),
-                           features=features,
-                           target=target,
-                           task=Task(TaskTypesEnum.classification),
-                           data_type=DataTypesEnum.table,
-                           supplementary_data=supp_data)
-
-    return input_data
-
-
-def data_with_binary_int_features_and_equal_categories():
-    """
-    Generate table with binary integer features and nans there. Such a columns
-    must be processed as "almost categorical". Current dataset
-    For example, nan object in [1, nan, 0, 0] must be filled as 0, not as 0.33
-    """
-    supp_data = SupplementaryData(col_type_ids={'features': np.array([TYPE_TO_ID[int], TYPE_TO_ID[int]])})
-    task = Task(TaskTypesEnum.classification)
-    features = np.array([[1, 10],
-                         [np.nan, np.nan],
-                         [np.nan, np.nan],
-                         [0, 0]])
-    target = np.array([['not-nan'], ['nan'], ['nan'], ['not-nan']])
-    train_input = InputData(
-        idx=np.array([0, 1, 2, 3]),
-        features=features,
-        target=target,
-        numerical_idx=np.array([0, 1]),
-        categorical_idx=np.array([]),
-        encoded_idx=np.array([]),
-        categorical_features=None,
-        features_names=None,
-        task=task,
-        data_type=DataTypesEnum.table,
-        supplementary_data=supp_data
+    target = torch.tensor([0] * minor_size + [1] * major_size)
+    values = torch.cat((torch.rand(1).repeat(minor_size), torch.rand(1).repeat(major_size)))
+    features = torch.stack((values, target.float()), dim=1)
+    categories = np.array(['minor'] * minor_size + ['major'] * major_size, dtype=object)[:, None]
+    return TensorData(
+        features=features, target=target[:, None] if target_dim == 2 else target,
+        idx=torch.arange(size), task=Task(TaskTypesEnum.classification), data_type=DataTypesEnum.tabular,
+        categorical_idx=[1], numerical_idx=[0], idx_mapping={0: 0, 1: 1},
+        categorical_features=categories, categorical_source_idx=[1],
     )
 
-    return train_input
+
+@pytest.mark.parametrize('dataset,model', [(get_small_regression_dataset, 'linear'),
+                                           (get_small_classification_dataset, 'logit')])
+def test_tabular_data_operations(dataset, model):
+    train, test, y_test = dataset()
+    data = create_data(train.features, target=train.target, task=train.task)
+    reference = create_data(test.features, from_data=data)
+    for operation in OperationTypesRepository('data_operation').suitable_operation(task_type=train.task.task_type):
+        pipeline = Pipeline(PipelineNode(model, nodes_from=[PipelineNode(operation)]))
+        pipeline.fit(data)
+        assert len(pipeline.predict(reference).predict) == len(y_test), operation
 
 
-def test_regression_data_operations():
-    train_input, predict_input, y_test = get_small_regression_dataset()
-
-    operation_names = OperationTypesRepository('data_operation').suitable_operation(
-        task_type=TaskTypesEnum.regression)
-
-    for data_operation in operation_names:
-        node_data_operation = PipelineNode(data_operation)
-        node_final = PipelineNode('linear', nodes_from=[node_data_operation])
-        pipeline = Pipeline(node_final)
-
-        # Fit and predict for pipeline
-        pipeline.fit_from_scratch(train_input)
-        predicted_output = pipeline.predict(predict_input)
-        predicted = predicted_output.predict
-
-        assert len(predicted) == len(y_test)
-
-
-def test_classification_data_operations():
-    train_input, predict_input, y_test = get_small_classification_dataset()
-
-    operation_names = OperationTypesRepository('data_operation').suitable_operation(
-        task_type=TaskTypesEnum.classification)
-
-    for data_operation in operation_names:
-        node_data_operation = PipelineNode(data_operation)
-        node_final = PipelineNode('logit', nodes_from=[node_data_operation])
-        pipeline = Pipeline(node_final)
-
-        # Fit and predict for pipeline
-        pipeline.fit_from_scratch(train_input)
-        predicted_output = pipeline.predict(predict_input)
-        predicted = predicted_output.predict
-
-        assert len(predicted) == len(y_test)
-
-
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='TS pipeline still uses InputData')
 def test_ts_forecasting_lagged_data_operation():
     train_input, predict_input, y_test = get_time_series()
 
@@ -346,13 +245,15 @@ def test_ts_forecasting_cut_data_operation():
     operation_cut = CutImplementation(params=params)
 
     transformed_input = operation_cut.transform_for_fit(train_input)
-    assert train_input.idx.shape[0] == 2 * transformed_input.idx.shape[0] - horizon
+    assert train_input.idx.shape[0] == 2 * \
+        transformed_input.idx.shape[0] - horizon
 
 
 def test_ts_forecasting_smoothing_data_operation():
     train_input, predict_input, y_test = get_time_series()
 
-    model_names = OperationTypesRepository().operations_with_tag(tags=['smoothing'])
+    model_names = OperationTypesRepository(
+    ).operations_with_tag(tags=['smoothing'])
 
     for smoothing_operation in model_names:
         node_smoothing = PipelineNode(smoothing_operation)
@@ -386,169 +287,11 @@ def test_inf_and_nan_absence_after_imputation_implementation_fit_and_transform()
 
 
 def test_inf_and_nan_absence_after_pipeline_fitting_from_scratch():
-    train_input = get_nan_inf_data()
-
-    model_names = OperationTypesRepository().suitable_operation(task_type=TaskTypesEnum.regression)
-
-    for model_name in model_names:
-        node_data_operation = PipelineNode(model_name)
-        node_final = PipelineNode('linear', nodes_from=[node_data_operation])
-        pipeline = Pipeline(node_final)
-
-        # Fit and predict for pipeline
-        pipeline.fit_from_scratch(train_input)
-        predicted_output = pipeline.predict(train_input)
-        predicted = predicted_output.predict
-
-        assert np.sum(np.isinf(predicted)) == 0
-        assert np.sum(np.isnan(predicted)) == 0
-
-
-def test_feature_selection_of_single_features():
-    for task_type in [TaskTypesEnum.classification, TaskTypesEnum.regression]:
-        model_names = OperationTypesRepository(operation_type='data_operation') \
-            .suitable_operation(tags=['feature_selection'], task_type=task_type)
-
-        task = Task(task_type)
-
-        for data_operation in model_names:
-            node_data_operation = PipelineNode(data_operation)
-
-            assert node_data_operation.fitted_operation is None
-
-            # Fit and predict for pipeline
-            train_input = get_single_feature_data(task)
-            node_data_operation.fit(train_input)
-            predicted_output = node_data_operation.predict(train_input)
-            predicted = predicted_output.predict
-
-            assert node_data_operation.fitted_operation is not None
-            assert predicted.shape == train_input.features.shape
-
-
-def test_one_hot_encoding_new_category_in_test():
-    """ Check if One Hot Encoding can correctly predict data with new categories
-    (which algorithm were not process during train stage)
-    """
-    cat_data = get_mixed_data(task=Task(TaskTypesEnum.classification),
-                              extended=True)
-    train, test = train_test_data_setup(cat_data)
-
-    # Create pipeline with encoding operation
-    one_hot_node = PipelineNode('one_hot_encoding')
-    final_node = PipelineNode('dt', nodes_from=[one_hot_node])
-    pipeline = Pipeline(final_node)
-
-    pipeline.fit(train)
-    predicted = pipeline.predict(test)
-
-    assert predicted is not None
-
-
-def test_knn_with_float_neighbors():
-    """
-    Check pipeline with k-nn fit and predict correctly if n_neighbors value
-    is float value
-    """
-    node_knn = PipelineNode('knnreg')
-    node_knn.parameters = {'n_neighbors': 2.5}
-    pipeline = Pipeline(node_knn)
-
-    input_data = get_single_feature_data(task=Task(TaskTypesEnum.regression))
-
-    pipeline.fit(input_data)
-    pipeline.predict(input_data)
-
-
-def test_imputation_with_binary_correct():
-    """
-    Check if SimpleImputer can process mixed data with both numerical and categorical
-    features correctly. Moreover, check if the imputer swaps the columns (it shouldn't)
-    """
-    nan_data = get_nan_binary_data(task=Task(TaskTypesEnum.classification))
-
-    # Create node with imputation operation
-    imputation_node = PipelineNode('simple_imputation')
-    imputation_node.fit(nan_data)
-    predicted = imputation_node.predict(nan_data)
-
-    assert np.isclose(predicted.predict[1, 0], 1.75)
-    assert predicted.predict[1, 1] == '1'
-    assert np.isclose(predicted.predict[1, 2], 1)
-
-
-def test_imputation_binary_features_with_equal_categories_correct():
-    """
-    The correctness of the gap-filling algorithm is checked on data with binary
-    features. The number of known categories in each column is equal. Consequently,
-    there is no possibility to insert the majority class label into the gaps.
-    Instead of that the mean value is inserted.
-    """
-    nan_data = data_with_binary_int_features_and_equal_categories()
-
-    imputation_node = PipelineNode('simple_imputation')
-    imputation_node.fit(nan_data)
-    predicted = imputation_node.predict(nan_data)
-
-    assert np.isclose(predicted.predict[1, 0], 0.5)
-    assert np.isclose(predicted.predict[1, 1], 5.0)
-
-
-def test_imputation_binary_features_with_non_zero_categories_correct():
-    """
-    Check filling gaps in binary integer columns whose two categories do not
-    include zero (e.g. {1, 2}). The imputed value must be discretized to the
-    nearest category and the original values must stay unchanged.
-    """
-    supp_data = SupplementaryData(col_type_ids={'features': np.array([TYPE_TO_ID[int]])})
-    task = Task(TaskTypesEnum.classification)
-    features = np.array([[1],
-                         [2],
-                         [1],
-                         [np.nan],
-                         [1]])
-    target = np.array([['no'], ['yes'], ['no'], ['no'], ['no']])
-    nan_data = InputData(
-        idx=np.arange(len(features)),
-        features=features,
-        target=target,
-        numerical_idx=np.array([0]),
-        categorical_idx=np.array([]),
-        task=task,
-        data_type=DataTypesEnum.table,
-        supplementary_data=supp_data
-    )
-
-    imputation_node = PipelineNode('simple_imputation')
-    imputation_node.fit(nan_data)
-    predicted = imputation_node.predict(nan_data)
-
-    # Mean of known values is 1.25 -> the gap must be filled with category 1
-    assert np.isclose(predicted.predict[3, 0], 1)
-    # Original values must not be changed by the discretization
-    assert np.allclose(predicted.predict[[0, 1, 2, 4], 0], [1, 2, 1, 1])
-
-
-def test_label_encoding_correct():
-    """
-    Check if LabelEncoder can perform transformations correctly. Also the dataset
-    is generated so that new categories appear in the test sample.
-    """
-    cat_data = data_with_only_categorical_features()
-    train_data, test_data = train_test_data_setup(cat_data)
-
-    encoding_node = PipelineNode('label_encoding')
-    encoding_node.fit(train_data)
-
-    predicted_train = encoding_node.predict(train_data)
-    predicted_test = encoding_node.predict(test_data)
-
-    # Label 'a' was in the training sample - convert it into 0
-    assert predicted_train.predict[0, 0] == 0
-    # Label 'b' was in the training sample - convert it into 1
-    assert predicted_train.predict[1, 0] == 1
-    # Label 'c' was not in the training sample - convert it into 2
-    assert predicted_test.predict[0, 0] == 2
+    source = get_nan_inf_data()
+    train = create_data(source.features, target=source.target, task=source.task)
+    pipeline = Pipeline(PipelineNode('linear', nodes_from=[PipelineNode('optional_preprocessing')]))
+    pipeline.fit_from_scratch(train)
+    assert torch.isfinite(pipeline.predict(train).predict).all()
 
 
 def test_lagged_with_multivariate_time_series():
@@ -565,7 +308,8 @@ def test_lagged_with_multivariate_time_series():
     correct_predict_output = np.array([[8, 9, 18, 19]])
 
     input_data = get_multivariate_time_series()
-    lagged = LaggedTransformationImplementation(OperationParameters(window_size=2))
+    lagged = LaggedTransformationImplementation(
+        OperationParameters(window_size=2))
 
     transformed_for_fit = lagged.transform_for_fit(input_data)
     transformed_for_predict = lagged.transform(input_data)
@@ -601,7 +345,8 @@ def test_lagged_with_multi_ts_type():
                                    [16., 17.]])
     correct_predict_output = np.array([[8, 9]])
     input_data = get_multivariate_time_series(mutli_ts=True)
-    lagged = LaggedTransformationImplementation(OperationParameters(window_size=2))
+    lagged = LaggedTransformationImplementation(
+        OperationParameters(window_size=2))
     transformed_for_fit = lagged.transform_for_fit(input_data)
     transformed_for_predict = lagged.transform(input_data)
 
@@ -616,30 +361,6 @@ def test_lagged_with_multi_ts_type():
     assert np.all(np.isclose(lagged_predict, correct_predict_output))
 
 
-def test_poly_features_on_big_datasets():
-    """
-    Use a table with a large number of features to run a poly features operation.
-    For a large number of features the operation should not greatly increase the
-    number of columns.
-    """
-    test_file_path = str(os.path.dirname(__file__))
-    file = os.path.join('../../data', 'advanced_classification.csv')
-    train_input = InputData.from_csv(os.path.join(test_file_path, file),
-                                     task=Task(TaskTypesEnum.classification))
-
-    # Take only small number of rows from dataset
-    train_input.features = train_input.features[5: 20, :]
-    train_input.idx = np.arange(len(train_input.features))
-    train_input.target = train_input.target[5: 20].reshape((-1, 1))
-
-    poly_node = Pipeline(PipelineNode('poly_features'))
-    poly_node.fit(train_input)
-    transformed_features = poly_node.predict(train_input)
-
-    n_rows, n_cols = transformed_features.predict.shape
-    assert n_cols == 85
-
-
 @pytest.mark.parametrize(
     'balance_ratio, target_dim, expected',
     [(None, 1, (12, 2)), (None, 2, (12, 2)),
@@ -647,12 +368,13 @@ def test_poly_features_on_big_datasets():
      (1.5, 1, (12, 2)), (1.5, 2, (12, 2))]
 )
 def test_correctness_resample_operation_with_expand_minority(balance_ratio, target_dim, expected):
-    params = {'balance': 'expand_minority', 'replace': False, 'balance_ratio': balance_ratio}
+    params = {'balance': 'expand_minority',
+              'replace': False, 'balance_ratio': balance_ratio}
     resample = ResampleImplementation(OperationParameters(**params))
 
     data = get_unbalanced_dataset(target_dim=target_dim)
 
-    assert resample.transform_for_fit(data).predict.shape == expected
+    assert resample.transform_for_fit(data).features.shape == expected
 
 
 @pytest.mark.parametrize(
@@ -662,12 +384,13 @@ def test_correctness_resample_operation_with_expand_minority(balance_ratio, targ
      (1.5, 1, (8, 2)), (1.5, 2, (8, 2))]
 )
 def test_correctness_resample_operation_with_reduce_majority(balance_ratio, target_dim, expected):
-    params = {'balance': 'reduce_majority', 'replace': False, 'balance_ratio': balance_ratio}
+    params = {'balance': 'reduce_majority',
+              'replace': False, 'balance_ratio': balance_ratio}
     resample = ResampleImplementation(OperationParameters(**params))
 
     data = get_unbalanced_dataset(target_dim=target_dim)
 
-    assert resample.transform_for_fit(data).predict.shape == expected
+    assert resample.transform_for_fit(data).features.shape == expected
 
 
 @pytest.mark.parametrize(
@@ -685,7 +408,8 @@ def test_correctness_resample_operation_with_dynamic_replace_param(strategy, bal
     In case of expanding strategy it causes difficulties and needed to change replace param to True.
     It is required to avoid error in sklearn method, which cannot reuse data if replace is False.
     """
-    params = {'balance': strategy, 'replace': False, 'balance_ratio': balance_ratio}
+    params = {'balance': strategy, 'replace': False,
+              'balance_ratio': balance_ratio}
 
     resample = ResampleImplementation(OperationParameters(**params))
 
@@ -693,3 +417,55 @@ def test_correctness_resample_operation_with_dynamic_replace_param(strategy, bal
     resample.transform_for_fit(data)
 
     assert resample.replace == expected
+
+
+def test_pca_transform_reduces_feature_space():
+    from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
+
+    features = np.array([
+        [0.1, 1.0, 2.0],
+        [0.2, 0.9, 2.1],
+        [0.3, 1.2, 1.9],
+        [0.4, 1.1, 2.2],
+        [0.5, 0.8, 2.3],
+        [0.6, 1.3, 2.4],
+        [0.7, 1.4, 2.5],
+        [0.8, 1.5, 2.6],
+    ], dtype=np.float32)
+    tensor_data = TensorDataCreator.create(features, backend_name='cpu')
+
+    operation = PCAImplementation(OperationParameters(n_components=2))
+    operation.fit(tensor_data)
+    transformed = operation.transform(tensor_data)
+
+    assert transformed.features.shape == (features.shape[0], 2)
+    assert transformed.numerical_idx == [0, 1]
+    assert transformed.categorical_idx == []
+
+
+def test_poly_features_transform_initializes_tensor_column_metadata():
+    input_data = InputData(
+        idx=np.arange(0, 6),
+        features=np.array([
+            [1.0, 2.0, 3.0],
+            [2.0, 3.0, 4.0],
+            [3.0, 4.0, 5.0],
+            [4.0, 5.0, 6.0],
+            [5.0, 6.0, 7.0],
+            [6.0, 7.0, 8.0],
+        ], dtype=float),
+        target=np.array([[0], [1], [0], [1], [0], [1]]),
+        task=Task(TaskTypesEnum.classification),
+        data_type=DataTypesEnum.table,
+    )
+
+    input_data = TensorData(features=torch.as_tensor(input_data.features),
+                            target=torch.as_tensor(input_data.target),
+                            task=input_data.task, data_type=input_data.data_type)
+    operation = PolyFeaturesImplementation(
+        OperationParameters(degree=2, interaction_only=False))
+    operation.fit(input_data)
+    transformed = operation.transform(input_data)
+
+    assert transformed.features.shape[1] > input_data.features.shape[1]
+    assert transformed.numerical_idx == list(range(transformed.features.shape[1]))

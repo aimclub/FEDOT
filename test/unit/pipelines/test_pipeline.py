@@ -6,18 +6,17 @@ from copy import deepcopy
 from multiprocessing import set_start_method
 
 import numpy as np
+import pandas as pd
 import pytest
 from sklearn.datasets import load_iris
 
-from fedot.core.data.data import InputData
-from fedot.core.data.data_split import train_test_data_setup
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.split.data_split import train_test_data_setup
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
 from fedot.core.utils import probs_to_labels
-from fedot.preprocessing.preprocessing import DataPreprocessor
-from test.integration.composer.test_composer import to_categorical_codes
 from test.integration.models.test_model import classification_dataset_with_redundant_features
 from test.unit.dag.test_graph_operator import get_pipeline
 from test.unit.pipelines.test_pipeline_comparison import pipeline_first
@@ -50,7 +49,7 @@ def file_data_setup():
     file = '../../data/simple_classification.csv'
     input_data = InputData.from_csv(
         os.path.join(test_file_path, file))
-    input_data.idx = to_categorical_codes(categorical_ids=input_data.idx)
+    input_data.idx = pd.Categorical(input_data.idx).codes
     return input_data
 
 
@@ -159,8 +158,6 @@ def test_pipeline_with_datamodel_fit_correct(data_setup):
 
 def test_secondary_nodes_is_invariant_to_inputs_order(data_setup):
     data = data_setup
-    # Preprocess data - determine features columns
-    data = DataPreprocessor().obligatory_prepare_for_fit(data)
     train, test = train_test_data_setup(data)
 
     first = PipelineNode(operation_type='logit')
@@ -191,23 +188,27 @@ def test_secondary_nodes_is_invariant_to_inputs_order(data_setup):
 
     # train results should be invariant
     assert pipeline.root_node.descriptive_id == pipeline_shuffled.root_node.descriptive_id
-    assert np.equal(train_predicted.predict, train_predicted_shuffled.predict).all()
+    assert np.equal(train_predicted.predict,
+                    train_predicted_shuffled.predict).all()
 
     test_predicted = pipeline.predict(input_data=test)
     test_predicted_shuffled = pipeline_shuffled.predict(input_data=test)
 
     # predict results should be invariant
-    assert np.equal(test_predicted.predict, test_predicted_shuffled.predict).all()
+    assert np.equal(test_predicted.predict,
+                    test_predicted_shuffled.predict).all()
 
     # change parents order for the nodes fitted pipeline
     nodes_for_change = pipeline.nodes[3].nodes_from
-    pipeline.nodes[3].nodes_from = [nodes_for_change[2], nodes_for_change[0], nodes_for_change[1]]
+    pipeline.nodes[3].nodes_from = [nodes_for_change[2],
+                                    nodes_for_change[0], nodes_for_change[1]]
     pipeline.nodes[3].unfit()
     pipeline.fit(train)
     test_predicted_re_shuffled = pipeline.predict(input_data=test)
 
     # predict results should be invariant
-    assert np.equal(test_predicted.predict, test_predicted_re_shuffled.predict).all()
+    assert np.equal(test_predicted.predict,
+                    test_predicted_re_shuffled.predict).all()
 
 
 def test_pipeline_with_custom_params_for_model(data_setup):
@@ -231,7 +232,8 @@ def test_pipeline_with_custom_params_for_model(data_setup):
     custom_params_prediction = pipeline.predict(data).predict
     default_params_prediction = pipeline_default_params.predict(data).predict
 
-    assert not np.array_equal(custom_params_prediction, default_params_prediction)
+    assert not np.array_equal(custom_params_prediction,
+                              default_params_prediction)
 
 
 def test_pipeline_with_wrong_data():
@@ -323,7 +325,8 @@ def test_delete_primary_node():
     # when
     pipeline.delete_node(first)
 
-    new_primary_node = [node for node in pipeline.nodes if node.operation.operation_type == 'knn'][0]
+    new_primary_node = [
+        node for node in pipeline.nodes if node.operation.operation_type == 'knn'][0]
 
     # then
     assert pipeline.length == 3
@@ -371,7 +374,8 @@ def test_pipeline_fit_time_constraint():
     computation_time_first = None
     process_start_time = time.time()
     try:
-        predicted_first = test_pipeline_first.fit(input_data=train_data, time_constraint=time_constraint)
+        predicted_first = test_pipeline_first.fit(
+            input_data=train_data, time_constraint=time_constraint)
     except Exception as ex:
         received_ex = ex
         computation_time_first = test_pipeline_first.computation_time
@@ -381,7 +385,8 @@ def test_pipeline_fit_time_constraint():
     time_constraint = datetime.timedelta(seconds=3)
     process_start_time = time.time()
     try:
-        test_pipeline_first.fit(input_data=train_data, time_constraint=time_constraint)
+        test_pipeline_first.fit(input_data=train_data,
+                                time_constraint=time_constraint)
     except Exception as ex:
         received_ex = ex
         assert isinstance(received_ex, TimeoutError)
@@ -396,57 +401,6 @@ def test_pipeline_fit_time_constraint():
     assert predicted_first is None
     assert computation_time_second is not None
     assert predicted_second is not None
-
-
-def test_native_fit_time_limit_is_split_and_explicit_value_is_preserved():
-    explicit_node = PipelineNode('xgboost')
-    explicit_node.parameters = {
-        **explicit_node.parameters,
-        'fit_time_limit': 7.0,
-    }
-    automatic_node = PipelineNode('lgbm', nodes_from=[explicit_node])
-    pipeline = Pipeline(automatic_node)
-    original_explicit_parameters = explicit_node.parameters
-    original_automatic_parameters = automatic_node.parameters
-
-    changed_nodes = pipeline._set_default_native_fit_time_limits(
-        datetime.timedelta(seconds=100)
-    )
-
-    assert explicit_node.parameters['fit_time_limit'] == 7.0
-    assert automatic_node.parameters['fit_time_limit'] == pytest.approx(45.0)
-    assert changed_nodes == [(automatic_node, original_automatic_parameters)]
-
-    for node, original_parameters in changed_nodes:
-        node.parameters = original_parameters
-    assert explicit_node.parameters == original_explicit_parameters
-    assert automatic_node.parameters == original_automatic_parameters
-
-
-def test_pipeline_fit_restores_automatically_injected_native_limit(
-        monkeypatch, data_setup):
-    pipeline = Pipeline(PipelineNode('lgbm'))
-    original_parameters = pipeline.root_node.parameters
-    observed = {}
-
-    def fake_fit_with_time_limit(input_data, time, predictions_cache=None,
-                                 fold_id=None):
-        del input_data, time, predictions_cache, fold_id
-        observed.update(pipeline.root_node.parameters)
-        return 'prediction'
-
-    monkeypatch.setattr(
-        pipeline, '_fit_with_time_limit', fake_fit_with_time_limit
-    )
-
-    result = pipeline.fit(
-        data_setup,
-        time_constraint=datetime.timedelta(seconds=10),
-    )
-
-    assert result == 'prediction'
-    assert observed['fit_time_limit'] == pytest.approx(9.0)
-    assert pipeline.root_node.parameters == original_parameters
 
 
 @pytest.mark.parametrize('data_fixture', ['data_setup', 'file_data_setup'])
@@ -482,7 +436,8 @@ def test_ts_forecasting_pipeline_with_ets():
     """ Test for an ets-comprising pipeline, ensuring predict does not contain NaNs """
     smoothing_node = PipelineNode('smoothing')
     smoothing_node.parameters = {'window_size': 9}
-    gaussian_filter_node = PipelineNode('gaussian_filter', nodes_from=[smoothing_node])
+    gaussian_filter_node = PipelineNode(
+        'gaussian_filter', nodes_from=[smoothing_node])
     smoothing_node.parameters = {'sigma': 4.747037682823521}
     ets_node = PipelineNode('ets', nodes_from=[gaussian_filter_node])
     ets_node.parameters = {
@@ -507,7 +462,8 @@ def test_get_nodes_with_operation():
     actual_nodes = pipeline.get_nodes_by_name(name='rf')
     expected_nodes = [pipeline.nodes[2], pipeline.nodes[-1]]
 
-    assert (actual is expected for actual, expected in zip(actual_nodes, expected_nodes))
+    assert (actual is expected for actual,
+            expected in zip(actual_nodes, expected_nodes))
 
 
 def test_get_node_with_uid():

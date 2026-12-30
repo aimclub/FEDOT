@@ -5,8 +5,9 @@ import numpy as np
 import pytest
 from sklearn.datasets import load_iris, load_diabetes
 
-from fedot.core.data.data import InputData
-from fedot.core.data.data_split import train_test_data_setup
+from fedot import create_data
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.split.data_split import train_test_data_setup
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
@@ -47,9 +48,11 @@ def data_for_task_type(request) -> Tuple[InputData, Pipeline]:
 def test_surrogate_explainer(data_for_task_type, method):
     data, pipeline = data_for_task_type
     train, _ = train_test_data_setup(data)
-    pipeline.fit(input_data=train)
+    train = create_data(train.features, target=train.target, task=train.task)
+    pipeline.fit(train)
 
-    explainer = explain_pipeline(pipeline, data=train, method=method, visualization=False)
+    explainer = explain_pipeline(
+        pipeline, data=train, method=method, visualization=False)
 
     assert isinstance(explainer, SurrogateExplainer)
     assert isinstance(explainer.surrogate, Pipeline)
@@ -69,10 +72,12 @@ def test_pipeline_explain(data_for_task_type, method):
     data, pipeline = data_for_task_type
     train, _ = train_test_data_setup(data)
 
-    pipeline.fit(input_data=train)
+    train = create_data(train.features, target=train.target, task=train.task)
+    pipeline.fit(train)
     old_pipeline = deepcopy(pipeline)
 
-    explainer = explain_pipeline(pipeline, data=train, method=method, visualization=False)
+    explainer = explain_pipeline(
+        pipeline, data=train, method=method, visualization=False)
 
     explainer.visualize()  # Check successful output.
     assert pipeline == old_pipeline

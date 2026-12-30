@@ -54,7 +54,7 @@ FEDOT предоставляет возможность использовать
 
 - **Гибкость.** FEDOT может быть использован для автоматизации поиска решений для различных `классов задач <https://fedot.readthedocs.io/en/master/introduction/fedot_features/main_features.html#involved-tasks>`_, `типов данных <https://fedot.readthedocs.io/en/master/introduction/fedot_features/automation_features.html#data-nature>`_ (тексты, изображения, таблицы), и `моделей <https://fedot.readthedocs.io/en/master/advanced/automated_pipelines_design.html>`_;
 - **Расширяемость.** Алгоритмы для оптимизации пайплайнов не зависят от вида данных и задач, однако можно использовать `специальные стратегии <https://fedot.readthedocs.io/en/master/api/strategies.html>`_ для определенных классов задач или типов данных (прогнозирование временных рядов, NLP, табличные данные и т.д.) для повышения эффективности;
-- **Интегрируемость.** FEDOT поддерживает широко используемые библиотеки МО (Scikit-learn, CatBoost, XGBoost и т.д.) и позволяет интегрировать `пользовательские библиотеки <https://fedot.readthedocs.io/en/master/api/strategies.html#module-fedot.core.operations.evaluation.custom>`_;
+- **Интегрируемость.** FEDOT поддерживает широко используемые библиотеки МО (Scikit-learn, CatBoost, XGBoost и т.д.) и позволяет интегрировать `пользовательские библиотеки <https://fedot.readthedocs.io/en/master/api/strategies.html#module-fedot.core.operations.strategies.models.custom>`_;
 - **Тюнингуемость.** Поддерживаются различные методы `настройки гиперпараметров <https://fedot.readthedocs.io/en/master/advanced/hyperparameters_tuning.html>`_, включая пользовательские метрики оценивания и пространства параметров моделей;
 - **Универсальность.** FEDOT `не ограничивается конкретными задачами моделирования <https://fedot.readthedocs.io/en/master/advanced/architecture.html>`_, например, его можно использовать в ODE или PDE;
 - **Воспроизводимость.** Получаемые паплайны можно `экспортировать в формате JSON отдельно <https://fedot.readthedocs.io/en/master/advanced/pipeline_import_export.html>`_ или `вместе с входными данными в формате архива ZIP <https://fedot.readthedocs.io/en/master/advanced/project_import_export.html>`_, для воспроизведения экспериментов;
@@ -77,6 +77,24 @@ FEDOT предоставляет возможность использовать
 
   $ pip install fedot[extra]
 
+Дополнительные группы зависимостей (см. ``setup.py`` и каталог ``other_requirements/``): ``docs``, ``examples``, ``profilers``, ``sampling_zoo``. Последняя подтягивает пакет `sampling-zoo <https://pypi.org/project/sampling-zoo/>`_ с PyPI для этапа сэмплирования. Несколько extras задаются в квадратных скобках, например: ``pip install "fedot[sampling_zoo,examples]"``.
+
+Для установки из клона репозитория создайте виртуальное окружение и выполните установку в режиме разработки (ядро — из ``requirements.txt``):
+
+.. code-block::
+
+  $ python3 -m venv .venv && source .venv/bin/activate
+  $ pip install -U pip setuptools wheel
+  $ pip install -e .
+
+Опциональные extras из того же клона, например:
+
+.. code-block::
+
+  $ pip install -e ".[sampling_zoo]"
+
+В ``pyproject.toml`` указана секция ``[dependency-groups]`` (PEP 735) для инструментов, которые её читают; обычный ``pip install -e .`` не ставит эти группы автоматически — используйте extras выше.
+
 - Контенер **Docker**
 
 Информацию по доступным образам можно посмотреть `здесь <https://github.com/aimclub/FEDOT/tree/master/docker/README.rst>`_.
@@ -86,28 +104,20 @@ FEDOT предоставляет возможность использовать
 
 FEDOT предоставляет высокоуровневый API, который удобно использовать. API может использоваться для задач классификации, регрессии и прогнозирования временных рядов.
 
-Чтобы использовать API, выполните следующие действия:
-
-1. Импортируйте класс ``Fedot``
-
-.. code-block:: python
-
- from fedot.api.main import Fedot
-
-2. Инициализируйте объект FEDOT и задайте тип задачи моделирования. Объект предоставит интерфейс fit/predict:
-
-- ``Fedot.fit()`` запускает оптимизацию и возвращает получившийся составной пайплайн;
-- ``Fedot.predict()`` прогнозирует целевые значения для заданных входных данных, используя уже полученный пайплайн;
-- ``Fedot.get_metrics()`` оценивает качество предсказаний с использованием выбранных показателей.
-
-В качестве источников входных данных могут использоваться массивы NumPy, датафреймы Pandas и путь к файлу. В приведенном ниже примере ``x_train``, ``y_train`` и ``x_test`` являются ``numpy.ndarray()``:
+Подготовьте обучающую и тестовую выборки с помощью ``model.create_data()``. Аргумент ``from_data=train``
+применяет к тестовым данным кодирование, полученное при подготовке обучающей выборки.
+``fit()`` возвращает выбранный пайплайн, а поле ``predict`` результата содержит тензор предсказаний.
 
 .. code-block:: python
+
+    from fedot import Fedot
 
     model = Fedot(problem='classification', timeout=5, preset='best_quality', n_jobs=-1)
-    model.fit(features=x_train, target=y_train)
-    prediction = model.predict(features=x_test)
-    metrics = model.get_metrics(target=y_test)
+    train = model.create_data(x_train, target=y_train)
+    pipeline = model.fit(train)
+    test = model.create_data(x_test, target=y_test, from_data=train)
+    prediction = model.predict(test).predict
+    metrics = model.get_metrics(test)
 
 Более подробная информация об API доступна в `документации <https://fedot.readthedocs.io/en/latest/api/api.html>`__, а более сложные примеры показаны `в этом разделе <https://github.com/aimclub/FEDOT/tree/master/examples/advanced>`__.
 

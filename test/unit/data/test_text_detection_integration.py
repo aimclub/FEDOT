@@ -1,9 +1,9 @@
 ﻿import pandas as pd
 import pytest
 
-import fedot.core.data.multi_modal as multi_modal
-from fedot.core.data.data_detection import TextDataDetector
-from fedot.core.data.multi_modal import MultiModalData
+import fedot.core.data.multimodal.multi_modal as multi_modal
+from fedot.core.data.common.data_detection import TextDataDetector
+from fedot.core.data.multimodal.multi_modal import MultiModalData
 
 
 @pytest.fixture

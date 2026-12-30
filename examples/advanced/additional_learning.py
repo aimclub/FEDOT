@@ -18,17 +18,16 @@ def run_additional_learning_example():
 
     train_data = pd.read_csv(train_data_path)
     test_data = pd.read_csv(test_data_path)
-    test_data_target = test_data['target']
-    del test_data['target']
 
     problem = 'classification'
 
     auto_model = Fedot(problem=problem, timeout=5, preset='best_quality',
                        initial_assumption=PipelineBuilder().add_node('scaling').add_node('logit').build())
 
-    auto_model.fit(features=deepcopy(train_data.head(1000)), target='target')
-    auto_model.predict_proba(features=deepcopy(test_data))
-    print('auto_model', auto_model.get_metrics(target=deepcopy(test_data_target)))
+    initial_train = auto_model.create_data(train_data.head(1000), target='target')
+    initial_test = auto_model.create_data(test_data, target='target', from_data=initial_train)
+    auto_model.fit(initial_train)
+    print('auto_model', auto_model.get_metrics(initial_test))
 
     prev_model = auto_model.current_pipeline
     prev_model.show()
@@ -38,24 +37,25 @@ def run_additional_learning_example():
         PipelineNode(operation_type=AtomizedModel(prev_model), nodes_from=[PipelineNode('scaling')]))
     non_atomized_model = deepcopy(prev_model)
 
-    train_data = train_data.head(5000)
+    train = auto_model.create_data(train_data.head(5000), target='target')
+    test = auto_model.create_data(test_data, target='target', from_data=train)
     timeout = 1
 
     auto_model_from_atomized = Fedot(problem=problem, preset='best_quality', timeout=timeout,
                                      logging_level=logging.FATAL,
                                      initial_assumption=atomized_model)
-    auto_model_from_atomized.fit(features=deepcopy(train_data), target='target')
-    auto_model_from_atomized.predict_proba(features=deepcopy(test_data))
+    auto_model_from_atomized.fit(train)
     auto_model_from_atomized.current_pipeline.show()
-    print('auto_model_from_atomized', auto_model_from_atomized.get_metrics(deepcopy(test_data_target)))
+    print('auto_model_from_atomized',
+          auto_model_from_atomized.get_metrics(test))
 
     auto_model_from_pipeline = Fedot(problem=problem, preset='best_quality', timeout=timeout,
                                      logging_level=logging.FATAL,
                                      initial_assumption=non_atomized_model)
-    auto_model_from_pipeline.fit(features=deepcopy(train_data), target='target')
-    auto_model_from_pipeline.predict_proba(features=deepcopy(test_data))
+    auto_model_from_pipeline.fit(train)
     auto_model_from_pipeline.current_pipeline.show()
-    print('auto_model_from_pipeline', auto_model_from_pipeline.get_metrics(deepcopy(test_data_target)))
+    print('auto_model_from_pipeline',
+          auto_model_from_pipeline.get_metrics(test))
 
 
 if __name__ == '__main__':

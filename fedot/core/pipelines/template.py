@@ -2,24 +2,24 @@ import json
 import os
 from collections import Counter
 from datetime import datetime
-from io import BytesIO
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
 from uuid import uuid4
 
 import joblib
 import numpy as np
+import torch
 from golem.core.log import default_log
 
 from fedot.core.operations.atomized_template import AtomizedModelTemplate
+from fedot.core.operations.operation_execution import ensure_execution_device_available
 from fedot.core.operations.operation_template import OperationTemplate, check_existing_path
 from fedot.core.pipelines.node import PipelineNode
 
 if TYPE_CHECKING:
     from fedot.core.pipelines.pipeline import Pipeline
 
+from fedot.core.repository.operation_migration_rules import plan_template_nodes_migration
 from fedot.core.repository.operation_types_repository import atomized_model_type
-from fedot.preprocessing.dummy_preprocessing import DummyPreprocessor
-from fedot.preprocessing.preprocessing import DataPreprocessor
 
 
 class NumpyIntEncoder(json.JSONEncoder):
@@ -45,13 +45,8 @@ class PipelineTemplate:
         if pipeline is not None:
             self.depth = pipeline.depth
             self.metadata['computation_time_in_seconds'] = pipeline.computation_time
-            self.metadata['use_input_preprocessing'] = pipeline.use_input_preprocessing
-
-            # Save preprocessing operations
-            self.data_preprocessor = pipeline.preprocessor
         else:
             self.depth = 0
-            self.data_preprocessor = None
 
         self.log = default_log(self)
 
@@ -79,7 +74,8 @@ class PipelineTemplate:
                 else:
                     visited_nodes.append(node_parent)
                     nodes_from.append(len(visited_nodes))
-                    self._extract_pipeline_structure(node_parent, len(visited_nodes), visited_nodes)
+                    self._extract_pipeline_structure(
+                        node_parent, len(visited_nodes), visited_nodes)
         else:
             nodes_from = []
 
@@ -87,9 +83,11 @@ class PipelineTemplate:
         if hasattr(node, 'operation'):
             if (not isinstance(node.operation, str) and
                     node.operation.operation_type == atomized_model_type()):
-                operation_template = AtomizedModelTemplate(node, operation_id, sorted(nodes_from))
+                operation_template = AtomizedModelTemplate(
+                    node, operation_id, sorted(nodes_from))
             else:
-                operation_template = OperationTemplate(node, operation_id, sorted(nodes_from))
+                operation_template = OperationTemplate(
+                    node, operation_id, sorted(nodes_from))
 
             self.operation_templates.append(operation_template)
             self.total_pipeline_operations[operation_template.operation_type] += 1
@@ -124,7 +122,8 @@ class PipelineTemplate:
                         saved_key = None
                     pipeline_template_dict['fitted_operation_path'] = saved_key
 
-        json_data = json.dumps(pipeline_template_dict, indent=4, cls=NumpyIntEncoder)
+        json_data = json.dumps(pipeline_template_dict,
+                               indent=4, cls=NumpyIntEncoder)
 
         if path is None:
             return json_data, fitted_ops
@@ -142,21 +141,18 @@ class PipelineTemplate:
     def convert_to_dict(self, root_node: PipelineNode = None) -> dict:
         """ Generate pipeline description in a form of dictionary """
 
-        json_nodes = list(map(lambda op_template: op_template.convert_to_dict(), self.operation_templates))
+        json_nodes = list(
+            map(lambda op_template: op_template.convert_to_dict(), self.operation_templates))
         for node in json_nodes:
             if 'custom_params' in node and isinstance(node['custom_params'], dict):
                 for key in node['custom_params']:
                     if isinstance(node['custom_params'][key], Callable):
                         node['custom_params'][key] = None
 
-        # Store information about preprocessing
-        preprocessing_path = ['preprocessing', 'data_preprocessor.pkl']
-
         json_object = {
             "total_pipeline_operations": list(self.total_pipeline_operations),
             "depth": self.depth,
             "nodes": json_nodes,
-            "preprocessing": preprocessing_path
         }
         if root_node:
             json_object['descriptive_id'] = root_node.descriptive_id
@@ -167,17 +163,12 @@ class PipelineTemplate:
         """ Create .pkl files for operations using absolute path """
         dict_fitted_operations = {}
         for operation in self.operation_templates:
-            dict_fitted_operations[f'operation_{operation.operation_id}'] = operation.export_operation(path)
+            dict_fitted_operations[f'operation_{operation.operation_id}'] = operation.export_operation(
+                path)
 
         if all(val is None for val in dict_fitted_operations.values()):
             return None
 
-        # Save preprocessing module
-        preprocessing_path = self.export_preprocessing(path)
-        if isinstance(preprocessing_path, str):
-            preprocessing_splitted = os.path.split(preprocessing_path)
-            preprocessing_path = [preprocessing_splitted[-2], preprocessing_splitted[-1]]
-        dict_fitted_operations['preprocessing'] = preprocessing_path
         return dict_fitted_operations
 
     @staticmethod
@@ -275,11 +266,24 @@ class PipelineTemplate:
 
             with open(path_to_json_pipe) as json_file:
                 json_object_pipeline = json.load(json_file)
-                self.log.debug(f'The pipeline was imported from the path: {path_to_json_pipe}.')
+                self.log.debug(
+                    f'The pipeline was imported from the path: {path_to_json_pipe}.')
 
+        json_object_pipeline = self._migrate_removed_operations(json_object_pipeline, dict_fitted_operations)
         self._extract_operations(json_object_pipeline, path_to_json_pipe)
-        self.convert_to_pipeline(self.link_to_empty_pipeline, path_to_json_pipe, dict_fitted_operations)
+        self.convert_to_pipeline(
+            self.link_to_empty_pipeline, path_to_json_pipe, dict_fitted_operations)
         self.depth = self.link_to_empty_pipeline.depth
+
+    def _migrate_removed_operations(self, pipeline_json: dict, dict_fitted_operations: Optional[dict]) -> dict:
+        has_fitted_operations = dict_fitted_operations is not None or any(
+            node.get('fitted_operation_path') for node in pipeline_json['nodes'])
+        migration = plan_template_nodes_migration(pipeline_json['nodes'], has_fitted_operations)
+        if not migration.removed_operations:
+            return pipeline_json
+        self.log.warning(f'Removed operations {list(migration.removed_operations)} were dropped from the loaded '
+                         f'pipeline: categorical features are encoded by obligatory preprocessing.')
+        return {**pipeline_json, 'nodes': list(migration.nodes)}
 
     def _extract_operations(self, pipeline_json: dict, path: str):
         operation_objects = pipeline_json['nodes']
@@ -288,7 +292,8 @@ class PipelineTemplate:
         for operation_object in operation_objects:
             if operation_object['operation_type'] == atomized_model_type():
                 filename = operation_object['atomized_model_json_path'] + '.json'
-                curr_path = os.path.join(os.path.dirname(path), operation_object['atomized_model_json_path'], filename)
+                curr_path = os.path.join(os.path.dirname(
+                    path), operation_object['atomized_model_json_path'], filename)
                 operation_template = AtomizedModelTemplate(path=curr_path)
             else:
                 operation_template = OperationTemplate()
@@ -300,28 +305,18 @@ class PipelineTemplate:
     def convert_to_pipeline(self, pipeline: 'Pipeline', path: str = None, dict_fitted_operations: dict = None):
         if path is not None:
             path = os.path.abspath(os.path.dirname(path))
+        for operation_template in self.operation_templates:
+            if operation_template.execution_device is not None:
+                ensure_execution_device_available(torch.device(operation_template.execution_device),
+                                                  operation_template.operation_type)
         visited_nodes = {}
-        root_template = [op_template for op_template in self.operation_templates if op_template.operation_id == 0][0]
+        root_template = [
+            op_template for op_template in self.operation_templates if op_template.operation_id == 0][0]
 
-        root_node = self.roll_pipeline_structure(root_template, visited_nodes, path, dict_fitted_operations)
+        root_node = self.roll_pipeline_structure(
+            root_template, visited_nodes, path, dict_fitted_operations)
         pipeline.nodes.clear()
         pipeline.add_node(root_node)
-
-        preprocessor_file = None
-        if path is not None and 'preprocessing' in os.listdir(path):
-            # Load data preprocessor and store it into the
-            preprocessor_file = os.path.join(path, 'preprocessing', 'data_preprocessor.pkl')
-        elif dict_fitted_operations and 'preprocessing' in dict_fitted_operations:
-            preprocessor_file = dict_fitted_operations['preprocessing']
-        if preprocessor_file:
-            try:
-                pipeline.preprocessor = joblib.load(preprocessor_file)
-            except ModuleNotFoundError as ex:
-                self.log.warning(f'Could not load preprocessor from file `{preprocessor_file}` '
-                                 f'due to legacy incompatibility. Please refit the preprocessor.')
-        else:
-            pipeline.preprocessor = \
-                DataPreprocessor() if self.metadata['use_input_preprocessing'] else DummyPreprocessor()
 
     def roll_pipeline_structure(self, operation_object: Union['OperationTemplate', 'AtomizedModelTemplate'],
                                 visited_nodes: dict, path: str = None, dict_fitted_operations: dict = None):
@@ -348,7 +343,8 @@ class PipelineTemplate:
 
         if hasattr(operation_object,
                    'fitted_operation_path') and operation_object.fitted_operation_path and path is not None:
-            path_to_operation = os.path.join(path, operation_object.fitted_operation_path)
+            path_to_operation = os.path.join(
+                path, operation_object.fitted_operation_path)
 
             if 'h2o' in operation_object.operation_type:
                 fitted_operation = load_h2o(path, self.log)
@@ -364,7 +360,8 @@ class PipelineTemplate:
                 self.log.error(message)
                 raise TypeError(message)
             else:
-                fitted_operation = joblib.load(dict_fitted_operations[f'operation_{operation_object.operation_id}'])
+                fitted_operation = joblib.load(
+                    dict_fitted_operations[f'operation_{operation_object.operation_id}'])
 
         operation_object.fitted_operation = fitted_operation
         node.fitted_operation = fitted_operation
@@ -378,23 +375,6 @@ class PipelineTemplate:
         visited_nodes[operation_object.operation_id] = node
         return node
 
-    def export_preprocessing(self, path: str = None):
-        """ Save preprocessing operations in pkl files and store full paths into dictionary """
-        if path:
-            path_fitted_preprocessing = os.path.join(path, 'preprocessing')
-            check_existing_path(path_fitted_preprocessing)
-
-            data_preprocessor_path = os.path.join(path_fitted_preprocessing, 'data_preprocessor.pkl')
-            if self.data_preprocessor is not None:
-                joblib.dump(self.data_preprocessor, data_preprocessor_path)
-                return data_preprocessor_path
-        else:
-            # dictionary with bytes of fitted operations
-            if self.data_preprocessor is not None:
-                bytes_container = BytesIO()
-                joblib.dump(self.data_preprocessor, bytes_container)
-                return bytes_container
-
 
 def extract_subtree_root(root_operation_id: int, pipeline_template: PipelineTemplate):
     root_node = [operation_template for operation_template in pipeline_template.operation_templates
@@ -405,7 +385,7 @@ def extract_subtree_root(root_operation_id: int, pipeline_template: PipelineTemp
 
 
 def load_h2o(path_to_operation, log):
-    from fedot.core.operations.evaluation.automl import H2OSerializationWrapper
+    from fedot.core.operations.strategies.automl import H2OSerializationWrapper
     try:
         return H2OSerializationWrapper.load_operation(path_to_operation)
     except EnvironmentError as e:

@@ -22,10 +22,14 @@ FEDOT supports a full life-сyсle of machine learning task that includes prepro
 
 .. code-block:: python
 
+    from fedot import Fedot
+
     model = Fedot(problem='classification', timeout=5, preset='best_quality', n_jobs=-1)
-    model.fit(features=x_train, target=y_train)
-    prediction = model.predict(features=x_test)
-    metrics = model.get_metrics(target=y_test)
+    train = model.create_data(x_train, target=y_train)
+    pipeline = model.fit(train)
+    test = model.create_data(x_test, target=y_test, from_data=train)
+    prediction = model.predict(test).predict
+    metrics = model.get_metrics(test)
 
 Once FEDOT finds the best solution you have an opportunity :doc:`to save it </basics/pipeline_save_load>` and look closer to the solution and optimization process if needed.
 

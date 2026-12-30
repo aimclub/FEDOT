@@ -54,7 +54,7 @@ FEDOT concepts
 
 - **Flexibility.** FEDOT can be used to automate the construction of solutions for various `problems <https://fedot.readthedocs.io/en/master/introduction/fedot_features/main_features.html#involved-tasks>`_, `data types <https://fedot.readthedocs.io/en/master/introduction/fedot_features/automation_features.html#data-nature>`_ (texts, images, tables), and `models <https://fedot.readthedocs.io/en/master/advanced/automated_pipelines_design.html>`_;
 - **Extensibility.** Pipeline optimization algorithms are data- and task-independent, yet you can use `special strategies <https://fedot.readthedocs.io/en/master/api/strategies.html>`_ for specific tasks or data types (time-series forecasting, NLP, tabular data, etc.) to increase the efficiency;
-- **Integrability.** FEDOT supports widely used ML libraries (Scikit-learn, CatBoost, XGBoost, etc.) and allows you to integrate `custom ones <https://fedot.readthedocs.io/en/master/api/strategies.html#module-fedot.core.operations.evaluation.custom>`_;
+- **Integrability.** FEDOT supports widely used ML libraries (Scikit-learn, CatBoost, XGBoost, etc.) and allows you to integrate `custom ones <https://fedot.readthedocs.io/en/master/api/strategies.html#module-fedot.core.operations.strategies.models.custom>`_;
 - **Tuningability.** Various `hyper-parameters tuning methods <https://fedot.readthedocs.io/en/master/advanced/hyperparameters_tuning.html>`_ are supported including models' custom evaluation metrics and search spaces;
 - **Versatility.** FEDOT is `not limited to specific modeling tasks <https://fedot.readthedocs.io/en/master/advanced/architecture.html>`_, for example, it can be used in ODE or PDE;
 - **Reproducibility.** Resulting pipelines can be `exported separately as JSON <https://fedot.readthedocs.io/en/master/advanced/pipeline_import_export.html>`_ or `together with your input data as ZIP archive <https://fedot.readthedocs.io/en/master/advanced/project_import_export.html>`_ for experiments reproducibility;
@@ -77,6 +77,24 @@ Installation with optional dependencies for image and text processing, and for D
 
   $ pip install fedot[extra]
 
+Other optional extras (see ``setup.py`` and ``other_requirements/``): ``docs``, ``examples``, ``profilers``, ``sampling_zoo``. The last one installs the `sampling-zoo <https://pypi.org/project/sampling-zoo/>`_ package from PyPI for the sampling stage. Combine extras in brackets, for example: ``pip install "fedot[sampling_zoo,examples]"``.
+
+To work from a clone of the repository, create a virtual environment, then install in editable mode (uses ``requirements.txt`` as core dependencies):
+
+.. code-block::
+
+  $ python3 -m venv .venv && source .venv/bin/activate
+  $ pip install -U pip setuptools wheel
+  $ pip install -e .
+
+Optional extras from the same clone, for example:
+
+.. code-block::
+
+  $ pip install -e ".[sampling_zoo]"
+
+The ``pyproject.toml`` file declares a ``[dependency-groups]`` entry for tooling that reads PEP 735 groups; ``pip install -e .`` does not install those automatically—use the extras above.
+
 - **Docker** container
 
 Available docker images can be found here `here <https://github.com/aimclub/FEDOT/tree/master/docker/README_en.rst>`_.
@@ -86,28 +104,20 @@ How to Use
 
 FEDOT provides a high-level API that allows you to use its capabilities in a simple way. The API can be used for classification, regression, and time series forecasting problems.
 
-To use the API, follow these steps:
-
-1. Import ``Fedot`` class
-
-.. code-block:: python
-
- from fedot.api.main import Fedot
-
-2. Initialize the Fedot object and define the type of modeling problem. It provides a fit/predict interface:
-
-- ``Fedot.fit()`` begins the optimization and returns the resulting composite pipeline;
-- ``Fedot.predict()`` predicts target values for the given input data using an already fitted pipeline;
-- ``Fedot.get_metrics()`` estimates the quality of predictions using selected metrics.
-
-NumPy arrays, Pandas DataFrames, and the file's path can be used as sources of input data. In the case below, ``x_train``, ``y_train`` and ``x_test`` are ``numpy.ndarray()``:
+Prepare the training and test sets with ``model.create_data()``. Use ``from_data=train`` to apply
+the training encodings to the test set. ``fit()`` returns the selected pipeline and the
+``predict`` field of the prediction result holds the output tensor.
 
 .. code-block:: python
+
+    from fedot import Fedot
 
     model = Fedot(problem='classification', timeout=5, preset='best_quality', n_jobs=-1)
-    model.fit(features=x_train, target=y_train)
-    prediction = model.predict(features=x_test)
-    metrics = model.get_metrics(target=y_test)
+    train = model.create_data(x_train, target=y_train)
+    pipeline = model.fit(train)
+    test = model.create_data(x_test, target=y_test, from_data=train)
+    prediction = model.predict(test).predict
+    metrics = model.get_metrics(test)
 
 More information about the API is available in the `documentation <https://fedot.readthedocs.io/en/latest/api/api.html>`__ section and advanced approaches are in the `advanced <https://github.com/aimclub/FEDOT/tree/master/examples/advanced>`__ section.
 

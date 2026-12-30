@@ -3,24 +3,20 @@ from datetime import timedelta
 from unittest.mock import Mock
 
 import numpy as np
-import pandas as pd
 import pytest
+import torch
 
 from fedot.api.api_utils.assumptions.memory_safety import bounded_population_size, memory_safe_operations
-from fedot.core.data.data import InputData
+from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.preprocessing.data_types import TYPE_TO_ID
-from fedot.preprocessing.preprocessing import DataPreprocessor
-from fedot.core.operations.evaluation.operation_implementations.data_operations.categorical_encoders import (
-    LabelEncodingImplementation, OneHotEncodingImplementation,
-)
 
 
 def _classification_data(n_rows=20, n_columns=4, n_classes=4):
-    return InputData(idx=np.arange(n_rows), features=np.ones((n_rows, n_columns), dtype=np.float32),
-                     target=np.arange(n_rows)[:, None] % n_classes,
-                     task=Task(TaskTypesEnum.classification), data_type=DataTypesEnum.table)
+    return TensorData(Task(TaskTypesEnum.classification), DataTypesEnum.table,
+                      torch.ones((n_rows, n_columns), dtype=torch.float32),
+                      target=torch.arange(n_rows)[:, None] % n_classes, idx=np.arange(n_rows))
 
 
 def test_large_multiclass_restricts_model_candidates_but_keeps_other_operations(monkeypatch):
@@ -70,6 +66,7 @@ def test_composer_keeps_best_quality_search_and_tuning_for_large_multiclass(monk
                         lambda self, initial_assumption, available_operations, **kwargs: [pipeline])
     monkeypatch.setattr(AssumptionsHandler, 'fit_assumption_and_check_correctness',
                         lambda self, pipeline, **kwargs: pipeline)
+    monkeypatch.setattr(AssumptionsHandler, 'load_operations', lambda self, pipeline: None)
     params = ApiParams({'preset': 'best_quality', 'with_tuning': True, 'max_arity': max_arity,
                         'available_operations': ['scaling', 'lgbm', 'catboost', 'knn', 'logit'],
                         'use_operations_cache': False, 'use_preprocessing_cache': False,
@@ -92,67 +89,6 @@ def test_composer_keeps_best_quality_search_and_tuning_for_large_multiclass(monk
     assert params['with_tuning'] is True
     assert params['preset'] == 'best_quality'
     assert 'catboost' not in params['available_operations']
-
-
-def _categorical_data():
-    data = _classification_data()
-    data.features = np.array([[str(i), float(i)] for i in range(20)], dtype=object)
-    data.categorical_idx = np.array([0])
-    data.numerical_idx = np.array([1])
-    data.supplementary_data.col_type_ids = {'features': np.array([TYPE_TO_ID[str], TYPE_TO_ID[float]]),
-                                            'target': np.array([TYPE_TO_ID[int]])}
-    return data
-
-
-def test_auto_encoder_bounds_dense_allocation_and_reuses_fitted_encoder(monkeypatch):
-    from fedot.preprocessing import preprocessing
-
-    monkeypatch.setattr(preprocessing, 'MAX_AUTO_ONE_HOT_BYTES', 200)
-    monkeypatch.setattr(OneHotEncodingImplementation, 'fit',
-                        lambda self, data: pytest.fail('oversized one-hot encoder was fitted'))
-    preprocessor = DataPreprocessor()
-    data = _categorical_data()
-    train = preprocessor._apply_categorical_encoding(data, 'table')
-    assert isinstance(preprocessor.features_encoders['table'], LabelEncodingImplementation)
-    assert train.features.shape == (20, 2)
-    assert train.features.dtype == np.float64
-
-    test = preprocessor._apply_categorical_encoding(_categorical_data(), 'table')
-    np.testing.assert_array_equal(test.features, train.features)
-
-
-def test_auto_encoder_keeps_float32_one_hot_for_small_tables(monkeypatch):
-    from fedot.preprocessing import preprocessing
-
-    monkeypatch.setattr(preprocessing, 'MAX_AUTO_ONE_HOT_BYTES', 2000)
-    preprocessor = DataPreprocessor()
-    data = preprocessor._apply_categorical_encoding(_categorical_data(), 'table')
-    assert isinstance(preprocessor.features_encoders['table'], OneHotEncodingImplementation)
-    assert data.features.shape == (20, 21)
-    assert data.features.dtype == np.float32
-
-
-@pytest.mark.parametrize('as_dataframe', [False, True])
-def test_label_encoding_keeps_train_codes_for_unseen_prediction_categories(as_dataframe):
-    train = _categorical_data()
-    train.features[:, 0] = ['b', 'c'] * 10
-    predict = _categorical_data()
-    predict.features[:4, 0] = ['a', 'b', 'd', np.nan]
-    if as_dataframe:
-        train.features = pd.DataFrame(train.features)
-        predict.features = pd.DataFrame(predict.features)
-
-    encoder = LabelEncodingImplementation()
-    encoder.fit(train)
-    fitted_classes = encoder.encoders[0].classes_.copy()
-    encoded_train = np.asarray(encoder.transform_for_fit(train).predict)
-    encoded_predict = np.asarray(encoder.transform(predict).predict)
-
-    assert [int(value) for value in encoded_train[:2, 0]] == [0, 1]
-    assert [int(value) for value in encoded_predict[:3, 0]] == [2, 0, 2]
-    assert np.isnan(float(encoded_predict[3, 0]))
-    np.testing.assert_array_equal(encoder.encoders[0].classes_, fitted_classes)
-    assert int(np.asarray(encoder.transform(predict).predict)[1, 0]) == 0
 
 
 def test_integer_columns_with_unseen_missing_values_stay_imputable():

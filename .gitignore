@@ -2,6 +2,10 @@
 .vscode/
 **/.pytest_cache/
 **/__pycache__/
+venv/
+.venv
+.devcontainer/
+.env
 # Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio and WebStorm
 # Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
 
@@ -81,6 +85,31 @@ test/unit/catboost_info
 /examples/data/multimodal/*.jpeg
 /examples/data/multimodal/*.json
 local/
+
+# Sampling zoo folder
+sampling_zoo/
+
+# Codex
+.codex/
+
+# Cache
+cache/
+.pypath/
+
+# Markdown files
+*.md
+
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+
+# Cache
+cache/
+.pypath/
+
+# Understand-Anything directory
+.ua/
 
 # experiment folder
 /experiment/

@@ -1,40 +1,49 @@
 Run on GPU
 ----------
 
-FEDOT now supports the evaluation of some models within pipelines with
-help of RAPIDS library for GPU evaluation. Currently, FEDOT allows you
-to use Ridge, Lasso, LogisticRegression, RandomForestClassifier,
-RandomForestRegressor, KMeans, SVC. This list will be extended further.
+FEDOT selects CPU/CUDA implementations from one model catalogue according
+to the device of the input ``TensorData``. For cuML models, CUDA ``TensorData`` uses
+a DLPack boundary between Torch and CuPy, so the adapter does not require a host
+copy. Supported cuML operations include linear models, random forests, SVC,
+k-nearest neighbours, Naive Bayes, mini-batch SGD and KMeans; consult
+the ``implementations`` entries in ``model_repository.json`` for the current list.
 
-Due to the multiple hardware ans software limits set by RAPIDS cuml and
-cudf libraries it is simpler to make such evaluations within containers.
+The cuML model engine is currently enabled only on native Linux with an
+available CUDA device. WSL and other operating systems are not selected.
+Install the matching CUDA 12 optional dependency group with the project
+package manager; FEDOT currently pins CuPy, cuDF, and cuML to compatible
+versions in ``pyproject.toml``. Consult the `RAPIDS platform support`_
+page before installing the GPU dependencies.
 
-Using the official RAPIDS docker image we extended it with FEDOT project
-requirements. For simple usage create an image from the
-`Dockerfile`_ provided in repository and run the gpu_examples.py
-from /home/FEDOT/examples/ directory. Read the hardware prerequisites on
-the `RAPIDS official page`_.
+Use a regular preset and prepare data on CUDA:
 
-But this way of using is quite solid because you can’t change anything.
-In case of willing to explore more you will need to rebuild the image
-every time.
+.. code-block:: python
 
-That is why we want to share the way we use RAPIDS:
+   from fedot import Fedot
 
--  Clone the project
-   ``git clone https://github.com/aimclub/FEDOT.git``
--  Use your lovely FTP client to copy the project to the host where the
-   Docker is preinstalled or make the deployment via IDE you use
--  Pull the RAPIDS image via
-   ``docker pull nvcr.io/nvidia/rapidsai/rapidsai:21.06-cuda11.2-base-ubuntu18.04``
--  and
-   ``docker run -it --rm -e NVIDIA_VISIBLE_DEVICES=0 -v /host/path/project:/home/FEDOT rapids``
--  Inside the container run ``pip3 install .[extra]’``
--  Run ``python3 /home/FEDOT/examples/gpu_example.py’``
+   model = Fedot(problem='classification', preset='fast_train',
+                 tensor_data_config={'backend_name': 'cuda:0'})
+   train = model.create_data(features, target=target)
+   model.fit(train, predefined_model='rf')
+   test = model.create_data(test_features, from_data=train)
+   prediction = model.predict(test)
 
-This approach doesn’t has an entry point for the container so it allows
-you make contributions and check the changes in place.
+The complete example is available in ``examples/advanced/gpu_example.py``.
+The ``gpu`` preset and separate GPU model IDs have been removed. Neural models
+and boosting libraries use the selected device through their own parameters;
+CPU-only models remain available in mixed pipelines. The chosen implementation
+and device are retained with the fitted estimator for prediction and saving.
+Native Torch data operations already compute on their input tensors.
+
+LightGBM uses its OpenCL ``gpu`` learner by default on CUDA inputs; the installed
+LightGBM build must support it. GPU training does not guarantee that every internal
+inference routine runs on GPU. Device transfers at external-library boundaries
+remain necessary for libraries that accept only host arrays.
+
+This first version binds model execution to the data device. General tuning spaces
+still require implementation-specific constraints: for example, CatBoost's ordinary
+GPU objectives reject ``colsample_bylevel`` from the shared CPU search space.
+Complete GPU pipeline-search and tuning support is a separate step.
 
 
-.. _Dockerfile: https://github.com/aimclub/FEDOT/blob/master/docker/gpu/Dockerfile
-.. _RAPIDS official page: https://rapids.ai/start.html
+.. _RAPIDS platform support: https://docs.rapids.ai/platform-support/

@@ -1,20 +1,29 @@
 from __future__ import annotations
 
 from abc import abstractmethod
-from typing import Any, Dict, Optional, TYPE_CHECKING, Union
+from typing import Any, Dict, Optional, TYPE_CHECKING, Union, Tuple
 
+import torch
 from golem.core.log import default_log
 from golem.serializers.serializer import register_serializable
 
 if TYPE_CHECKING:
     from fedot.core.caching.predictions_cache import PredictionsCache
 
-from fedot.core.data.data import InputData, OutputData
+from fedot.core.data.input_data.data import InputData, OutputData
+from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.operations.strategies.base import EvaluationStrategy
 from fedot.core.operations.hyperparameters_preprocessing import HyperparametersPreprocessor
 from fedot.core.operations.operation_parameters import OperationParameters
+from fedot.core.repository.operation_migration_rules import operation_migration_hint
+from fedot.core.operations.operation_execution import (
+    FittedOperationExecution, cuda_operations, discover_execution_environment,
+)
+from fedot.core.operations.operation_execution_rules import resolve_operation_execution, select_operation_task
 from fedot.core.repository.operation_types_repository import OperationMetaInfo
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
-from fedot.core.repository.tasks import Task, TaskTypesEnum, compatible_task_types
+from fedot.core.repository.tasks import Task, TaskTypesEnum
+from fedot.core.utils import is_multi_output_target
 from fedot.utilities.custom_errors import AbstractMethodNotImplementError
 
 
@@ -31,6 +40,7 @@ class Operation:
         self.operation_type = operation_type
 
         self._eval_strategy = None
+        self._fitted_execution = None
         self.operations_repo: Optional[OperationTypesRepository] = None
         self.fitted_operation = None
 
@@ -39,19 +49,25 @@ class Operation:
     def _init(self, task: Task, **kwargs):
         params = kwargs.get('params')
         if not params:
-            params = OperationParameters.from_operation_type(self.operation_type)
+            params = OperationParameters.from_operation_type(
+                self.operation_type)
         if isinstance(params, dict):
-            params = OperationParameters.from_operation_type(self.operation_type, **params)
+            params = OperationParameters.from_operation_type(
+                self.operation_type, **params)
         params_for_fit = HyperparametersPreprocessor(operation_type=self.operation_type,
                                                      n_samples_data=kwargs.get('n_samples_data')) \
             .correct(params.to_dict())
-        params_for_fit = OperationParameters.from_operation_type(self.operation_type, **params_for_fit)
+        params_for_fit = OperationParameters.from_operation_type(
+            self.operation_type, **params_for_fit)
+        execution = kwargs.get('execution')
         try:
-            self._eval_strategy = \
-                _eval_strategy_for_task(self.operation_type,
-                                        task.task_type,
-                                        self.operations_repo)(self.operation_type,
-                                                              params_for_fit)
+            strategy_type = (execution.strategy.load() if execution is not None else
+                             _eval_strategy_for_task(self.operation_type, task.task_type, self.operations_repo))
+            self._eval_strategy = strategy_type(self.operation_type, params_for_fit)
+            if execution is not None:
+                self._eval_strategy.configure_execution(execution)
+                self._eval_strategy.params_for_fit = self._eval_strategy.prepare_execution_params(
+                    self._eval_strategy.params_for_fit.copy(), execution.device)
         except Exception as ex:
             self.log.error(f'Can not find evaluation strategy because of {ex}')
             raise ex
@@ -71,137 +87,160 @@ class Operation:
 
     @property
     def metadata(self) -> OperationMetaInfo:
-        operation_info = self.operations_repo.operation_info_by_id(self.operation_type)
+        operation_info = self.operations_repo.operation_info_by_id(
+            self.operation_type)
         if not operation_info:
-            raise ValueError(f'{self.__class__.__name__} {self.operation_type} not found')
+            raise ValueError(
+                f'{self.__class__.__name__} {self.operation_type} not found'
+                f'{_migration_hint_suffix(self.operation_type)}')
         return operation_info
 
     def fit(self,
             params: Optional[Union[OperationParameters, dict]],
-            data: InputData,
+            data: TensorData,
             predictions_cache: Optional[PredictionsCache] = None,
             fold_id: Optional[int] = None,
-            descriptive_id: Optional[str] = None):
-        """This method is used for defining and running of the evaluation strategy
-        to train the operation with the data provided
+            descriptive_id: Optional[str] = None) -> Tuple[Any, TensorData]:
+        """Trains the operation on TensorData and returns the node output."""
+        execution = self.resolve_execution(data) if self.metadata.implementations else None
+        self._init(
+            data.task,
+            params=params,
+            n_samples_data=data.features.shape[0],
+            execution=execution,
+        )
 
-        Args:
-            params: hyperparameters for operation
-            data: data used for operation training
+        with self._eval_strategy.execution_context():
+            self.fitted_operation = self._eval_strategy.fit(train_data=data)
+        if execution is not None:
+            self._fitted_execution = FittedOperationExecution(
+                execution, self._eval_strategy.params_for_fit.copy())
+            self.fitted_operation._fedot_execution = self._fitted_execution
 
-        Returns:
-            tuple: trained operation and prediction on train data
-        """
-        self._init(data.task, params=params, n_samples_data=data.features.shape[0])
+        output = self.predict_for_fit(
+            fitted_operation=self.fitted_operation,
+            data=data,
+            params=params,
+            predictions_cache=predictions_cache,
+            fold_id=fold_id,
+            descriptive_id=descriptive_id,
+        )
+        return self.fitted_operation, output
 
-        self.fitted_operation = self._eval_strategy.fit(train_data=data)
+    def resolve_execution(self, data: TensorData):
+        metadata = self.metadata
+        device = data.device
+        if metadata.id in cuda_operations.get():
+            device = torch.device('cuda:0')
+        environment = discover_execution_environment(metadata.implementations, device)
+        return resolve_operation_execution(metadata, data.task.task_type, device, environment,
+                                           multi_output=is_multi_output_target(data))
 
-        predict_train = self.predict_for_fit(
-            self.fitted_operation, data, params, predictions_cache=predictions_cache, fold_id=fold_id,
-            descriptive_id=descriptive_id)
+    def is_execution_compatible(self, fitted_operation, data: TensorData) -> bool:
+        """A cached fit may be reused only for the same selected execution."""
+        if not self.metadata.implementations:
+            return True
+        state = getattr(fitted_operation, '_fedot_execution', None)
+        return state is not None and state.resolution == self.resolve_execution(data)
 
-        return self.fitted_operation, predict_train
+    def _is_tensor_transform_operation(self) -> bool:
+        from fedot.core.operations.data_operation import DataOperation
+
+        return isinstance(self, DataOperation)
+
+    def _wrap_tensor_operation_result(self, prediction, data: TensorData) -> TensorData:
+        if isinstance(prediction, TensorData):
+            return prediction
+        if isinstance(prediction, OutputData):
+            prediction = prediction.predict
+        if self._is_tensor_transform_operation():
+            return EvaluationStrategy._replace_features_in_tensor_data(prediction, data)
+        return EvaluationStrategy._replace_predict_in_tensor_data(prediction, data)
 
     def predict(self,
                 fitted_operation,
-                data: InputData,
-                params: Optional[Union[OperationParameters, dict]] = None,
+                data: TensorData,
+                params: Optional[OperationParameters] = None,
                 output_mode: str = 'default',
                 predictions_cache: Optional[PredictionsCache] = None,
                 fold_id: Optional[int] = None,
-                descriptive_id: Optional[str] = None):
-        """This method is used for defining and running of the evaluation strategy
-        to predict with the data provided
-
-        Args:
-            fitted_operation: trained operation object
-            data: data used for prediction
-            params: hyperparameters for operation
-            output_mode: string with information about output of operation,
-            for example, is the operation predict probabilities or class labels
-        """
-        return self._predict(fitted_operation, data, params, output_mode, is_fit_stage=False,
-                             predictions_cache=predictions_cache, fold_id=fold_id, descriptive_id=descriptive_id)
+                descriptive_id: Optional[str] = None) -> TensorData:
+        return self._predict(
+            fitted_operation=fitted_operation,
+            data=data, params=params,
+            output_mode=output_mode,
+            is_fit_stage=False,
+            predictions_cache=predictions_cache,
+            fold_id=fold_id,
+            descriptive_id=descriptive_id,
+        )
 
     def predict_for_fit(self,
                         fitted_operation,
-                        data: InputData,
+                        data: TensorData,
                         params: Optional[OperationParameters] = None,
                         output_mode: str = 'default',
                         predictions_cache: Optional[PredictionsCache] = None,
                         fold_id: Optional[int] = None,
-                        descriptive_id: Optional[str] = None):
-        """This method is used for defining and running of the evaluation strategy
-        to predict with the data provided during fit stage
-
-        Args:
-            fitted_operation: trained operation object
-            data: data used for prediction
-            params: hyperparameters for operation
-            output_mode: string with information about output of operation,
-                for example, is the operation predict probabilities or class labels
-        """
-        return self._predict(fitted_operation, data, params, output_mode, is_fit_stage=True,
-                             predictions_cache=predictions_cache, fold_id=fold_id, descriptive_id=descriptive_id)
+                        descriptive_id: Optional[str] = None) -> TensorData:
+        return self._predict(
+            fitted_operation=fitted_operation,
+            data=data,
+            params=params,
+            output_mode=output_mode,
+            is_fit_stage=True,
+            predictions_cache=predictions_cache,
+            fold_id=fold_id,
+            descriptive_id=descriptive_id,
+        )
 
     def _predict(self,
                  fitted_operation,
-                 data: InputData,
+                 data: TensorData,
                  params: Optional[OperationParameters] = None,
                  output_mode: str = 'default',
                  is_fit_stage: bool = False,
                  predictions_cache: Optional[PredictionsCache] = None,
                  fold_id: Optional[int] = None,
-                 descriptive_id: Optional[str] = None):
-
-        is_main_target = data.supplementary_data.is_main_target
-        data_flow_length = data.supplementary_data.data_flow_length
-        self._init(data.task, output_mode=output_mode, params=params, n_samples_data=data.features.shape[0])
-
-        prediction = None
-        if is_fit_stage:
-            if predictions_cache is not None:
-                prediction = predictions_cache.load_node_prediction(
-                    descriptive_id, output_mode, fold_id, is_fit=is_fit_stage)
-
-            if prediction is None:
-                prediction = self._eval_strategy.predict_for_fit(
-                    trained_operation=fitted_operation,
-                    predict_data=data)
-
-                if predictions_cache is not None:
-                    predictions_cache.save_node_prediction(
-                        descriptive_id, output_mode, fold_id, prediction, is_fit=is_fit_stage)
+                 descriptive_id: Optional[str] = None) -> TensorData:
+        state = getattr(fitted_operation, '_fedot_execution', None)
+        if state is not None:
+            if self._eval_strategy is None or self._fitted_execution is not state:
+                self._eval_strategy = state.resolution.strategy.load()(self.operation_type, state.params.copy())
+                self._eval_strategy.configure_execution(state.resolution)
+                self._fitted_execution = state
+            self._eval_strategy.output_mode = output_mode
+            descriptive_id = f'{descriptive_id}|execution={state.resolution.cache_key}|output_device={data.device}'
+        elif self.metadata.implementations:
+            raise ValueError(f'Fitted operation {self.operation_type!r} has no execution metadata; refit it.')
         else:
-            if predictions_cache is not None:
-                prediction = predictions_cache.load_node_prediction(descriptive_id, output_mode, fold_id)
+            self._init(data.task, output_mode=output_mode, params=params, n_samples_data=data.features.shape[0])
 
-            if prediction is None:
-                prediction = self._eval_strategy.predict(
-                    trained_operation=fitted_operation,
-                    predict_data=data)
+        result_data = None
 
-                if predictions_cache is not None:
-                    predictions_cache.save_node_prediction(
-                        descriptive_id, output_mode, fold_id, prediction)
-        prediction = self.assign_tabular_column_types(prediction, output_mode)
+        if predictions_cache is not None:
+            result_data = predictions_cache.load_node_prediction(
+                descriptive_id, output_mode, fold_id, is_fit=is_fit_stage)
 
-        # any inplace operations here are dangerous!
-        if is_main_target is False:
-            prediction.supplementary_data.is_main_target = is_main_target
+        # TODO @romankuklo: change with new cache implementation (if/else)
+        if result_data is None:
+            with self._eval_strategy.execution_context():
+                if is_fit_stage:
+                    result_data = self._eval_strategy.predict_for_fit(
+                        trained_operation=fitted_operation,
+                        predict_data=data)
+                else:
+                    result_data = self._eval_strategy.predict(
+                        trained_operation=fitted_operation,
+                        predict_data=data)
+            if isinstance(data, TensorData):
+                result_data = self._wrap_tensor_operation_result(result_data, data)
 
-        prediction.supplementary_data.data_flow_length = data_flow_length
-        return prediction
+        if predictions_cache is not None:
+            predictions_cache.save_node_prediction(
+                descriptive_id, output_mode, fold_id, result_data, is_fit=is_fit_stage)
 
-    @staticmethod
-    @abstractmethod
-    def assign_tabular_column_types(output_data: OutputData, output_mode: str) -> OutputData:
-        """Assign types for columns based on task and output_mode (for classification)\n
-        For example, pipeline for solving time series forecasting task contains lagged and ridge operations.
-        ``ts_type -> lagged -> tabular type``\n
-        So, there is a need to assign column types to new data
-        """
-        raise AbstractMethodNotImplementError
+        return result_data
 
     def __str__(self):
         return f'{self.operation_type}'
@@ -211,8 +250,13 @@ class Operation:
         return {
             k: v
             for k, v in sorted(vars(self).items())
-            if k not in ['log', 'operations_repo', '_eval_strategy', 'fitted_operation']
+            if k not in ['log', 'operations_repo', '_eval_strategy', '_fitted_execution', 'fitted_operation']
         }
+
+
+def _migration_hint_suffix(operation_type: str) -> str:
+    hint = operation_migration_hint(operation_type)
+    return '' if hint is None else f' (migration: {hint})'
 
 
 def _eval_strategy_for_task(operation_type: str, current_task_type: TaskTypesEnum,
@@ -236,21 +280,9 @@ def _eval_strategy_for_task(operation_type: str, current_task_type: TaskTypesEnu
         raise ValueError(f'{operation_type} is not implemented '
                          f'in {operations_repo.repository_name}')
 
-    acceptable_task_types = operation_info.task_type
+    task_type = select_operation_task(operation_info.task_type, current_task_type)
+    if task_type is None:
+        raise ValueError(f'Operation {operation_type} can not be used as a part of {current_task_type}.'
+                         f'{_migration_hint_suffix(operation_type)}')
 
-    # If the operation can't be used directly for the task type from data
-    set_acceptable_types = set(acceptable_task_types)
-    if current_task_type not in acceptable_task_types:
-
-        # Search the supplementary task types, that can be included in pipeline
-        # which solves main task
-        globally_compatible_task_types = compatible_task_types(current_task_type)
-        globally_set = set(globally_compatible_task_types)
-
-        comp_types_acceptable_for_operation = sorted(list(set_acceptable_types.intersection(globally_set)))
-        if len(comp_types_acceptable_for_operation) == 0:
-            raise ValueError(f'Operation {operation_type} can not be used as a part of {current_task_type}.')
-        current_task_type = comp_types_acceptable_for_operation[0]
-
-    strategy = operations_repo.operation_info_by_id(operation_type).current_strategy(current_task_type)
-    return strategy
+    return operation_info.current_strategy(task_type)

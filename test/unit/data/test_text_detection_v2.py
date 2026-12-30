@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from fedot.core.data.data_detection import TextDataDetector
+from fedot.core.data.common.data_detection import TextDataDetector
 
 
 @pytest.fixture

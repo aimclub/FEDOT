@@ -1,20 +1,21 @@
 from unittest.mock import Mock, patch
 
 import numpy as np
+import torch
 
-from fedot.core.data.data import InputData
-from fedot.core.operations.evaluation.operation_implementations.models.discriminant_analysis import QDAImplementation
+from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.operations.implementations.models.estimator_adapters import QDAImplementation
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 
 def classification_data(samples=10, features=2):
-    return InputData(idx=np.arange(samples),
-                     features=np.zeros((samples, features)),
-                     target=np.arange(samples) % 2,
-                     task=Task(TaskTypesEnum.classification),
-                     data_type=DataTypesEnum.table)
+    return TensorData(idx=np.arange(samples),
+                      features=torch.zeros((samples, features)),
+                      target=torch.arange(samples) % 2,
+                      task=Task(TaskTypesEnum.classification),
+                      data_type=DataTypesEnum.table)
 
 
 def test_qda_regularizes_singular_covariance():
@@ -37,8 +38,8 @@ def test_qda_uses_eigen_solver_when_regularization_is_not_enough():
     regularized_model.get_params.return_value = {'solver': 'svd'}
     eigen_model = Mock()
 
-    with patch('fedot.core.operations.evaluation.operation_implementations.models.discriminant_analysis.'
-               'QuadraticDiscriminantAnalysis', side_effect=[regularized_model, eigen_model]):
+    with patch('fedot.core.operations.implementations.models.estimator_adapters.QuadraticDiscriminantAnalysis',
+               side_effect=[regularized_model, eigen_model]):
         fitted_model = implementation.fit(classification_data(samples=6, features=10))
 
     assert fitted_model is eigen_model

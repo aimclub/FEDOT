@@ -1,11 +1,13 @@
 """Conservative candidate selection for unusually large multiclass fits."""
 
-from typing import List, Optional
+from typing import List, Optional, Union
 
 import numpy as np
 import pandas as pd
+import torch
 
-from fedot.core.data.data import InputData
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.constants import MIN_NUMBER_OF_GENERATIONS
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import TaskTypesEnum
@@ -17,18 +19,22 @@ MAX_MULTICLASS_TREE_WORK = 1_000_000_000
 HIGH_RESOURCE_CLASSIFIERS = {'catboost', 'xgboost', 'rf', 'extra_trees', 'knn'}
 
 
-def memory_safe_operations(data: InputData, available_operations: Optional[List[str]]) -> Optional[List[str]]:
+def memory_safe_operations(data: Union[InputData, TensorData],
+                           available_operations: Optional[List[str]]) -> Optional[List[str]]:
     """Remove models with large multiclass working sets when a light tree remains.
 
     Preserve the other preprocessing and modeling operations and the requested
     search/tuning budget. Explicit initial assumptions are handled by the caller.
     """
-    if (not isinstance(data, InputData) or data.data_type != DataTypesEnum.table or
+    if (not isinstance(data, (InputData, TensorData)) or data.data_type != DataTypesEnum.table or
             data.task.task_type != TaskTypesEnum.classification or not available_operations or
             'lgbm' not in available_operations or data.target is None):
         return available_operations
 
-    n_classes = len(pd.unique(np.asarray(data.target).ravel()))
+    if isinstance(data.target, torch.Tensor):
+        n_classes = len(torch.unique(data.target))
+    else:
+        n_classes = len(pd.unique(np.asarray(data.target).ravel()))
     if n_classes <= 2 or len(data.features) * data.features.shape[1] * n_classes < MAX_MULTICLASS_TREE_WORK:
         return available_operations
 

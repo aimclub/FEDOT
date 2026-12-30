@@ -65,11 +65,16 @@ FEDOT supports bunch of dimensionality preprocessing operations that can be be a
    `cut`,Cut timeseries, Timeseries transformation
    `scaling`,Scaling, Feature scaling
    `normalization`,Normalization, Feature normalization
-   `simple_imputation`,Imputation, Data imputation
-   `one_hot_encoding`,One-Hot Encoder, Feature encoding
-   `label_encoding`,Label Encoder, Feature encoding
+   `simple_imputation`,Time series imputation (``ts_forecasting`` only), Data imputation
+   `optional_preprocessing`,Configurable imputation and scaling of tabular data, Data imputation
    `resample`,Imbalanced binary class transformation in classification, Data transformation
    `topological_features`,Calculation of topological features,Time series transformation
+
+.. note::
+   Categorical features are encoded by the obligatory preprocessing, so the former ``one_hot_encoding`` and
+   ``label_encoding`` nodes were removed. Saved pipeline structures with these nodes are loaded without them
+   (fitted pipelines have to be refitted). Tabular gaps are filled by the obligatory preprocessing or by
+   ``optional_preprocessing``; ``simple_imputation`` remains a time series operation.
 
 
 .. csv-table:: Feature transformation operations implementations
@@ -102,8 +107,7 @@ FEDOT supports bunch of dimensionality preprocessing operations that can be be a
    `scaling`,`sklearn.preprocessing.StandardScaler`,`fast_train` `ts` `*tree`
    `normalization`,`sklearn.preprocessing.MinMaxScaler`,`fast_train` `ts` `*tree`
    `simple_imputation`,`sklearn.impute.SimpleImputer`,`fast_train` `*tree`
-   `one_hot_encoding`,`sklearn.preprocessing.OneHotEncoder`,
-   `label_encoding`,`sklearn.preprocessing.LabelEncoder`,`fast_train` `*tree`
+   `optional_preprocessing`,`FEDOT model`,
    `resample`,`FEDOT model using sklearn.utils.resample`,
    `topological_features`,FEDOT model,`ts`,
    `fast_topological_features`,FEDOT model,`ts`

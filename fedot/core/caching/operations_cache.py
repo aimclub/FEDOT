@@ -32,7 +32,13 @@ class OperationsCache(BaseCache):
                 for node in ensure_wrapped_in_sequence(nodes)
                 if node.fitted_operation is not None
             ]
-            self._db.add_operations(mapped)
+            legacy = [(uid, fitted) for uid, fitted in mapped if not hasattr(fitted, '_fedot_execution')]
+            selected = [(uid, fitted) for uid, fitted in mapped if hasattr(fitted, '_fedot_execution')]
+            if legacy:
+                self._db.add_operations(legacy)
+            if selected:
+                # A refit after an execution mismatch must replace the incompatible cached state.
+                self._db.add_operations(selected, overwrite=True)
         except Exception as ex:
             self._handle_db_error(ex, 'Nodes can not be saved')
 
@@ -52,7 +58,8 @@ class OperationsCache(BaseCache):
         """
         try:
             nodes_lst = ensure_wrapped_in_sequence(nodes)
-            structural_ids = [_get_structural_id(node, fold_id) for node in nodes_lst]
+            structural_ids = [_get_structural_id(
+                node, fold_id) for node in nodes_lst]
             cached_ops = self._db.get_operations(structural_ids)
             for idx, cached_op in enumerate(cached_ops):
                 if cached_op is not None:

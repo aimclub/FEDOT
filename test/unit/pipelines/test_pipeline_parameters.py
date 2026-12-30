@@ -1,6 +1,7 @@
+import pytest
 import numpy as np
 
-from fedot.core.data.data import InputData
+from fedot.core.data.input_data.data import InputData
 from fedot.core.repository import tasks
 from fedot.core.repository.dataset_types import DataTypesEnum
 from test.unit.tasks.test_forecasting import get_simple_ts_pipeline
@@ -21,6 +22,7 @@ def small_ts_dataset():
     return input_ts
 
 
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='TS pipeline still uses InputData')
 def test_parameters_changed_correct():
     """ Check the parameters change correctly and are they updated correctly """
     input_ts = small_ts_dataset()

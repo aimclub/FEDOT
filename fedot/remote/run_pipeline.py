@@ -6,8 +6,9 @@ from typing import Union
 from golem.core.log import default_log
 from golem.utilities.random import RandomStateHandler
 
-from fedot.core.data.data import InputData
-from fedot.core.data.multi_modal import MultiModalData
+from fedot.api.create_data import create_data
+from fedot.core.data.input_data.data import InputData
+from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.verification import verifier_for_task
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -48,10 +49,7 @@ def _load_data(config):
 def fit_pipeline(config_file: Union[str, bytes], save_pipeline: bool = True) -> bool:
     logger = default_log(prefix='pipeline_fitting_logger')
 
-    config = \
-        PipelineRunConfig().load_from_file(config_file)
-
-    verifier = verifier_for_task(config.task.task_type)
+    config = PipelineRunConfig.from_file(config_file)
 
     pipeline = pipeline_from_json(config.pipeline_template)
 
@@ -61,12 +59,18 @@ def fit_pipeline(config_file: Union[str, bytes], save_pipeline: bool = True) -> 
     if config.train_data_idx not in [None, []]:
         train_data = train_data.subset_indices(config.train_data_idx)
 
-    if not verifier(pipeline):
+    if not verifier_for_task(config.task.task_type)(pipeline):
         logger.error('Pipeline not valid')
         return False
 
     try:
         RandomStateHandler.MODEL_FITTING_SEED = 0
+        if config.task.task_type != TaskTypesEnum.ts_forecasting:
+            train_data = create_data(
+                train_data.features,
+                target=train_data.target,
+                task=config.task,
+                idx=train_data.idx)
         pipeline.fit_from_scratch(train_data)
     except Exception as ex:
         logger.error(ex)
@@ -74,6 +78,8 @@ def fit_pipeline(config_file: Union[str, bytes], save_pipeline: bool = True) -> 
 
     if config.test_data_path:
         test_data = InputData.from_csv(config.test_data_path)
+        if config.task.task_type != TaskTypesEnum.ts_forecasting:
+            test_data = create_data(test_data.features, from_data=train_data, idx=test_data.idx)
         pipeline.predict(test_data)
 
     if save_pipeline:

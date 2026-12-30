@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from fedot.core.data.data_detection import TextDataDetector
+from fedot.core.data.common.data_detection import TextDataDetector
 
 
 @pytest.fixture
@@ -257,6 +257,7 @@ def test_define_text_columns(detector):
 
     assert result == ["review"]
 
+
 def test_find_link_columns(detector):
     dataframe = pd.DataFrame({
         "review": [
@@ -289,6 +290,8 @@ def test_find_link_columns(detector):
     )
 
     assert result == ["url"]
+
+
 def test_find_sparse_columns(detector):
     """
     Checks detection of string columns with too many missing values.

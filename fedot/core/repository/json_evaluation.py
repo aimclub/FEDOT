@@ -6,7 +6,7 @@ from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import TaskTypesEnum
 
 if TYPE_CHECKING:
-    from fedot.core.operations.evaluation.evaluation_interfaces import EvaluationStrategy
+    from fedot.core.operations.strategies.base import EvaluationStrategy
 
 
 def read_field(source: dict, field_name: str, default: list):
@@ -39,7 +39,8 @@ def import_enums_from_str(field_value: str) -> Union[List[DataTypesEnum],
     Returns:
         list of either class:`DataTypesEnum` or class:`TaskTypesEnum` values
     """
-    enums = [full_val.split('.') for full_val in field_value.strip('][').split(', ') if full_val]
+    enums = [full_val.split('.') for full_val in field_value.strip(
+        '][').split(', ') if full_val]
     return [
         getattr(globals()[data_type], value)
         for (data_type, value) in enums]
