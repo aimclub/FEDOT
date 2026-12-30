@@ -76,6 +76,39 @@ def test_model_execution_parameters_are_prepared_before_estimator_creation(monke
     assert params.get('n_estimators') == 3
 
 
+@pytest.mark.parametrize("identity", [None, ""])
+def test_execution_metadata_cannot_supply_a_missing_node_id(identity):
+    class ForbiddenCache:
+        def load_node_prediction(self, *args, **kwargs):
+            pytest.fail("anonymous node read the cache")
+
+        def save_node_prediction(self, *args, **kwargs):
+            pytest.fail("anonymous node wrote the cache")
+
+    model = Model('rf')
+    data = data_for('rf')
+    cache = ForbiddenCache()
+    fitted, _ = model.fit({'n_estimators': 2}, data, cache, fold_id=1, descriptive_id=identity)
+    model.predict(fitted, data, predictions_cache=cache, fold_id=1, descriptive_id=identity)
+
+
+def test_prediction_keys_separate_nodes_folds_and_implementations():
+    cache = RecordingPredictionsCache()
+    model = Model('rf')
+    data = data_for('rf')
+    fitted, _ = model.fit({'n_estimators': 2}, data)
+    state = fitted._fedot_execution
+    for implementation in ('first', 'second'):
+        # Exercise the actual bound-execution path without requiring an accelerator.
+        bound = SimpleNamespace(resolution=SimpleNamespace(cache_key=implementation))
+        model._fitted_execution = fitted._fedot_execution = bound
+        for fold in (0, 1):
+            for node in ('left', 'right'):
+                model.predict(fitted, data, predictions_cache=cache, fold_id=fold, descriptive_id=node)
+    assert len(cache.entries) == 8
+    model._fitted_execution = fitted._fedot_execution = state
+
+
 def test_prediction_cache_uses_bound_execution_and_preserves_node_identity():
     cache = RecordingPredictionsCache()
     model = Model('rf')
