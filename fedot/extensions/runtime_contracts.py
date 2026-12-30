@@ -53,3 +53,26 @@ class ModelOutput:
 @dataclass(frozen=True)
 class TransformOutput:
     features: Array
+
+
+@dataclass(frozen=True)
+class TemporalTransformInput:
+    """One history, never a hold-out target, for a supervised window transform."""
+
+    features: Array
+    horizon: int
+    fit_stage: bool
+    idx: Array
+
+
+@dataclass(frozen=True)
+class TemporalTransformOutput:
+    """One row per window. idx is the zero-based start of its horizon."""
+
+    features: Array
+    target: Optional[Array]
+    idx: Array
+
+
+class TemporalTransformImplementation(Protocol):
+    def transform_temporal(self, request: TemporalTransformInput) -> TemporalTransformOutput: ...
