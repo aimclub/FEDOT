@@ -43,7 +43,7 @@ def test_multioutput_mask_conserves_values_labels_and_owned_storage(kind, width,
     labels = np.array([90, -2, 90, 7, 0, 42])
     source = raw_source(values, kind)
     original_target = target.copy()
-    result = create_data(source, target=target, idx=labels,
+    result = create_data(source, target=target, idx=labels, categorical_idx=[],
                          task='regression', use_cache=False)
 
     np.testing.assert_array_equal(result.features, values[expected_rows])
@@ -78,7 +78,7 @@ def test_target_split_can_reconstruct_source_columns_in_original_order(kind, pos
     original_selectors = selectors.copy()
     kept = [position for position in range(5) if position not in positions]
     labels = np.array(['z', 'a', 'z', 'q', 'r', 's'])
-    result = create_data(source, target_idx=selectors, features_names=names,
+    result = create_data(source, target_idx=selectors, features_names=names, categorical_idx=[],
                          idx=labels, task='regression', use_cache=False)
 
     rebuilt = np.empty_like(values)
@@ -125,6 +125,7 @@ def test_fitted_categorical_codes_are_independent_of_batches_and_interleaving(me
         'group': ['y', 'x', 'x', 'discard'],
     })
     train = create_data(train_frame, target=np.array([1., 0., 1., np.nan]), use_cache=False,
+                        categorical_idx=['color', 'group'],
                         encoding_strategy=[{'method': method, 'features_idx': ['color', 'group']}])
     fitted = deepcopy(train.preparation_state)
     train_features, train_target = train.features.clone(), train.target.clone()

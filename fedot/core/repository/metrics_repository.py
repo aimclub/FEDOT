@@ -124,6 +124,12 @@ class MetricsRepository:
     def get_metric_class(metric_name: MetricsEnum) -> Union[QualityMetric, ComplexityMetric]:
         return MetricsRepository._metrics_classes[metric_name]
 
+    @staticmethod
+    def is_maximised(metric: MetricIDType) -> bool:
+        """Whether a registered metric is stored negated for minimisation; custom callables are not."""
+        metric_class = MetricsRepository._metrics_classes.get(metric)
+        return getattr(getattr(metric_class, 'metric', None), 'is_maximised', False)
+
 
 def metric_name(metric: MetricIDType) -> str:
     return str(getattr(metric, 'value', metric)).lower()

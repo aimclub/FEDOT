@@ -31,7 +31,9 @@ class DataSpec:
             from `features` using `target_idx` or the default target convention.
         target_idx: Target column index/name or a list of indices/names.
         without_target: If True, target is not extracted from features.
-        categorical_idx: Known categorical feature indices/names.
+        categorical_idx: Known categorical feature indices/names. `None` lets fit
+            detect string columns and numeric columns with 3-12 unique values; an
+            explicit list (`[]` = no categorical columns) disables the numeric rule.
         numerical_idx: Known numerical feature indices. Filled during preprocessing.
         encoding_strategy: Optional categorical encoding strategy.
         embedding_strategy: Optional text embedding strategy or list of strategies.
@@ -62,7 +64,7 @@ class DataSpec:
     target: TensorLike = None
     target_idx: Optional[IndexType] = None
     without_target: bool = False
-    categorical_idx: IndexType = field(default_factory=list)
+    categorical_idx: Optional[IndexType] = None
     numerical_idx: IndexType = field(default_factory=list)
     encoding_strategy: Optional[Dict] = None
     embedding_strategy: Optional[Union[Dict]] = None
@@ -98,7 +100,8 @@ class DataSpec:
         converted to FEDOT enum objects. Dataloader options are merged with default
         values and embedding strategy format is normalized. Index fields are also
         aligned with their default semantics: optional references use `None`, while
-        index collections use empty lists.
+        index collections use empty lists. `categorical_idx` keeps `None` apart from
+        `[]` because only an omitted declaration enables categorical detection.
         """
         normalization = build_load_data_spec_normalization(
             target=self.target,

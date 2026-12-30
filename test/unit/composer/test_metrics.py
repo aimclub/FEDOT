@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import torch
+from golem.core.optimisers.fitness import SingleObjFitness
 from sklearn.datasets import load_breast_cancer, load_diabetes, load_linnerud, load_wine
 
 from fedot.core.composer.metrics import (Accuracy, F1, Logloss, MAE, MAPE, MASE, MSE,
@@ -280,7 +281,7 @@ def _build_tensor_metric_data(target: np.ndarray,
         (SMAPE, 9.56661102471549),
         (MAE, 0.325),
         (MASE, 0.2954545454545455),
-        (R2, 0.9808695652173913),
+        (R2, -0.9808695652173913),
     ],
 )
 def test_regression_metric_tensordata_implementation(metric_class, expected_value):
@@ -295,6 +296,45 @@ def test_regression_metric_tensordata_implementation(metric_class, expected_valu
     tensor_value = metric_class.metric(tensor_reference, tensor_prediction)
 
     assert np.isclose(tensor_value, expected_value, rtol=1e-6, atol=1e-6)
+
+
+@pytest.mark.parametrize('metric_class', [RMSE, MSE, MSLE, MAPE, SMAPE, MAE, MASE, R2])
+@pytest.mark.parametrize('target_shape, prediction_shape', [((4, 1), (4,)), ((4,), (4, 1)), ((4, 1), (4, 1))])
+def test_regression_metric_aligns_single_output_shapes(metric_class, target_shape, prediction_shape):
+    target = np.array([1.0, 2.0, 4.0, 8.0])
+    prediction = np.array([1.1, 1.8, 4.5, 7.5])
+    features = np.array([0.8, 1.2, 2.1, 4.1])
+    task = Task(TaskTypesEnum.regression)
+    flat = metric_class.metric(*_build_tensor_metric_data(target, prediction, task, features=features))
+
+    shaped = metric_class.metric(*_build_tensor_metric_data(
+        target.reshape(target_shape), prediction.reshape(prediction_shape), task, features=features))
+
+    assert np.isclose(shaped, flat, rtol=1e-12, atol=1e-12)
+
+
+@pytest.mark.parametrize('metric_class', [RMSE, MAE, R2])
+def test_regression_metric_is_exact_for_exact_column_target(metric_class):
+    target = np.arange(6, dtype=float).reshape(-1, 1)
+    reference, predicted = _build_tensor_metric_data(target, target.reshape(-1), Task(TaskTypesEnum.regression))
+    assert metric_class.metric(reference, predicted) == (-1.0 if metric_class is R2 else 0.0)
+
+
+def test_r2_is_negated_for_minimisation():
+    target = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+    task = Task(TaskTypesEnum.regression)
+    perfect = R2.metric(*_build_tensor_metric_data(target, target, task))
+    poor = R2.metric(*_build_tensor_metric_data(target, target[::-1].copy(), task))
+    assert np.isclose(perfect, -1.0)
+    assert np.isclose(poor, 3.0)
+    assert SingleObjFitness(perfect) > SingleObjFitness(poor) > SingleObjFitness(R2.default_value)
+
+
+@pytest.mark.parametrize('target, prediction', [(np.ones((4, 1)), np.ones((4, 2))), (np.ones((4, 2)), np.ones(4))])
+def test_regression_metric_rejects_incompatible_shapes(target, prediction):
+    reference, predicted = _build_tensor_metric_data(target, prediction, Task(TaskTypesEnum.regression))
+    with pytest.raises(ValueError, match='does not match target shape'):
+        RMSE.metric(reference, predicted)
 
 
 @pytest.mark.parametrize(

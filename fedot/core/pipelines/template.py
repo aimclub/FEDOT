@@ -16,6 +16,7 @@ from fedot.core.pipelines.node import PipelineNode
 if TYPE_CHECKING:
     from fedot.core.pipelines.pipeline import Pipeline
 
+from fedot.core.repository.operation_migration_rules import plan_template_nodes_migration
 from fedot.core.repository.operation_types_repository import atomized_model_type
 
 
@@ -266,10 +267,21 @@ class PipelineTemplate:
                 self.log.debug(
                     f'The pipeline was imported from the path: {path_to_json_pipe}.')
 
+        json_object_pipeline = self._migrate_removed_operations(json_object_pipeline, dict_fitted_operations)
         self._extract_operations(json_object_pipeline, path_to_json_pipe)
         self.convert_to_pipeline(
             self.link_to_empty_pipeline, path_to_json_pipe, dict_fitted_operations)
         self.depth = self.link_to_empty_pipeline.depth
+
+    def _migrate_removed_operations(self, pipeline_json: dict, dict_fitted_operations: Optional[dict]) -> dict:
+        has_fitted_operations = dict_fitted_operations is not None or any(
+            node.get('fitted_operation_path') for node in pipeline_json['nodes'])
+        migration = plan_template_nodes_migration(pipeline_json['nodes'], has_fitted_operations)
+        if not migration.removed_operations:
+            return pipeline_json
+        self.log.warning(f'Removed operations {list(migration.removed_operations)} were dropped from the loaded '
+                         f'pipeline: categorical features are encoded by obligatory preprocessing.')
+        return {**pipeline_json, 'nodes': list(migration.nodes)}
 
     def _extract_operations(self, pipeline_json: dict, path: str):
         operation_objects = pipeline_json['nodes']

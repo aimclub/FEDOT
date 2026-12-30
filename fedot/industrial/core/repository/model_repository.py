@@ -12,8 +12,8 @@ from fedot.core.operations.implementations.data_operations.features_reducing imp
     KernelPCAImplementation,
     PCAImplementation,
 )
-from fedot.core.operations.implementations.data_operations.sklearn_transformations import (
-    ImputationImplementation,
+from fedot.core.operations.implementations.data_operations.legacy_imputation import ImputationImplementation
+from fedot.core.operations.implementations.data_operations.tabular import (
     NormalizationImplementation,
     ScalingImplementation,
 )

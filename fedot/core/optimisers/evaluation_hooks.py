@@ -10,6 +10,7 @@ from golem.core.optimisers.fitness import Fitness
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
 from fedot.core.pipelines.pipeline import Pipeline
+from fedot.core.data.split.cv_folds import supports_tensor_cv
 from fedot.core.data.tensor_data import TensorData
 
 from fedot.core.optimisers.objective.data_objective_eval import (
@@ -42,11 +43,15 @@ class EvaluationRequest:
     evaluation_mode: PipelineEvaluationMode = PipelineEvaluationMode.default
     tensor_data: Optional[TensorData] = None
     cv_folds: Optional[int] = None
+    random_seed: int = 42
 
     def __post_init__(self):
         if self.evaluation_mode is PipelineEvaluationMode.oof:
             if not isinstance(self.tensor_data, TensorData):
                 raise TypeError('OOF evaluation requires the source TensorData')
+            if not supports_tensor_cv(self.tensor_data):
+                raise ValueError('OOF evaluation supports tabular classification and regression only, '
+                                 f'got {self.tensor_data.task.task_type.value} {self.tensor_data.data_type}')
             if isinstance(self.cv_folds, bool) or not isinstance(self.cv_folds, int) or self.cv_folds < 2:
                 raise ValueError('OOF evaluation requires cv_folds >= 2')
 
@@ -75,6 +80,7 @@ def build_evaluator(request: EvaluationRequest) -> EvaluationService:
             cv_folds=request.cv_folds,
             time_constraint=request.time_constraint,
             eval_n_jobs=request.eval_n_jobs,
+            random_seed=request.random_seed,
             retry_policy=request.retry_policy,
             validator=request.validator,
             cache_namespace=request.cache_namespace,

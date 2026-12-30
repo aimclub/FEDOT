@@ -24,6 +24,7 @@ def from_maximised_metric(metric_func):
     def wrapper(*args, **kwargs):
         return -metric_func(*args, **kwargs)
 
+    wrapper.is_maximised = True
     return wrapper
 
 
@@ -51,6 +52,22 @@ class QualityMetric(Metric):
         if value.ndim > 1 and value.shape[-1] == 1:
             value = value.reshape(-1)
         return value
+
+    @staticmethod
+    def _paired_values(reference: TensorData, predicted: TensorData) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Target and prediction as float64 ``(n_samples, n_outputs)`` matrices of one shape.
+
+        A single output may be stored as ``(N,)`` or ``(N, 1)`` on either side.
+        Any other shape mismatch is an error: element-wise metrics must not broadcast.
+        """
+        y_true = reference.target.detach().to(dtype=torch.float64)
+        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true = y_true.reshape(len(y_true), -1)
+        y_pred = y_pred.reshape(len(y_pred), -1)
+        if y_true.shape != y_pred.shape:
+            raise ValueError(f'Prediction shape {tuple(predicted.predict.shape)} does not match '
+                             f'target shape {tuple(reference.target.shape)}')
+        return y_true, y_pred
 
     @staticmethod
     def _least_frequent_val(value: torch.Tensor) -> torch.Tensor:
@@ -156,8 +173,7 @@ class RMSE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         return float(torch.sqrt(torch.mean((y_true - y_pred) ** 2)).item())
 
 
@@ -166,8 +182,7 @@ class MSE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         return float(torch.mean((y_true - y_pred) ** 2).item())
 
 
@@ -176,8 +191,7 @@ class MSLE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         return float(torch.mean((torch.log1p(y_true) - torch.log1p(y_pred)) ** 2).item())
 
 
@@ -186,8 +200,7 @@ class MAPE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         eps = torch.finfo(y_true.dtype).eps
         denominator = torch.maximum(torch.abs(y_true), torch.tensor(eps, device=y_true.device))
         return float(torch.mean(torch.abs(y_true - y_pred) / denominator).item())
@@ -198,8 +211,7 @@ class SMAPE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         numerator = 2 * torch.abs(y_true - y_pred)
         denominator = torch.abs(y_true) + torch.abs(y_pred)
         result = numerator / denominator
@@ -270,8 +282,7 @@ class MAE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         return float(torch.mean(torch.abs(y_true - y_pred)).item())
 
 
@@ -280,8 +291,7 @@ class MASE(QualityMetric):
 
     @staticmethod
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         y_train = reference.features.detach().to(dtype=torch.float64)
         denominator = torch.mean(torch.abs(y_train[1:] - y_train[:-1]))
         if denominator == 0:
@@ -290,15 +300,12 @@ class MASE(QualityMetric):
 
 
 class R2(QualityMetric):
-    default_value = 0
+    default_value = sys.maxsize
 
     @staticmethod
+    @from_maximised_metric
     def metric(reference: TensorData, predicted: TensorData) -> float:
-        y_true = reference.target.detach().to(dtype=torch.float64)
-        y_pred = predicted.predict.detach().to(dtype=torch.float64)
-        if y_true.ndim == 1:
-            y_true = y_true.reshape(-1, 1)
-            y_pred = y_pred.reshape(-1, 1)
+        y_true, y_pred = QualityMetric._paired_values(reference, predicted)
         residual = torch.sum((y_true - y_pred) ** 2, dim=0)
         total = torch.sum((y_true - torch.mean(y_true, dim=0)) ** 2, dim=0)
         scores = torch.where(total == 0, torch.zeros_like(total), 1 - residual / total)

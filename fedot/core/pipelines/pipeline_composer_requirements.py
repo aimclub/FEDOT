@@ -20,12 +20,15 @@ class PipelineComposerRequirements(GraphRequirements):
 
     Model validation options:
     :param cv_folds: number of cross-validation folds
+    :param evaluation_mode: candidate evaluation mode (data split or out-of-fold)
+    :param random_seed: seed of the validation split (hold-out, CV and OOF folds)
     """
 
     primary: Sequence[str] = tuple()
     secondary: Sequence[str] = tuple()
     cv_folds: Optional[int] = None
     evaluation_mode: PipelineEvaluationMode = PipelineEvaluationMode.default
+    random_seed: int = 42
 
     def __post_init__(self):
         super().__post_init__()

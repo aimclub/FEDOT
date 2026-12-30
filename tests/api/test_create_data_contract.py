@@ -40,7 +40,7 @@ def test_creation_owns_arrays_and_filters_sample_labels(kind):
         source = pd.DataFrame(source, columns=['a', 'b', 'c'])
     target = np.array([0, np.nan, 1, 0])
     labels = np.array(['row-d', 'row-a', 'row-c', 'row-b'])
-    result = create_data(source, target=target, idx=labels, use_cache=False)
+    result = create_data(source, target=target, idx=labels, categorical_idx=[], use_cache=False)
     np.testing.assert_array_equal(result.idx, ['row-d', 'row-c', 'row-b'])
     torch.testing.assert_close(
         result.features, torch.from_numpy(values[[0, 2, 3]]))
@@ -68,7 +68,7 @@ def test_string_target_does_not_replace_features_and_from_data_never_fits(monkey
     frame = pd.DataFrame({'a': [10., 20., 30.], 'label': [
                          'yes', 'no', 'yes'], 'color': ['b', 'a', 'b']})
     original = frame.copy(deep=True)
-    train = create_data(frame, target='label', use_cache=False)
+    train = create_data(frame, target='label', categorical_idx=['color'], use_cache=False)
     assert train.features.shape == (3, 2)
     np.testing.assert_array_equal(train.features[:, 0], [10, 20, 30])
     assert train.idx_mapping == {0: 0, 1: 2}

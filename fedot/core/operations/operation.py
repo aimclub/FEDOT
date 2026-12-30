@@ -14,6 +14,7 @@ from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.strategies.base import EvaluationStrategy
 from fedot.core.operations.hyperparameters_preprocessing import HyperparametersPreprocessor
 from fedot.core.operations.operation_parameters import OperationParameters
+from fedot.core.repository.operation_migration_rules import operation_migration_hint
 from fedot.core.repository.operation_types_repository import OperationMetaInfo
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum, compatible_task_types
@@ -80,7 +81,8 @@ class Operation:
             self.operation_type)
         if not operation_info:
             raise ValueError(
-                f'{self.__class__.__name__} {self.operation_type} not found')
+                f'{self.__class__.__name__} {self.operation_type} not found'
+                f'{_migration_hint_suffix(self.operation_type)}')
         return operation_info
 
     def fit(self,
@@ -104,6 +106,7 @@ class Operation:
             params=params,
             predictions_cache=predictions_cache,
             fold_id=fold_id,
+            descriptive_id=descriptive_id,
         )
         return self.fitted_operation, output
 
@@ -211,6 +214,11 @@ class Operation:
         }
 
 
+def _migration_hint_suffix(operation_type: str) -> str:
+    hint = operation_migration_hint(operation_type)
+    return '' if hint is None else f' (migration: {hint})'
+
+
 def _eval_strategy_for_task(operation_type: str, current_task_type: TaskTypesEnum,
                             operations_repo: OperationTypesRepository):
     """The function returns the strategy for the selected operation and task type.
@@ -248,7 +256,8 @@ def _eval_strategy_for_task(operation_type: str, current_task_type: TaskTypesEnu
             list(set_acceptable_types.intersection(globally_set)))
         if len(comp_types_acceptable_for_operation) == 0:
             raise ValueError(
-                f'Operation {operation_type} can not be used as a part of {current_task_type}.')
+                f'Operation {operation_type} can not be used as a part of {current_task_type}.'
+                f'{_migration_hint_suffix(operation_type)}')
         current_task_type = comp_types_acceptable_for_operation[0]
 
     strategy = operations_repo.operation_info_by_id(

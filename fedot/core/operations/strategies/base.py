@@ -1,13 +1,15 @@
 from abc import abstractmethod
 from dataclasses import replace
-from typing import Optional
+from typing import Callable, Optional
 import warnings
 
 from golem.core.log import default_log
+import torch
 
 from fedot.core.data.input_data.data import InputData, OutputData
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.operation_parameters import OperationParameters
+from fedot.core.operations.schemas import validate_classification_output_mode
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_types_repository import get_operation_type_from_id
 from fedot.utilities.custom_errors import AbstractMethodNotImplementError
@@ -73,6 +75,24 @@ class EvaluationStrategy:
             passed data with new predicted target
         """
         return self.predict(trained_operation, predict_data)
+
+    def _classification_output(self, predict_labels: Callable[[], torch.Tensor],
+                               predict_probabilities: Callable[[], torch.Tensor], n_classes: int) -> torch.Tensor:
+        """Shared ``output_mode`` contract of classification models.
+
+        ``labels`` returns class labels. Other modes need a model fitted on at least two classes and return
+        probabilities with classes on the last axis; ``probs``/``default`` keep only the positive class
+        (``[..., 1]``) for binary targets, ``full_probs`` keeps every class.
+        """
+        output_mode = validate_classification_output_mode(self.output_mode)
+        if output_mode == 'labels':
+            return predict_labels()
+        if n_classes < 2:
+            raise ValueError('Data set contains only 1 target class. Please reformat your data.')
+        prediction = predict_probabilities()
+        if prediction.shape[-1] == 2 and output_mode != 'full_probs':
+            prediction = prediction[..., 1]
+        return prediction
 
     def _convert_to_operation(self, operation_type: str):
         if operation_type in self._operations_by_types:

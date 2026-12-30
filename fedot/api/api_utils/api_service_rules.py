@@ -3,6 +3,7 @@ from typing import Any, Optional
 
 from fedot.api.api_utils.schemas import TensorMetricsExecutionSchema
 from fedot.core.data.tensor_data import TensorData
+from fedot.core.optimisers.objective.data_source_splitter import DEFAULT_SPLIT_SEED
 from fedot.validation.boundaries import load_validated
 from fedot.validation.context import ValidationContext
 
@@ -13,6 +14,7 @@ class TuneExecutionPlan:
     cv_folds: Optional[int]
     n_jobs: int
     metric: Any
+    random_seed: int = DEFAULT_SPLIT_SEED
 
 
 @dataclass(frozen=True)
@@ -138,7 +140,8 @@ def build_tune_execution_plan(
     requested_n_jobs: Optional[int],
     default_n_jobs: int,
     requested_metric: Any,
-    default_metric: Any
+    default_metric: Any,
+    seed: Optional[int] = None,
 ) -> TuneExecutionPlan:
     resolved_tensor_data = train_data if tensor_data is None else tensor_data
     resolved_cv_folds = default_cv_folds if requested_cv_folds is None else requested_cv_folds
@@ -149,6 +152,7 @@ def build_tune_execution_plan(
         cv_folds=resolved_cv_folds,
         n_jobs=resolved_n_jobs,
         metric=resolved_metric,
+        random_seed=DEFAULT_SPLIT_SEED if seed is None else seed,
     )
 
 

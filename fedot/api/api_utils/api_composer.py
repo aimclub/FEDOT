@@ -80,7 +80,8 @@ class ApiComposer:
     ]:
         return self._obtain_model(
             train_data=train_data,
-            context_builder=build_internal_composer_tensor_data_source_context,
+            context_builder=lambda data, cv_folds: build_internal_composer_tensor_data_source_context(
+                data, cv_folds, self.params.composer_requirements.random_seed),
             initial_pipelines=initial_pipelines,
         )
 
@@ -454,6 +455,8 @@ class ApiComposer:
                  .with_timeout(datetime.timedelta(minutes=tuner_plan.timeout_minutes))
                  .with_eval_time_constraint(self.params.composer_requirements.max_graph_fit_time)
                  .with_cv_folds(self.params.get('cv_folds'))
+                 .with_random_seed(self.params.composer_requirements.random_seed)
+                 .with_evaluation_mode(self.params.composer_requirements.evaluation_mode)
                  .with_n_jobs(self.params.n_jobs)
                  .build(train_data))
 

@@ -5,7 +5,8 @@ from numbers import Integral
 import numpy as np
 import torch
 
-from fedot.core.backend.backend import Backend, torch_to_xp
+from fedot.core.backend.backend import Backend
+from fedot.core.backend.array_conversions import torch_to_xp
 from fedot.core.data.common.enums import StateEnum, TSOrientationEnum
 from fedot.core.data.tensor_data.contracts import (
     FeatureSchema, TensorDataContractError, as_list, column_indices,
@@ -105,7 +106,7 @@ def prepare_source(spec):
     if names is not None and (len(names) != width or len(set(names)) != width):
         raise TensorDataContractError(
             'invalid_names', 'features_names', f'expected {width} unique feature names')
-    idx = sample_index(spec.idx, len(features))
+    idx = sample_index(spec.idx, len(features), device=Backend().device)
     categorical = column_indices(
         spec.categorical_idx, width, names, 'categorical_idx')
     numerical = column_indices(

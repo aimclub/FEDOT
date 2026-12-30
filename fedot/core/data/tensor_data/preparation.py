@@ -7,8 +7,10 @@ from copy import deepcopy
 from collections import Counter
 
 import cloudpickle
+import numpy as np
 
-from fedot.core.backend.backend import Backend, torch_to_xp
+from fedot.core.backend.backend import Backend
+from fedot.core.backend.array_conversions import torch_to_xp
 from fedot.core.caching.cacher import Cacher
 from fedot.core.caching.cache_loader import Loader
 from fedot.core.caching.hasher import Hasher
@@ -49,6 +51,28 @@ def _updated_mapping(mapping, indices, width, new_cols):
     return dict(enumerate(sources))
 
 
+def _keep_original_categories(data, indices):
+    """Retain raw values of categorical sources before any handler rewrites them."""
+    indices = [pos for pos in indices if data.idx_mapping[pos] not in data.categorical_source_idx]
+    if not indices:
+        return
+    categories = data.features[:, indices]
+    categories = categories.get() if hasattr(categories, 'get') else categories
+    categories = np.array(categories, dtype=object, copy=True)
+    data.categorical_features = (categories if data.categorical_features is None else
+                                 np.hstack((data.categorical_features, categories)))
+    data.categorical_source_idx.extend(data.idx_mapping[pos] for pos in indices)
+
+
+def _source_data(features, target, schema, idx_mapping):
+    """Prepared input owning raw values of user-declared categorical sources."""
+    data = PreparedData(features=features, target=target, idx_mapping=dict(idx_mapping), ts_shape=features.shape)
+    categorical = set(schema.categorical)
+    _keep_original_categories(data, [pos for pos, source in sorted(data.idx_mapping.items())
+                                     if source in categorical])
+    return data
+
+
 def _apply_handler(data, handler, indices, step, *, fit):
     count = data.features.shape[0]
     if (step.value if hasattr(step, 'value') else step) == PreprocessingStepEnum.target_encoding.value:
@@ -58,6 +82,8 @@ def _apply_handler(data, handler, indices, step, *, fit):
                 target_data, indices) if fit else handler.transform(target_data)
             data.target = result.features
         return data
+    if (step.value if hasattr(step, 'value') else step) == PreprocessingStepEnum.encoding.value:
+        _keep_original_categories(data, indices)
     previous_mapping = dict(data.idx_mapping)
     data.new_cols_dict = None
     result = handler.fit_transform(
@@ -97,7 +123,7 @@ class PreparationRuntime:
         data_type = params['data_type']
         data_type_name = data_type.value if hasattr(data_type, 'value') else str(data_type)
         plan_hash = stable_hash(
-            {'plan_hash': Hasher.hash(plan), 'data_type': data_type_name},
+            {'plan_hash': Hasher.hash(plan), 'data_type': data_type_name, 'categorical_storage': 2},
             digest_size=16,
         )
         cacher = Cacher(use_cache=use_cache)
@@ -115,18 +141,18 @@ class PreparationRuntime:
         cacher.cache_preprocessing_plan(plan=plan, plan_hash=plan_hash)
         service = ObligatoryTabularService(use_cache=use_cache)
         mapping = update_handler_mapping(plan, service.handler_mapping)
-        prepared = PreparedData(features=features, target=target,
-                                idx_mapping=dict(schema.mapping), ts_shape=features.shape)
+        prepared = _source_data(features, target, schema, schema.mapping)
         fitted_steps = []
         for order, step in enumerate(plan.steps):
             is_target = step.step == PreprocessingStepEnum.target_encoding
             indices = list(range(target.shape[1])) if is_target else _feature_indices(
                 step, prepared.idx_mapping)
             handler = mapping[step.step][step.method](**step.step_args)
+            sources = () if is_target else tuple(prepared.idx_mapping[pos] for pos in indices)
             prepared = _apply_handler(
                 prepared, handler, indices, step.step, fit=True)
             fitted_steps.append(FittedPreparationStep(
-                step.step.value, tuple(indices), cloudpickle.dumps(handler)))
+                step.step.value, tuple(indices), cloudpickle.dumps(handler), sources))
             service._cache_fitted_model(
                 cacher=cacher, input_hash=raw_hash, model=handler,
                 operation_hash=plan_hash, step_order=order, step_name=step.step.value,
@@ -139,10 +165,8 @@ class PreparationRuntime:
         return prepared, state, raw_hash
 
     def transform(self, features, target, state, idx_mapping=None):
-        prepared = PreparedData(features=features, target=target,
-                                idx_mapping=dict(
-                                    state.schema.mapping) if idx_mapping is None else dict(idx_mapping),
-                                ts_shape=features.shape)
+        prepared = _source_data(features, target, state.schema,
+                                state.schema.mapping if idx_mapping is None else idx_mapping)
         for fitted in state.steps:
             prepared = _apply_handler(prepared, cloudpickle.loads(fitted.handler_state), list(fitted.indices),
                                       fitted.step, fit=False)
@@ -191,6 +215,7 @@ class PreparationRuntime:
             raise TensorDataContractError(
                 'missing_preparation', 'trace_uuid', 'fitted handler set is incomplete')
         fitted = []
+        source_mapping = dict(schema.mapping)
         for ref in references:
             step = plan.steps[ref.step_order]
             handler = Loader.load(ref.model_path, kind='preprocessing_model')
@@ -198,8 +223,14 @@ class PreparationRuntime:
                 raise TensorDataContractError(
                     'missing_preparation', 'trace_uuid', 'fitted handler is unavailable')
             indices = ref.features_idx if ref.features_idx is not None else step.features_idx
+            is_target = step.step == PreprocessingStepEnum.target_encoding
+            sources = () if is_target else tuple(source_mapping[pos] for pos in indices)
             fitted.append(FittedPreparationStep(step.step.value,
-                          tuple(indices), cloudpickle.dumps(handler)))
+                          tuple(indices), cloudpickle.dumps(handler), sources))
+            if not is_target and getattr(handler, 'new_cols_dict', None):
+                new_cols = handler.new_cols_dict
+                width = len(source_mapping) - len(indices) + sum(new_cols.values())
+                source_mapping = _updated_mapping(source_mapping, indices, width, new_cols)
         return PreparationState(schema, tuple(fitted), cloudpickle.dumps(plan), stage.operation_hash,
                                 Backend().name, stage.input_hash)
 
@@ -208,8 +239,10 @@ def prepared_column_metadata(schema, state, mapping, width):
     """Final feature labels and categorical ownership, in output order."""
     categorical_sources = set(schema.categorical)
     for step in state.plan.steps:
-        if step.step != PreprocessingStepEnum.target_encoding:
+        if step.step == PreprocessingStepEnum.encoding:
             categorical_sources.update(step.features_idx)
+        elif step.step != PreprocessingStepEnum.target_encoding:
+            categorical_sources.difference_update(step.features_idx)
     categorical = [pos for pos, source in sorted(
         mapping.items()) if source in categorical_sources]
     numerical = [pos for pos in range(width) if pos not in categorical]

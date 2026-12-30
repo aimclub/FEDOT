@@ -1,11 +1,13 @@
 """Execution differences behind the shared candidate evaluation lifecycle."""
 from dataclasses import dataclass
-from typing import Dict, Protocol
+from functools import partial
+from typing import Callable, Dict, Protocol
 
-from fedot.core.caching.evaluation_context import tensor_data_identity
+from fedot.core.caching.evaluation_context import TensorDataCacheContext, preparation_identity, tensor_data_identity
 from fedot.core.caching.normalization import stable_hash
 from fedot.core.composer.metrics import ComplexityMetric, QualityMetric
 from fedot.core.data.tensor_data import TensorData
+from fedot.core.data.split.cv_folds import TensorDataFoldSource
 from fedot.extensions.registry import registered_extensions_identity
 
 
@@ -23,15 +25,16 @@ class EvaluationCase:
 
 
 @dataclass(frozen=True)
-class FoldEvaluationCase(EvaluationCase):
-    train_data: TensorData
+class FoldEvaluationCase:
+    get_data: Callable[[], tuple[TensorData, TensorData]]
+    cache_key: str
 
 
 class EvaluationStrategy(Protocol):
-    def cases(self, evaluator, candidate_id: str) -> tuple[EvaluationCase, ...]:
+    def cases(self, evaluator, candidate_id: str) -> tuple[EvaluationCase | FoldEvaluationCase, ...]:
         ...
 
-    def execute(self, evaluator, graph, case: EvaluationCase, score, prediction_cache):
+    def execute(self, evaluator, graph, case: EvaluationCase | FoldEvaluationCase, score, prediction_cache):
         """Prepare predictions and invoke the shared score within the execution budget."""
         ...
 
@@ -40,16 +43,29 @@ class FoldEvaluationStrategy:
     """One ordinary pipeline fit per pair supplied by holdout or CV."""
 
     def cases(self, evaluator, candidate_id):
+        producer = evaluator._data_producer
+        if isinstance(producer, TensorDataFoldSource):
+            preparation_id = preparation_identity(producer.data)
+            cases = []
+            for index in range(len(producer.indices)):
+                context = TensorDataCacheContext(
+                    data_id=producer.evaluation_data_version, preparation_id=preparation_id,
+                    fold_id=index, candidate_id=candidate_id, namespace=evaluator.cache_namespace,
+                    backend=f'{producer.data.device}/{producer.data.device}')
+                cases.append(FoldEvaluationCase(partial(producer.get_fold, index), context.key))
+            return tuple(cases)
         folds = tuple(evaluator._data_producer())
         contexts = evaluator._build_fold_contexts(folds, candidate_id)
-        return tuple(FoldEvaluationCase(test, context.key, train)
+        # Eager external producers use the same deferred-access contract.
+        return tuple(FoldEvaluationCase(partial(tuple, (train, test)), context.key)
                      for (train, test), context in zip(folds, contexts))
 
     def execute(self, evaluator, graph, case, score, prediction_cache):
+        train, reference = case.get_data()
         prepared = evaluator.prepare_graph(
-            graph, case.train_data, case.cache_key, evaluator._eval_n_jobs,
+            graph, train, case.cache_key, evaluator._eval_n_jobs,
             prediction_cache=prediction_cache)
-        return score(prepared, case.reference_data, prepared)
+        return score(prepared, reference, prepared)
 
 
 @dataclass(frozen=True)

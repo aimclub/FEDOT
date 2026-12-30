@@ -301,3 +301,10 @@ def test_preprocessing_plan_hash_changes_for_step_configuration_and_implementati
 def test_hasher_raises_for_unsupported_objects():
     with pytest.raises(HasherNotFoundError, match="No hashing function registered"):
         Hasher.hash(object())
+
+
+def test_deterministic_positions_select_every_row_without_sampling(monkeypatch):
+    from fedot.core.caching import sampling
+    monkeypatch.setattr(sampling, '_hash_to_int', lambda data: pytest.fail('full selection must not sample'))
+    assert sampling.deterministic_positions(5, 5, {'seed': 1}) == [0, 1, 2, 3, 4]
+    assert sampling.deterministic_positions(3, 10, {'seed': 1}) == [0, 1, 2]

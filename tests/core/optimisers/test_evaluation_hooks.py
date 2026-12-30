@@ -4,6 +4,7 @@ from unittest.mock import Mock
 
 import numpy as np
 import pytest
+import torch
 from golem.core.optimisers.genetic.gp_params import GPAlgorithmParameters
 
 from fedot import create_data
@@ -18,6 +19,9 @@ from fedot.core.pipelines.node import PrimaryNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.pipeline_composer_requirements import PipelineComposerRequirements
 from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
+from fedot.core.data.tensor_data import TensorData
+from fedot.core.repository.dataset_types import DataTypesEnum
+from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
 
 
 def training_data():
@@ -90,9 +94,12 @@ def test_public_request_factory_selects_oof_evaluator():
         evaluation_mode=PipelineEvaluationMode.oof,
         tensor_data=train,
         cv_folds=2,
+        random_seed=7,
     )
 
-    assert isinstance(build_evaluator(request), PipelineOOFObjectiveEvaluate)
+    evaluator = build_evaluator(request)
+    assert isinstance(evaluator, PipelineOOFObjectiveEvaluate)
+    assert evaluator._evaluation_strategy.random_seed == 7
 
 
 def test_builder_rejects_untyped_hook_configuration():
@@ -103,3 +110,23 @@ def test_builder_rejects_untyped_hook_configuration():
 def test_hooks_reject_boolean_fold_count():
     with pytest.raises(ValueError, match='expected_folds'):
         EvolutionHooks(expected_folds=True)
+
+
+def test_oof_request_rejects_tasks_without_tensor_cv():
+    series = TensorData(Task(TaskTypesEnum.ts_forecasting, TsForecastingParams(forecast_length=2)), DataTypesEnum.ts,
+                        torch.arange(30.), target=torch.arange(30.), idx=torch.arange(30))
+    with pytest.raises(ValueError, match='tabular classification and regression'):
+        EvaluationRequest(MetricsObjective([lambda *a, **kw: 1.]), None, evaluation_mode=PipelineEvaluationMode.oof,
+                          tensor_data=series, cv_folds=2)
+
+
+def test_oof_composer_rejects_external_validation_before_evaluation():
+    train = training_data()
+    factory = Mock()
+    optimizer = SimpleNamespace(objective=MetricsObjective([lambda *a, **kw: 1.]))
+    requirements = PipelineComposerRequirements(n_jobs=1, parallelization_mode='sequential', cv_folds=2,
+                                                evaluation_mode='oof')
+    composer = GPComposer(optimizer, requirements, evolution_hooks=EvolutionHooks(evaluator_factory=factory))
+    with pytest.raises(ValueError, match='external validation'):
+        composer.compose_pipeline(train, build_external_holdout_composer_tensor_data_source_context(train, train))
+    factory.assert_not_called()

@@ -23,9 +23,7 @@ from fedot.api.api_utils.api_run_planner import (
     plan_sampling_stage,
 )
 from fedot.api.api_utils.api_service_rules import (
-    build_explain_plan,
     build_forecast_plan,
-    build_metrics_plan,
     build_metrics_validation_plan,
     build_predict_plan,
     build_predict_proba_plan,
@@ -54,7 +52,7 @@ from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.ts_wrappers import convert_forecast_to_output, out_of_sample_ts_forecast
 from fedot.core.pipelines.tuning.tuner_builder import TunerBuilder
 from fedot.core.repository.dataset_types import DataTypesEnum
-from fedot.core.repository.metrics_repository import MetricCallable
+from fedot.core.repository.metrics_repository import MetricCallable, MetricsRepository
 from fedot.core.repository.tasks import TaskParams, TaskTypesEnum
 from fedot.core.utils import set_random_seed
 from fedot.explainability.explainer_template import Explainer
@@ -485,6 +483,7 @@ class Fedot:
                 default_n_jobs=self.params.n_jobs,
                 requested_metric=metric_name,
                 default_metric=self.metrics[0],
+                seed=self.params.get('seed'),
             )
 
             if tensor_data is None:
@@ -493,6 +492,8 @@ class Fedot:
             pipeline_tuner = (TunerBuilder(self.params.task)
                               .with_tuner(SimultaneousTuner)
                               .with_cv_folds(tune_plan.cv_folds)
+                              .with_random_seed(tune_plan.random_seed)
+                              .with_evaluation_mode(self.params.get('evaluation_mode'))
                               .with_n_jobs(tune_plan.n_jobs)
                               .with_metric(tune_plan.metric)
                               .with_iterations(iterations)
@@ -608,37 +609,6 @@ class Fedot:
             raise ValueError(
                 'Forecasting can be used only for the time series')
 
-    def get_metrics(self,
-                    tensor_data,
-                    target: Union[np.ndarray, pd.Series] = None,
-                    metric_names: Union[str, List[str]] = None,
-                    rounding_order: int = 3) -> dict:
-        if self.current_pipeline is None:
-            raise ValueError(NOT_FITTED_ERR_MSG)
-
-        metrics_plan = build_metrics_plan()
-        self.test_data = self.data_processor.to_input_data(tensor_data)
-        self.prediction = self.current_pipeline.predict(
-            tensor_data,
-            output_mode=metrics_plan.output_mode,
-        )
-        self._is_in_sample_prediction = False
-        return self.get_metrics(target=target, metric_names=metric_names, rounding_order=rounding_order)
-
-    # TODO @romankuklo: refactor for TensorData
-    def explain(self, tensor_data,
-                method: str = 'surrogate_dt', visualization: bool = True, **kwargs) -> Explainer:
-        explain_plan = build_explain_plan(
-            method=method, visualization=visualization)
-        data = self.data_processor.to_input_data(tensor_data)
-        return explain_pipeline(
-            pipeline=self.current_pipeline,
-            data=data,
-            method=explain_plan.method,
-            visualization=explain_plan.visualization,
-            **kwargs,
-        )
-
     def load(self, path):
         """Loads saved graph from disk
 
@@ -732,8 +702,9 @@ class Fedot:
                                                            do_unfit=False)
 
         metrics = obj_eval.evaluate(self.current_pipeline).values
-        metrics = {metric_name: round(abs(metric), metrics_plan.rounding_order) for (metric_name, metric) in
-                   zip(metrics_plan.metric_names, metrics)}
+        metrics = {metric_name: round(-value if MetricsRepository.is_maximised(metric) else value,
+                                      metrics_plan.rounding_order)
+                   for metric_name, metric, value in zip(metrics_plan.metric_names, metrics_plan.metrics, metrics)}
 
         return metrics
 

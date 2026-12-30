@@ -20,12 +20,14 @@ def test_build_tune_execution_plan_uses_explicit_values_when_provided():
         default_n_jobs=1,
         requested_metric='roc_auc',
         default_metric='f1',
+        seed=7,
     )
 
     assert plan.tensor_data == 'new-data'
     assert plan.cv_folds == 5
     assert plan.n_jobs == 2
     assert plan.metric == 'roc_auc'
+    assert plan.random_seed == 7
 
 
 def test_build_tune_execution_plan_uses_defaults_when_values_are_missing():
@@ -44,6 +46,7 @@ def test_build_tune_execution_plan_uses_defaults_when_values_are_missing():
     assert plan.cv_folds == 3
     assert plan.n_jobs == 4
     assert plan.metric == 'f1'
+    assert plan.random_seed == 42
 
 
 def test_service_rules_resolve_predict_mode_and_forecast_horizon():

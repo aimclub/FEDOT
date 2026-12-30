@@ -16,7 +16,7 @@ def get_multimodal_pipeline():
     node_scaling_first = PipelineNode(
         'scaling', nodes_from=[node_data_source_first])
     node_imputation_second = PipelineNode(
-        'simple_imputation', nodes_from=[node_data_source_second])
+        'optional_preprocessing', nodes_from=[node_data_source_second])
 
     node_final = PipelineNode(
         'logit', nodes_from=[node_scaling_first, node_imputation_second])

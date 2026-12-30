@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 import numpy as np
 import pytest
 import torch
@@ -177,8 +179,7 @@ def test_predict_applies_fitted_handlers_without_refit(train_td, test_td):
 def test_predict_for_fit_matches_predict_invariant(train_td):
     """Guard: predict_for_fit must stay equivalent to predict for impute/scale.
 
-    If optional preprocessing later adds leakage-prone steps, replace this
-    invariant with an explicit predict_for_fit implementation and update the test.
+    Only row-deleting imputation differs (see the dedicated test below).
     """
     strategy = OptionalPreprocessingStrategy(
         'optional_preprocessing',
@@ -195,6 +196,30 @@ def test_predict_for_fit_matches_predict_invariant(train_td):
     assert torch.allclose(via_predict.features, via_predict_for_fit.features, equal_nan=True)
     assert not torch.isnan(via_predict_for_fit.features[:, 1]).any()
     assert via_predict_for_fit.features[1, 1] == 5.0
+
+
+@pytest.mark.unit
+def test_row_deletion_applies_to_training_sample_only(train_td):
+    strategy = OptionalPreprocessingStrategy(
+        'optional_preprocessing',
+        OperationParameters(
+            use_cache=False,
+            strategy={PreprocessingStepEnum.imputation: ImputationMethodEnum.delete_raw},
+        ),
+    )
+    fitted = strategy.fit(train_td)
+    handlers = deepcopy(fitted.fitted_handlers)
+    missing_rows = int(torch.isnan(train_td.features).any(dim=1).sum())
+    assert missing_rows > 0
+
+    for_fit = strategy.predict_for_fit(fitted, train_td)
+    predicted = strategy.predict(fitted, train_td)
+
+    assert for_fit.features.shape[0] == train_td.features.shape[0] - missing_rows
+    assert not torch.isnan(for_fit.features).any()
+    assert predicted.features.shape == train_td.features.shape
+    assert list(predicted.idx) == list(train_td.idx)
+    assert vars(fitted.fitted_handlers[0]) == vars(handlers[0])
 
 
 @pytest.mark.unit

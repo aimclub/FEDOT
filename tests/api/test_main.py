@@ -13,6 +13,7 @@ from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.common.enums import StateEnum
 from fedot.core.pipelines.ensembling.config import ChunkedEnsembleConfig, EnsembleMethod
 from fedot.core.pipelines.ensembling.pipeline_ensemble import PipelineEnsemble
+from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum, TsForecastingParams
@@ -302,6 +303,10 @@ def test_main_facade_tune_uses_tensor_tuner_runtime_path(monkeypatch):
             captured['tuner_class'] = tuner
             return self
 
+        def with_evaluation_mode(self, evaluation_mode):
+            captured['evaluation_mode'] = evaluation_mode
+            return self
+
         def with_cv_folds(self, cv_folds):
             captured['cv_folds'] = cv_folds
             return self
@@ -320,6 +325,10 @@ def test_main_facade_tune_uses_tensor_tuner_runtime_path(monkeypatch):
 
         def with_timeout(self, timeout):
             captured['timeout'] = timeout
+            return self
+
+        def with_random_seed(self, random_seed):
+            captured['random_seed'] = random_seed
             return self
 
         def build(self, tensor_data):
@@ -343,9 +352,11 @@ def test_main_facade_tune_uses_tensor_tuner_runtime_path(monkeypatch):
     assert captured['tensor_data'] is tensor_data
     assert captured['cv_folds'] == 3
     assert captured['n_jobs'] == 4
+    assert captured['evaluation_mode'] == 'default'
     assert captured['metric'] == 'roc_auc'
     assert captured['iterations'] == 5
     assert captured['timeout'] == 2.5
+    assert captured['random_seed'] == 42
     assert captured['show_progress'] is True
     assert captured['tune_pipeline'].__class__ is _StubPipeline
     assert captured['refit_tensor_data'] is model.train_data
@@ -489,3 +500,28 @@ def test_main_facade_get_metrics_uses_validation_plan(monkeypatch):
     assert captured['produced_data'][0] is model.train_data
     assert captured['produced_data'][1] is tensor_data
     assert model.test_data.target.tolist() == [0, 1, 2]
+
+
+def test_main_facade_get_metrics_keeps_sign_of_negative_r2():
+    def regression_data(target):
+        features = torch.linspace(0, 1, 20).reshape(-1, 1)
+        return TensorData(state=StateEnum.FIT, features=features, target=target(features).reshape(-1),
+                          task=Task(TaskTypesEnum.regression), data_type=DataTypesEnum.tabular, idx=np.arange(20))
+
+    train_data = regression_data(lambda x: x)
+    pipeline = Pipeline(PipelineNode('linear'))
+    pipeline.fit(train_data)
+    test_data = regression_data(lambda x: -x)
+    model = Fedot.__new__(Fedot)
+    model.current_pipeline = pipeline
+    model.metrics = ['r2', 'rmse']
+    model._is_in_sample_prediction = False
+    model.params = SimpleNamespace(n_jobs=1)
+    model.train_data = train_data
+    model.test_data = None
+    model.prediction = SimpleNamespace(predict=torch.zeros(20))
+
+    metrics = Fedot.get_metrics(model, tensor_data=test_data)
+
+    assert metrics['r2'] < 0
+    assert metrics['rmse'] > 0

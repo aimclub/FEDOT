@@ -12,8 +12,31 @@ from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.data.prepared_data.prepared_data import PreparedData
 from fedot.preprocessing.methods.abstract import AbstractPreprocessingHandler
 from fedot.preprocessing.methods.categorical_encoding import LabelEncoder
-from fedot.preprocessing.planner.obligatory_planner import get_encoding_steps
+from fedot.preprocessing.planner.obligatory_planner import force_categorical_determination, get_encoding_steps
 from fedot.preprocessing.tools.preprocessor_types import EncodingMethodEnum, EmbeddingMethodEnum
+
+
+CODES = pd.DataFrame({'low_cardinality': np.tile(np.arange(3), 5), 'binary': np.tile(np.arange(2), 8)[:15],
+                      'high_cardinality': np.arange(15)})
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize('features, expected', [
+    (CODES.to_numpy(dtype=float), [0]),
+    (CODES.to_numpy(dtype=object), [0]),
+    (CODES.assign(city=np.tile(['a', 'b'], 8)[:15]).to_numpy(), [0, 3]),
+])
+def test_low_cardinality_numeric_features_are_categorical_in_every_table(features, expected):
+    """The numeric rule does not depend on the matrix dtype or on string columns next to it."""
+    assert force_categorical_determination(features) == expected
+
+
+@pytest.mark.unit
+def test_numeric_code_detection_needs_no_repeats_and_can_be_disabled():
+    features = np.array([[7.0, 'a'], [2.0, 'b'], [9.0, 'a'], [4.0, 'b']], dtype=object)
+
+    assert force_categorical_determination(features) == [0, 1]
+    assert force_categorical_determination(features, detect_numeric_codes=False) == [1]
 
 
 @pytest.mark.unit
@@ -683,7 +706,7 @@ def test_create_predict_uses_train_obligatory_trace_without_target_split():
     train = np.array([
         [1.0, "A", 10.0, 0],
         [2.0, "B", 20.0, 1],
-        [3.0, "A", 30.0, 0],
+        [1.0, "A", 10.0, 0],
     ], dtype=object)
     test = np.array([
         [4.0, "B", 40.0],
@@ -773,7 +796,7 @@ def test_create_fit_predict_without_tensor_cache_keeps_trace_and_models(isolated
     train = np.array([
         [1.0, "A", 0.0],
         [2.0, "B", 1.0],
-        [3.0, "A", 0.0],
+        [1.0, "A", 0.0],
     ], dtype=object)
     test = np.array([
         [4.0, "B"],

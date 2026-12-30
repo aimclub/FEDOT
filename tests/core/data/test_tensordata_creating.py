@@ -230,8 +230,9 @@ def test_data_spec_normalizes_empty_and_missing_index_fields_by_default_semantic
 
     assert spec.target_idx is None
     assert spec.ts_terms_idx is None
-    assert spec.categorical_idx == []
+    assert spec.categorical_idx is None  # Not declared: fit detects categorical columns.
     assert spec.numerical_idx == []
+    assert DataSpec(categorical_idx=[]).categorical_idx == []
 
 
 @pytest.mark.unit
