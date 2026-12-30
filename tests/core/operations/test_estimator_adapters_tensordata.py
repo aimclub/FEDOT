@@ -179,3 +179,6 @@ def test_cpu_adapters_accept_cuda_data_and_return_to_input_device(operation):
 
     assert output.predict.device == data.device
     torch.testing.assert_close(output.predict.cpu(), torch.as_tensor(expected))
+    if operation in ('knn', 'svc'):
+        # The sklearn fallback is bound to CPU, so its fitted class metadata must not pickle CUDA tensors.
+        assert fitted.classes.device == torch.device('cpu')

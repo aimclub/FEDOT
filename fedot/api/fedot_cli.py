@@ -106,8 +106,7 @@ arguments_dicts = [{'tag': '--problem',
                             'light_steady_state;\n'
                             'ultra_light;\n'
                             'ultra_steady_state;\n'
-                            'ts;\n'
-                            'gpu'},
+                            'ts'},
                    {'tag': '--timeout',
                     'help': 'Time for model design (in minutes)'},
                    {'tag': '--seed',

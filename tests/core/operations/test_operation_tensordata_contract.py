@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -8,6 +9,8 @@ from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.data_operation import DataOperation
 from fedot.core.operations.strategies.base import EvaluationStrategy
 from fedot.core.operations.model import Model
+from fedot.core.operations.operation_execution import FittedOperationExecution
+from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 
@@ -72,8 +75,11 @@ def test_fit_forwards_node_identity_to_prediction_cache(tensor_data, operation):
     _, output = operation.fit(None, tensor_data, predictions_cache=cache,
                               fold_id='fold-1', descriptive_id='node-1')
 
-    cache.load_node_prediction.assert_called_once_with('node-1', 'default', 'fold-1', is_fit=True)
-    cache.save_node_prediction.assert_called_once_with('node-1', 'default', 'fold-1', output, is_fit=True)
+    # Models with implementation variants qualify the node identity with the selected execution.
+    key = ('node-1' if operation._fitted_execution is None else
+           f'node-1|execution={operation._fitted_execution.resolution.cache_key}|output_device=cpu')
+    cache.load_node_prediction.assert_called_once_with(key, 'default', 'fold-1', is_fit=True)
+    cache.save_node_prediction.assert_called_once_with(key, 'default', 'fold-1', output, is_fit=True)
 
 
 @pytest.mark.unit
@@ -89,13 +95,18 @@ def test_operation_predict_preserves_strategy_tensor_output(
         expected = EvaluationStrategy._replace_predict_in_tensor_data(
             torch.tensor([0.2, 0.8]), tensor_data)
     calls = []
-    fitted = object()
+    fitted = SimpleNamespace()
+    if not is_transform:
+        # A fitted model carries its execution; the matching strategy is reused for inference.
+        state = FittedOperationExecution(operation.resolve_execution(tensor_data), OperationParameters())
+        fitted._fedot_execution = state
+        operation._fitted_execution = state
 
     def predict(trained_operation, predict_data):
         calls.append((trained_operation, predict_data))
         return expected
 
-    operation._eval_strategy = SimpleNamespace(predict=predict)
+    operation._eval_strategy = SimpleNamespace(predict=predict, execution_context=nullcontext)
     monkeypatch.setattr(operation, '_init', lambda *args, **kwargs: None)
 
     result = operation.predict(fitted, tensor_data)

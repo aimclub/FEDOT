@@ -3,6 +3,7 @@ import pytest
 from fedot.validation.errors import FedotInvalidKeysError, FedotValidationError
 from fedot.api.api_utils.schemas import (
     validate_api_param_keys,
+    validate_preset,
     validate_problem,
     validate_timeout_generations,
 )
@@ -74,3 +75,14 @@ def test_validate_api_param_keys_rejects_unknown_keys():
     """
     with pytest.raises(FedotInvalidKeysError, match='Invalid key parameters'):
         validate_api_param_keys({'bad': 1}, {'known'})
+
+
+@pytest.mark.parametrize('preset', [None, 'auto', 'best_quality*tree', 'stable'])
+def test_validate_preset_accepts_regular_presets(preset):
+    validate_preset(preset)
+
+
+@pytest.mark.parametrize('preset', ['gpu', 'fast_train*gpu'])
+def test_validate_preset_rejects_removed_gpu_preset(preset):
+    with pytest.raises(FedotValidationError, match='gpu preset has been removed'):
+        validate_preset(preset)

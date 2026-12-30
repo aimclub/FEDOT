@@ -21,6 +21,8 @@ class OperationTemplateAbstract(ABC):
         self.operation_id = None
         self.operation_type = None
         self.nodes_from = None
+        # Device of the selected execution of a fitted operation (``None`` without execution metadata)
+        self.execution_device: Optional[str] = None
 
         self.log = default_log(self)
 
@@ -124,6 +126,9 @@ class OperationTemplate(OperationTemplateAbstract):
             self.fitted_operation_path = os.path.join(
                 'fitted_operations', operation_name)
         self.fitted_operation = node.fitted_operation
+        execution = getattr(node.fitted_operation, '_fedot_execution', None)
+        if execution is not None:
+            self.execution_device = str(execution.resolution.device)
 
     def convert_to_dict(self) -> dict:
         # Convert compound path into separate files and directories
@@ -142,6 +147,9 @@ class OperationTemplate(OperationTemplateAbstract):
             "fitted_operation_path": fitted_path,
             "rating": self.rating,
         }
+        if self.execution_device is not None:
+            # Stored outside the pickle so that loading can validate the device before unpickling.
+            operation_object["execution_device"] = self.execution_device
 
         return operation_object
 
@@ -205,6 +213,7 @@ class OperationTemplate(OperationTemplateAbstract):
             self.operation_name = operation_object['operation_name']
         if 'rating' in operation_object:
             self.rating = operation_object['rating']
+        self.execution_device = operation_object.get('execution_device')
 
 
 def check_existing_path(path: str):

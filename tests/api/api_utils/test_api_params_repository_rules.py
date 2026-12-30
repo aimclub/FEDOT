@@ -2,6 +2,7 @@ import pytest
 from dataclasses import dataclass
 
 from fedot.api.api_utils.api_params_repository_rules import (
+    apply_default_params,
     build_default_api_params,
     default_cv_folds_for_task,
     normalize_chunked_ensemble_config,
@@ -10,7 +11,7 @@ from fedot.api.api_utils.api_params_repository_rules import (
     validate_api_param_keys,
 )
 from fedot.core.constants import AUTO_PRESET_NAME
-from fedot.validation.errors import FedotInvalidKeysError
+from fedot.validation.errors import FedotInvalidKeysError, FedotValidationError
 from fedot.core.pipelines.ensembling.config import ChunkedEnsembleConfig, EnsembleMethod
 from fedot.core.repository.tasks import TaskTypesEnum
 
@@ -74,3 +75,19 @@ def test_normalize_tensor_data_config_uses_validator_result():
         lambda config: {'backend_name': 'gpu', 'use_cache': False},
     ) == {'backend_name': 'gpu', 'use_cache': False}
     assert normalize_tensor_data_config(None, lambda config: {'backend_name': 'cpu'}) is None
+
+
+def _apply_defaults(params):
+    defaults = build_default_api_params(TaskTypesEnum.classification, 'cache_dir')
+    return apply_default_params(params, defaults, sampling_validator=lambda config: config,
+                                chunked_ensemble_validator=lambda config: config)
+
+
+def test_apply_default_params_keeps_regular_preset():
+    assert _apply_defaults({'preset': 'best_quality'})['preset'] == 'best_quality'
+    assert _apply_defaults({})['preset'] == AUTO_PRESET_NAME
+
+
+def test_apply_default_params_rejects_removed_gpu_preset_at_the_boundary():
+    with pytest.raises(FedotValidationError, match='gpu preset has been removed'):
+        _apply_defaults({'preset': 'gpu'})

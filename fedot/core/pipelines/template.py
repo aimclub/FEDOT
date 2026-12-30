@@ -7,9 +7,11 @@ from uuid import uuid4
 
 import joblib
 import numpy as np
+import torch
 from golem.core.log import default_log
 
 from fedot.core.operations.atomized_template import AtomizedModelTemplate
+from fedot.core.operations.operation_execution import ensure_execution_device_available
 from fedot.core.operations.operation_template import OperationTemplate, check_existing_path
 from fedot.core.pipelines.node import PipelineNode
 
@@ -303,6 +305,10 @@ class PipelineTemplate:
     def convert_to_pipeline(self, pipeline: 'Pipeline', path: str = None, dict_fitted_operations: dict = None):
         if path is not None:
             path = os.path.abspath(os.path.dirname(path))
+        for operation_template in self.operation_templates:
+            if operation_template.execution_device is not None:
+                ensure_execution_device_available(torch.device(operation_template.execution_device),
+                                                  operation_template.operation_type)
         visited_nodes = {}
         root_template = [
             op_template for op_template in self.operation_templates if op_template.operation_id == 0][0]

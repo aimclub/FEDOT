@@ -4,7 +4,7 @@ from typing import Any, Callable, Dict, Optional
 from fedot.core.constants import AUTO_PRESET_NAME
 from fedot.core.repository.tasks import TaskTypesEnum
 from fedot.validation.context import ValidationContext
-from fedot.api.api_utils.schemas import validate_api_param_keys
+from fedot.api.api_utils.schemas import validate_api_param_keys, validate_preset
 
 
 def default_cv_folds_for_task(task_type: TaskTypesEnum) -> int:
@@ -79,6 +79,8 @@ def apply_default_params(
     context: Optional[ValidationContext] = None,
 ) -> Dict[str, Any]:
     validate_api_param_keys(params, default_params.keys(), context)
+    if 'preset' in params:
+        validate_preset(params['preset'], context)
 
     normalized_params = dict(params)
     if 'sampling_config' in normalized_params:
