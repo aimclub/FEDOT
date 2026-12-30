@@ -48,11 +48,11 @@ def test_assumptions_builder_get_uses_unimodal_builder_for_tensordata():
     assert isinstance(builder.assumptions_generator, ClassificationAssumptions)
 
 
-def test_tensordata_classification_assumptions_start_from_boosting_ensemble():
+def test_tensordata_classification_assumptions_start_from_single_models():
     pipelines = AssumptionsBuilder.get(_tensor_classification_data()).build()
 
     assert [pipeline.root_node.operation.operation_type for pipeline in pipelines] == [
-        'logit', 'catboost', 'xgboost', 'lgbm', 'rf', 'logit']
+        'catboost', 'xgboost', 'lgbm', 'rf', 'logit']
     assert _pipeline_contains_one(pipelines[0], 'optional_preprocessing')
 
 
@@ -62,7 +62,7 @@ def test_tensordata_assumption_skips_optional_preprocessing_when_disabled():
         use_optional_preprocessing=False,
     ).build()[0]
 
-    assert pipeline.root_node.operation.operation_type == 'logit'
+    assert pipeline.root_node.operation.operation_type == 'catboost'
     assert 'optional_preprocessing' not in _pipeline_operations(pipeline)
 
 

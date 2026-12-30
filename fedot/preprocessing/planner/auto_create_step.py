@@ -13,13 +13,18 @@ from fedot.preprocessing.tools.preprocessor_types import (PreprocessingStep,
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 
+# One-hot columns are dense float32 feature columns.
+OHE_VALUE_BYTES = 4
+MAX_OHE_BYTES = 256 * 2 ** 20
+
 
 def choose_label_ohe_plan(categorical_stats: Iterable[Mapping[str, Any]],
                           n_rows: int,
                           max_ohe_width: int = 500,
                           max_ohe_width_ratio: float = 0.5,
                           force_ohe_max_unique: int = 10,
-                          use_drop_first: bool = False) -> Dict[Any, EncodingMethodEnum]:
+                          use_drop_first: bool = False,
+                          max_ohe_bytes: int = MAX_OHE_BYTES) -> Dict[Any, EncodingMethodEnum]:
     """Choose label or one-hot encoding for each categorical feature.
 
     Args:
@@ -34,6 +39,8 @@ def choose_label_ohe_plan(categorical_stats: Iterable[Mapping[str, Any]],
         use_drop_first: Estimate OHE cost as `n_categories - 1`. The current
             FEDOT OHE implementation keeps all categories, so automatic calls
             use `False`.
+        max_ohe_bytes: Upper bound for the memory of all OHE-generated columns, so that
+            OHE does not inflate large tables.
 
     Returns:
         Mapping from column identifiers to encoding methods.
@@ -50,6 +57,7 @@ def choose_label_ohe_plan(categorical_stats: Iterable[Mapping[str, Any]],
     ohe_budget = min(
         max_ohe_width,
         int(max_ohe_width_ratio * n_rows),
+        max_ohe_bytes // (OHE_VALUE_BYTES * n_rows),
     )
 
     candidates = []

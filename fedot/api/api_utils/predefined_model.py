@@ -19,11 +19,13 @@ class PredefinedModel:
         data: Any,
         log: LoggerAdapter,
         use_optional_preprocessing: bool = True,
+        n_jobs: int = 1,
     ):
         self.predefined_model = predefined_model
         self.data = data
         self.log = log
         self.use_optional_preprocessing = use_optional_preprocessing
+        self.n_jobs = n_jobs
         self.pipeline = self._get_pipeline()
 
     def _get_pipeline(self) -> Pipeline:
@@ -60,7 +62,7 @@ class PredefinedModel:
 
     def _fit_pipeline(self, method_name: str, failure_prefix: str):
         try:
-            getattr(self.pipeline, method_name)(self.data)
+            getattr(self.pipeline, method_name)(self.data, n_jobs=self.n_jobs)
         except Exception as ex:
             fit_failed_info = f'{failure_prefix} due to: {ex}.'
             advice_info = f'{fit_failed_info} Check pipeline structure and the correctness of the data'

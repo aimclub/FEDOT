@@ -110,7 +110,7 @@ class TunerBuilder:
         return self
 
     def with_evaluation_time_constraint(self, evaluation_time_constraint: timedelta):
-        """Limit the duration of an entire tuning CV trial, not each fold."""
+        """Limit the duration of an entire tuning trial (all CV folds or the OOF run), not each fold."""
         self.evaluation_time_constraint = evaluation_time_constraint
         return self
 
@@ -143,6 +143,7 @@ class TunerBuilder:
             objective,
             data_producer,
             time_constraint=self.eval_time_constraint,
+            evaluation_time_constraint=self.evaluation_time_constraint,
             eval_n_jobs=self.n_jobs,  # because tuners are not parallelized
             validation_blocks=validation_blocks,
             evaluation_mode=self.evaluation_mode,

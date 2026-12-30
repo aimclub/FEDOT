@@ -142,7 +142,10 @@ def test_pipeline_objective_evaluate_is_invalid_if_later_fold_fails(pipeline_fit
     pipeline = PipelineBuilder().add_node('logit').build()
     objective = Mock(is_multi_objective=False)
     objective.return_value = SingleObjFitness(1.0)
-    data_producer = lambda: iter([(None, None), (None, None)])
+
+    def data_producer():
+        return iter([(None, None), (None, None)])
+
     objective_eval = PipelineObjectiveEvaluate(objective, data_producer, do_unfit=False)
     objective_eval.prepare_graph = Mock(side_effect=[pipeline, TimeoutError('fold failed')])
 

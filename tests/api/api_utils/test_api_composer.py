@@ -104,7 +104,7 @@ def test_obtain_ensemble_model_uses_predefined_model_for_chunks(monkeypatch):
     captured_calls = []
 
     class _FakePredefinedModel:
-        def __init__(self, predefined_model, data, log):
+        def __init__(self, predefined_model, data, log, **kwargs):
             captured_calls.append(SimpleNamespace(
                 predefined_model=predefined_model,
                 data=data,
@@ -153,7 +153,7 @@ def test_obtain_ensemble_model_uses_external_validation_for_chunk_composition(mo
     composer = ApiComposer(params, metrics=['f1'])
     captured_calls = []
 
-    def _fake_obtain_model_with_external_validation(train_data, validation_data):
+    def _fake_obtain_model_with_external_validation(train_data, validation_data, initial_pipelines=None):
         captured_calls.append(SimpleNamespace(train_data=train_data, validation_data=validation_data))
         return _FakePipeline(), [_FakePipeline()], None
 
@@ -186,7 +186,7 @@ def test_obtain_ensemble_model_raises_when_successful_chunk_threshold_is_not_met
     params = _FakeParams()
     composer = ApiComposer(params, metrics=['f1'])
 
-    def _fake_obtain_model_with_external_validation(train_data, validation_data):
+    def _fake_obtain_model_with_external_validation(train_data, validation_data, initial_pipelines=None):
         if train_data.idx[0] == 0:
             raise ValueError('synthetic chunk failure')
         return _FakePipeline(), [_FakePipeline()], None
@@ -228,7 +228,7 @@ def test_obtain_ensemble_model_accepts_single_success_when_threshold_is_met(monk
     params = _FakeParams()
     composer = ApiComposer(params, metrics=['f1'])
 
-    def _fake_obtain_model_with_external_validation(train_data, validation_data):
+    def _fake_obtain_model_with_external_validation(train_data, validation_data, initial_pipelines=None):
         if train_data.idx[0] == 0:
             raise ValueError('synthetic chunk failure')
         return _FakePipeline(), [_FakePipeline()], None
@@ -268,6 +268,7 @@ def _dummy_tensor_composer(initial_assumption=None):
     composer.operations_cache = 'operations-cache'
     composer.log = SimpleNamespace(message=lambda *_args, **_kwargs: None)
     composer.timer = SimpleNamespace(
+        time_for_automl=None, timeout_for_composing=None,
         launch_assumption_fit=lambda n_folds: nullcontext(),
         assumption_fit_spend_time_single_fold=SimpleNamespace(total_seconds=lambda: 1.2),
         assumption_fit_spend_time=SimpleNamespace(total_seconds=lambda: 3.6),
@@ -294,10 +295,13 @@ def test_tensor_initial_assumption_can_be_built_automatically(monkeypatch):
         def __init__(self, data):
             captured['data'] = data
 
-        def propose_assumptions(self, initial_assumption, available_operations=None):
+        def propose_assumptions(self, initial_assumption, available_operations=None, use_optional_preprocessing=True):
             captured['initial_assumption'] = initial_assumption
             captured['available_operations'] = available_operations
             return [auto_pipeline]
+
+        def load_operations(self, pipeline):
+            pass
 
         def fit_assumption_and_check_correctness(
                 self, pipeline, operations_cache=None, eval_n_jobs=-1):
@@ -332,10 +336,13 @@ def test_tensor_initial_assumption_uses_user_pipeline_without_auto_builder(monke
         def __init__(self, data):
             captured['data'] = data
 
-        def propose_assumptions(self, initial_assumption, available_operations=None):
+        def propose_assumptions(self, initial_assumption, available_operations=None, use_optional_preprocessing=True):
             captured['initial_assumption'] = initial_assumption
             captured['available_operations'] = available_operations
             return [initial_assumption]
+
+        def load_operations(self, pipeline):
+            pass
 
         def fit_assumption_and_check_correctness(
                 self, pipeline, operations_cache=None, eval_n_jobs=-1):

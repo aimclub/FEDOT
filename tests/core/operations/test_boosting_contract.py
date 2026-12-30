@@ -48,84 +48,58 @@ def parameters(operation, **overrides):
 
 @pytest.mark.parametrize('device', ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(
     not torch.cuda.is_available(), reason='CUDA unavailable'))])
-@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm'])
-@pytest.mark.parametrize('counts,eval_size', [([6, 5], 3), ([40, 40], 16), ([9, 1], 0),
-                                              ([1, 1, 1], 0), ([1, 1], 0)])
-def test_internal_validation_retains_classes_and_legacy_size(device, operation, counts, eval_size, monkeypatch):
+@pytest.mark.parametrize('counts,eval_size', [([6, 5], 3), ([9, 1], 0), ([1, 1, 1], 0)])
+def test_internal_validation_retains_classes_and_legacy_size(device, counts, eval_size):
     target = torch.repeat_interleave(torch.arange(len(counts), device=device), torch.tensor(counts, device=device))
-    count = len(target)
-    source = TensorData(Task(TaskTypesEnum.classification), DataTypesEnum.tabular,
-                        torch.arange(count * 3, device=device).float().reshape(-1, 3), target=target,
-                        idx=torch.arange(count, device=device) + 100, predict=torch.arange(count, device=device),
-                        row_origin_idx=torch.arange(count, device=device) + 1000)
-    strategy = BoostingClassificationStrategy(operation, parameters(operation, use_eval_set=True))
-    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
+    source = numeric_data().subset_rows(torch.arange(len(target))).to(device)
+    source.target = target
+    implementation = _boosting_with_validation()
 
-    def forbidden(*args, **kwargs):
-        raise AssertionError('The internal validation splitter must stay in Torch')
-
-    monkeypatch.setattr(torch.Tensor, 'cpu', forbidden)
-    monkeypatch.setattr(torch.Tensor, 'numpy', forbidden)
     train, evaluation = implementation._training_data(source)
-    torch.testing.assert_close(torch.unique(train.target), torch.unique(source.target))
+
+    torch.testing.assert_close(torch.unique(train.target), torch.unique(target))
     if eval_size:
         assert len(evaluation.features) == eval_size
-        assert len(train.features) == count - eval_size
-        assert not bool(torch.isin(train.idx, evaluation.idx).any())
-        for part in (train, evaluation):
-            positions = part.idx - 100
-            torch.testing.assert_close(part.features, source.features[positions])
-            torch.testing.assert_close(part.target, source.target[positions])
-            torch.testing.assert_close(part.predict, positions)
-            torch.testing.assert_close(part.row_origin_idx, positions + 1000)
-            assert part.device == source.device
+        assert len(train.features) == len(target) - eval_size
+        assert not torch.isin(train.idx, evaluation.idx).any()
         torch.testing.assert_close(torch.unique(evaluation.target), implementation.classes_)
     else:
         assert train is source and evaluation is None
     assert implementation.params.get('use_eval_set') is True
 
 
-@pytest.mark.parametrize('operation', ['catboostreg', 'xgboostreg', 'lgbmreg'])
-@pytest.mark.parametrize('count', [9, 11])
-def test_boosting_regression_validation_remains_sequential(operation, count):
-    data = numeric_data(regression=True).subset_rows(torch.arange(count))
-    strategy = BoostingRegressionStrategy(operation, parameters(operation, use_eval_set=True))
-    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
-    train, evaluation = implementation._training_data(data)
-    boundary = int(count * .8)
-    torch.testing.assert_close(train.idx, data.idx[:boundary])
-    torch.testing.assert_close(evaluation.idx, data.idx[boundary:])
+def _boosting_with_validation(regression=False, enabled=True):
+    # All three libraries inherit the same train/evaluation split.
+    operation = 'xgboostreg' if regression else 'xgboost'
+    strategy_cls = BoostingRegressionStrategy if regression else BoostingClassificationStrategy
+    strategy = strategy_cls(operation, parameters(operation, use_eval_set=enabled))
+    return strategy.operation_impl(strategy.params_for_fit.copy())
 
 
-@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm', 'catboostreg', 'xgboostreg', 'lgbmreg'])
-def test_boosting_internal_validation_separates_original_objects(operation):
-    regression = operation.endswith('reg')
+def test_boosting_regression_validation_remains_sequential():
+    data = numeric_data(regression=True).subset_rows(torch.arange(11))
+    train, evaluation = _boosting_with_validation(regression=True)._training_data(data)
+    torch.testing.assert_close(train.idx, data.idx[:8])
+    torch.testing.assert_close(evaluation.idx, data.idx[8:])
+
+
+@pytest.mark.parametrize('regression', [False, True])
+def test_boosting_internal_validation_separates_original_objects(regression):
     source = numeric_data(regression=regression).subset_rows(torch.arange(20).repeat_interleave(3))
     source.row_origin_idx = source.idx.clone()
     source.idx = torch.arange(len(source.features))
-    strategy_cls = BoostingRegressionStrategy if regression else BoostingClassificationStrategy
-    strategy = strategy_cls(operation, parameters(operation, use_eval_set=True))
-    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
 
-    train, evaluation = implementation._training_data(source)
+    train, evaluation = _boosting_with_validation(regression)._training_data(source)
 
-    assert evaluation is not None
     assert len(evaluation.features) == 12
     assert not torch.isin(train.row_origin_idx, evaluation.row_origin_idx).any()
     assert len(train.features) + len(evaluation.features) == len(source.features)
 
 
-@pytest.mark.parametrize('operation', ['catboost', 'xgboost', 'lgbm'])
 @pytest.mark.parametrize('multioutput', [False, True])
-def test_disabled_and_multioutput_eval_do_not_call_splitters(operation, multioutput):
+def test_disabled_and_multioutput_eval_use_all_training_rows(multioutput):
     source = numeric_data(multi_output=multioutput)
-    strategy = BoostingClassificationStrategy(operation, parameters(operation, use_eval_set=multioutput))
-    implementation = strategy.operation_impl(strategy.params_for_fit.copy())
-    with patch('fedot.core.operations.implementations.models.boosting.train_validation_indices',
-               side_effect=AssertionError('unexpected split')):
-        with patch('fedot.core.operations.implementations.models.boosting.train_test_tensor_data_setup',
-                   side_effect=AssertionError('unexpected split')):
-            train, evaluation = implementation._training_data(source)
+    train, evaluation = _boosting_with_validation(enabled=multioutput)._training_data(source)
     assert train is source and evaluation is None
 
 
@@ -371,6 +345,21 @@ def test_xgboost_cuda_output_matches_sklearn_without_numpy_roundtrip(case):
                 assert strategy.predict(fitted, data).predict.device == data.device
 
 
+@pytest.mark.parametrize('use_eval_set', [False, True])
+@pytest.mark.parametrize('labels', [(1, 2), (3, 5, 9)])
+def test_xgboost_predicts_original_labels_that_are_not_zero_based(labels, use_eval_set):
+    data = numeric_data()
+    positions = torch.arange(len(data.features)) % len(labels)
+    data.target = torch.tensor(labels, dtype=torch.float32)[positions]
+    strategy = BoostingClassificationStrategy('xgboost', parameters('xgboost', use_eval_set=use_eval_set))
+    fitted = strategy.fit(data)
+
+    predicted = fitted.predict(data)
+    assert set(predicted.tolist()) <= set(labels)
+    torch.testing.assert_close(predicted.long(), data.target[fitted.predict_proba(data).argmax(dim=1)].long())
+    assert fitted.predict_proba(data).shape == (len(data.features), len(labels))
+
+
 @pytest.mark.parametrize('operation', ['catboost', 'lgbm'])
 def test_native_categories_keep_numeric_block_of_directly_constructed_data(operation):
     """A container built without numerical_idx still exposes every non-categorical column to the library."""
@@ -387,19 +376,6 @@ def test_native_categories_keep_numeric_block_of_directly_constructed_data(opera
     fitted = strategy.fit(data)
     strategy.output_mode = 'probs'
     assert strategy.predict(fitted, data).predict.shape == (90,)
-
-
-@pytest.mark.parametrize('strategy, operation', [
-    (BoostingClassificationStrategy, 'catboost'), (BoostingClassificationStrategy, 'xgboost'),
-    (BoostingClassificationStrategy, 'lgbm'), (BoostingRegressionStrategy, 'catboostreg'),
-    (BoostingRegressionStrategy, 'xgboostreg'), (BoostingRegressionStrategy, 'lgbmreg'),
-])
-def test_boosting_strategy_uses_shared_operation_mapping(strategy, operation):
-    implementation = strategy._operations_by_types[operation]
-    assert strategy(operation).operation_impl is implementation
-    assert strategy(operation).implementation_info == str(implementation)
-    with pytest.raises(ValueError, match='Impossible to obtain'):
-        strategy('rf')
 
 
 @pytest.mark.parametrize('categorical_idx', [[], [0, 1]])

@@ -200,23 +200,17 @@ def test_log_applied_chunked_ensemble_config_reports_full_applied_config():
     model.log.info = captured['info'].append
     model.log.warning = captured['warning'].append
 
-    model._log_applied_config(
-        ChunkedEnsembleConfig(
-            validation_size=0.3,
-            validation_split_seed=11,
-            ensemble_method=EnsembleMethod.weighted,
-            ensemble_params={'temperature': 0.5},
-            batch_size=2048,
-            min_successful_chunks=2,
-        ),
-        label='chunked ensemble',
+    config = ChunkedEnsembleConfig(
+        validation_size=0.3,
+        validation_split_seed=11,
+        ensemble_method=EnsembleMethod.weighted,
+        ensemble_params={'temperature': 0.5},
+        batch_size=2048,
+        min_successful_chunks=2,
     )
+    model._log_applied_config(config, label='chunked ensemble')
 
-    assert captured['info'] == [
-        "Applied chunked ensemble config: {'validation_size': 0.3, 'validation_split_seed': 11, "
-        "'ensemble_method': 'weighted', 'ensemble_params': {'temperature': 0.5}, "
-        "'batch_size': 2048, 'min_successful_chunks': 2}"
-    ]
+    assert captured['info'] == [f'Applied chunked ensemble config: {config.to_dict()}']
     assert captured['warning'] == []
 
 
@@ -243,7 +237,7 @@ def test_main_facade_fit_uses_predefined_runtime_path(monkeypatch):
     tensor_data = _minimal_tensordata_for_fit()
 
     class FakePredefinedModel:
-        def __init__(self, predefined_model, data, log, use_optional_preprocessing=True):
+        def __init__(self, predefined_model, data, log, use_optional_preprocessing=True, n_jobs=1):
             assert predefined_model == 'logit'
             assert data is tensor_data
 
@@ -263,7 +257,7 @@ def test_main_facade_fit_stores_train_data(monkeypatch):
     tensor_data = _minimal_tensordata_for_fit()
 
     class FakePredefinedModel:
-        def __init__(self, predefined_model, data, log, use_optional_preprocessing=True):
+        def __init__(self, predefined_model, data, log, use_optional_preprocessing=True, n_jobs=1):
             pass
 
         def fit(self):
@@ -345,6 +339,10 @@ def test_main_facade_tune_uses_tensor_tuner_runtime_path(monkeypatch):
             captured['random_seed'] = random_seed
             return self
 
+        def with_history(self, history):
+            captured['history'] = history
+            return self
+
         def build(self, tensor_data):
             captured['tensor_data'] = tensor_data
             return FakeTuner()
@@ -371,6 +369,7 @@ def test_main_facade_tune_uses_tensor_tuner_runtime_path(monkeypatch):
     assert captured['iterations'] == 5
     assert captured['timeout'] == 2.5
     assert captured['random_seed'] == 42
+    assert captured['history'] is model.history
     assert captured['show_progress'] is True
     assert captured['tune_pipeline'].__class__ is _StubPipeline
     assert captured['refit_tensor_data'] is model.train_data
@@ -547,11 +546,12 @@ def test_main_facade_final_fit_refits_on_original_train_data_without_copy():
     fitted_with = []
 
     class RecordingPipeline(_StubPipeline):
-        def fit(self, tensor_data, n_jobs=1):
+        def fit(self, tensor_data, n_jobs=1, time_constraint=None):
             fitted_with.append(tensor_data)
 
     model.current_pipeline = RecordingPipeline()
     model.history = SimpleNamespace(is_empty=lambda: False)
+    model.params.composer_requirements = SimpleNamespace(max_graph_fit_time=None)
     fit_context = main_module.FitDataContext(
         recommendations_for_data=None,
         sampling_stage_plan=None,
@@ -564,6 +564,77 @@ def test_main_facade_final_fit_refits_on_original_train_data_without_copy():
 
     assert len(fitted_with) == 1 and fitted_with[0] is model.train_data
     torch.testing.assert_close(model.train_data.features, original_features)
+
+
+class _FinalFitPipeline(Pipeline):
+    """Fitted like the initial assumption; its full-data fit can time out."""
+
+    def __init__(self, fitted=True, times_out=False):
+        super().__init__(PipelineNode('rf'))
+        self.nodes[0].fitted_operation = object() if fitted else None
+        self.times_out = times_out
+        self.fit_calls = []
+
+    def fit(self, tensor_data, n_jobs=1, time_constraint=None):
+        self.fit_calls.append((self.is_fitted, time_constraint))
+        if self.times_out:
+            raise TimeoutError('expired')
+        self.nodes[0].fitted_operation = object()
+
+
+def _final_fit(model, pipeline, was_tuned, fallback=None, history=None):
+    from datetime import timedelta
+
+    model.train_data = _minimal_tensordata_for_fit()
+    model.current_pipeline = pipeline
+    model.history = history
+    model.params.composer_requirements = SimpleNamespace(max_graph_fit_time=timedelta(seconds=37))
+    model.api_composer.was_tuned = was_tuned
+    model.api_composer.fitted_initial_assumption = fallback
+    fit_context = main_module.FitDataContext(None, None, None, None, None)
+    model._finalize_fit_model_if_required(fit_context=fit_context, predefined_model=None)
+
+
+def test_untuned_fitted_pipeline_is_refitted_from_scratch_with_the_pipeline_fit_limit():
+    from datetime import timedelta
+
+    model = Fedot(problem='classification')
+    pipeline = _FinalFitPipeline()
+    _final_fit(model, pipeline, was_tuned=False)
+
+    assert pipeline.fit_calls == [(False, timedelta(seconds=37))]
+    assert model.current_pipeline is pipeline and pipeline.is_fitted
+
+
+def test_tuned_fitted_pipeline_without_history_is_kept():
+    model = Fedot(problem='classification')
+    pipeline = _FinalFitPipeline()
+    _final_fit(model, pipeline, was_tuned=True)
+
+    assert pipeline.fit_calls == []
+
+
+def test_final_fit_timeout_restores_the_split_fit_of_the_same_pipeline():
+    model = Fedot(problem='classification')
+    pipeline = _FinalFitPipeline(times_out=True)
+    split_fit = pipeline.nodes[0].fitted_operation
+    _final_fit(model, pipeline, was_tuned=False)
+
+    assert model.current_pipeline is pipeline
+    assert pipeline.nodes[0].fitted_operation is split_fit
+
+
+def test_final_fit_timeout_of_an_evolved_pipeline_uses_the_fitted_initial_assumption():
+    model = Fedot(problem='classification')
+    fallback = _FinalFitPipeline()
+    history = SimpleNamespace(is_empty=lambda: False)
+    _final_fit(model, _FinalFitPipeline(fitted=False, times_out=True), was_tuned=True,
+               fallback=fallback, history=history)
+
+    assert model.current_pipeline is fallback
+    assert model.best_models == (fallback,)
+    with pytest.raises(TimeoutError):
+        _final_fit(model, _FinalFitPipeline(fitted=False, times_out=True), was_tuned=True, history=history)
 
 
 @pytest.mark.parametrize('backend', ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(

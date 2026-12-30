@@ -1,4 +1,5 @@
 """Execution environment discovery and state carried by a fitted estimator."""
+from contextvars import ContextVar
 from dataclasses import dataclass
 from functools import lru_cache
 from importlib import import_module
@@ -12,6 +13,10 @@ from fedot.core.operations.operation_execution_rules import (
 )
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.operation_implementation import DeviceType, ExecutionPlatform, OperationImplementationInfo
+
+
+# The worker runs each fold inside its own context. Outside search, the input device wins.
+cuda_operations: ContextVar[frozenset[str]] = ContextVar('cuda_operations', default=frozenset())
 
 
 @dataclass(frozen=True)

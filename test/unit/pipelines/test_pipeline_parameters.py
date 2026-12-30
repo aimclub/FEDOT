@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 
 from fedot.core.data.input_data.data import InputData
@@ -21,6 +22,7 @@ def small_ts_dataset():
     return input_ts
 
 
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='TS pipeline still uses InputData')
 def test_parameters_changed_correct():
     """ Check the parameters change correctly and are they updated correctly """
     input_ts = small_ts_dataset()

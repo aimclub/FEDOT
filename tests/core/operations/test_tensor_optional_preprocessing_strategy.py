@@ -39,12 +39,11 @@ def _train_features_with_nan() -> np.ndarray:
 
 @pytest.fixture
 def train_td() -> TensorData:
-    return TensorDataCreator.create(_train_features_with_nan(), backend_name='cpu')
+    return TensorDataCreator.create(_train_features_with_nan(), backend_name='cpu', categorical_idx=[])
 
 
 @pytest.fixture
-def test_td() -> TensorData:
-    # Keep FIT state: obligatory predict path requires a train trace_uuid.
+def test_td(train_td) -> TensorData:
     features = np.array(
         [
             [10.0, np.nan, 0.0],
@@ -52,7 +51,8 @@ def test_td() -> TensorData:
         ],
         dtype=np.float32,
     )
-    return TensorDataCreator.create(features, backend_name='cpu')
+    return TensorDataCreator.create(features[:, :2], backend_name='cpu', state=StateEnum.PREDICT,
+                                    preparation_state=train_td.preparation_state)
 
 
 @pytest.mark.unit

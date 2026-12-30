@@ -3,6 +3,7 @@ from __future__ import annotations
 from abc import abstractmethod
 from typing import Any, Dict, Optional, TYPE_CHECKING, Union, Tuple
 
+import torch
 from golem.core.log import default_log
 from golem.serializers.serializer import register_serializable
 
@@ -15,7 +16,9 @@ from fedot.core.operations.strategies.base import EvaluationStrategy
 from fedot.core.operations.hyperparameters_preprocessing import HyperparametersPreprocessor
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.operation_migration_rules import operation_migration_hint
-from fedot.core.operations.operation_execution import FittedOperationExecution, discover_execution_environment
+from fedot.core.operations.operation_execution import (
+    FittedOperationExecution, cuda_operations, discover_execution_environment,
+)
 from fedot.core.operations.operation_execution_rules import resolve_operation_execution, select_operation_task
 from fedot.core.repository.operation_types_repository import OperationMetaInfo
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
@@ -126,8 +129,11 @@ class Operation:
 
     def resolve_execution(self, data: TensorData):
         metadata = self.metadata
-        environment = discover_execution_environment(metadata.implementations, data.device)
-        return resolve_operation_execution(metadata, data.task.task_type, data.device, environment,
+        device = data.device
+        if metadata.id in cuda_operations.get():
+            device = torch.device('cuda:0')
+        environment = discover_execution_environment(metadata.implementations, device)
+        return resolve_operation_execution(metadata, data.task.task_type, device, environment,
                                            multi_output=is_multi_output_target(data))
 
     def is_execution_compatible(self, fitted_operation, data: TensorData) -> bool:

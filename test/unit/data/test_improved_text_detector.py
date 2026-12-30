@@ -257,6 +257,7 @@ def test_define_text_columns(detector):
 
     assert result == ["review"]
 
+
 def test_find_link_columns(detector):
     dataframe = pd.DataFrame({
         "review": [
@@ -289,6 +290,8 @@ def test_find_link_columns(detector):
     )
 
     assert result == ["url"]
+
+
 def test_find_sparse_columns(detector):
     """
     Checks detection of string columns with too many missing values.

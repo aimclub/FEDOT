@@ -15,6 +15,9 @@ from fedot.core.pipelines.pipeline import Pipeline
 
 DEFAULT_PATH = Path(golem.core.paths.default_data_dir())
 DEFAULT_PROJECTS_PATH = DEFAULT_PATH.joinpath('projects')
+# Projects of FEDOT 0.7.5 and earlier keep InputData in csv files.
+LEGACY_DATA_FILES = frozenset({'train_data.csv', 'test_data.csv'})
+LAST_CSV_PROJECT_VERSION = '0.7.5'
 
 
 def export_project_to_zip(zip_name: Union[str, Path], pipeline: Pipeline, train_data: TensorData,
@@ -86,6 +89,10 @@ def import_project_from_zip(zip_path: str) -> Tuple[Pipeline, TensorData, Tensor
     log.info(message)
     pipeline, train_data, test_data, opt_history = [None] * 4
     for root, dirs, files in os.walk(folder_path):
+        if LEGACY_DATA_FILES.intersection(files):
+            shutil.rmtree(folder_path)
+            raise ValueError(f'The project "{zip_name}" was exported by FEDOT {LAST_CSV_PROJECT_VERSION} or earlier '
+                             f'and keeps its data in csv files. Import it with FEDOT {LAST_CSV_PROJECT_VERSION}.')
         for file in files:
             if file == 'pipeline.json':
                 pipeline = Pipeline.from_serialized(os.path.join(root, file))

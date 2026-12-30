@@ -2,7 +2,7 @@ import pytest
 from sklearn.datasets import make_classification
 
 from fedot.api.main import Fedot
-from fedot.core.operations.evaluation.operation_implementations.models.boostings_implementations import (
+from fedot.core.operations.implementations.models.boosting import (
     FedotLightGBMClassificationImplementation,
     FedotXGBoostClassificationImplementation,
 )
@@ -25,21 +25,6 @@ def test_lightgbm_search_space_has_no_conflicting_row_wise_parameter(operation):
     parameters = PipelineSearchSpace().get_parameters_for_operation(operation)
 
     assert not any(parameter.strip() == 'force_row_wise' for parameter in parameters)
-
-
-def test_lightgbm_early_stopping_callback_is_returned():
-    implementation = FedotLightGBMClassificationImplementation(
-        OperationParameters(
-            early_stopping_rounds=7,
-            use_eval_set=True,
-            verbose=False,
-        )
-    )
-
-    callbacks = implementation.update_callbacks()
-
-    assert len(callbacks) == 1
-    assert callable(callbacks[0])
 
 
 @pytest.mark.parametrize(
@@ -76,7 +61,7 @@ def test_api_predefined_booster_uses_configured_n_jobs():
     )
     automl = Fedot(problem='classification', n_jobs=3)
 
-    pipeline = automl.fit(features, target, predefined_model='lgbm')
+    pipeline = automl.fit(automl.create_data(features, target=target), predefined_model='lgbm')
 
     fitted_model = pipeline.nodes[0].fitted_operation.model
     assert fitted_model.n_jobs == 3

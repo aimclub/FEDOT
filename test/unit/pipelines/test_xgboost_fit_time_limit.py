@@ -3,17 +3,23 @@ from unittest.mock import Mock
 
 import numpy as np
 import pytest
+import torch
 
-from fedot.core.operations.evaluation.operation_implementations.models import boostings_implementations
-from fedot.core.operations.evaluation.operation_implementations.models.boostings_implementations import (
+from fedot.core.operations.implementations.models import boosting as boostings_implementations
+from fedot.core.operations.implementations.models.boosting import (
     FedotXGBoostClassificationImplementation,
     FedotXGBoostRegressionImplementation,
     _FitTimeLimitCallback,
 )
 from fedot.core.operations.operation_parameters import OperationParameters
-from fedot.core.data.data import InputData
+from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
+
+
+def _tensor_data(features, target, task_type) -> TensorData:
+    return TensorData(Task(task_type), DataTypesEnum.table, features=torch.as_tensor(features, dtype=torch.float32),
+                      target=torch.as_tensor(target), idx=np.arange(len(target)))
 
 
 def test_xgboost_fit_time_limit_stops_after_deadline(monkeypatch):
@@ -160,13 +166,7 @@ def test_xgboost_fit_time_limit_bounds_real_repeated_fit_and_is_serializable(
             fit_time_limit=0.01,
         )
     )
-    input_data = InputData(
-        idx=np.arange(len(target)),
-        features=features,
-        target=target,
-        task=Task(task_type),
-        data_type=DataTypesEnum.table,
-    )
+    input_data = _tensor_data(features, target, task_type)
 
     implementation.fit(input_data)
     first_rounds = implementation.model.get_booster().num_boosted_rounds()

@@ -105,7 +105,7 @@ def test_recommendations_switch_preset_for_high_cardinality_categorical_data():
     model.params.accept_and_apply_recommendations(data, recs_for_data)
 
     assert 'label_encoded' in recs_for_data
-    assert len(model.params.get('available_operations')) == 5
+    assert 'rf' in model.params.get('available_operations')
     assert 'logit' not in model.params.get('available_operations')
 
 

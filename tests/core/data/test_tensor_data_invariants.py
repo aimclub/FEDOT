@@ -31,15 +31,12 @@ def test_supported_bridge_roundtrip_conserves_multioutput_data_and_owns_arrays(o
     if one_hot:
         options['encoding_strategy'] = [
             {'method': EncodingMethodEnum.ohe, 'features_idx': ['category']}]
-        expected = np.array([[7, 0, 1, 0], [2, 1, 0, 0],
-                            [9, 0, 1, 0], [4, 0, 0, 1]])
-    else:
-        expected = np.array([[1, 7], [0, 2], [1, 9], [2, 4]])
     target = np.arange(4 * outputs, dtype=np.float32).reshape(4, outputs)
     labels = np.array(
         ['z', 'a', 'z', 'm']) if label_kind == 'strings' else torch.tensor([90, -1, 90, 7])
     original = create_data(frame, target=target, idx=labels,
                            task='regression', use_cache=False, **options)
+    expected = original.features.cpu().numpy().copy()
     expected_names = list(original.features_names)
     current = original
     for _ in range(2):

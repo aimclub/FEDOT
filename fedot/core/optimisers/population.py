@@ -1,7 +1,7 @@
 """FEDOT-side adapters over GOLEM's public population operators."""
 from contextlib import contextmanager
 from contextvars import Context
-from copy import deepcopy
+from copy import copy, deepcopy
 from dataclasses import dataclass, replace
 from hashlib import sha256
 from math import ceil, isfinite
@@ -61,6 +61,7 @@ class ContractEvaluationDispatcher(MultiprocessingDispatcher):
     def __init__(self, adapter, n_jobs=1, graph_cleanup_fn=None, delegate_evaluator=None):
         super().__init__(adapter, n_jobs, graph_cleanup_fn, delegate_evaluator)
         self.jobs = n_jobs
+        self.fold_scheduler = None
 
     def evaluate_population(self, individuals):
         pending, complete = self.split_individuals_to_evaluate(individuals)
@@ -70,9 +71,14 @@ class ContractEvaluationDispatcher(MultiprocessingDispatcher):
         else:
             from fedot.extensions import get_registered_extensions
             manifests = tuple(item.manifest for item in get_registered_extensions())
-            results = Parallel(n_jobs=jobs, pre_dispatch='2*n_jobs')(
-                delayed(_evaluate_with_extensions)(self.evaluate_single, ind.graph, ind.uid, manifests)
-                for ind in pending)
+            if self.fold_scheduler is not None:
+                worker = copy(self)
+                worker.fold_scheduler = None
+                results = self.fold_scheduler.evaluate(worker, pending, manifests)
+            else:
+                results = Parallel(n_jobs=jobs, pre_dispatch='2*n_jobs')(
+                    delayed(_evaluate_with_extensions)(self.evaluate_single, ind.graph, ind.uid, manifests)
+                    for ind in pending)
         return self.apply_evaluation_results(pending, results) + complete
 
     def evaluate_with_cache(self, population):
@@ -82,11 +88,13 @@ class ContractEvaluationDispatcher(MultiprocessingDispatcher):
             self.evaluation_cache.clear()
 
 
-def _evaluate_with_extensions(evaluate, graph, uid, manifests):
+def _evaluate_with_extensions(evaluate, graph, uid, manifests, operations=frozenset()):
     """Replay the caller's explicit extension scope in a reused worker process."""
     from fedot.extensions import extension_scope
 
     def run():
+        from fedot.core.operations.operation_execution import cuda_operations
+        cuda_operations.set(operations)
         with extension_scope(*manifests):
             return evaluate(graph, uid)
 

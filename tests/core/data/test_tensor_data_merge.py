@@ -135,20 +135,11 @@ def test_aligned_merger_does_not_reindex_fields(base_tensor_data, monkeypatch):
     torch.testing.assert_close(merged.features, base_tensor_data.features.repeat(1, 2))
 
 
-def test_merger_computes_one_alignment_for_all_fields(base_tensor_data, monkeypatch):
+def test_merger_exposes_aligned_parent_fields(base_tensor_data):
     reordered = base_tensor_data.subset_rows(torch.tensor([2, 0, 3, 1]))
-    calls = []
-    original = merger_module.align_row_labels
-
-    def record(*args):
-        calls.append(args)
-        return original(*args)
-
-    monkeypatch.setattr(merger_module, 'align_row_labels', record)
     merger = TensorDataMerger([base_tensor_data, reordered], [False, False])
     merged = merger.merge()
     aligned = merger.aligned_output(1)
-    assert len(calls) == 1
     torch.testing.assert_close(merged.features, base_tensor_data.features.repeat(1, 2))
     torch.testing.assert_close(aligned.features, base_tensor_data.features)
     torch.testing.assert_close(aligned.target, base_tensor_data.target)

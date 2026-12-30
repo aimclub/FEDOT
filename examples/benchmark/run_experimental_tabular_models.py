@@ -25,15 +25,15 @@ from examples.benchmark.run_openml_foundational import (  # noqa: E402
     _require_openml,
     _to_xy_split,
 )
-from fedot.api.create_data import create_data  # noqa: E402
-from fedot.api.main import Fedot  # noqa: E402
+from fedot import Fedot, create_data  # noqa: E402
+from fedot.core.backend.array_conversions import as_numpy  # noqa: E402
 from fedot.core.pipelines.node import PipelineNode  # noqa: E402
 from fedot.core.pipelines.pipeline import Pipeline  # noqa: E402
 from fedot.core.repository.dataset_types import DataTypesEnum  # noqa: E402
 from fedot.core.repository.tasks import Task, TaskTypesEnum  # noqa: E402
 
 
-DEFAULT_RESULT_PATH = ROOT_DIR / 'examples' / 'benchmark' / 'all_frameworks_res' / 'experimental_tabular_models.csv'
+DEFAULT_RESULT_PATH = ROOT_DIR / 'examples' / 'benchmark' / 'results' / 'experimental_tabular_models.csv'
 TENSOR_CLASSIFICATION_OPS = {'tabm', 'ft_transformer', 'tab_resnet', 'realmlp', 'torch_linear', 'torch_mlp'}
 TENSOR_REGRESSION_OPS = {
     'tabmreg', 'ft_transformerreg', 'tab_resnetreg', 'realmlpreg', 'torch_linear_reg', 'torch_mlp_reg'
@@ -83,28 +83,10 @@ def _find_task(suite_id: int, task_name: str):
     return int(row['tid']), str(row['name'])
 
 
-def _to_numeric_frame(X_train: pd.DataFrame, X_test: pd.DataFrame):
-    merged = pd.concat([X_train, X_test], axis=0, ignore_index=True)
-    categorical_idx = []
-    for col_idx, col in enumerate(merged.columns):
-        if not pd.api.types.is_numeric_dtype(merged[col]):
-            categorical_idx.append(col_idx)
-            merged[col] = pd.factorize(merged[col].astype('string'), sort=True)[0]
-    merged = merged.replace([np.inf, -np.inf], np.nan)
-    for col in merged.columns:
-        if merged[col].isna().any():
-            fill_value = merged[col].median() if pd.api.types.is_numeric_dtype(merged[col]) else 0
-            merged[col] = merged[col].fillna(fill_value)
-    train_numeric = merged.iloc[:len(X_train)].to_numpy(dtype=np.float32)
-    test_numeric = merged.iloc[len(X_train):].to_numpy(dtype=np.float32)
-    return train_numeric, test_numeric, np.array(categorical_idx, dtype=int)
-
-
-def _tensor_pipeline(operation: str, fast_epochs: int, device: str) -> Pipeline:
+def _benchmark_pipeline(operation: str, fast_epochs: int) -> Pipeline:
     node = PipelineNode(operation)
     if operation.startswith('torch_'):
         node.parameters = {
-            'device': device,
             'epochs': fast_epochs,
             'learning_rate': 0.01 if 'linear' in operation else 0.001,
             'hidden_layer_sizes': [] if 'linear' in operation else [256, 128],
@@ -115,7 +97,6 @@ def _tensor_pipeline(operation: str, fast_epochs: int, device: str) -> Pipeline:
         }
     elif operation == 'tabm':
         node.parameters = {
-            'device': device,
             'n_epochs': fast_epochs,
             'patience': max(20, fast_epochs // 2),
             'tabm_k': 8,
@@ -127,7 +108,6 @@ def _tensor_pipeline(operation: str, fast_epochs: int, device: str) -> Pipeline:
         }
     elif operation == 'tabmreg':
         node.parameters = {
-            'device': device,
             'n_epochs': max(fast_epochs, 300),
             'patience': max(fast_epochs, 300),
             'tabm_k': 8,
@@ -138,7 +118,6 @@ def _tensor_pipeline(operation: str, fast_epochs: int, device: str) -> Pipeline:
         }
     elif operation.startswith('ft_transformer'):
         node.parameters = {
-            'device': device,
             'n_epochs': fast_epochs,
             'patience': max(5, fast_epochs // 2),
             'd_block': 64,
@@ -150,7 +129,6 @@ def _tensor_pipeline(operation: str, fast_epochs: int, device: str) -> Pipeline:
         }
     elif operation.startswith('tab_resnet'):
         node.parameters = {
-            'device': device,
             'n_epochs': fast_epochs,
             'patience': max(5, fast_epochs // 2),
             'd_block': 128,
@@ -159,42 +137,29 @@ def _tensor_pipeline(operation: str, fast_epochs: int, device: str) -> Pipeline:
             'dropout2': 0.1,
             'num_emb_n_bins': 0,
         }
-    else:
-        node.parameters = {'device': device, 'n_epochs': fast_epochs, 'n_hidden_layers': 2, 'hidden_width': 256}
+    elif operation.startswith('realmlp'):
+        node.parameters = {'n_epochs': fast_epochs, 'n_hidden_layers': 2, 'hidden_width': 256}
+    elif operation in {'ebm', 'ebmreg'}:
+        node.parameters = {
+            'max_rounds': 200,
+            'early_stopping_rounds': 20,
+            'outer_bags': 2,
+            'max_bins': 256,
+            'max_interaction_bins': 32,
+            'interactions': '3x' if operation == 'ebm' else '5x',
+            'n_jobs': 1,
+        }
+    elif operation == 'mlpreg':
+        node.parameters = {
+            'hidden_layer_sizes': (100,),
+            'max_iter': 300,
+            'early_stopping': True,
+            'random_state': 42,
+        }
     return Pipeline(node)
 
 
-def _to_tensordata_split(problem: str, X_train, y_train, X_test, y_test):
-    X_train_num, X_test_num, categorical_idx = _to_numeric_frame(X_train, X_test)
-    if problem == 'classification':
-        label_encoder = LabelEncoder()
-        y_train_run = label_encoder.fit_transform(y_train)
-        y_test_run = label_encoder.transform(y_test)
-        task = Task(TaskTypesEnum.classification)
-    else:
-        y_train_run = np.asarray(y_train, dtype=np.float32)
-        y_test_run = np.asarray(y_test, dtype=np.float32)
-        task = Task(TaskTypesEnum.regression)
-
-    train_td = create_data(
-        X_train_num,
-        backend='cpu',
-        target=y_train_run,
-        task=task,
-        data_type=DataTypesEnum.tabular,
-        categorical_idx=categorical_idx,
-        use_cache=False,
-    )
-    test_td = create_data(
-        X_test_num,
-        backend='cpu',
-        from_data=train_td,
-        use_cache=False,
-    )
-    return train_td, test_td, y_train_run, y_test_run
-
-
-def _to_raw_tensordata_split(problem: str, X_train, y_train, X_test, y_test):
+def _to_raw_tensordata_split(problem: str, X_train, y_train, X_test, y_test, device='cpu'):
     if problem == 'classification':
         label_encoder = LabelEncoder()
         y_train_run = label_encoder.fit_transform(y_train)
@@ -207,7 +172,7 @@ def _to_raw_tensordata_split(problem: str, X_train, y_train, X_test, y_test):
 
     train_td = create_data(
         X_train,
-        backend='cpu',
+        backend='cpu' if device == 'auto' else device,
         target=y_train_run,
         task=task,
         data_type=DataTypesEnum.tabular,
@@ -215,65 +180,21 @@ def _to_raw_tensordata_split(problem: str, X_train, y_train, X_test, y_test):
     )
     test_td = create_data(
         X_test,
-        backend='cpu',
         from_data=train_td,
         use_cache=False,
     )
     return train_td, test_td, y_train_run, y_test_run
 
 
-def _run_tensor_operation(operation: str, problem: str, X_train, y_train, X_test, y_test,
-                          fast_epochs: int, device: str):
-    if operation.startswith('torch_'):
-        train_td, test_td, _, y_test_run = _to_raw_tensordata_split(
-            problem, X_train, y_train, X_test, y_test
-        )
-    else:
-        train_td, test_td, _, y_test_run = _to_tensordata_split(problem, X_train, y_train, X_test, y_test)
-    automl = Fedot(problem=problem, logging_level=50, with_tuning=False, use_optional_preprocessing=False)
-    automl.fit(train_td, predefined_model=_tensor_pipeline(operation, fast_epochs, device))
+def _run_operation(operation: str, problem: str, X_train, y_train, X_test, y_test, fast_epochs: int, device: str):
+    train, test, _, y_test_run = _to_raw_tensordata_split(problem, X_train, y_train, X_test, y_test, device)
+    pipeline = _benchmark_pipeline(operation, fast_epochs)
+    automl = Fedot(problem=problem, logging_level=50, with_tuning=False)
+    automl.fit(train, predefined_model=pipeline)
+    prediction = as_numpy(automl.predict(test).predict)
     if problem == 'classification':
-        prediction = automl.current_pipeline.predict(test_td, output_mode='labels').predict
-        proba = automl.current_pipeline.predict(test_td, output_mode='full_probs').predict
-        metrics = _collect_classification_metrics(y_test_run, prediction, proba)
-    else:
-        prediction = automl.current_pipeline.predict(test_td).predict
-        metrics = _collect_regression_metrics(y_test_run, prediction)
-    return metrics
-
-
-def _run_legacy_operation(operation: str, problem: str, X_train, y_train, X_test, y_test):
-    train_td, test_td, _, y_test_run = _to_raw_tensordata_split(problem, X_train, y_train, X_test, y_test)
-    automl = Fedot(problem=problem, logging_level=50, with_tuning=False, available_operations=[operation],
-                   use_optional_preprocessing=False)
-    predefined_model = operation
-    if operation in {'ebm', 'ebmreg'}:
-        node = PipelineNode(operation)
-        node.parameters = {
-            'max_rounds': 200,
-            'early_stopping_rounds': 20,
-            'outer_bags': 2,
-            'max_bins': 256,
-            'max_interaction_bins': 32,
-            'interactions': '3x' if operation == 'ebm' else '5x',
-            'n_jobs': 1,
-        }
-        predefined_model = Pipeline(node)
-    elif operation == 'mlpreg':
-        node = PipelineNode(operation)
-        node.parameters = {
-            'hidden_layer_sizes': (100,),
-            'max_iter': 300,
-            'early_stopping': True,
-            'random_state': 42,
-        }
-        predefined_model = Pipeline(node)
-    automl.fit(train_td, predefined_model=predefined_model)
-    if problem == 'classification':
-        prediction = automl.current_pipeline.predict(test_td, output_mode='labels').predict
-        proba = automl.current_pipeline.predict(test_td, output_mode='full_probs').predict
-        return _collect_classification_metrics(y_test_run, prediction, proba)
-    prediction = automl.current_pipeline.predict(test_td).predict
+        probabilities = as_numpy(automl.predict_proba(test, probs_for_all_classes=True))
+        return _collect_classification_metrics(y_test_run, prediction, probabilities)
     return _collect_regression_metrics(y_test_run, prediction)
 
 
@@ -341,12 +262,10 @@ def run_tasks(task_names: Sequence[str], operations: Sequence[str], classificati
                 continue
             start = time.time()
             try:
-                if is_tensor:
-                    metrics = _run_tensor_operation(
-                        resolved_operation, problem, X_train, y_train, X_test, y_test, fast_epochs, device
-                    )
-                else:
-                    metrics = _run_legacy_operation(resolved_operation, problem, X_train, y_train, X_test, y_test)
+                metrics = _run_operation(
+                    resolved_operation, problem, X_train, y_train, X_test, y_test,
+                    fast_epochs, device if is_tensor else 'cpu',
+                )
                 status = 'ok'
                 error = ''
             except Exception as ex:

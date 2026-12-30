@@ -116,6 +116,8 @@ class Fedot:
             instead of OneHot encoder if summary cardinality of categorical features is high.
             Default value is ``False``.
 
+        gpu_jobs: concurrent CUDA workers for CPU-resident tabular CV search. Defaults to 0.
+
         n_jobs: num of ``n_jobs`` for parallelization (set to ``-1`` to use all cpu's). Defaults to ``-1``.
 
         use_cache: whether TensorData / caching helpers may use disk cache. Defaults to ``True``.
@@ -260,10 +262,18 @@ class Fedot:
                 history=self.history,
                 pipeline_is_fitted=self.current_pipeline.is_fitted,
                 is_pipeline_ensemble=isinstance(self.current_pipeline, PipelineEnsemble),
+                was_tuned=self.api_composer.was_tuned,
             )
             if final_fit_plan.action is FinalFitAction.fit_pipeline_on_full_data:
-                self._fit_final_pipeline(fit_context.recommendations_for_data, self.train_data)
-                self.log.message('Final pipeline was fitted')
+                fitted_state = None
+                if final_fit_plan.discard_fitted_state:
+                    fitted_state = [(node, node.fitted_operation) for node in self.current_pipeline.nodes]
+                    self.current_pipeline.unfit()
+                try:
+                    self._fit_final_pipeline(fit_context.recommendations_for_data, self.train_data)
+                    self.log.message('Final pipeline was fitted')
+                except TimeoutError as error:
+                    self._recover_from_final_fit_timeout(error, fitted_state)
             elif final_fit_plan.action is FinalFitAction.finalize_ensemble:
                 self._finalize_pipeline_ensemble(validation_data=fit_context.ensemble_validation_data)
                 self.log.message('Pipeline ensemble was finalized')
@@ -277,7 +287,26 @@ class Fedot:
             self.data_processor.accept_and_apply_recommendations(train_data,
                                                                  {k: v for k, v in recommendations.items()
                                                                   if k != 'cut'})
-        self.current_pipeline.fit(train_data, n_jobs=self.params.n_jobs)
+        self.current_pipeline.fit(train_data, n_jobs=self.params.n_jobs,
+                                  time_constraint=self.params.composer_requirements.max_graph_fit_time)
+
+    def _recover_from_final_fit_timeout(self, error: TimeoutError, fitted_state: Optional[list]):
+        """Keep a model fitted on a split when its full-data refit exceeds the pipeline fit limit.
+
+        A timed fit never publishes partial state, so the saved state is still consistent.
+        Otherwise, the fitted initial assumption replaces the pipeline.
+        """
+        if fitted_state:
+            for node, fitted_operation in fitted_state:
+                node.fitted_operation = fitted_operation
+        else:
+            fallback = self.api_composer.fitted_initial_assumption
+            if fallback is None or not fallback.is_fitted:
+                raise error
+            self.current_pipeline = fallback
+            self.best_models = (fallback,)
+        self.log.warning(f'Final pipeline fit exceeded its time limit; the pipeline fitted on a part of the data '
+                         f'is used instead. Original error: {error}')
 
     def _finalize_pipeline_ensemble(self, validation_data: Optional[InputData] = None):
         self.current_pipeline.finalize(validation_data=validation_data)
@@ -338,6 +367,7 @@ class Fedot:
                     self.log,
                     use_optional_preprocessing=self.params.get(
                         'use_optional_preprocessing', True),
+                    n_jobs=self.params.n_jobs,
                 )
                 self.current_pipeline = predefined.fit()
                 self.best_models = ()
@@ -494,6 +524,7 @@ class Fedot:
                               .with_metric(tune_plan.metric)
                               .with_iterations(iterations)
                               .with_timeout(timeout)
+                              .with_history(self.history)
                               .build(tune_plan.tensor_data))
 
             self.current_pipeline = pipeline_tuner.tune(self.current_pipeline, show_progress=show_progress)

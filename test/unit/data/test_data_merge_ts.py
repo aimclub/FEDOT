@@ -83,6 +83,7 @@ def output_ts_different_idx(request):
     return get_output_ts_different_idx(length, fraction_dropped, with_repetitions, equal)
 
 
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='TS pipeline still uses InputData')
 def test_data_merge_ts_pipelines(ts_pipelines):
     train_input, predict_input, _ = get_time_series()
 

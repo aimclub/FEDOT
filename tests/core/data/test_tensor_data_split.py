@@ -49,3 +49,15 @@ def test_tensor_split_handles_prediction_only_rows():
     assert train.features.shape == (8, 2)
     assert test.features.shape == (2, 2)
     assert train.target is test.target is None
+
+
+def test_stratified_holdout_uses_the_rounded_up_test_size():
+    """A 20% holdout of 11 rows has 3 rows, enough to include all 3 classes (master #1471)."""
+    target = torch.tensor([0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2])
+    data = TensorData(Task(TaskTypesEnum.classification), 'tabular', torch.arange(11.).reshape(-1, 1),
+                      target=target)
+
+    train, test = train_test_tensor_data_setup(data, split_ratio=0.8, stratify=True)
+
+    assert len(test.target) == 3
+    assert set(test.target.tolist()) == {0, 1, 2}

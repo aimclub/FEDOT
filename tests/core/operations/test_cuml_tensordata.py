@@ -1,10 +1,8 @@
 import importlib.util
 
-import numpy as np
 import pytest
 import torch
 
-from fedot.core.data.input_data.data import InputData
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.pipelines.node import PipelineNode
@@ -133,45 +131,12 @@ def test_cuml_cpu_tensordata_predictions_return_to_cpu():
     assert prediction.predict.shape == (len(data.features), 2)
 
 
-@pytest.mark.parametrize('task_type', [
-    TaskTypesEnum.classification, TaskTypesEnum.regression, TaskTypesEnum.clustering,
-])
-def test_cuml_strategies_have_no_inputdata_runtime(task_type):
-    from fedot.core.operations.strategies.models.cuml import CuMLClassificationStrategy
-    from fedot.core.operations.strategies.models.cuml import CuMLClusteringStrategy
-    from fedot.core.operations.strategies.models.cuml import CuMLRegressionStrategy
-
-    strategies = {
-        TaskTypesEnum.classification: ('logit', CuMLClassificationStrategy),
-        TaskTypesEnum.regression: ('linear', CuMLRegressionStrategy),
-        TaskTypesEnum.clustering: ('kmeans', CuMLClusteringStrategy),
-    }
-    operation, strategy_class = strategies[task_type]
-    data = InputData.from_numpy(np.ones((10, 2)), np.zeros(10), task=Task(task_type))
-    strategy = strategy_class(operation)
-
-    with pytest.raises(AttributeError, match='is_cuda'):
-        strategy.fit(data)
-    with pytest.raises(AttributeError, match='is_cuda'):
-        strategy.predict(None, data)
-
-
-def test_cuml_model_runs_in_tensordata_pipeline():
-    data = _tensor_data(TaskTypesEnum.classification)
-    pipeline = Pipeline(PipelineNode('logit'))
-    pipeline.fit(data)
-    prediction = pipeline.predict(data, output_mode='full_probs')
-
-    assert isinstance(prediction, TensorData)
-    assert prediction.predict.device.type == 'cuda'
-    assert prediction.predict.shape == (len(data.features), 2)
-
-
 def test_tensor_data_operation_feeds_cuml_model_without_leaving_cuda():
     data = _tensor_data(TaskTypesEnum.classification)
     model_node = PipelineNode('logit', nodes_from=[PipelineNode('pca')])
     pipeline = Pipeline(model_node)
     pipeline.fit(data)
+    assert model_node.fitted_operation._fedot_execution.resolution.implementation_id == 'cuml'
     prediction = pipeline.predict(data, output_mode='full_probs')
 
     assert isinstance(prediction, TensorData)

@@ -5,7 +5,7 @@ import copy
 from dataclasses import replace
 import functools
 import random
-from typing import Any, Optional, Sequence
+from typing import Any, Callable, Optional, Sequence
 
 from golem.utilities.utilities import determine_n_jobs
 import numpy as np
@@ -23,6 +23,28 @@ from fedot.core.operations.implementations.base import ModelImplementation
 from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.repository.tasks import TaskTypesEnum
+
+
+def _predict_in_batches(predict_batch: Callable[..., torch.Tensor], batch_size: int,
+                        *features: torch.Tensor, labels: bool = False) -> torch.Tensor:
+    """Write batches directly to the result, reducing class probabilities to indices when requested."""
+    n_rows = len(features[0])
+    if batch_size <= 0:
+        raise ValueError('batch_size must be positive')
+
+    def predict(rows: slice):
+        batch = predict_batch(*(x[rows] for x in features))
+        return batch.argmax(dim=-1) if labels else batch
+
+    first = predict(slice(0, batch_size))
+    if n_rows <= batch_size:
+        return first
+    output = first.new_empty((n_rows, *first.shape[1:]))
+    output[:batch_size] = first
+    for start in range(batch_size, n_rows, batch_size):
+        rows = slice(start, start + batch_size)
+        output[rows] = predict(rows)
+    return output
 
 
 class TorchTabularModel(ModelImplementation):
@@ -188,7 +210,7 @@ class TorchTabularModel(ModelImplementation):
         return float(self._loss(self.module(features), target).detach().cpu())
 
     @torch.inference_mode()
-    def _prediction(self, input_data: TensorData) -> torch.Tensor:
+    def _prediction(self, input_data: TensorData, *, labels: bool = False) -> torch.Tensor:
         if self.module is None:
             raise ValueError(f'{self.__class__.__name__} is not fitted yet')
         features = input_data.features
@@ -198,11 +220,10 @@ class TorchTabularModel(ModelImplementation):
         source_device = features.device
         features = self._scale(features.to(self.device, dtype=torch.float32))
         self.module.eval()
-        predictions = [
-            self.module(batch)
-            for batch in features.split(self.batch_size)
-        ]
-        return self._postprocess_prediction(torch.cat(predictions)).to(source_device)
+        return _predict_in_batches(self._predict_batch, self.batch_size, features, labels=labels).to(source_device)
+
+    def _predict_batch(self, features: torch.Tensor) -> torch.Tensor:
+        return self._postprocess_prediction(self.module(features))
 
     @abstractmethod
     def _prepare_target(self, target: torch.Tensor, train_idx: torch.Tensor) -> torch.Tensor:
@@ -246,9 +267,8 @@ class TorchClassificationModel(TorchTabularModel):
         return replace(input_data, predict=self._prediction(input_data))
 
     def predict(self, input_data: TensorData) -> TensorData:
-        probabilities = self._prediction(input_data)
-        classes = self.classes_.to(probabilities.device)
-        return replace(input_data, predict=classes[probabilities.argmax(dim=-1)])
+        indices = self._prediction(input_data, labels=True)
+        return replace(input_data, predict=self.classes_.to(indices.device)[indices])
 
 
 class TorchRegressionModel(TorchTabularModel):
@@ -512,7 +532,7 @@ class NeuralTabularModelImplementation(ModelImplementation):
 
     @torch.inference_mode()
     @scoped_torch_threads
-    def _predict_raw(self, input_data: TensorData) -> torch.Tensor:
+    def _predict_raw(self, input_data: TensorData, *, labels: bool = False) -> torch.Tensor:
         original = input_data.get_not_encoded_data()
         x_num, x_cat = self.preprocessor.transform(as_numpy(original.numerical_features),
                                                    original.categorical_features)
@@ -522,28 +542,21 @@ class NeuralTabularModelImplementation(ModelImplementation):
 
         self.model.eval()
         eval_batch_size = self.params.get('eval_batch_size', 1024)
-        predictions = []
-        for batch_idx in torch.arange(len(x_num), device=self.device_).split(eval_batch_size):
-            prediction = self._forward(x_num[batch_idx], x_cat[batch_idx])
-            if self._is_classification:
-                prediction = F.softmax(prediction, dim=-1)
-            else:
-                prediction = prediction.squeeze(-1)
-            prediction = self._aggregate_prediction(prediction)
-            if not self._is_classification:
-                prediction = prediction * self.y_std_ + self.y_mean_
-            predictions.append(prediction)
-        return torch.cat(predictions)
+        return _predict_in_batches(self._predict_batch, eval_batch_size, x_num, x_cat, labels=labels)
+
+    def _predict_batch(self, x_num: torch.Tensor, x_cat: torch.Tensor) -> torch.Tensor:
+        prediction = self._forward(x_num, x_cat)
+        if self._is_classification:
+            return self._aggregate_prediction(F.softmax(prediction, dim=-1))
+        return self._aggregate_prediction(prediction.squeeze(-1)) * self.y_std_ + self.y_mean_
 
     def _aggregate_prediction(self, prediction: torch.Tensor) -> torch.Tensor:
         return prediction
 
     def predict(self, input_data: TensorData):
-        raw_prediction = self._predict_raw(input_data)
+        prediction = self._predict_raw(input_data, labels=self._is_classification)
         if self._is_classification:
-            prediction = self._decode_prediction(raw_prediction.argmax(dim=1))
-        else:
-            prediction = raw_prediction
+            prediction = self._decode_prediction(prediction)
         return self._output(input_data, prediction)
 
     def predict_proba(self, input_data: TensorData):
@@ -874,6 +887,13 @@ class FTTransformerRegressor(FTTransformerImplementation):
 
 
 class ResNetImplementation(RTDLImplementation):
+    def _batch_indices(self, n_train: int, batch_size: int):
+        # BatchNorm1d needs at least two rows per training batch.
+        if batch_size < 2:
+            raise ValueError('ResNet requires at least two training rows per batch')
+        batches = super()._batch_indices(n_train, batch_size)
+        return batches[:-1] if len(batches[-1]) == 1 else batches
+
     def _make_model(self, n_num_features: int) -> nn.Module:
         from rtdl_revisiting_models import ResNet
         cat_features = sum(

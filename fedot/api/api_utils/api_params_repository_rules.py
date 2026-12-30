@@ -28,6 +28,7 @@ def build_default_api_params(task_type: TaskTypesEnum, default_data_dir: str) ->
         metric=None,
         cv_folds=default_cv_folds_for_task(task_type),
         evaluation_mode='default',
+        gpu_jobs=0,
         genetic_scheme=None,
         early_stopping_iterations=None,
         early_stopping_timeout=10,

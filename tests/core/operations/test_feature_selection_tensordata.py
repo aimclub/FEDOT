@@ -14,6 +14,7 @@ from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.operations.strategies.data_operations.common_preprocessing import PreprocessingDataOperationStrategy
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
+from fedot.core.utils import RandomStateHandler
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum
@@ -50,14 +51,13 @@ def test_rfe_preserves_sklearn_masks_targets_and_values(operation, estimator, ta
     source = data(task_type, target_shape)
     params = OperationParameters(n_features_to_select=3, step=2)
     strategy = PreprocessingDataOperationStrategy(operation, params)
-    np.random.seed(42)
     fitted = strategy.fit(source)
     target = source.target.numpy()
     if estimator is LogisticRegression and target.ndim == 2:
         target = target[:, 0]
     reference = RFE(estimator(), n_features_to_select=3, step=2)
-    np.random.seed(42)
-    reference.fit(source.features.numpy(), target)
+    with RandomStateHandler():
+        reference.fit(source.features.numpy(), target)
     np.testing.assert_array_equal(fitted.remain_features_mask.numpy(), reference.support_)
     fitted = pickle.loads(pickle.dumps(fitted))
 

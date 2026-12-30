@@ -47,6 +47,7 @@ def test_api_params_repository_preserves_valid_chunked_ensemble_config():
         'ensemble_params': {'alpha': 0.5},
         'batch_size': 512,
         'min_successful_chunks': 1,
+        'reuse_previous_best_initial_population': False,
     }
 
 
@@ -100,14 +101,14 @@ def test_api_params_repository_rejects_unknown_param_key():
         repository.check_and_set_default_params({'unknown': 1})
 
 
-def test_params_for_composer_requirements_excludes_runtime_cv_folds():
+def test_params_for_composer_requirements_passes_runtime_cv_folds():
     result = ApiParamsRepository.get_params_for_composer_requirements({
         'cv_folds': 5,
         'max_depth': 3,
     })
 
     assert result['max_depth'] == 3
-    assert 'cv_folds' not in result
+    assert result['cv_folds'] == 5
 
 
 def test_params_for_composer_requirements_use_user_seed_for_validation_split():

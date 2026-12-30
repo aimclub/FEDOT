@@ -49,7 +49,8 @@ def run_experiments(timeout: float = None, partitions_n=10, n_jobs=-1):
             auto_model = Fedot(problem=problem, seed=42, timeout=timeout,
                                n_jobs=_n_jobs, logging_level=logging.FATAL,
                                with_tuning=False, preset='fast_train')
-            auto_model.fit(features=train_data_tmp, target='target')
+            train = auto_model.create_data(train_data_tmp, target='target')
+            auto_model.fit(train)
             times[_n_jobs].append((timeit.default_timer() - start_time) / 60)
             c_pipelines = _count_pipelines(auto_model.history)
             pipelines_count[_n_jobs].append(c_pipelines)

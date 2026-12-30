@@ -32,8 +32,11 @@ class PipelineComposerRequirements(GraphRequirements):
     evaluation_mode: PipelineEvaluationMode = PipelineEvaluationMode.default
     random_seed: int = 42
     evaluation_time_constraint: Optional[timedelta] = None
+    gpu_jobs: int = 0
 
     def __post_init__(self):
         super().__post_init__()
         validate_cv_folds(self.cv_folds)
+        if type(self.gpu_jobs) is not int or self.gpu_jobs < 0:
+            raise ValueError('gpu_jobs must be a non-negative integer')
         self.evaluation_mode = resolve_pipeline_evaluation_mode(self.evaluation_mode)

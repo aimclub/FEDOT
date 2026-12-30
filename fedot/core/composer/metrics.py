@@ -168,6 +168,16 @@ class QualityMetric(Metric):
     #     return reference_data, results
 
 
+def root_mean_squared_error(y_true, y_pred, **kwargs):
+    """Array metric used by standalone examples, including scikit-learn versions before 1.4."""
+    try:
+        from sklearn.metrics import root_mean_squared_error as rmse
+    except ImportError:
+        from sklearn.metrics import mean_squared_error
+        return mean_squared_error(y_true, y_pred, squared=False, **kwargs)
+    return rmse(y_true, y_pred, **kwargs)
+
+
 class RMSE(QualityMetric):
     default_value = sys.maxsize
 

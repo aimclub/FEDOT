@@ -383,6 +383,7 @@ class FedotBuilder:
             max_pipeline_fit_time: Optional[int] = DEFAULT_VALUE,
             collect_intermediate_metric: bool = DEFAULT_VALUE,
             *, evaluation_mode: Union[PipelineEvaluationMode, str] = DEFAULT_VALUE,
+            gpu_jobs: int = DEFAULT_VALUE,
     ) -> FedotBuilder:
         """ Sets parameters of ML pipelines quality evaluation.
 
@@ -406,6 +407,8 @@ class FedotBuilder:
                     - pipeline complexity (task-independent) -> \
                         :class:`~fedot.core.repository.metrics_repository.ComplexityMetricsEnum`
 
+            gpu_jobs: concurrent CUDA workers for CPU-resident tabular CV search. Defaults to 0.
+
             evaluation_mode: pipeline evaluation mode: ``'default'`` for the standard data-split evaluation
                 or ``'oof'`` for layer-wise out-of-fold evaluation. Defaults to ``'default'``.
 
@@ -428,6 +431,7 @@ class FedotBuilder:
         self.__update_params(
             metric=metric,
             evaluation_mode=evaluation_mode,
+            gpu_jobs=gpu_jobs,
             cv_folds=cv_folds,
             max_pipeline_fit_time=max_pipeline_fit_time,
             collect_intermediate_metric=collect_intermediate_metric,
@@ -441,6 +445,8 @@ class FedotBuilder:
             use_optional_preprocessing: bool = DEFAULT_VALUE,
             sampling_config: Dict[str, Any] = DEFAULT_VALUE,
             chunked_ensemble_config: Dict[str, Any] = DEFAULT_VALUE,
+            use_cache: bool = DEFAULT_VALUE,
+            tensor_data_config: Dict[str, Any] = DEFAULT_VALUE,
     ) -> FedotBuilder:
         """ Sets parameters of input data preprocessing.
 
@@ -461,6 +467,10 @@ class FedotBuilder:
             chunked_ensemble_config: optional configuration of chunked ensemble validation and aggregation.
                 Used only when sampling stage runs in ``chunking`` mode.
 
+            use_cache: whether FEDOT may use the disk cache.
+
+            tensor_data_config: default data creation options for ``Fedot.create_data``.
+
         Returns:
             :class:`FedotBuilder` instance.
         """
@@ -470,6 +480,8 @@ class FedotBuilder:
             use_optional_preprocessing=use_optional_preprocessing,
             sampling_config=sampling_config,
             chunked_ensemble_config=chunked_ensemble_config,
+            use_cache=use_cache,
+            tensor_data_config=tensor_data_config,
         )
         return self
 

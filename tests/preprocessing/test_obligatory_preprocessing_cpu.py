@@ -203,6 +203,8 @@ def test_categorical_text():
     assert isinstance(td.features, torch.Tensor)
     assert td.features.ndim == 2
     assert td.features.shape[1] == 768 * 2 + 3
+    for source in (0, 1):
+        assert list(td.idx_mapping.values()).count(source) == 768
 
 
 @pytest.mark.unit

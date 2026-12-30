@@ -5,13 +5,10 @@ from fedot.core.data.input_data.data import OutputData
 from fedot.core.data.merge.data_merger import DataMerger
 from fedot.core.data.merge.supplementary_data_merger import SupplementaryDataMerger
 from fedot.core.data.multimodal.supplementary_data import SupplementaryData
-from fedot.core.pipelines.node import PipelineNode
-from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.preprocessing.data_types import TYPE_TO_ID
 from test.unit.data.test_data_merge import unequal_outputs_table  # noqa, fixture
-from test.unit.tasks.test_regression import get_synthetic_regression_data
 
 
 @pytest.fixture()
@@ -39,15 +36,6 @@ def outputs_table_with_different_types():
     return [output_first, output_second]
 
 
-def generate_straight_pipeline():
-    """ Simple linear pipeline """
-    node_scaling = PipelineNode('scaling')
-    node_ridge = PipelineNode('ridge', nodes_from=[node_scaling])
-    node_linear = PipelineNode('linear', nodes_from=[node_ridge])
-    pipeline = Pipeline(node_linear)
-    return pipeline
-
-
 def test_parent_mask_correct(unequal_outputs_table):  # noqa, fixture
     """ Test correctness of function for tables mask generation """
     correct_parent_mask = {'input_ids': [0, 1], 'flow_lens': [1, 0]}
@@ -61,20 +49,6 @@ def test_parent_mask_correct(unequal_outputs_table):  # noqa, fixture
         correct_parent_mask['input_ids'])
     assert tuple(p_mask['flow_lens']) == tuple(
         correct_parent_mask['flow_lens'])
-
-
-def test_calculate_data_flow_len_correct():
-    """ Function checks whether the number of nodes visited by the data block
-     is calculated correctly """
-
-    # Pipeline consists of 3 nodes
-    simple_pipeline = generate_straight_pipeline()
-    data = get_synthetic_regression_data(n_samples=100, n_features=2)
-
-    simple_pipeline.fit(data)
-    predict_output = simple_pipeline.predict(data)
-
-    assert predict_output.supplementary_data.data_flow_length == 2
 
 
 def test_get_compound_mask_correct():

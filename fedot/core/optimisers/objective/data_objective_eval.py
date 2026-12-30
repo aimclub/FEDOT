@@ -1,10 +1,12 @@
 """Effectful evaluator; decisions and outcomes live in evaluation_contracts."""
 import sys
 from collections import OrderedDict
+from copy import copy
 from dataclasses import replace
 from datetime import timedelta
 from functools import partial
 from math import isfinite
+from time import monotonic
 from typing import Callable, Iterable, Optional, Tuple
 
 from golem.core.log import default_log
@@ -23,11 +25,13 @@ from fedot.core.data.tensor_data import TensorData
 from fedot.core.optimisers.objective.evaluation_contracts import (
     AttemptRecord, EvaluationComplete, EvaluationFailure, EvaluationIncomplete,
     EvaluationOutcome, EvaluationReused, FailureKind, FoldRecord,
-    PipelineValidator, RetryPolicy, failure_from_exception, should_retry, validate_pipeline,
+    PipelineValidator, RetryPolicy, failure_from_exception, is_evaluation_time_exhausted,
+    remaining_evaluation_time, should_retry, validate_pipeline,
 )
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.optimisers.objective.evaluation_strategies import EvaluationStrategy, FoldEvaluationStrategy
 from fedot.core.optimisers.objective.metrics_objective import MetricsObjective
+from fedot.utilities.debug import report_pipeline_fit_error
 
 TensorDataSource = Callable[[], Iterable[Tuple[TensorData, TensorData]]]
 DataSource = TensorDataSource
@@ -42,6 +46,8 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
     OOF execution. Retries, metrics and cleanup share the same owner.
     ``do_unfit=False`` retains only the final successful model for legacy callers;
     intermediate and failed attempts always release their fitted state.
+    ``time_constraint`` limits one fit, ``evaluation_time_constraint`` the whole
+    evaluation of a candidate (all folds, or the complete OOF execution).
     """
 
     def __init__(self, objective: Objective, data_producer: Optional[TensorDataSource],
@@ -55,7 +61,8 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                  expected_folds: Optional[int] = None,
                  cache_namespace: str = 'fedot-evaluation-v1',
                  result_cache_size: int = 256,
-                 evaluation_strategy: Optional[EvaluationStrategy] = None):
+                 evaluation_strategy: Optional[EvaluationStrategy] = None,
+                 evaluation_time_constraint: Optional[timedelta] = None):
         super().__init__(objective, eval_n_jobs=eval_n_jobs)
         if expected_folds is not None and (
                 isinstance(expected_folds, bool) or not isinstance(expected_folds, int) or expected_folds < 1):
@@ -69,6 +76,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         self._data_producer = data_producer
         self._evaluation_strategy = evaluation_strategy or FoldEvaluationStrategy()
         self._time_constraint = time_constraint
+        self._evaluation_time_constraint = evaluation_time_constraint
         self._validation_blocks = validation_blocks
         self._operations_cache = operations_cache
         self._predictions_cache = predictions_cache
@@ -83,6 +91,31 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         self._fold_context_version = None
         self._fold_context_templates = ()
         self.last_outcome: Optional[EvaluationOutcome] = None
+
+    @property
+    def parallel_folds(self) -> Optional[TensorDataFoldSource]:
+        """Only independent CPU-resident CV cases can be distributed across workers.
+
+        A single deadline, retained fit or custom strategy needs the full lifecycle.
+        A CUDA-resident dataset already determines placement for the entire graph.
+        """
+        source = self._data_producer
+        if (isinstance(source, TensorDataFoldSource) and source.data.device.type == 'cpu'
+                and type(self._evaluation_strategy) is FoldEvaluationStrategy and self._do_unfit
+                and self._evaluation_time_constraint is None and self._eval_n_jobs == 1
+                and self.expected_folds in (None, len(source.indices))):
+            return source
+        return None
+
+    def for_fold(self, index: int, cuda_operations: frozenset[str]):
+        """Share the source and lifecycle, preserving the original fold's cache identity."""
+        worker = copy(self)
+        worker._evaluation_strategy = FoldEvaluationStrategy(index)
+        worker.expected_folds = 1
+        worker._completed = OrderedDict()
+        if cuda_operations:
+            worker.cache_namespace = stable_hash((self.cache_namespace, 'cuda', sorted(cuda_operations)))
+        return worker
 
     def evaluate(self, graph: Pipeline) -> Fitness:
         outcome = self.evaluate_result(graph)
@@ -110,7 +143,8 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
 
         evaluation_key = stable_hash((tuple(case.cache_key for case in cases), self._validation_blocks,
                                       tuple(self._objective.metric_names), self._eval_n_jobs,
-                                      str(self._time_constraint), self._objective.is_multi_objective))
+                                      str(self._time_constraint), str(self._evaluation_time_constraint),
+                                      self._objective.is_multi_objective))
         if self._do_unfit and evaluation_key in self._completed:
             self._completed.move_to_end(evaluation_key)
             if graph.is_fitted:
@@ -125,11 +159,18 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                                 'a prefitted pipeline cannot be reused across multiple folds', count)
 
         records, attempts = [], []
+        started = monotonic()
         for fold_id, case in enumerate(cases):
             for attempt in range(1, self.retry_policy.max_attempts + 1):
+                remaining = remaining_evaluation_time(self._evaluation_time_constraint, monotonic() - started)
+                if is_evaluation_time_exhausted(remaining):
+                    self.last_outcome = EvaluationIncomplete(
+                        candidate_id, count, tuple(records), tuple(attempts),
+                        EvaluationFailure(FailureKind.TIMEOUT, 'candidate evaluation time limit is reached'))
+                    return self.last_outcome
                 metrics, failure, cleanup_failure = self._attempt(
                     graph, case, fold_id == count - 1,
-                    len(records[0].metrics) if records else None)
+                    len(records[0].metrics) if records else None, remaining)
                 attempts.append(AttemptRecord(fold_id, attempt, failure, cleanup_failure))
                 if cleanup_failure is not None:
                     failure = cleanup_failure
@@ -149,7 +190,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         self.last_outcome = outcome
         return outcome
 
-    def _attempt(self, graph, case, final_fold, expected_metrics):
+    def _attempt(self, graph, case, final_fold, expected_metrics, remaining):
         metrics, failure, cleanup_failure = (), None, None
         phase = FailureKind.FIT
         session = PredictionCacheSession(self._predictions_cache) if self._predictions_cache is not None else None
@@ -161,7 +202,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
             return self._score(prepared, reference, prediction_source, session, case.cache_key)
 
         try:
-            metrics = self._evaluation_strategy.execute(self, graph, case, score, session)
+            metrics = self._evaluation_strategy.execute(self, graph, case, score, session, remaining)
             if not metrics or not all(map(isfinite, metrics)):
                 failure = EvaluationFailure(FailureKind.METRIC, 'objective returned invalid or nonfinite fitness')
             elif expected_metrics is not None and len(metrics) != expected_metrics:
@@ -171,6 +212,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                     operations = snapshot_operations(graph)
         except EXPECTED_ERRORS as error:
             failure = failure_from_exception(error, phase)
+            report_pipeline_fit_error(graph.descriptive_id, error)
         finally:
             # Unexpected exceptions also release state, then propagate unchanged.
             retain = not self._do_unfit and final_fold and failure is None and metrics and sys.exc_info()[0] is None
@@ -249,12 +291,15 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                      for context in self._fold_context_templates)
 
     def prepare_graph(self, graph: Pipeline, train_data: TensorData,
-                      fold_id=None, n_jobs: int = -1, *, prediction_cache=None) -> Pipeline:
+                      fold_id=None, n_jobs: int = -1, *, prediction_cache=None,
+                      time_constraint: Optional[timedelta] = None) -> Pipeline:
+        """Fit for one case; ``time_constraint`` overrides the per-fit limit when bounded by the candidate budget."""
         if graph.is_fitted:
             return graph
         if self._operations_cache is not None:
             graph.try_load_from_cache(self._operations_cache, fold_id)
-        graph.fit(train_data, n_jobs=n_jobs, time_constraint=self._time_constraint,
+        graph.fit(train_data, n_jobs=n_jobs,
+                  time_constraint=self._time_constraint if time_constraint is None else time_constraint,
                   predictions_cache=self._predictions_cache if prediction_cache is None else prediction_cache,
                   fold_id=fold_id)
         return graph

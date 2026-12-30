@@ -122,7 +122,22 @@ class PolyFeaturesImplementation(TensorDataOperationImplementation):
         if data.features_names is not None:
             names = [data.features_names[column] for column in retained]
             names += [' '.join(str(data.features_names[column]) for column in term) for term in self.terms]
+            names = unique_names(names)
         return replace(data, features=features, predict=None, idx_mapping=mapping,
                        categorical_idx=categorical,
                        numerical_idx=[pos for pos in range(features.shape[1]) if pos not in categorical],
                        features_names=names, fingerprint=None)
+
+
+def unique_names(names: list) -> list:
+    """Suffix repeated names: a product named like an input column (e.g. after a second polynomial step) must
+    stay distinguishable, as models such as CatBoost reject repeated feature names."""
+    seen, result = set(), []
+    for name in names:
+        candidate, number = name, 1
+        while candidate in seen:
+            number += 1
+            candidate = f'{name}_{number}'
+        seen.add(candidate)
+        result.append(candidate)
+    return result

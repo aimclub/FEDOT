@@ -43,7 +43,6 @@ seaborn>=0.9.0, <1.0.0
 
 # Validation
 marshmallow>=3.20,<4
-typing>=3.7.0
 
 # Misc
 setuptools>=77, <81
@@ -61,6 +60,7 @@ testfixtures>=6.18.0, <9.0.0
 pymonad==2.4.0
 python-dotenv>=1,<2
 cloudpickle>=3,<4
+sampling-zoo>=0.1.0,<1.0.0
 
 # cupy-cuda12x==13.5.1
 # cudf-cu12==25.8.0

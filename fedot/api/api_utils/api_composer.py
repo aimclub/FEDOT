@@ -8,12 +8,14 @@ from golem.core.log import default_log
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 from golem.core.tuning.simultaneous import SimultaneousTuner
 
-from fedot.api.api_utils.api_composer_rules import build_cache_init_plan, build_tuner_plan
+from fedot.api.api_utils.api_composer_rules import build_cache_init_plan, build_tuner_plan, plan_composition_budget
 from fedot.api.api_utils.api_params_rules import resolve_operations_execution_scope
 from fedot.api.api_utils.api_run_planner import FinalFitAction, build_composer_execution_plan, plan_final_fit
 from fedot.api.api_utils.assumptions.assumptions_handler import AssumptionsHandler
+from fedot.api.api_utils.assumptions.memory_safety import memory_safe_operations
 from fedot.api.api_utils.params import ApiParams
 from fedot.api.api_utils.predefined_model import PredefinedModel
+from fedot.api.api_utils.presets import OperationsPreset
 from fedot.api.time import ApiTime
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
@@ -51,6 +53,10 @@ class ApiComposer:
         self.operations_cache: Optional[OperationsCache] = None
         self.predictions_cache: Optional[PredictionsCache] = None
         self.timer = None
+        # Already fitted (on a split) and checked; a fallback when the final pipeline cannot be fitted in time.
+        self.fitted_initial_assumption: Optional[Pipeline] = None
+        # Limit on the whole evaluation of one candidate during composition (None: unlimited).
+        self.composition_evaluation_timeout: Optional[datetime.timedelta] = None
         # status flag indicating that composer step was applied
         self.was_optimised = False
         # status flag indicating that tuner step was applied`
@@ -121,6 +127,7 @@ class ApiComposer:
 
             initial_assumption, fitted_assumption = self.propose_and_fit_initial_assumption(
                 train_data)
+            self.fitted_initial_assumption = fitted_assumption
 
             multi_objective = len(self.metrics) > 1
             self.params.init_params_for_composing(self.timer.timedelta_composing, multi_objective,
@@ -140,8 +147,7 @@ class ApiComposer:
                 initial_pipelines=initial_pipelines,
             )
 
-        timeout_for_tuning = abs(
-            self.timer.determine_resources_for_tuning()) / 60
+        timeout_for_tuning = max(0., self.timer.determine_resources_for_tuning()) / 60
         execution_plan = build_composer_execution_plan(
             with_tuning=with_tuning,
             have_time_for_composing=self.was_optimised,
@@ -152,7 +158,7 @@ class ApiComposer:
         if execution_plan.should_tune:
             with fedot_composer_timer.launch_tuning('composing'):
                 best_pipeline = self.tune_final_pipeline(
-                    train_data, best_pipeline, execution_plan)
+                    train_data, best_pipeline, execution_plan, history=gp_composer.history)
         elif with_tuning:
             self.log.message(
                 f'Time for pipeline composing was {str(self.timer.composing_spend_time)}.\n'
@@ -220,6 +226,7 @@ class ApiComposer:
                         self.log,
                         use_optional_preprocessing=self.params.get(
                             'use_optional_preprocessing', True),
+                        n_jobs=self.params.n_jobs,
                     ).fit()
                     best_pipeline_candidates = [pipeline]
                     history = None
@@ -356,6 +363,7 @@ class ApiComposer:
 
     def propose_and_fit_initial_assumption(self, train_data: TensorData) -> Tuple[Sequence[Pipeline], Pipeline]:
         """Method for obtaining and fitting initial assumption."""
+        memory_limited = self._limit_operations_by_memory(train_data)
         assumption_handler = AssumptionsHandler(train_data)
         initial_assumption = assumption_handler.propose_assumptions(
             self.params.get('initial_assumption'),
@@ -380,11 +388,57 @@ class ApiComposer:
             f'Taking into account n_folds={self.params.data["cv_folds"]}, estimated fit time for initial assumption '
             f'is {round(self.timer.assumption_fit_spend_time.total_seconds(), 1)} sec.')
 
+        self._apply_composition_budget(memory_limited)
+
         preset = self.params.get('preset')
         self.params.update(preset=assumption_handler.propose_preset(
             preset, self.timer, n_jobs=self.params.n_jobs))
 
         return initial_assumption, fitted_assumption
+
+    def _limit_operations_by_memory(self, train_data: TensorData) -> bool:
+        """Drop memory-heavy models from an automatic search on a large multiclass task."""
+        if self.params.get('initial_assumption') is not None:
+            return False
+        candidates = self.params.get('available_operations')
+        if candidates is None:
+            scope = resolve_operations_execution_scope(train_data)
+            candidates = OperationsPreset(self.params.task, self.params.get('preset')).filter_operations_by_preset(
+                data_device=scope.device, multi_output=scope.multi_output)
+        safe_operations = memory_safe_operations(train_data, candidates)
+        if safe_operations is candidates:
+            return False
+        self.params['available_operations'] = safe_operations
+        max_arity = self.params.get('max_arity')
+        self.params['max_arity'] = 1 if max_arity is None else min(max_arity, 1)
+        self.log.info('Large multiclass workload: limiting model candidates and pipeline branching '
+                      'to keep tree fits within memory; search and tuning remain enabled.')
+        return True
+
+    def _apply_composition_budget(self, memory_limited: bool = False):
+        cv_folds, pop_size = self.params.get('cv_folds'), self.params.get('pop_size')
+        estimated_cv_seconds = self.timer.assumption_fit_spend_time.total_seconds()
+        plan = plan_composition_budget(
+            with_tuning=self.params.get('with_tuning'),
+            total_minutes=self.timer.time_for_automl,
+            composing_minutes=self.timer.timeout_for_composing,
+            estimated_cv_seconds=estimated_cv_seconds,
+            cv_folds=cv_folds, pop_size=pop_size, n_jobs=self.params.n_jobs, memory_limited=memory_limited)
+        self.composition_evaluation_timeout = plan.evaluation_time_constraint
+        if plan.pop_size != pop_size:
+            self.params['pop_size'] = plan.pop_size
+            self.log.info(f'Expensive workload: reducing population from {pop_size} to {plan.pop_size} '
+                          'to fit evolutionary generations in the time budget.')
+        if plan.evaluation_time_constraint is None:
+            return
+        self.timer.timeout_for_composing = plan.composing_minutes
+        if plan.cv_folds != cv_folds:
+            self.params['cv_folds'] = plan.cv_folds
+            self.timer.assumption_fit_spend_time = self.timer.assumption_fit_spend_time_single_fold * plan.cv_folds
+            self.log.info(f'Expensive evolutionary CV: reducing folds from {cv_folds} to {plan.cv_folds}.')
+        self.log.info(f'Expensive evolutionary CV: {round(plan.composing_minutes * 60)} sec. for composition '
+                      f'and at most {round(plan.evaluation_time_constraint.total_seconds())} sec. per candidate; '
+                      'time is reserved for tuning.')
 
     def compose_pipeline(self,
                          train_data: TensorData,
@@ -395,6 +449,7 @@ class ApiComposer:
                              Pipeline, List[Pipeline], GPComposer
     ]:
         initial_population = self._merge_initial_pipelines(initial_assumption, initial_pipelines)
+        self.params.composer_requirements.evaluation_time_constraint = self.composition_evaluation_timeout
 
         gp_composer: GPComposer = (ComposerBuilder(task=self.params.task)
                                    .with_requirements(self.params.composer_requirements)
@@ -436,6 +491,11 @@ class ApiComposer:
             pipeline.log = self.log
         best_pipeline = best_pipelines[0] if isinstance(
             best_pipelines, Sequence) else best_pipelines
+        if best_pipeline is None:
+            # An interrupted generation can leave no valid graph; never pass None to tuning or the final fit.
+            self.log.warning('Evolution returned no valid pipeline; using the fitted initial assumption.')
+            best_pipeline = fitted_assumption
+            best_pipeline_candidates = [fitted_assumption]
         return best_pipeline, best_pipeline_candidates, gp_composer
 
     def tune_final_pipeline(
@@ -443,25 +503,36 @@ class ApiComposer:
         train_data: TensorData,
         pipeline_gp_composed: Pipeline,
         execution_plan=None,
+        history: Optional[OptHistory] = None,
     ) -> Pipeline:
         """ Launch tuning procedure for obtained pipeline by composer """
-        timeout_for_tuning = execution_plan.tuning_timeout_minutes if execution_plan else abs(
-            self.timer.determine_resources_for_tuning()) / 60
+        timeout_for_tuning = execution_plan.tuning_timeout_minutes if execution_plan else max(
+            0., self.timer.determine_resources_for_tuning()) / 60
         tuner_plan = build_tuner_plan(
             metrics=self.metrics,
             timeout_minutes=timeout_for_tuning,
             iterations=DEFAULT_TUNING_ITERATIONS_NUMBER,
+            cv_folds=self.params.get('cv_folds'),
+            initial_fold_seconds=self.timer.assumption_fit_spend_time_single_fold.total_seconds(),
+            # The fit time of the initial assumption does not predict the cost of an evolved multi-node graph.
+            complex_pipeline=len(pipeline_gp_composed.nodes) >= 4,
         )
+        if tuner_plan.evaluation_time_constraint is not None:
+            self.log.info(f'Expensive tuning CV: {tuner_plan.cv_folds} folds, '
+                          f'{round(tuner_plan.evaluation_time_constraint.total_seconds())} sec. per trial, '
+                          f'{round(tuner_plan.timeout_minutes * 60)} sec. search; time for final CV is reserved.')
         tuner = (TunerBuilder(self.params.task)
                  .with_tuner(SimultaneousTuner)
                  .with_metric(tuner_plan.metric)
                  .with_iterations(tuner_plan.iterations)
                  .with_timeout(datetime.timedelta(minutes=tuner_plan.timeout_minutes))
                  .with_eval_time_constraint(self.params.composer_requirements.max_graph_fit_time)
-                 .with_cv_folds(self.params.get('cv_folds'))
+                 .with_evaluation_time_constraint(tuner_plan.evaluation_time_constraint)
+                 .with_cv_folds(tuner_plan.cv_folds)
                  .with_random_seed(self.params.composer_requirements.random_seed)
                  .with_evaluation_mode(self.params.composer_requirements.evaluation_mode)
                  .with_n_jobs(self.params.n_jobs)
+                 .with_history(history)
                  .build(train_data))
 
         with self.timer.launch_tuning():

@@ -104,28 +104,20 @@ How to Use
 
 FEDOT provides a high-level API that allows you to use its capabilities in a simple way. The API can be used for classification, regression, and time series forecasting problems.
 
-To use the API, follow these steps:
-
-1. Import ``Fedot`` class
-
-.. code-block:: python
-
- from fedot.api.main import Fedot
-
-2. Initialize the Fedot object and define the type of modeling problem. It provides a fit/predict interface:
-
-- ``Fedot.fit()`` begins the optimization and returns the resulting composite pipeline;
-- ``Fedot.predict()`` predicts target values for the given input data using an already fitted pipeline;
-- ``Fedot.get_metrics()`` estimates the quality of predictions using selected metrics.
-
-NumPy arrays, Pandas DataFrames, and the file's path can be used as sources of input data. In the case below, ``x_train``, ``y_train`` and ``x_test`` are ``numpy.ndarray()``:
+Prepare the training and test sets with ``model.create_data()``. Use ``from_data=train`` to apply
+the training encodings to the test set. ``fit()`` returns the selected pipeline and the
+``predict`` field of the prediction result holds the output tensor.
 
 .. code-block:: python
+
+    from fedot import Fedot
 
     model = Fedot(problem='classification', timeout=5, preset='best_quality', n_jobs=-1)
-    model.fit(features=x_train, target=y_train)
-    prediction = model.predict(features=x_test)
-    metrics = model.get_metrics(target=y_test)
+    train = model.create_data(x_train, target=y_train)
+    pipeline = model.fit(train)
+    test = model.create_data(x_test, target=y_test, from_data=train)
+    prediction = model.predict(test).predict
+    metrics = model.get_metrics(test)
 
 More information about the API is available in the `documentation <https://fedot.readthedocs.io/en/latest/api/api.html>`__ section and advanced approaches are in the `advanced <https://github.com/aimclub/FEDOT/tree/master/examples/advanced>`__ section.
 

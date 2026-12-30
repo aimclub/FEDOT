@@ -5,6 +5,7 @@ import torch
 
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.implementations.data_operations.sklearn_filters import (
+    IsolationForestRegImplementation,
     LinearRegRANSACImplementation,
     NonLinearRegRANSACImplementation
 )
@@ -70,3 +71,19 @@ def test_ransac_recomputes_inliers_for_other_training_rows():
 
     assert transformed.features.shape[0] == 75
     torch.testing.assert_close(transformed.idx, other.idx[5:])
+
+
+def test_isolation_forest_falls_back_to_unfiltered_data_when_no_inliers_found():
+    data = TensorData(idx=torch.arange(5),
+                      features=torch.arange(10.).reshape(5, 2),
+                      target=torch.arange(5.),
+                      task=Task(TaskTypesEnum.regression),
+                      data_type=DataTypesEnum.table)
+    implementation = IsolationForestRegImplementation(OperationParameters())
+    implementation.operation.predict = Mock(return_value=-np.ones(len(data.idx), dtype=int))
+
+    transformed_data = implementation.transform_for_fit(data)
+
+    torch.testing.assert_close(transformed_data.idx, data.idx)
+    torch.testing.assert_close(transformed_data.features, data.features)
+    torch.testing.assert_close(transformed_data.target, data.target)

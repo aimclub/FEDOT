@@ -1,5 +1,4 @@
-from types import SimpleNamespace
-
+import pytest
 import torch
 
 from fedot.core.data.tensor_data.tensor_data import TensorData
@@ -25,103 +24,21 @@ def test_pipeline_postprocess_uses_typed_postprocess_plan():
     assert postprocessed.predict.tolist() == [1.0, 2.0]
 
 
-def test_pipeline_fit_assigns_data_and_delegates_to_internal_fit():
+@pytest.mark.parametrize('mode', ['labels', OutputModeEnum.AUTO])
+def test_pipeline_fits_root_and_returns_labels_without_mutating_inputs(mode):
+    data = TensorData(Task(TaskTypesEnum.classification), DataTypesEnum.tabular,
+                      torch.arange(20, dtype=torch.float32).reshape(10, 2),
+                      target=torch.arange(10) % 2, idx=torch.arange(10))
     pipeline = Pipeline(PipelineNode('logit'))
-    assigned = []
-    pipeline._assign_data_to_nodes = lambda data: assigned.append(data) or data
-    pipeline._fit = lambda tensor_data=None, **kwargs: ('fitted', tensor_data)
-    tensor_data = SimpleNamespace(name='tensor-data')
 
-    result = pipeline.fit(tensor_data)
+    train_output = pipeline.fit(data)
+    prediction = pipeline.predict(data, output_mode=mode)
 
-    assert result == ('fitted', tensor_data)
-    assert len(assigned) == 1
-    assert assigned[0] is not tensor_data
-
-
-def test_pipeline_predict_assigns_data_and_delegates_to_root_node():
-    pipeline = Pipeline()
-    assigned = []
-    captured = {}
-    pipeline._assign_data_to_nodes = lambda data: assigned.append(data) or data
-    pipeline._postprocess = lambda result, output_mode: (
-        'postprocessed', result, output_mode)
-
-    original_is_fitted = Pipeline.is_fitted
-    original_root_node = Pipeline.root_node
-    Pipeline.is_fitted = property(lambda self: True)
-    Pipeline.root_node = property(lambda self: SimpleNamespace(
-        predict=lambda tensor_data, output_mode, predictions_cache, fold_id: (
-            captured.update({
-                'tensor_data': tensor_data,
-                'output_mode': output_mode,
-            }),
-            TensorData(
-                task=Task(TaskTypesEnum.ts_forecasting,
-                          TsForecastingParams(forecast_length=2)),
-                data_type=DataTypesEnum.ts,
-                features=torch.zeros((2, 1)),
-                predict=torch.tensor([[1.0], [2.0]]),
-            ),
-        )[1]
-    ))
-
-    try:
-        tensor_data = TensorData(
-            task=Task(TaskTypesEnum.classification),
-            data_type=DataTypesEnum.tabular,
-            features=torch.zeros((2, 2)),
-            target=torch.tensor([0, 1]),
-        )
-        result = pipeline.predict(tensor_data, output_mode='labels')
-    finally:
-        Pipeline.is_fitted = original_is_fitted
-        Pipeline.root_node = original_root_node
-
-    assert len(assigned) == 1
-    assert assigned[0] is not tensor_data
-    assert captured['tensor_data'] is assigned[0]
-    assert captured['output_mode'] == 'labels'
-    assert result[0] == 'postprocessed'
-    assert result[2] is OutputModeEnum.RAW
-
-
-def test_pipeline_predict_auto_classification_passes_labels_to_node():
-    pipeline = Pipeline()
-    captured = {}
-    pipeline._assign_data_to_nodes = lambda data: data
-    pipeline._postprocess = lambda result, output_mode: (
-        'postprocessed', result, output_mode)
-
-    original_is_fitted = Pipeline.is_fitted
-    original_root_node = Pipeline.root_node
-    Pipeline.is_fitted = property(lambda self: True)
-    Pipeline.root_node = property(lambda self: SimpleNamespace(
-        predict=lambda tensor_data, output_mode, predictions_cache, fold_id: (
-            captured.update({'output_mode': output_mode}),
-            TensorData(
-                task=Task(TaskTypesEnum.classification),
-                data_type=DataTypesEnum.tabular,
-                features=torch.zeros((2, 2)),
-                predict=torch.tensor([0, 1]),
-            ),
-        )[1]
-    ))
-
-    try:
-        tensor_data = TensorData(
-            task=Task(TaskTypesEnum.classification),
-            data_type=DataTypesEnum.tabular,
-            features=torch.zeros((2, 2)),
-            target=torch.tensor([0, 1]),
-        )
-        result = pipeline.predict(tensor_data, output_mode=OutputModeEnum.AUTO)
-    finally:
-        Pipeline.is_fitted = original_is_fitted
-        Pipeline.root_node = original_root_node
-
-    assert captured['output_mode'] == 'labels'
-    assert result[2] is OutputModeEnum.AUTO
+    assert pipeline.is_fitted
+    assert train_output.predict is not None
+    assert prediction.predict.shape == (10,)
+    assert set(prediction.predict.tolist()) <= {0, 1}
+    assert data.predict is None
 
 
 def test_replace_n_jobs_updates_parameters_used_by_fit():

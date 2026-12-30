@@ -1,46 +1,21 @@
 import glob
 import os
 
-import numpy as np
 import pytest
 from sklearn.datasets import load_breast_cancer
 
+from fedot import create_data
 from fedot.core.caching.operations_cache import OperationsCache
-from fedot.core.data.input_data.data import InputData
-from fedot.core.data.split.data_split import train_test_data_setup
+from fedot.core.data.split.data_split import train_test_tensor_data_setup
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
-from fedot.core.repository.dataset_types import DataTypesEnum
-from fedot.core.repository.tasks import Task, TaskTypesEnum
 
 
 @pytest.fixture()
 def data_setup():
-    task = Task(TaskTypesEnum.classification)
     predictors, response = load_breast_cancer(return_X_y=True)
-    np.random.shuffle(predictors)
-    np.random.shuffle(response)
-    response = response[:100]
-    predictors = predictors[:100]
-
-    input_data = InputData(idx=np.arange(0, len(predictors)),
-                           features=predictors,
-                           target=response,
-                           task=task,
-                           data_type=DataTypesEnum.table)
-    train_data, test_data = train_test_data_setup(data=input_data)
-    train_data_x = train_data.features
-    test_data_x = test_data.features
-    train_data_y = train_data.target
-    test_data_y = test_data.target
-
-    train_data = InputData(features=train_data_x, target=train_data_y,
-                           idx=np.arange(0, len(train_data_y)),
-                           task=task, data_type=DataTypesEnum.table)
-    test_data = InputData(features=test_data_x, target=test_data_y,
-                          idx=np.arange(0, len(test_data_y)),
-                          task=task, data_type=DataTypesEnum.table)
-    return train_data, test_data
+    data = create_data(predictors[:100], target=response[:100], use_cache=False)
+    return train_test_tensor_data_setup(data)
 
 
 @pytest.fixture
@@ -175,7 +150,7 @@ def test_cache_actuality_after_model_change(data_setup, cache_cleanup):
 
     pipeline = pipeline_first()
     train, _ = data_setup
-    pipeline.fit(input_data=train)
+    pipeline.fit(train)
     cache.save_pipeline(pipeline)
     new_node = PipelineNode(operation_type='logit')
     pipeline.update_node(old_node=pipeline.root_node.nodes_from[0],
@@ -203,9 +178,9 @@ def test_cache_actuality_after_subtree_change_to_identical(data_setup, cache_cle
     train, _ = data_setup
     pipeline = pipeline_first()
     other_pipeline = pipeline_second()
-    pipeline.fit(input_data=train)
+    pipeline.fit(train)
     cache.save_pipeline(pipeline)
-    other_pipeline.fit(input_data=train)
+    other_pipeline.fit(train)
     cache.save_pipeline(Pipeline(other_pipeline.root_node.nodes_from[0]))
 
     pipeline.update_subtree(pipeline.root_node.nodes_from[0],
@@ -229,9 +204,9 @@ def test_cache_actuality_after_primary_node_changed_to_subtree(data_setup, cache
     train, _ = data_setup
     pipeline = pipeline_first()
     other_pipeline = pipeline_second()
-    pipeline.fit(input_data=train)
+    pipeline.fit(train)
     cache.save_pipeline(pipeline)
-    other_pipeline.fit(input_data=train)
+    other_pipeline.fit(train)
     pipeline.update_subtree(pipeline.root_node.nodes_from[0].nodes_from[0],
                             other_pipeline.root_node.nodes_from[0])
     cache.save_pipeline(Pipeline(other_pipeline.root_node.nodes_from[0]))
@@ -258,7 +233,7 @@ def test_cache_historical_state_using_with_cv(data_setup, cache_cleanup):
     pipeline = pipeline_first()
 
     # pipeline fitted, model goes to cache
-    pipeline.fit(input_data=train)
+    pipeline.fit(train)
     cache.save_pipeline(pipeline, fold_id=cv_fold)
     new_node = PipelineNode(operation_type='logit')
     old_node = pipeline.root_node.nodes_from[0]
@@ -270,7 +245,7 @@ def test_cache_historical_state_using_with_cv(data_setup, cache_cleanup):
     cache.try_load_nodes(pipeline.root_node)
     assert pipeline.root_node.fitted_operation is None
     # fit modified pipeline
-    pipeline.fit(input_data=train)
+    pipeline.fit(train)
     cache.save_pipeline(pipeline, fold_id=cv_fold)
     # cache is actual now
     cache.try_load_nodes(pipeline.root_node, fold_id=cv_fold)
@@ -293,7 +268,7 @@ def test_multi_pipeline_caching_with_cache(data_setup, cache_cleanup):
     other_pipeline = pipeline_first()
 
     # fit other_pipeline that contains the parts identical to main_pipeline
-    other_pipeline.fit(input_data=train)
+    other_pipeline.fit(train)
     cache.save_pipeline(other_pipeline)
 
     nodes_with_non_actual_cache = [main_pipeline.root_node, main_pipeline.root_node.nodes_from[0]] + \
@@ -319,9 +294,9 @@ def test_multi_pipeline_caching_with_cache(data_setup, cache_cleanup):
     prev_pipeline_first = pipeline_third()
     prev_pipeline_second = pipeline_fifth()
 
-    prev_pipeline_first.fit(input_data=train)
+    prev_pipeline_first.fit(train)
     cache.save_pipeline(prev_pipeline_first)
-    prev_pipeline_second.fit(input_data=train)
+    prev_pipeline_second.fit(train)
     cache.save_pipeline(prev_pipeline_second)
 
     nodes_with_non_actual_cache = [

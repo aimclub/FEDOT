@@ -1,3 +1,4 @@
+import pytest
 import os
 
 import numpy as np
@@ -62,6 +63,7 @@ def get_ts_pipelines_for_testing():
     return arima_pipeline, sparse_lagged_pipeline, lagged_pipeline
 
 
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='TS pipeline still uses InputData')
 def test_out_of_sample_ts_forecast_correct():
     simple_length = 2
     multi_length = 10
@@ -84,6 +86,7 @@ def test_out_of_sample_ts_forecast_correct():
     assert len(multi_predicted) == multi_length
 
 
+@pytest.mark.xfail(strict=True, raises=TypeError, reason='TS pipeline still uses InputData')
 def test_not_simple_in_sample_ts_forecast_correct_for_ar_and_arima():
     """
     Test for checking if AR and ARIMA works correctly in insample forecasting task
@@ -127,6 +130,7 @@ def test_not_simple_in_sample_ts_forecast_correct_for_ar_and_arima():
                                               y_pred=predict) < 1
 
 
+@pytest.mark.xfail(strict=True, raises=TypeError, reason='TS pipeline still uses InputData')
 def test_in_sample_ts_models_forecast_correct():
     """
     To be applied in in-sample forecasting method for AR, ARIMA and some other
@@ -153,6 +157,7 @@ def test_in_sample_ts_models_forecast_correct():
         assert metric < 0.001
 
 
+@pytest.mark.xfail(strict=True, raises=AttributeError, reason='TS pipeline still uses InputData')
 def test_fitted_values_correct():
     simple_length, multi_length = 5, 5
     ts_input, _ = prepare_ts_for_in_sample(simple_length, multi_length)

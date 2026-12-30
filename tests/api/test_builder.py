@@ -103,6 +103,14 @@ def test_builder_passes_evaluation_mode_to_composer_requirements(mode):
     assert requirements.cv_folds == 3
 
 
+def test_builder_forwards_tensor_data_settings():
+    model = FedotBuilder('classification').setup_data_preprocessing(
+        use_cache=False, tensor_data_config={'categorical_idx': [1]}).build()
+
+    assert model.use_cache is False
+    assert model.params.tensor_data_config['categorical_idx'] == [1]
+
+
 def test_pipeline_evaluation_preserves_positional_arguments_and_default_mode():
     builder = FedotBuilder('classification')
     builder.setup_pipeline_evaluation('f1', 3, 2, True)

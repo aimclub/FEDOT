@@ -1,6 +1,5 @@
 from fedot.core.data.tensor_data.tensor_data_creator import TensorDataCreator
 from fedot.core.data.tensor_data.tensor_data import TensorData
-from fedot.core.backend.backend import Backend
 import numpy as np
 import pytest
 import torch
@@ -39,7 +38,6 @@ def test_memory_count_gpu():
     Test that the memory count of a TensorData instance on the GPU is correctly calculated,
     including the size of the features tensor and the target tensor if present.
     """
-    Backend().set("gpu")
 
     features = np.random.rand(100, 10)
 
@@ -65,7 +63,6 @@ def test_create_from_numpy_cupy():
     is correctly transferred to CUDA tensors and feature-target separation is preserved.
     """
 
-    Backend().set("gpu")
     features = np.random.rand(100, 10)
 
     td = TensorDataCreator.create(

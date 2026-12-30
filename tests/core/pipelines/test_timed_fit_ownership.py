@@ -108,3 +108,43 @@ def test_timed_worker_cannot_publish_late_prediction_after_timeout(monkeypatch):
     with pytest.raises(RuntimeError, match='closed'):
         pending[0]()
     backend.save_node_prediction.assert_not_called()
+
+
+def _recorded_native_limits(monkeypatch):
+    from fedot.core.operations.implementations.models.boosting import FedotLightGBMImplementation
+
+    seen = []
+    original = FedotLightGBMImplementation._fit_callbacks
+
+    def record(self):
+        seen.append(self.params.get('fit_time_limit'))
+        return original(self)
+
+    monkeypatch.setattr(FedotLightGBMImplementation, '_fit_callbacks', record)
+    return seen
+
+
+def _classification_data():
+    generator = torch.Generator().manual_seed(0)
+    return TensorData(Task(TaskTypesEnum.classification), DataTypesEnum.table,
+                      torch.randn((40, 3), generator=generator), target=torch.arange(40) % 2)
+
+
+def test_timed_fit_gives_boosting_a_native_limit_only_for_this_call(monkeypatch):
+    seen = _recorded_native_limits(monkeypatch)
+    graph = Pipeline(PipelineNode(content={'name': 'lgbm', 'params': {'n_estimators': 5, 'use_eval_set': False}}))
+
+    graph.fit(_classification_data(), time_constraint=timedelta(seconds=10))
+    graph.unfit()
+    graph.fit(_classification_data())
+
+    assert seen == [pytest.approx(9.0), None]
+    assert 'fit_time_limit' not in graph.root_node.parameters
+
+
+def test_explicit_native_limit_is_kept():
+    graph = Pipeline(PipelineNode(content={'name': 'lgbm', 'params': {'n_estimators': 5, 'fit_time_limit': 7.0}}))
+
+    graph.fit(_classification_data(), time_constraint=timedelta(seconds=10))
+
+    assert graph.root_node.parameters['fit_time_limit'] == 7.0

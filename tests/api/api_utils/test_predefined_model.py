@@ -13,8 +13,9 @@ def test_predefined_model_fit_uses_pipeline_tensor_runtime(monkeypatch):
     captured = {}
 
     class FakePipeline:
-        def fit(self, data):
+        def fit(self, data, n_jobs):
             captured['data'] = data
+            captured['n_jobs'] = n_jobs
 
     monkeypatch.setattr(
         PredefinedModel,
@@ -25,12 +26,13 @@ def test_predefined_model_fit_uses_pipeline_tensor_runtime(monkeypatch):
         predefined_model='logit',
         data=SimpleNamespace(task=SimpleNamespace(task_type='classification')),
         log=SimpleNamespace(message=lambda *args, **kwargs: None),
+        n_jobs=3,
     )
 
     result = model.fit()
 
     assert isinstance(result, FakePipeline)
-    assert captured['data'] == model.data
+    assert captured == {'data': model.data, 'n_jobs': 3}
 
 
 def _data_with_missing_values():
