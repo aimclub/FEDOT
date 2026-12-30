@@ -3,6 +3,7 @@ import pandas as pd
 import pytest
 
 from fedot.api.api_utils.api_data_rules import (
+    check_prediction_data_preparation,
     DataDefinitionResolutionError,
     iter_shared_index_assignments,
     normalize_features_for_definition,
@@ -62,3 +63,9 @@ def test_resolve_strategy_raises_typed_error_for_unsupported_source():
     with pytest.raises(DataDefinitionResolutionError):
         resolve_strategy(123, [(np.ndarray, _StrategyA),
                          (pd.DataFrame, _StrategyB)])
+
+
+def test_prediction_data_must_share_the_training_preparation():
+    check_prediction_data_preparation('train-trace', 'train-trace')
+    with pytest.raises(ValueError, match='from_data=train_data'):
+        check_prediction_data_preparation('train-trace', 'own-trace')

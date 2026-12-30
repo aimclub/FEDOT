@@ -6,7 +6,7 @@ from fedot.api.api_utils.assumptions.assumptions_builder import (
     AssumptionsBuilder,
     UniModalAssumptionsBuilder,
 )
-from fedot.api.api_utils.assumptions.task_assumptions import TensorClassificationAssumptions
+from fedot.api.api_utils.assumptions.task_assumptions import ClassificationAssumptions
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -45,14 +45,15 @@ def test_assumptions_builder_get_uses_unimodal_builder_for_tensordata():
     builder = AssumptionsBuilder.get(_tensor_classification_data())
 
     assert isinstance(builder, UniModalAssumptionsBuilder)
-    assert isinstance(builder.assumptions_generator, TensorClassificationAssumptions)
+    assert isinstance(builder.assumptions_generator, ClassificationAssumptions)
 
 
-def test_tensordata_classification_assumption_uses_torch_linear():
-    pipeline = AssumptionsBuilder.get(_tensor_classification_data()).build()[0]
+def test_tensordata_classification_assumptions_start_from_boosting_ensemble():
+    pipelines = AssumptionsBuilder.get(_tensor_classification_data()).build()
 
-    assert pipeline.root_node.operation.operation_type == 'torch_linear'
-    assert _pipeline_operations(pipeline) == ['torch_linear', 'optional_preprocessing']
+    assert [pipeline.root_node.operation.operation_type for pipeline in pipelines] == [
+        'logit', 'catboost', 'xgboost', 'lgbm', 'rf', 'logit']
+    assert _pipeline_contains_one(pipelines[0], 'optional_preprocessing')
 
 
 def test_tensordata_assumption_skips_optional_preprocessing_when_disabled():
@@ -61,7 +62,7 @@ def test_tensordata_assumption_skips_optional_preprocessing_when_disabled():
         use_optional_preprocessing=False,
     ).build()[0]
 
-    assert pipeline.root_node.operation.operation_type == 'torch_linear'
+    assert pipeline.root_node.operation.operation_type == 'logit'
     assert 'optional_preprocessing' not in _pipeline_operations(pipeline)
 
 

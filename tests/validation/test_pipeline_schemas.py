@@ -5,7 +5,6 @@ from fedot.core.pipelines.schemas import (
     validate_pipeline_is_fitted,
     validate_pipeline_node_has_parent_nodes,
     validate_pipeline_node_parent_operation,
-    validate_single_root_node,
 )
 from fedot.validation.errors import FedotValidationError
 
@@ -35,15 +34,6 @@ def test_validate_pipeline_is_fitted_accepts_true():
 def test_validate_pipeline_is_fitted_rejects_false():
     with pytest.raises(FedotValidationError, match='Pipeline is not fitted yet'):
         validate_pipeline_is_fitted(False)
-
-
-def test_validate_single_root_node_accepts_single_root():
-    validate_single_root_node(1)
-
-
-def test_validate_single_root_node_rejects_multiple_roots():
-    with pytest.raises(FedotValidationError, match='More than 1 root_nodes in pipeline'):
-        validate_single_root_node(2)
 
 
 def test_validate_pipeline_node_has_parent_nodes_accepts_non_empty_parents():

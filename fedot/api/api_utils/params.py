@@ -166,7 +166,7 @@ class ApiParams(UserDict):
         self.init_composer_requirements(datetime_composing, scope)
         self.init_optimizer_params(multi_objective=multi_objective)
         self.init_graph_generation_params(
-            requirements=self.composer_requirements)
+            requirements=self.composer_requirements, scope=scope)
 
     def init_composer_requirements(self, datetime_composing: Optional[datetime.timedelta],
                                    scope: OperationsExecutionScope) -> PipelineComposerRequirements:
@@ -210,7 +210,8 @@ class ApiParams(UserDict):
         self.optimizer_params.seed = seed
         return self.optimizer_params
 
-    def init_graph_generation_params(self, requirements: PipelineComposerRequirements) -> GraphGenerationParams:
+    def init_graph_generation_params(self, requirements: PipelineComposerRequirements,
+                                     scope: OperationsExecutionScope) -> GraphGenerationParams:
         """Method to initialize ``GraphGenerationParameters``"""
         preset = self['preset']
         available_operations = self['available_operations']
@@ -222,7 +223,8 @@ class ApiParams(UserDict):
                                                graph_model_repository=graph_model_repo) if requirements else None)
         self.graph_generation_params = GraphGenerationParams(adapter=PipelineAdapter(),
                                                              rules_for_constraint=rules_by_task(
-                                                                 self.task.task_type),
+                                                                 self.task.task_type,
+                                                                 missing_values=scope.missing_values),
                                                              advisor=advisor,
                                                              node_factory=node_factory)
         return self.graph_generation_params

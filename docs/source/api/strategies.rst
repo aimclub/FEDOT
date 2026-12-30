@@ -83,20 +83,6 @@ Common preprocessing
    :members:
    :no-undoc-members:
 
-Classification and regression preprocessing
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. automodule:: fedot.core.operations.strategies.data_operations.preprocessing
-   :members:
-   :no-undoc-members:
-
-Projections
-^^^^^^^^^^^
-
-.. automodule:: fedot.core.operations.strategies.data_operations.projection
-   :members:
-   :no-undoc-members:
-
 Optional preprocessing
 ^^^^^^^^^^^^^^^^^^^^^^
 

@@ -247,6 +247,12 @@ def test_multi_root_pipeline_raise_exception():
         exc.value) == f'{PIPELINE_ERROR_PREFIX} More than 1 root_nodes in pipeline'
 
 
+def test_verifier_rejects_multi_root_pipeline_without_raising():
+    pipeline = pipeline_with_multiple_roots()
+
+    assert not verify_pipeline(pipeline, task_type=TaskTypesEnum.regression)
+
+
 def test_pipeline_with_primary_nodes_correct():
     pipeline = valid_pipeline()
     assert has_primary_nodes(pipeline)

@@ -3,10 +3,12 @@ from typing import Optional, Any, Union
 
 import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.metrics import auc, roc_curve
 
-from fedot.core.composer.metrics import ROCAUC
+from fedot.core.backend.array_conversions import as_numpy
 from fedot.core.data.input_data.data import InputData, OutputData
 from fedot.core.data.multimodal.multi_modal import MultiModalData
+from fedot.core.data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
 
 
@@ -76,19 +78,18 @@ def plot_forecast(data: [InputData, MultiModalData], prediction: OutputData, in_
         plt.show()
 
 
-def plot_biplot(prediction: OutputData):
+def plot_biplot(prediction: TensorData):
     """
     Function for drawing biplot with regression task.
 
-    :param prediction: the OutputData with prediction and target.
+    :param prediction: the TensorData with prediction and target.
     Target should be not null
     """
-
-    target = prediction.target
-    predict = prediction.predict
-
-    if target is None:
+    if prediction.target is None:
         raise ValueError('Target must be not None to plot biplot')
+
+    target = as_numpy(prediction.target).ravel()
+    predict = as_numpy(prediction.predict).ravel()
 
     plt.figure(figsize=(10, 10))
     plt.scatter(target, predict)
@@ -105,25 +106,20 @@ def plot_biplot(prediction: OutputData):
     plt.show()
 
 
-def plot_roc_auc(data: InputData, prediction: OutputData):
+def plot_roc_auc(data: TensorData, prediction: TensorData):
     """
     Function for drawing roc curve for classification task.
 
-    :param data: the InputData with validation data
-    :param prediction: prediction for data
+    :param data: the TensorData with encoded validation target
+    :param prediction: probabilities for all classes; column ``i`` belongs to encoded class ``i``
     """
-    if data.num_classes == 2 and prediction.predict.shape[1] != 2:
-        fpr, tpr, threshold = ROCAUC.roc_curve(data.target, prediction.predict)
-        roc_auc = ROCAUC.auc(fpr, tpr)
-        plt.plot(fpr, tpr, 'b', label='AUC = %0.2f' % roc_auc)
-        plt.legend(loc='best')
-    else:
-        for i in range(data.num_classes):
-            fpr, tpr, threshold = ROCAUC.roc_curve(data.target, prediction.predict[:, i],
-                                                   pos_label=data.class_labels[i])
-            roc_auc = ROCAUC.auc(fpr, tpr)
-            plt.plot(fpr, tpr, label=f'label-{i} AUC = %0.2f' % roc_auc)
-            plt.legend(loc='best')
+    target = as_numpy(data.target).ravel()
+    probabilities = as_numpy(prediction.predict)
+    classes = [1] if probabilities.shape[1] == 2 else range(probabilities.shape[1])
+    for class_idx in classes:
+        fpr, tpr, _ = roc_curve(target, probabilities[:, class_idx], pos_label=class_idx)
+        plt.plot(fpr, tpr, label=f'label-{class_idx} AUC = %0.2f' % auc(fpr, tpr))
+    plt.legend(loc='best')
     plt.plot([0, 1], [0, 1], 'r--')
     plt.xlim([0, 1])
     plt.ylim([0, 1])

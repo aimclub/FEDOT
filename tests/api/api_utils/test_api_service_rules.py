@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fedot.api.api_utils.api_service_rules import (
     build_explain_plan,
     build_forecast_plan,
@@ -7,6 +9,7 @@ from fedot.api.api_utils.api_service_rules import (
     build_tune_execution_plan,
     resolve_forecast_horizon,
     resolve_predict_proba_mode,
+    train_preparation_path,
 )
 
 
@@ -77,3 +80,8 @@ def test_service_rules_build_forecast_metrics_and_explain_plans():
     assert metrics_plan.output_mode == 'default'
     assert explain_plan.method == 'surrogate_dt'
     assert explain_plan.visualization is False
+
+
+def test_train_preparation_path_lies_in_the_pipeline_folder():
+    assert train_preparation_path('model') == Path('model', 'train_preparation.pkl')
+    assert train_preparation_path(Path('model', 'model.json')) == Path('model', 'train_preparation.pkl')

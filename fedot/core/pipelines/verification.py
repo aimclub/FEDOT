@@ -27,7 +27,8 @@ from fedot.core.pipelines.verification_rules import (
     has_primary_nodes,
     only_non_lagged_operations_are_primary,
     has_correct_location_of_resample,
-    has_no_parallel_branches_with_filtering
+    has_no_parallel_branches_with_filtering,
+    has_imputation_before_missing_values
 )
 from fedot.core.repository.tasks import TaskTypesEnum
 
@@ -58,7 +59,9 @@ def verifier_for_task(task_type: Optional[TaskTypesEnum] = None, adapter: Option
 
 
 def rules_by_task(task_type: Optional[TaskTypesEnum],
-                  rules: Sequence[VerifierRuleType] = ()) -> Sequence[VerifierRuleType]:
+                  rules: Sequence[VerifierRuleType] = (),
+                  missing_values: bool = False) -> Sequence[VerifierRuleType]:
+    """Rules for the task; ``missing_values`` marks tabular training features with NaN."""
     tmp_rules = []
 
     # provide additional args if necessary
@@ -73,16 +76,18 @@ def rules_by_task(task_type: Optional[TaskTypesEnum],
         tmp_rules.extend(ts_rules)
     elif task_type is TaskTypesEnum.classification:
         tmp_rules.extend(class_rules)
-
+    if missing_values:
+        tmp_rules.append(has_imputation_before_missing_values)
     return tmp_rules
 
 
 def verify_pipeline(graph: Union[Graph, OptGraph],
                     rules: List[Callable] = None,
                     task_type: Optional[TaskTypesEnum] = None,
-                    raise_on_failure: bool = False):
+                    raise_on_failure: bool = False,
+                    missing_values: bool = False):
     """Method for validation of graphs with default rules.
     NB: It is preserved for simplicity, use graph checker instead."""
-    return GraphVerifier(rules_by_task(task_type, rules),
+    return GraphVerifier(rules_by_task(task_type, rules, missing_values),
                          PipelineAdapter(),
                          raise_on_failure).verify(graph)

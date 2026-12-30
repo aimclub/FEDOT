@@ -1,34 +1,21 @@
-from datetime import datetime
 from typing import Dict, Union
-from typing import Optional
 
-import numpy as np
 import torch
 from golem.core.log import default_log
 
 from fedot.api.api_utils.api_data_rules import plan_prediction
-from fedot.api.api_utils.data_definition import data_strategy_selector, FeaturesType, TargetType
-from fedot.core.data.input_data.data import InputData, OutputData, data_type_is_table
-from fedot.preprocessing.data_preprocessing import convert_into_column
+from fedot.core.data.input_data.data import InputData
 from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.pipelines.ensembling.pipeline_ensemble import PipelineEnsemble
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.ts_wrappers import in_sample_ts_forecast, convert_forecast_to_output
-from fedot.core.repository.tasks import Task, TaskTypesEnum
-from fedot.core.utils import convert_memory_size
+from fedot.core.repository.tasks import Task
 from fedot.core.data.tensor_data import TensorData
 
 
 class ApiDataProcessor:
     """
-    Class for selecting optimal data processing strategies based on type of data.
-    Available data sources are:
-        * numpy array
-        * pandas DataFrame
-        * string (path to csv file)
-        * InputData (FEDOT dataclass)
-
-    Data preprocessing such a class performing also
+    Prediction post-processing for the API facade. Raw sources become TensorData through ``create_data``.
     """
 
     def __init__(self, task: Task):
@@ -61,19 +48,6 @@ class ApiDataProcessor:
         if prediction_plan.flatten_prediction:
             prediction.predict = torch.flatten(prediction.predict)
         return prediction
-
-    def correct_predictions(self, real: InputData, prediction: OutputData):
-        """ Change shape for models predictions if its necessary. Apply """
-        if self.task == TaskTypesEnum.ts_forecasting:
-            real.target = real.target[~np.isnan(prediction.predict)]
-            prediction.predict = prediction.predict[~np.isnan(
-                prediction.predict)]
-
-        if data_type_is_table(prediction):
-            # Check dimensions for real and predicted values
-            if len(real.target.shape) != len(prediction.predict.shape):
-                prediction.predict = convert_into_column(prediction.predict)
-                real.target = convert_into_column(np.array(real.target))
 
     def accept_and_apply_recommendations(self, input_data: Union[InputData, MultiModalData], recommendations: Dict):
         """Ignore InputAnalyser preprocessing recommendations and warn when any are given.

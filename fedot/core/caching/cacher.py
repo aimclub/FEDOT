@@ -364,16 +364,21 @@ class Cacher:
         """
         Return a trace builder for continuing or starting a preprocessing trace.
 
+        A continued trace gets a new UUID and a copy of the parent stages: the parent
+        manifest is shared by every pipeline fitted on the same data (possibly in
+        parallel processes), so it is never rewritten.
+
         Args:
             output_data: Tensor container that may already carry ``trace_uuid``.
             raw_fingerprint: Fingerprint of the raw input at the first stage.
 
         Returns:
-            Existing trace loaded by UUID, or a new ``TraceBuilder`` instance.
+            Builder continuing the parent trace, or a new ``TraceBuilder`` instance.
         """
         trace_uuid = getattr(output_data, "trace_uuid", None)
         if trace_uuid is not None:
-            return TraceBuilder.from_trace_uuid(trace_uuid, index_db=self.index_db)
+            parent = TraceBuilder.from_trace_uuid(trace_uuid, index_db=self.index_db)
+            return TraceBuilder(parent.raw_fingerprint, index_db=self.index_db, stages=parent.stages)
 
         return TraceBuilder(raw_fingerprint=raw_fingerprint, index_db=self.index_db)
 

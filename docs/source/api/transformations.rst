@@ -1,9 +1,9 @@
 Transformations
 ---------------
 
-Sklearn Transformation
-^^^^^^^^^^^^^^^^^^^^^^
-.. automodule:: fedot.core.operations.implementations.data_operations.sklearn_transformations
+Tabular transformations
+^^^^^^^^^^^^^^^^^^^^^^^
+.. automodule:: fedot.core.operations.implementations.data_operations.tabular
    :members:
    :no-undoc-members:
 

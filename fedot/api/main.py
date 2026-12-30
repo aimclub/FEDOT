@@ -1,11 +1,12 @@
 import logging
-from copy import deepcopy
+import pickle
 from dataclasses import dataclass, fields
 from enum import Enum
 from typing import Any, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
+import torch
 from golem.core.dag.graph_utils import graph_structure
 from golem.core.log import Log, default_log
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
@@ -23,15 +24,17 @@ from fedot.api.api_utils.api_run_planner import (
     plan_sampling_stage,
 )
 from fedot.api.api_utils.api_service_rules import (
+    build_explain_plan,
     build_forecast_plan,
     build_metrics_validation_plan,
     build_predict_plan,
     build_predict_proba_plan,
     build_tune_execution_plan,
     resolve_forecast_horizon,
-    resolve_predict_proba_mode,
+    train_preparation_path,
 )
 from fedot.api.api_utils.api_data import ApiDataProcessor
+from fedot.api.api_utils.api_data_rules import check_prediction_data_preparation
 from fedot.api.api_utils.data_definition import FeaturesType, TargetType
 from fedot.api.api_utils.input_analyser import InputAnalyser
 from fedot.api.api_utils.params import ApiParams
@@ -62,6 +65,7 @@ from fedot.utilities.composer_timer import fedot_composer_timer
 from fedot.utilities.define_metric_by_task import MetricByTask
 from fedot.utilities.memory import MemoryAnalytics
 from fedot.utilities.project_import_export import export_project_to_zip, import_project_from_zip
+from fedot.core.data.tensor_data.contracts import TrainingPreparation
 from fedot.core.data.tensor_data.tensor_data import TensorData
 
 
@@ -160,10 +164,12 @@ class Fedot:
         self.data_analyser = InputAnalyser(safe_mode=safe_mode)
 
         self.target: Optional[TargetType] = None
-        self.prediction: Optional[OutputData] = None
+        self.prediction: Optional[TensorData] = None
         self._is_in_sample_prediction = True
-        self.train_data: Optional[Union[InputData, InputDataList]] = None
-        self.test_data: Optional[InputData] = None
+        self.train_data: Optional[TensorData] = None
+        # How predict prepares raw features and which prepared data it accepts; survives save/load
+        self.train_preparation: Optional[TrainingPreparation] = None
+        self.test_data: Optional[TensorData] = None
 
         # Outputs
         self.current_pipeline: Optional[Union[Pipeline, PipelineEnsemble]] = None
@@ -174,7 +180,7 @@ class Fedot:
 
         fedot_composer_timer.reset_timer()
 
-    def _init_remote_if_necessary(self, train_data: Union[InputData, InputDataList]):
+    def _init_remote_if_necessary(self, train_data: TensorData):
         remote = RemoteEvaluator()
         if remote.is_enabled and remote.remote_task_params is not None:
             task = self.params.task
@@ -249,7 +255,6 @@ class Fedot:
         if predefined_model is not None and not isinstance(self.current_pipeline, PipelineEnsemble):
             return
 
-        full_train_not_preprocessed = deepcopy(self.train_data)
         with fedot_composer_timer.launch_train_inference():
             final_fit_plan = plan_final_fit(
                 history=self.history,
@@ -257,10 +262,7 @@ class Fedot:
                 is_pipeline_ensemble=isinstance(self.current_pipeline, PipelineEnsemble),
             )
             if final_fit_plan.action is FinalFitAction.fit_pipeline_on_full_data:
-                self._fit_final_pipeline(
-                    fit_context.recommendations_for_data,
-                    full_train_not_preprocessed,
-                )
+                self._fit_final_pipeline(fit_context.recommendations_for_data, self.train_data)
                 self.log.message('Final pipeline was fitted')
             elif final_fit_plan.action is FinalFitAction.finalize_ensemble:
                 self._finalize_pipeline_ensemble(validation_data=fit_context.ensemble_validation_data)
@@ -268,18 +270,14 @@ class Fedot:
             else:
                 self.log.message('Already fitted initial pipeline is used')
 
-    def _fit_final_pipeline(self,
-                            recommendations: Optional[dict],
-                            full_train_not_preprocessed: Union[InputData, MultiModalData]):
+    def _fit_final_pipeline(self, recommendations: Optional[dict], train_data: TensorData):
+        """Refit on the full training data; pipeline fit does not mutate its TensorData input."""
         if recommendations is not None:
             # if data was cut we need to refit pipeline on full data
-            self.data_processor.accept_and_apply_recommendations(full_train_not_preprocessed,
+            self.data_processor.accept_and_apply_recommendations(train_data,
                                                                  {k: v for k, v in recommendations.items()
                                                                   if k != 'cut'})
-        self.current_pipeline.fit(
-            full_train_not_preprocessed,
-            n_jobs=self.params.n_jobs
-        )
+        self.current_pipeline.fit(train_data, n_jobs=self.params.n_jobs)
 
     def _finalize_pipeline_ensemble(self, validation_data: Optional[InputData] = None):
         self.current_pipeline.finalize(validation_data=validation_data)
@@ -357,7 +355,7 @@ class Fedot:
         features,
         target=None,
         *,
-        from_data: Optional[TensorData] = None,
+        from_data: Union[TensorData, TrainingPreparation, None] = None,
         **options,
     ) -> TensorData:
         """
@@ -374,7 +372,7 @@ class Fedot:
         Args:
             features: Features matrix, dataframe, or path.
             target: Target values, or a column name (``str``) to extract from ``features``.
-            from_data: Train :class:`TensorData` for predict-time creation
+            from_data: Train :class:`TensorData` or :attr:`train_preparation` for predict-time creation
                 (sets predict state and reuses ``trace_uuid``).
             **options: Extra creator options; override ``tensor_data_config`` keys.
 
@@ -405,7 +403,7 @@ class Fedot:
         return _create_data(
             features,
             target=target,
-            backend=options.get('backend', request.backend_name),
+            backend=options.get('backend', None if is_predict else request.backend_name),
             task=task,
             data_type=data_type,
             from_data=from_data,
@@ -419,6 +417,7 @@ class Fedot:
         MemoryAnalytics.start()
 
         self.train_data = tensor_data
+        self.train_preparation = TrainingPreparation.of(tensor_data)
         initial_timeout = self.params.timeout
 
         try:
@@ -486,9 +485,6 @@ class Fedot:
                 seed=self.params.get('seed'),
             )
 
-            if tensor_data is None:
-                raise ValueError('Tensor data is required for tuning')
-
             pipeline_tuner = (TunerBuilder(self.params.task)
                               .with_tuner(SimultaneousTuner)
                               .with_cv_folds(tune_plan.cv_folds)
@@ -508,9 +504,25 @@ class Fedot:
 
         return self.current_pipeline
 
+    def _prediction_data(self, features) -> TensorData:
+        """Raw features are prepared with the training encodings; prepared data must come from them.
+
+        A pipeline saved without :meth:`save` has no training preparation, so it accepts only prepared data,
+        unchecked.
+        """
+        if isinstance(features, TensorData):
+            if self.train_preparation is not None:
+                check_prediction_data_preparation(self.train_preparation.trace_uuid, features.trace_uuid)
+            return features
+        if self.train_preparation is None:
+            raise ValueError('Raw features need the training data preparation: fit the model in this session, '
+                             'load one saved by Fedot.save, or pass data built with '
+                             'create_data(features, from_data=train_data).')
+        return self.create_data(features, from_data=self.train_preparation)
+
     def predict(
         self,
-        tensor_data: TensorData,
+        tensor_data: Union[TensorData, FeaturesType],
         in_sample: bool = True,
         validation_blocks: Optional[int] = None,
         path_to_save: Optional[PathType] = None
@@ -518,8 +530,8 @@ class Fedot:
         """Runs prediction on a prepared :class:`TensorData` instance.
 
         Args:
-            tensor_data: test data from :func:`~fedot.api.create_data.create_data` or
-                :meth:`create_data` (typically with ``from_data=train``).
+            tensor_data: raw features (prepared like the training data), or test data from :meth:`create_data`
+                with ``from_data=train``.
             in_sample: whether to use in-sample forecast for time series.
             validation_blocks: number of validation blocks for time series.
             path_to_save: if specified, path to save prediction to.
@@ -530,8 +542,8 @@ class Fedot:
         if self.current_pipeline is None:
             raise ValueError(NOT_FITTED_ERR_MSG)
 
+        tensor_data = self._prediction_data(tensor_data)
         self.test_data = tensor_data
-        # TODO @romankuklo: add optional preprocessing
         with fedot_composer_timer.launch_predicting():
             self.prediction = self.data_processor.define_predictions(
                 current_pipeline=self.current_pipeline,
@@ -544,39 +556,34 @@ class Fedot:
             self.save_predict(self.prediction, path_to_save)
         return self.prediction
 
-    # TODO @romankuklo: refactor for TensorData
     def predict_proba(self,
-                      features: FeaturesType,
+                      tensor_data: Union[TensorData, FeaturesType],
                       probs_for_all_classes: bool = False,
-                      path_to_save: Optional[PathType] = None) -> np.ndarray:
-        """Predicts the probability of new target using already fitted classification model
+                      path_to_save: Optional[PathType] = None) -> torch.Tensor:
+        """Predicts class probabilities using already fitted classification model
 
         Args:
-            features: an array with features of test data.
+            tensor_data: raw features, or test data from :meth:`create_data` with ``from_data=train``.
             probs_for_all_classes: if ``True`` - return probability for each class even for binary classification.
             path_to_save: if specified, path to save prediction to.
 
         Returns:
-            An array with prediction values.
+            A tensor with probabilities.
         """
 
         if self.current_pipeline is None:
             raise ValueError(NOT_FITTED_ERR_MSG)
+        if self.params.task.task_type is not TaskTypesEnum.classification:
+            raise ValueError('Probabilities of predictions are available only for classification')
 
+        tensor_data = self._prediction_data(tensor_data)
         with fedot_composer_timer.launch_predicting():
-            if self.params.task.task_type == TaskTypesEnum.classification:
-                self.test_data = self.data_processor.define_data(target=self.target,
-                                                                 features=features, is_predict=True)
+            self.test_data = tensor_data
+            predict_proba_plan = build_predict_proba_plan(probs_for_all_classes)
+            self.prediction = self.current_pipeline.predict(tensor_data, output_mode=predict_proba_plan.output_mode)
 
-                mode = resolve_predict_proba_mode(probs_for_all_classes)
-
-                self.prediction = self.current_pipeline.predict(self.test_data, output_mode=mode)
-
-                if path_to_save is not None:
-                    self.save_predict(self.prediction, path_to_save)
-            else:
-                raise ValueError('Probabilities of predictions are available only for classification')
-
+        if path_to_save is not None:
+            self.save_predict(self.prediction, path_to_save)
         return self.prediction.predict
 
     # TODO @romankuklo: refactor for TensorData
@@ -609,14 +616,54 @@ class Fedot:
             raise ValueError(
                 'Forecasting can be used only for the time series')
 
-    def load(self, path):
-        """Loads saved graph from disk
+    def explain(self, tensor_data: Optional[TensorData] = None,
+                method: str = 'surrogate_dt', visualization: bool = True, **kwargs) -> Explainer:
+        """Creates explanation for :attr:`~Fedot.current_pipeline` according to the selected ``method``.
 
         Args:
-            path: path to ``json`` file with model.
+            tensor_data: samples to be explained. If ``None``, ``train_data`` from last fit will be used.
+            method: explanation method, defaults to ``surrogate_dt``
+            visualization: print and plot the explanation simultaneously, defaults to ``True``.
+        Notes:
+            An explanation can be retrieved later by executing :meth:`Explainer.visualize`.
+        """
+        explain_plan = build_explain_plan(method=method, visualization=visualization)
+        return explain_pipeline(
+            pipeline=self.current_pipeline,
+            data=self.train_data if tensor_data is None else tensor_data,
+            method=explain_plan.method,
+            visualization=explain_plan.visualization,
+            **kwargs,
+        )
+
+    def save(self, path: PathType):
+        """Saves the fitted pipeline as ``Pipeline.save(path, create_subdir=False)`` does, and the training data
+        preparation beside it (no training rows), so that the model restored by :meth:`load` predicts on raw features.
+
+        Args:
+            path: folder to save the model to, or path to its ``json`` file.
+        """
+        if self.current_pipeline is None:
+            raise ValueError(NOT_FITTED_ERR_MSG)
+        self.current_pipeline.save(path, create_subdir=False)
+        with open(train_preparation_path(path), 'wb') as file:
+            pickle.dump(self.train_preparation, file)
+
+    def load(self, path: PathType):
+        """Loads the model saved by :meth:`save`, or a pipeline saved by ``Pipeline.save``.
+
+        A pipeline saved by ``Pipeline.save`` has no training data preparation, so it predicts only on prepared data.
+
+        Args:
+            path: folder with the model, or path to its ``json`` file.
         """
         self.current_pipeline = Pipeline()
         self.current_pipeline.load(path)
+        preparation_path = train_preparation_path(path)
+        self.train_preparation = None
+        if preparation_path.exists():
+            with open(preparation_path, 'rb') as file:
+                self.train_preparation = pickle.load(file)
 
     def plot_pareto(self):
         metric_names = [str(metric) for metric in self.metrics]
@@ -646,7 +693,7 @@ class Fedot:
             elif task.task_type == TaskTypesEnum.regression:
                 plot_biplot(self.prediction)
             elif task.task_type == TaskTypesEnum.classification:
-                self.predict_proba(self.test_data)
+                self.predict_proba(self.test_data, probs_for_all_classes=True)
                 plot_roc_auc(self.test_data, self.prediction)
             else:
                 self.log.error('Not supported yet')
@@ -665,8 +712,7 @@ class Fedot:
         """Gets quality metrics for a fitted graph
 
         Args:
-            tensor_data: test data already converted to ``TensorData``.
-                If it has ``target``, that target is used for metric evaluation.
+            tensor_data: test data with ``target``; the fitted pipeline is evaluated on it.
             metric_names: names of required metrics.
             in_sample: used for time series forecasting.
                 If True prediction will be obtained as ``.predict(..., in_sample=True)``.
@@ -686,17 +732,11 @@ class Fedot:
             rounding_order=rounding_order,
         )
 
-        if tensor_data.target is not None:
-            if self.test_data is None:
-                self.test_data = tensor_data
-                self.test_data.target = tensor_data.target[:len(self.prediction.predict)]
-            else:
-                self.test_data.target = tensor_data.target[:len(self.prediction.predict)]
-
+        self.test_data = tensor_data
         objective = MetricsObjective(metrics_plan.metrics)
         obj_eval = PipelineObjectiveEvaluateWithTensorData(objective=objective,
                                                            data_producer=lambda: (
-                                                               yield self.train_data, self.test_data),
+                                                               yield self.train_data, tensor_data),
                                                            validation_blocks=metrics_plan.validation_blocks,
                                                            eval_n_jobs=self.params.n_jobs,
                                                            do_unfit=False)
@@ -708,7 +748,7 @@ class Fedot:
 
         return metrics
 
-    def save_predict(self, predicted_data: OutputData, path_to_save: PathType):
+    def save_predict(self, predicted_data: Union[TensorData, OutputData], path_to_save: PathType):
         """ Saves pipeline forecasts in csv file """
         saved_to_path = predicted_data.save_predict(path_to_save)
         self.log.message(f'Predictions saved to {saved_to_path}')
@@ -721,36 +761,8 @@ class Fedot:
     def import_as_project(self, project_path='fedot_project.zip'):
         self.current_pipeline, self.train_data, self.test_data, self.history = \
             import_project_from_zip(zip_path=project_path)
-        # TODO workaround to init internal fields of API and data
-        self.train_data = self.data_processor.define_data(
-            features=self.train_data, is_predict=False)
-        self.test_data = self.data_processor.define_data(
-            features=self.test_data, is_predict=True)
+        self.train_preparation = TrainingPreparation.of(self.train_data)
         self.predict(self.test_data)
-
-    def explain(self, features: FeaturesType = None,
-                method: str = 'surrogate_dt', visualization: bool = True, **kwargs) -> Explainer:
-        """Creates explanation for :attr:`~Fedot.current_pipeline` according to the selected ``method``.
-
-        An :class:`Explainer` instance will return.
-
-        Args:
-            features: samples to be explained. If ``None``, ``train_data`` from last fit will be used.
-            method: explanation method, defaults to ``surrogate_dt``
-            visualization: print and plot the explanation simultaneously, defaults to ``True``.
-        Notes:
-            An explanation can be retrieved later by executing :meth:`Explainer.visualize`.
-        """
-        pipeline = self.current_pipeline
-        if features is None:
-            data = self.train_data
-        else:
-            data = self.data_processor.define_data(features=features,
-                                                   is_predict=False)
-        explainer = explain_pipeline(pipeline=pipeline, data=data, method=method,
-                                     visualization=visualization, **kwargs)
-
-        return explainer
 
     def return_report(self) -> pd.DataFrame:
         """ Function returns a report on time consumption.

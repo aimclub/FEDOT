@@ -5,8 +5,11 @@ import torch
 from sklearn.cluster import KMeans as SklearnKmeans
 from sklearn.ensemble import (
     AdaBoostRegressor,
+    ExtraTreesClassifier,
     ExtraTreesRegressor,
     GradientBoostingRegressor,
+    HistGradientBoostingClassifier,
+    HistGradientBoostingRegressor,
     RandomForestClassifier,
     RandomForestRegressor,
 )
@@ -19,12 +22,16 @@ from sklearn.linear_model import (
 )
 from sklearn.multioutput import MultiOutputClassifier, MultiOutputRegressor
 from sklearn.naive_bayes import BernoulliNB as SklearnBernoulliNB, MultinomialNB as SklearnMultinomialNB
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.svm import LinearSVR as SklearnSVR
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
 from fedot.core.backend.array_conversions import as_numpy, as_torch
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.operations.implementations.models.estimator_adapters import (
+    ExplainableBoostingClassifierAdapter,
+    ExplainableBoostingRegressorAdapter,
+)
 from fedot.core.operations.model_target_rules import model_fit_target
 from fedot.core.operations.operation_parameters import OperationParameters
 from fedot.core.operations.strategies.base import EvaluationStrategy
@@ -80,6 +87,9 @@ class SklearnClassificationStrategy(SklearnModelStrategy):
         'dt': DecisionTreeClassifier,
         'rf': RandomForestClassifier,
         'mlp': MLPClassifier,
+        'extra_trees': ExtraTreesClassifier,
+        'hist_gb': HistGradientBoostingClassifier,
+        'ebm': ExplainableBoostingClassifierAdapter,
     }
 
     def predict(self, trained_operation, predict_data: TensorData) -> TensorData:
@@ -120,6 +130,9 @@ class SklearnRegressionStrategy(SklearnModelStrategy):
         'lasso': SklearnLassoReg,
         'svr': SklearnSVR,
         'sgdr': SklearnSGD,
+        'hist_gbreg': HistGradientBoostingRegressor,
+        'ebmreg': ExplainableBoostingRegressorAdapter,
+        'mlpreg': MLPRegressor,
     }
 
 

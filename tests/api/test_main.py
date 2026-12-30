@@ -1,6 +1,7 @@
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 import pytest
 import torch
 from dataclasses import replace
@@ -111,20 +112,33 @@ def test_main_facade_predict_proba_rejects_non_classification_tasks():
     model.current_pipeline = object()
 
     with pytest.raises(ValueError, match='Probabilities of predictions are available only for classification'):
-        model.predict_proba(features=np.array([[1.0]]))
+        model.predict_proba(tensor_data=_minimal_tensordata_for_predict())
 
 
-def test_main_facade_uses_service_rule_for_predict_proba_mode_selection():
+@pytest.mark.parametrize('probs_for_all_classes, expected_mode', [(True, 'full_probs'), (False, 'probs')])
+def test_main_facade_predict_proba_passes_tensor_data_to_pipeline(probs_for_all_classes, expected_mode):
     model = Fedot(problem='classification')
     model.current_pipeline = _StubPipeline()
-    model.target = 'target'
-    model.data_processor.define_data = lambda **kwargs: type('Input',
-                                                             (), {'task': Task(TaskTypesEnum.classification)})()
+    tensor_data = _minimal_tensordata_for_predict()
 
-    model.predict_proba(features=np.array(
-        [[1.0], [2.0]]), probs_for_all_classes=True)
+    probabilities = model.predict_proba(tensor_data=tensor_data, probs_for_all_classes=probs_for_all_classes)
 
-    assert model.current_pipeline.calls == [('predict', 'full_probs')]
+    assert model.current_pipeline.calls == [('predict', expected_mode)]
+    assert model.test_data is tensor_data
+    torch.testing.assert_close(probabilities, torch.tensor([[0.2, 0.8], [0.7, 0.3]]))
+
+
+def test_main_facade_predict_proba_saves_tensor_prediction(tmp_path):
+    model = Fedot(problem='classification')
+    model.current_pipeline = _StubPipeline()
+    path = tmp_path / 'proba.csv'
+
+    model.predict_proba(tensor_data=_minimal_tensordata_for_predict(), path_to_save=path)
+
+    saved = pd.read_csv(path)
+    assert saved['Index'].tolist() == [0, 1]
+    assert saved['Prediction'].tolist() == ['[0.20000000298023224, 0.800000011920929]',
+                                            '[0.699999988079071, 0.30000001192092896]']
 
 
 def test_main_facade_predict_skips_shared_auto_preprocessing_for_pipeline_ensemble():
@@ -229,7 +243,7 @@ def test_main_facade_fit_uses_predefined_runtime_path(monkeypatch):
     tensor_data = _minimal_tensordata_for_fit()
 
     class FakePredefinedModel:
-        def __init__(self, predefined_model, data, log):
+        def __init__(self, predefined_model, data, log, use_optional_preprocessing=True):
             assert predefined_model == 'logit'
             assert data is tensor_data
 
@@ -249,7 +263,7 @@ def test_main_facade_fit_stores_train_data(monkeypatch):
     tensor_data = _minimal_tensordata_for_fit()
 
     class FakePredefinedModel:
-        def __init__(self, predefined_model, data, log):
+        def __init__(self, predefined_model, data, log, use_optional_preprocessing=True):
             pass
 
         def fit(self):
@@ -362,35 +376,30 @@ def test_main_facade_tune_uses_tensor_tuner_runtime_path(monkeypatch):
     assert captured['refit_tensor_data'] is model.train_data
     assert model.api_composer.was_tuned is True
 
+    model.tune()
 
-def test_main_facade_explain_uses_data_definition_boundary(monkeypatch):
+    assert captured['tensor_data'] is model.train_data
+
+
+@pytest.mark.parametrize('use_train_data', [True, False])
+def test_main_facade_explain_passes_tensor_data(monkeypatch, use_train_data):
     model = Fedot(problem='classification')
     model.current_pipeline = _StubPipeline()
-    stored_test_data = object()
-    model.data_processor.define_data = lambda **kwargs: stored_test_data
+    model.train_data = _minimal_tensordata_for_fit()
+    tensor_data = None if use_train_data else _minimal_tensordata_for_predict()
     captured = {}
 
     def fake_explain_pipeline(pipeline, data, method, visualization, **kwargs):
-        captured['pipeline'] = pipeline
-        captured['data'] = data
-        captured['method'] = method
-        captured['visualization'] = visualization
-        captured['kwargs'] = kwargs
+        captured.update(pipeline=pipeline, data=data, method=method, visualization=visualization, kwargs=kwargs)
         return 'explainer'
 
-    monkeypatch.setattr('fedot.api.main.explain_pipeline',
-                        fake_explain_pipeline)
+    monkeypatch.setattr('fedot.api.main.explain_pipeline', fake_explain_pipeline)
 
-    result = model.explain(
-        features=np.array([[1.0, 2.0]]),
-        method='surrogate_dt',
-        visualization=False,
-        max_depth=3,
-    )
+    result = model.explain(tensor_data, method='surrogate_dt', visualization=False, max_depth=3)
 
     assert result == 'explainer'
     assert captured['pipeline'] is model.current_pipeline
-    assert captured['data'] is stored_test_data
+    assert captured['data'] is (model.train_data if use_train_data else tensor_data)
     assert captured['method'] == 'surrogate_dt'
     assert captured['visualization'] is False
     assert captured['kwargs'] == {'max_depth': 3}
@@ -478,10 +487,12 @@ def test_main_facade_get_metrics_uses_validation_plan(monkeypatch):
     model._is_in_sample_prediction = True
     model.params = SimpleNamespace(n_jobs=2)
     model.train_data = _tensor_metric_data(target_size=3)
-    model.test_data = None
-    model.prediction = SimpleNamespace(predict=torch.zeros(3))
+    previous_test_data = _tensor_metric_data(target_size=3)
+    model.test_data = previous_test_data
+    model.prediction = None
 
     tensor_data = _tensor_metric_data(target_size=5)
+    expected_target = tensor_data.target.clone()
     metrics = Fedot.get_metrics(
         model,
         tensor_data=tensor_data,
@@ -499,7 +510,9 @@ def test_main_facade_get_metrics_uses_validation_plan(monkeypatch):
     assert captured['pipeline'] == 'pipeline'
     assert captured['produced_data'][0] is model.train_data
     assert captured['produced_data'][1] is tensor_data
-    assert model.test_data.target.tolist() == [0, 1, 2]
+    assert model.test_data is tensor_data
+    torch.testing.assert_close(tensor_data.target, expected_target)
+    torch.testing.assert_close(previous_test_data.target, torch.arange(3))
 
 
 def test_main_facade_get_metrics_keeps_sign_of_negative_r2():
@@ -525,3 +538,97 @@ def test_main_facade_get_metrics_keeps_sign_of_negative_r2():
 
     assert metrics['r2'] < 0
     assert metrics['rmse'] > 0
+
+
+def test_main_facade_final_fit_refits_on_original_train_data_without_copy():
+    model = Fedot(problem='classification')
+    model.train_data = _minimal_tensordata_for_fit()
+    original_features = model.train_data.features.clone()
+    fitted_with = []
+
+    class RecordingPipeline(_StubPipeline):
+        def fit(self, tensor_data, n_jobs=1):
+            fitted_with.append(tensor_data)
+
+    model.current_pipeline = RecordingPipeline()
+    model.history = SimpleNamespace(is_empty=lambda: False)
+    fit_context = main_module.FitDataContext(
+        recommendations_for_data=None,
+        sampling_stage_plan=None,
+        chunked_ensemble_plan=None,
+        ensemble_validation_data=None,
+        class_representatives=None,
+    )
+
+    model._finalize_fit_model_if_required(fit_context=fit_context, predefined_model=None)
+
+    assert len(fitted_with) == 1 and fitted_with[0] is model.train_data
+    torch.testing.assert_close(model.train_data.features, original_features)
+
+
+@pytest.mark.parametrize('backend', ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(
+    not torch.cuda.is_available(), reason='CUDA unavailable'))])
+def test_predict_prepares_raw_features_like_training_data_and_rejects_foreign_data(backend):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    target = np.array([0, 1, 0, 1, 0, 1, 0, 1])
+    train = create_data(features, target=target, backend=backend, use_cache=False)
+    model = Fedot(problem='classification')
+    model.fit(train, predefined_model='logit')
+
+    raw = model.predict(features[features.city == 'b'])
+    prepared = model.predict(create_data(features[features.city == 'b'], from_data=train))
+
+    assert raw.predict.device.type == backend
+    assert torch.equal(raw.predict, prepared.predict)
+    with pytest.raises(ValueError, match='from_data=train_data'):
+        model.predict(create_data(features[features.city == 'b'], use_cache=False))
+
+
+def test_saved_model_predicts_raw_features_after_load_and_keeps_the_trace_check(tmp_path):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    train = create_data(features, target=np.array([0, 1, 0, 1, 0, 1, 0, 1]), use_cache=False)
+    model = Fedot(problem='classification')
+    model.fit(train, predefined_model='logit')
+    expected = model.predict(features).predict
+    model.save(tmp_path / 'model')
+
+    loaded = Fedot(problem='classification')
+    loaded.load(tmp_path / 'model')
+
+    assert torch.equal(loaded.predict(features).predict, expected)
+    with pytest.raises(ValueError, match='from_data=train_data'):
+        loaded.predict(create_data(features, use_cache=False))
+
+
+def test_pipeline_saved_without_fedot_predicts_only_prepared_data(tmp_path):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    train = create_data(features, target=np.array([0, 1, 0, 1, 0, 1, 0, 1]), use_cache=False)
+    model = Fedot(problem='classification')
+    model.fit(train, predefined_model='logit')
+    model.current_pipeline.save(tmp_path / 'pipeline', create_subdir=False)
+
+    loaded = Fedot(problem='classification')
+    loaded.load(tmp_path / 'pipeline')
+
+    assert loaded.predict(create_data(features, from_data=train)).predict.shape == (8,)
+    with pytest.raises(ValueError, match='training data preparation'):
+        loaded.predict(features)
+
+
+@pytest.mark.parametrize('labels', [np.array([3, 5] * 4), np.array(['x', 'y'] * 4)])
+def test_predict_returns_labels_like_the_training_labels(labels):
+    from fedot import create_data
+    features = pd.DataFrame({'num': [1., 2., 3., 4., 5., 6., 7., 8.], 'city': list('abababab')})
+    model = Fedot(problem='classification')
+    model.fit(create_data(features, target=labels, use_cache=False), predefined_model='logit')
+
+    prediction = model.predict(features).predict
+
+    if labels.dtype.kind == 'i':
+        assert prediction.dtype == torch.int64
+        assert set(prediction.tolist()) <= {3, 5}
+    else:
+        assert set(prediction.tolist()) <= {'x', 'y'}

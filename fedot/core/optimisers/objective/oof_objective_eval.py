@@ -13,7 +13,7 @@ from fedot.core.optimisers.objective.evaluation_strategies import OOFEvaluationS
 class PipelineOOFObjectiveEvaluate(PipelineObjectiveEvaluateWithTensorData):
     """Use cross-fitting as one evaluation case, sharing retries, metrics and cleanup.
 
-    The executor remains InputData-based until the later TensorData migration.
+    Cross-fitting runs on TensorData through ``Pipeline.cross_fit``.
     Final pipeline fitting and inference are unaffected.
     """
 

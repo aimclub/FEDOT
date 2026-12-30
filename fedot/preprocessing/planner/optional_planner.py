@@ -6,6 +6,7 @@ from fedot.preprocessing.planner.auto_create_step import AUTO_CREATE_STEP_MAPPIN
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.preprocessing.planner.column_selection import resolve_optional_columns
 from fedot.preprocessing.tools.preprocessor_types import (
+    ImputationMethodEnum,
     PreprocessingStep,
     PreprocessingStepEnum,
     ScalingMethodEnum,
@@ -66,6 +67,18 @@ def _default_features_for_step(step_name: PreprocessingStepEnum, data: TensorDat
     return _all_feature_indices(data)
 
 
+_NUMERIC_IMPUTATION = (ImputationMethodEnum.mean, ImputationMethodEnum.median)
+
+
+def _textual_category_positions(data: TensorData) -> set:
+    """Encoded positions of categorical sources whose stored original values are strings."""
+    if data.categorical_features is None:
+        return set()
+    sources = {source for col, source in enumerate(data.categorical_source_idx)
+               if any(isinstance(value, str) for value in data.categorical_features[:, col])}
+    return {pos for pos in data.categorical_idx or [] if data.source_column(pos) in sources}
+
+
 def _steps_from_method_only(step_name: PreprocessingStepEnum, data: TensorData, method):
     """Build steps when stage config is a single method; columns are selected automatically."""
     if not isinstance(method, (Enum, str)):
@@ -74,6 +87,13 @@ def _steps_from_method_only(step_name: PreprocessingStepEnum, data: TensorData, 
     features_idx = _default_features_for_step(step_name, data)
     if not features_idx:
         return None
+
+    if step_name == PreprocessingStepEnum.imputation and ImputationMethodEnum(method) in _NUMERIC_IMPUTATION:
+        # String categories have no mean or median: one method for all columns fills them with the mode.
+        textual = _textual_category_positions(data)
+        steps = [PreprocessingStep(step_name, method, [idx for idx in features_idx if idx not in textual]),
+                 PreprocessingStep(step_name, ImputationMethodEnum.mode, sorted(textual & set(features_idx)))]
+        return [step for step in steps if step.features_idx]
 
     step = PreprocessingStep(step_name, method, features_idx)
     if step_name == PreprocessingStepEnum.scaling and method == ScalingMethodEnum.seasonal:

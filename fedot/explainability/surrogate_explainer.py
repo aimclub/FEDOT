@@ -1,5 +1,5 @@
 import os
-from copy import deepcopy
+from dataclasses import replace
 from inspect import signature
 from typing import Optional
 
@@ -9,7 +9,7 @@ from sklearn.tree._tree import TREE_LEAF
 
 from fedot.core.composer.metrics import Metric
 from fedot.core.composer.metrics import R2, F1
-from fedot.core.data.input_data.data import InputData
+from fedot.core.data.tensor_data import TensorData
 from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.tasks import TaskTypesEnum
@@ -48,7 +48,7 @@ class SurrogateExplainer(Explainer):
         self.surrogate_str = surrogate
         self.surrogate = get_simple_pipeline(self.surrogate_str, self.surrogates_default_params[surrogate])
 
-    def explain(self, data: InputData, visualization: bool = False, **kwargs):
+    def explain(self, data: TensorData, visualization: bool = False, **kwargs):
         try:
             self.score = fit_naive_surrogate_model(
                 self.model, self.surrogate, data)
@@ -106,7 +106,7 @@ def get_simple_pipeline(model: str, custom_params: dict = None) -> 'Pipeline':
 
 
 def fit_naive_surrogate_model(
-        black_box_model: 'Pipeline', surrogate_model: 'Pipeline', data: 'InputData',
+        black_box_model: 'Pipeline', surrogate_model: 'Pipeline', data: TensorData,
         metric: 'Metric' = None) -> Optional[float]:
     output_mode = 'default'
 
@@ -118,13 +118,11 @@ def fit_naive_surrogate_model(
         metric = R2
 
     prediction = black_box_model.predict(data, output_mode=output_mode)
-    data.target = prediction.predict
-    surrogate_model.fit(data)
+    surrogate_data = replace(data, target=prediction.predict)
+    surrogate_model.fit(surrogate_data)
 
-    data_c = deepcopy(data)
-    data_c.target = surrogate_model.predict(
-        data, output_mode=output_mode).predict
-    score = round(abs(metric.metric(data_c, prediction)), 2)
+    surrogate_prediction = surrogate_model.predict(surrogate_data, output_mode=output_mode).predict
+    score = round(abs(metric.metric(replace(surrogate_data, target=surrogate_prediction), prediction)), 2)
 
     return score
 

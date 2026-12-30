@@ -363,6 +363,8 @@ class ApiComposer:
             use_optional_preprocessing=self.params.get('use_optional_preprocessing', True),
         )
 
+        # the fit time below decides whether composition runs at all, so a cold import must not inflate it
+        assumption_handler.load_operations(initial_assumption[0])
         with self.timer.launch_assumption_fit(n_folds=self.params.data['cv_folds']):
             fitted_assumption = assumption_handler.fit_assumption_and_check_correctness(
                 deepcopy(initial_assumption[0]),

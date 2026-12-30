@@ -1,10 +1,12 @@
 import os
+from contextlib import contextmanager
 from typing import Optional
 
 import numpy as np
 import torch
-from catboost import CatBoostClassifier, CatBoostRegressor, FeaturesData, Pool
+from catboost import CatBoostClassifier, CatBoostError, CatBoostRegressor, FeaturesData, Pool
 from lightgbm import LGBMClassifier, LGBMRegressor
+from lightgbm.basic import LightGBMError
 from matplotlib import pyplot as plt
 from sklearn.multioutput import MultiOutputClassifier, MultiOutputRegressor
 from xgboost import XGBClassifier, XGBRegressor
@@ -24,10 +26,20 @@ from fedot.core.utils import default_fedot_data_dir, is_multi_output_target
 from fedot.preprocessing.methods.categorical_encoding import LabelEncoder
 
 
+@contextmanager
+def _rejected_by_library(library: str, error_type: type):
+    """A library refusing the data or parameters (e.g. a tweedie objective on negative targets) is a failed fit
+    of this candidate, reported as ValueError like XGBoost's own errors, not an unexpected crash of the search."""
+    try:
+        yield
+    except error_type as error:
+        raise ValueError(f'{library} rejected the data or parameters: {error}') from error
+
+
 class BoostingImplementation(ModelImplementation):
     """Shared TensorData preparation; numerical work stays in Torch until the library boundary."""
 
-    _operation_params = ('n_jobs', 'use_eval_set', 'enable_categorical')
+    _operation_params = ('use_eval_set', 'enable_categorical')
 
     def __init__(self, params: Optional[OperationParameters] = None):
         super().__init__(params)
@@ -105,7 +117,7 @@ class BoostingImplementation(ModelImplementation):
 
 
 class FedotXGBoostImplementation(BoostingImplementation):
-    _operation_params = ('n_jobs', 'use_eval_set')
+    _operation_params = ('use_eval_set',)
 
     @staticmethod
     def prepare_execution_params(params, device):
@@ -230,18 +242,20 @@ class FedotLightGBMImplementation(BoostingImplementation):
         train, evaluation = self._training_data(data)
         features = self._prepare_features(train, fit=True)
         target = self._prepare_target(train)
-        if evaluation is not None:
-            self.model.fit(features, target,
-                           eval_set=[(self._prepare_features(evaluation), self._prepare_target(evaluation))],
-                           eval_metric=self.set_eval_metric(self.classes_), categorical_feature=self._categorical_idx)
-        else:
-            self.model.set_params(early_stopping_rounds=None)
-            self.params.update(early_stopping_rounds=None)
-            if is_multi_output_target(data):
-                wrapper = (MultiOutputClassifier if data.task.task_type == TaskTypesEnum.classification
-                           else MultiOutputRegressor)
-                self.model = wrapper(self.model)
-            self.model.fit(features, target, categorical_feature=self._categorical_idx)
+        with _rejected_by_library('LightGBM', LightGBMError):
+            if evaluation is not None:
+                self.model.fit(features, target,
+                               eval_set=[(self._prepare_features(evaluation), self._prepare_target(evaluation))],
+                               eval_metric=self.set_eval_metric(self.classes_),
+                               categorical_feature=self._categorical_idx)
+            else:
+                self.model.set_params(early_stopping_rounds=None)
+                self.params.update(early_stopping_rounds=None)
+                if is_multi_output_target(data):
+                    wrapper = (MultiOutputClassifier if data.task.task_type == TaskTypesEnum.classification
+                               else MultiOutputRegressor)
+                    self.model = wrapper(self.model)
+                self.model.fit(features, target, categorical_feature=self._categorical_idx)
         return self.model
 
     @staticmethod
@@ -267,6 +281,8 @@ class FedotLightGBMRegressionImplementation(FedotLightGBMImplementation):
 
 
 class FedotCatBoostImplementation(BoostingImplementation):
+    _operation_params = ('n_jobs', 'use_eval_set', 'enable_categorical')  # CatBoost takes n_jobs as thread_count
+
     @staticmethod
     def prepare_execution_params(params, device):
         task_type = 'GPU' if device.type == 'cuda' else 'CPU'
@@ -311,14 +327,15 @@ class FedotCatBoostImplementation(BoostingImplementation):
         train, evaluation = self._training_data(data)
         train_pool = self._prepare_features(train, with_target=True)
         self.features_names = train_pool.get_feature_names()
-        if evaluation is not None:
-            self.model.fit(train_pool, eval_set=self._prepare_features(evaluation, with_target=True))
-        else:
-            for name in ('early_stopping_rounds', 'od_type', 'od_pval'):
-                self.model._init_params.pop(name, None)
-            self.model._init_params['use_best_model'] = False
-            self.params.update(use_best_model=False)
-            self.model.fit(train_pool)
+        with _rejected_by_library('CatBoost', CatBoostError):
+            if evaluation is not None:
+                self.model.fit(train_pool, eval_set=self._prepare_features(evaluation, with_target=True))
+            else:
+                for name in ('early_stopping_rounds', 'od_type', 'od_pval'):
+                    self.model._init_params.pop(name, None)
+                self.model._init_params['use_best_model'] = False
+                self.params.update(use_best_model=False)
+                self.model.fit(train_pool)
         return self.model
 
     def save_model(self, model_name: str = 'catboost'):

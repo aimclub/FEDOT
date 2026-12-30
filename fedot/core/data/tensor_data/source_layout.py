@@ -12,6 +12,7 @@ from fedot.core.data.tensor_data.contracts import (
     FeatureSchema, TensorDataContractError, as_list, column_indices,
     sample_index, select_rows, validate_shape, validate_target_rows,
 )
+from fedot.core.data.tensor_data.rules import classification_label_dtype
 from fedot.core.data.tensor_data.tools import replace_missing_with_np_nan, target_row_mask
 from fedot.core.repository.dataset_types import DataTypesEnum
 
@@ -131,6 +132,7 @@ def prepare_source(spec):
         raise TensorDataContractError(
             'removed_column', 'categorical_idx', 'feature selectors include a target column')
     features = replace_missing_with_np_nan(features)
+    label_dtype = classification_label_dtype(spec.task, target)
     if target is not None:
         if target.ndim == 1:
             target = target.reshape(
@@ -148,7 +150,7 @@ def prepare_source(spec):
     state = spec.preparation_state
     schema = FeatureSchema(tuple(features.shape[1:]), None if names is None else tuple(names),
                            tuple(enumerate(kept)), tuple(categorical),
-                           variable_time=is_ts and spec.ts_forecast_horizon is not None)
+                           variable_time=is_ts and spec.ts_forecast_horizon is not None, label_dtype=label_dtype)
     if state is not None:
         state.schema.validate(features.shape, names)
         if not (is_ts and features.ndim == 2 and state.schema.variable_time):

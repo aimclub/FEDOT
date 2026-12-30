@@ -33,13 +33,18 @@ class CategoricalData:
 
 @dataclass(frozen=True)
 class FeatureSchema:
-    """Feature layout after target extraction, before fitted transformations."""
+    """Feature layout after target extraction, before fitted transformations.
+
+    ``label_dtype`` is the dtype of numeric classification labels, which creation casts to float;
+    decoded label predictions return to it.
+    """
 
     shape: tuple[int, ...]
     names: Optional[tuple[Any, ...]]
     mapping: tuple[tuple[int, int], ...]
     categorical: tuple[int, ...]
     variable_time: bool = False
+    label_dtype: Optional[str] = None
 
     def validate(self, shape, names):
         trailing = tuple(shape[1:])
@@ -95,6 +100,30 @@ class PreparationState:
         if self.categorical_steps is not None:
             return self.categorical_steps
         return tuple(step for step in self.steps if step.step == 'encoding')
+
+
+@dataclass(frozen=True)
+class TrainingPreparation:
+    """What prediction data reuses from the training data, without its rows.
+
+    ``create_data(features, from_data=...)`` accepts it in place of the training
+    ``TensorData``, so a saved model can prepare raw features after loading.
+    """
+
+    task: Any
+    data_type: Any
+    trace_uuid: Optional[str]
+    preparation_state: Optional[PreparationState] = field(repr=False)
+    ts_orientation: Any
+    ts_terms_idx: Any
+    ts_forecast_horizon: Optional[int]
+    device: torch.device
+
+    @classmethod
+    def of(cls, data) -> 'TrainingPreparation':
+        """Take the preparation of training ``TensorData``."""
+        return cls(data.task, data.data_type, data.trace_uuid, data.preparation_state,
+                   data.ts_orientation, data.ts_terms_idx, data.ts_forecast_horizon, data.device)
 
 
 def as_list(value):

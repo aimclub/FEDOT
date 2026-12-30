@@ -101,6 +101,16 @@ def test_categorical_mode_preserves_sorted_tie_breaking_without_pandas(method):
     torch.testing.assert_close(result.features[-1, result.categorical_idx], data.features[1, data.categorical_idx])
 
 
+@pytest.mark.parametrize('method', [ImputationMethodEnum.mean, ImputationMethodEnum.median])
+def test_numeric_imputation_method_fills_categories_with_mode(method):
+    data = categorical_data(colors=['red', 'red', 'blue', np.nan])
+    data.features[0, data.numerical_idx] = float('nan')
+    service = OptionalTabularService(use_cache=False).fit(data, {PreprocessingStepEnum.imputation: method})
+    result = service.predict(deepcopy(data))
+    assert result.categorical_features[-1, 0] == 'red'
+    assert not torch.isnan(result.features).any()
+
+
 def test_target_extraction_and_missing_targets_preserve_category_source_ids_and_rows():
     frame = pd.DataFrame({'value': [1., 2., 3.], 'target': [0., np.nan, 1.], 'color': ['red', 'blue', 'green']})
     data = create_data(frame, target='target', idx=[9, 2, 7], use_cache=False)

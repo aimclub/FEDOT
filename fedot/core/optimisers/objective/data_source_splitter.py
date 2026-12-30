@@ -82,11 +82,11 @@ class DataSourceSplitter:
         return producer
 
     @staticmethod
-    def _data_producer(train_data: InputData, test_data: InputData):
+    def _data_producer(train_data: TensorData, test_data: TensorData):
         yield train_data, test_data
 
     @staticmethod
-    def build_holdout_producer_from_split(train_data: InputData, test_data: InputData) -> DataSource:
+    def build_holdout_producer_from_split(train_data: TensorData, test_data: TensorData) -> DataSource:
         if RemoteEvaluator().is_enabled:
             init_data_for_remote_execution(train_data)
 

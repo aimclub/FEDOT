@@ -95,3 +95,11 @@ def resolve_strategy(features: Any, strategy_dispatch: Iterable[Tuple[type, Any]
     raise DataDefinitionResolutionError(
         f'Unsupported features type: {type(features).__name__}. Supported types: {supported_sources}.'
     )
+
+
+def check_prediction_data_preparation(train_trace_uuid: Optional[str], test_trace_uuid: Optional[str]) -> None:
+    """Prediction data must be prepared with the training encodings, otherwise predictions are silently wrong."""
+    if test_trace_uuid != train_trace_uuid:
+        raise ValueError('Prediction data was prepared without the training data, so categories and labels may be '
+                         'encoded differently. Pass raw features to predict, or build the data with '
+                         'create_data(features, from_data=train_data).')

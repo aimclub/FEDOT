@@ -42,18 +42,6 @@ class PipelineFittedStateSchema(Schema):
             raise ValidationError('Pipeline is not fitted yet')
 
 
-class PipelineRootNodesSchema(Schema):
-    class Meta:
-        unknown = INCLUDE
-
-    root_nodes_count = fields.Int(required=True)
-
-    @validates('root_nodes_count')
-    def validate_root_nodes_count(self, value: int) -> None:
-        if value > 1:
-            raise ValidationError('More than 1 root_nodes in pipeline')
-
-
 class PipelineNodeParentsSchema(Schema):
     class Meta:
         unknown = INCLUDE
@@ -82,15 +70,6 @@ def validate_pipeline_is_fitted(is_fitted: bool, context: ValidationContext = No
     load_validated(
         PipelineFittedStateSchema(),
         {'is_fitted': is_fitted},
-        context,
-        prefix='pipeline',
-    )
-
-
-def validate_single_root_node(root_nodes_count: int, context: ValidationContext = None) -> None:
-    load_validated(
-        PipelineRootNodesSchema(),
-        {'root_nodes_count': root_nodes_count},
         context,
         prefix='pipeline',
     )

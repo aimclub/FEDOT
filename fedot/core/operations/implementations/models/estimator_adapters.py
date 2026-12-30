@@ -1,5 +1,6 @@
 from typing import Callable, Optional
 
+import numpy as np
 import torch
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis
 from sklearn.multiclass import OneVsRestClassifier
@@ -163,3 +164,49 @@ class QDAImplementation(DiscriminantAnalysisImplementation):
     def __init__(self, params: Optional[OperationParameters] = None):
         super().__init__(params)
         self.model = QuadraticDiscriminantAnalysis(**self.params.to_dict())
+
+
+class ExplainableBoostingClassifierAdapter:
+    """Keep numeric class labels intact at the InterpretML boundary.
+
+    Estimator parameters are delegated to the wrapped classifier, so the adapter can be
+    cloned by sklearn meta-estimators such as ``MultiOutputClassifier``.
+    """
+
+    def __init__(self, **params):
+        from interpret.glassbox import ExplainableBoostingClassifier
+        self.implementation = ExplainableBoostingClassifier(**params)
+
+    def get_params(self, deep: bool = True) -> dict:
+        return self.implementation.get_params(deep=deep)
+
+    def set_params(self, **params) -> 'ExplainableBoostingClassifierAdapter':
+        self.implementation.set_params(**params)
+        return self
+
+    @property
+    def random_state(self):
+        return self.implementation.random_state
+
+    @random_state.setter
+    def random_state(self, value):
+        self.implementation.random_state = value
+
+    def fit(self, features, target):
+        # InterpretML converts floating labels to strings; use integer codes
+        # internally and expose the original numeric classes to the strategy.
+        self.classes_, encoded = np.unique(target, return_inverse=True)
+        self.implementation.fit(features, encoded)
+        return self
+
+    def predict(self, features):
+        return self.classes_[self.implementation.predict(features)]
+
+    def predict_proba(self, features):
+        return self.implementation.predict_proba(features)
+
+
+class ExplainableBoostingRegressorAdapter:
+    def __new__(cls, **params):
+        from interpret.glassbox import ExplainableBoostingRegressor
+        return ExplainableBoostingRegressor(**params)
