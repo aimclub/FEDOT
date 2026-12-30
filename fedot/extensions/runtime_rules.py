@@ -1,5 +1,5 @@
 """Runtime lookup and single-call interpreters for validated extension specs."""
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Union
 
 import numpy as np
 import torch
@@ -14,7 +14,8 @@ from fedot.extensions.data_type_rules import build_extension_data_type_view
 from fedot.extensions.parameter_rules import extract_factory_params, resolve_extension_params
 from fedot.extensions.registry import get_registered_extensions
 from fedot.extensions.runtime_contracts import (
-    ExternalModelImplementation, ModelInput, ModelOutput, TransformImplementation, TransformInput, TransformOutput,
+    ExternalModelImplementation, ModelInput, ModelOutput, TemporalTransformImplementation,
+    TransformImplementation, TransformInput, TransformOutput,
 )
 
 
@@ -168,13 +169,15 @@ def predict_model(spec: ExternalModelSpec, instance, data: ModelInput, params,
     return ModelOutput(prediction)
 
 
-def fit_transformer(spec: ExternalTransformSpec, data: TransformInput, params) -> TransformImplementation:
+def fit_transformer(spec: ExternalTransformSpec, data: TransformInput, params, *,
+                    temporal: bool = False) -> Union[TransformImplementation, TemporalTransformImplementation]:
+    method = 'transform_temporal' if temporal else 'transform'
     _check_target(spec, data)
     instance = _instantiate_model(spec, params)
     if spec.capabilities.requires_fit:
         fitted = _fit_instance(instance, data, params)
-        return _validate_fitted_instance(instance, fitted, ('transform',))
-    _method(instance, 'transform')
+        return _validate_fitted_instance(instance, fitted, (method,))
+    _method(instance, method)
     return instance
 
 
