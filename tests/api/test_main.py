@@ -637,6 +637,41 @@ def test_final_fit_timeout_of_an_evolved_pipeline_uses_the_fitted_initial_assump
         _final_fit(model, _FinalFitPipeline(fitted=False, times_out=True), was_tuned=True, history=history)
 
 
+
+def test_final_fit_uses_the_final_rows_of_the_run_plan():
+    model = Fedot(problem='classification')
+    final_rows = _minimal_tensordata_for_fit()
+    model._final_fit_data = final_rows
+    fitted_with = []
+    pipeline = _FinalFitPipeline()
+    pipeline.fit = lambda tensor_data, **kwargs: fitted_with.append(tensor_data)
+    _final_fit(model, pipeline, was_tuned=True)
+
+    assert fitted_with == [final_rows]
+
+
+def test_fit_resolves_a_planner_and_keeps_explicit_parameters(monkeypatch):
+    from fedot.api.automl_plan import AutoMLPlan, SamplingPlan, SearchPlan
+
+    profiles = []
+
+    def planner(profile):
+        profiles.append(profile)
+        return AutoMLPlan(search=SearchPlan(cv_folds=2, pop_size=7), sampling=SamplingPlan(rows=1, final_rows=2),
+                          source='test')
+
+    model = Fedot(problem='classification', pop_size=5, automl_plan=planner)
+    monkeypatch.setattr(model, '_fit_with_plan', lambda predefined_model: model.train_data)
+    tensor_data = _minimal_tensordata_for_fit()
+    search_rows = model.fit(tensor_data)
+
+    assert profiles == [model.data_profile] and model.data_profile.rows == 2
+    assert model.applied_plan.source == 'test'
+    assert model.params.get('cv_folds') == 2 and model.params.get('pop_size') == 5
+    # Both classes have one row each, so the search sample keeps them whole.
+    assert search_rows is not tensor_data and len(search_rows.features) == 2
+    assert model._final_fit_data is None
+
 @pytest.mark.parametrize('backend', ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(
     not torch.cuda.is_available(), reason='CUDA unavailable'))])
 def test_predict_prepares_raw_features_like_training_data_and_rejects_foreign_data(backend):

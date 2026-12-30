@@ -2,6 +2,7 @@ import datetime
 from contextlib import contextmanager
 from typing import Optional
 
+from fedot.api.automl_plan import current_plan
 from fedot.core.constants import COMPOSING_TUNING_PROPORTION, MINIMAL_PIPELINE_NUMBER_FOR_EVALUATION, \
     MINIMAL_SECONDS_FOR_TUNING, MIN_NUMBER_OF_GENERATIONS
 
@@ -42,6 +43,7 @@ class ApiTime:
         timeout_not_set = self.timedelta_composing is None
         return (
             timeout_not_set
+            or current_plan().search.always_compose
             or self.assumption_fit_spend_time
             < self.timedelta_composing * n_jobs / (pop_size * MIN_NUMBER_OF_GENERATIONS)
         )

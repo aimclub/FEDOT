@@ -2,10 +2,16 @@ from abc import abstractmethod
 from typing import List
 
 from fedot.api.api_utils.assumptions.operations_filter import OperationsFilter
+from fedot.api.automl_plan import current_plan
 from fedot.core.pipelines.pipeline_builder import PipelineBuilder
 from fedot.core.repository.operation_types_repository import OperationTypesRepository
 from fedot.core.repository.tasks import Task, TaskTypesEnum
 from fedot.utilities.custom_errors import AbstractMethodNotImplementError
+
+
+def planned_builders() -> List[PipelineBuilder]:
+    """Single-model initial pipelines requested by the active plan; empty means the default assumptions."""
+    return [PipelineBuilder().add_node(operation) for operation in current_plan().search.initial_operations or ()]
 
 
 class TaskAssumptions:
@@ -102,7 +108,7 @@ class RegressionAssumptions(TaskAssumptions):
         return 'rfr'
 
     def processing_builders(self) -> List[PipelineBuilder]:
-        return list(self.builders.values())
+        return planned_builders() or list(self.builders.values())
 
     def fallback_builder(self, operations_filter: OperationsFilter) -> PipelineBuilder:
         random_choice_node = operations_filter.sample()
@@ -126,7 +132,7 @@ class ClassificationAssumptions(TaskAssumptions):
         return 'rf'
 
     def processing_builders(self) -> List[PipelineBuilder]:
-        return list(self.builders.values())
+        return planned_builders() or list(self.builders.values())
 
     def fallback_builder(self, operations_filter: OperationsFilter) -> PipelineBuilder:
         random_choice_node = operations_filter.sample()

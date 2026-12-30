@@ -7,6 +7,7 @@ from fedot.api.api_utils.assumptions.assumption_rules import (
     merge_preset_operations,
     parse_preset_spec,
 )
+from fedot.api.automl_plan import current_plan
 from fedot.api.time import ApiTime
 from fedot.core.operations.operation_execution import filter_available_operations
 from fedot.core.constants import BEST_QUALITY_PRESET_NAME, \
@@ -93,6 +94,8 @@ class OperationsPreset:
                 exclude_operations(available_operations, excluded))
 
         available_operations = finalize_operations(available_operations, excluded_tree)
+        extra = [name for name in current_plan().search.extra_operations if name not in available_operations]
+        available_operations = list(available_operations) + extra
         return (self.filter_available_operations(available_operations, data_device, multi_output)
                 if data_device is not None else available_operations)
 

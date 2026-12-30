@@ -155,6 +155,14 @@ def test_plan_final_fit_refits_an_untuned_split_fit_pipeline_from_scratch():
     assert plan_final_fit(None, pipeline_is_fitted=True, was_tuned=True).action is FinalFitAction.skip
 
 
+
+def test_plan_final_fit_refits_on_the_final_rows_of_the_run_plan():
+    tuned = plan_final_fit(None, pipeline_is_fitted=True, was_tuned=True, final_rows_differ=True)
+    assert tuned.action is FinalFitAction.fit_pipeline_on_full_data
+    assert tuned.discard_fitted_state is True
+    assert plan_final_fit(None, pipeline_is_fitted=True, was_tuned=True,
+                          is_pipeline_ensemble=True, final_rows_differ=True).action is FinalFitAction.finalize_ensemble
+
 def test_build_composer_execution_plan_is_typed_and_deterministic():
     plan = build_composer_execution_plan(
         with_tuning=True,

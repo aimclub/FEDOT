@@ -4,6 +4,7 @@ from typing import Any, Dict, List, Optional, Sequence, Type, Union
 
 from golem.core.optimisers.optimizer import GraphOptimizer
 
+from fedot.api.automl_plan import AutoMLPlan, Planner
 from fedot.api.builder_rules import build_fedot_kwargs, merge_builder_params
 from fedot.api.main import Fedot
 from fedot.core.pipelines.pipeline import Pipeline
@@ -80,6 +81,7 @@ class FedotBuilder:
             preset: str = DEFAULT_VALUE,
             with_tuning: bool = DEFAULT_VALUE,
             use_meta_rules: bool = DEFAULT_VALUE,
+            automl_plan: Union[AutoMLPlan, Planner, None] = DEFAULT_VALUE,
     ) -> FedotBuilder:
         """ Sets general AutoML parameters.
 
@@ -110,6 +112,8 @@ class FedotBuilder:
 
             use_meta_rules: indicates whether to change set parameters according to FEDOT meta rules.
 
+            automl_plan: experimental run plan or a planner that builds it from the profile of the training data,
+                see :class:`~fedot.api.automl_plan.AutoMLPlan`. Defaults to the built-in rules.
 
         Returns:
             :class:`FedotBuilder` instance.
@@ -121,6 +125,7 @@ class FedotBuilder:
             preset=preset,
             with_tuning=with_tuning,
             use_meta_rules=use_meta_rules,
+            automl_plan=automl_plan,
         )
         return self
 

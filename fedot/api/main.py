@@ -39,6 +39,8 @@ from fedot.api.api_utils.data_definition import FeaturesType, TargetType
 from fedot.api.api_utils.input_analyser import InputAnalyser
 from fedot.api.api_utils.params import ApiParams
 from fedot.api.api_utils.predefined_model import PredefinedModel
+from fedot.api.api_utils.automl_plan_rules import profile_data
+from fedot.api.automl_plan import DEFAULT_PLAN, AutoMLPlan, DataProfile, Planner, sample_rows, use_plan
 from fedot.api.sampling_stage.config import SamplingChunkingConfig
 from fedot.api.sampling_stage.executor import SamplingStageExecutor
 from fedot.core.constants import DEFAULT_API_TIMEOUT_MINUTES, DEFAULT_TUNING_ITERATIONS_NUMBER
@@ -122,6 +124,11 @@ class Fedot:
 
         use_cache: whether TensorData / caching helpers may use disk cache. Defaults to ``True``.
 
+        automl_plan: experimental run plan (:class:`~fedot.api.automl_plan.AutoMLPlan`) or a planner that builds
+            it from the :class:`~fedot.api.automl_plan.DataProfile` of the training data, for example
+            :func:`~fedot.api.api_utils.automl_plan_rules.suggest_plan`. Explicit Fedot parameters take
+            precedence over the parameters of the plan. Defaults to the built-in rules.
+
         composer_tuner_params: Additional optional parameters. See their documentation at the methods of
             :class:`~fedot.api.builder.FedotBuilder`.
 
@@ -145,12 +152,21 @@ class Fedot:
                  safe_mode: bool = False,
                  n_jobs: int = -1,
                  use_cache: bool = True,
+                 automl_plan: Union[AutoMLPlan, Planner, None] = None,
                  **composer_tuner_params
                  ):
 
         set_random_seed(seed)
         self.log = self._init_logger(logging_level)
         self.use_cache = use_cache
+        self.automl_plan = automl_plan or DEFAULT_PLAN
+        self._explicit_params = frozenset(composer_tuner_params)
+        self._plan_seed = 42 if seed is None else seed
+        # Profile and plan of the last fit; a meta-dataset records both with the result.
+        self.data_profile: Optional[DataProfile] = None
+        self.applied_plan: Optional[AutoMLPlan] = None
+        # Rows of the final fit when the plan draws them separately from the search rows.
+        self._final_fit_data: Optional[TensorData] = None
 
         # Attributes for dealing with metrics, data sources and hyperparameters
         self.params = ApiParams(composer_tuner_params, problem, task_params, n_jobs, timeout, seed)
@@ -263,6 +279,7 @@ class Fedot:
                 pipeline_is_fitted=self.current_pipeline.is_fitted,
                 is_pipeline_ensemble=isinstance(self.current_pipeline, PipelineEnsemble),
                 was_tuned=self.api_composer.was_tuned,
+                final_rows_differ=self._final_fit_data is not None,
             )
             if final_fit_plan.action is FinalFitAction.fit_pipeline_on_full_data:
                 fitted_state = None
@@ -270,7 +287,8 @@ class Fedot:
                     fitted_state = [(node, node.fitted_operation) for node in self.current_pipeline.nodes]
                     self.current_pipeline.unfit()
                 try:
-                    self._fit_final_pipeline(fit_context.recommendations_for_data, self.train_data)
+                    final_data = self.train_data if self._final_fit_data is None else self._final_fit_data
+                    self._fit_final_pipeline(fit_context.recommendations_for_data, final_data)
                     self.log.message('Final pipeline was fitted')
                 except TimeoutError as error:
                     self._recover_from_final_fit_timeout(error, fitted_state)
@@ -446,33 +464,64 @@ class Fedot:
 
         MemoryAnalytics.start()
 
-        self.train_data = tensor_data
+        plan = self._resolve_plan(tensor_data)
         self.train_preparation = TrainingPreparation.of(tensor_data)
+        self.train_data, self._final_fit_data = self._plan_rows(tensor_data, plan)
         initial_timeout = self.params.timeout
 
         try:
-            fit_context = self._prepare_fit_context()
-            # TODO romankuklo: apply sampling stage and chunked ensemble
-            # fit_context, train_data = self._apply_sampling_stage(fit_context, train_data)
-            # self.train_data = train_data
-            self._obtain_pipeline(
-                fit_context=fit_context,
-                predefined_model=predefined_model,
-            )
-            self._finalize_fit_model_if_required(
-                fit_context=fit_context,
-                predefined_model=predefined_model,
-            )
-
-            if isinstance(self.current_pipeline, Pipeline):
-                self.log.message(f'Final pipeline: {graph_structure(self.current_pipeline)}')
-            elif isinstance(self.current_pipeline, PipelineEnsemble):
-                self.log.message(f'Final pipeline ensemble: {len(self.current_pipeline.pipelines)} pipelines')
-
-            return self.current_pipeline
+            with use_plan(plan):
+                return self._fit_with_plan(predefined_model)
         finally:
+            self._final_fit_data = None
             self.params.timeout = initial_timeout
             MemoryAnalytics.finish()
+
+    def _resolve_plan(self, tensor_data: TensorData) -> AutoMLPlan:
+        """Fix the run plan of this fit and apply its Fedot parameters that were not passed explicitly."""
+        plan = self.automl_plan
+        self.data_profile = None
+        if not isinstance(plan, AutoMLPlan):
+            self.data_profile = profile_data(tensor_data, self.params.task.task_type)
+            plan = plan(self.data_profile)
+            self.log.info(f'Run plan from {plan.source}: {plan.to_dict()}')
+        self.params.update({name: value for name, value in plan.fedot_params().items()
+                            if name not in self._explicit_params})
+        self.applied_plan = plan
+        return plan
+
+    def _plan_rows(self, tensor_data: TensorData, plan: AutoMLPlan) -> Tuple[TensorData, Optional[TensorData]]:
+        """Rows for the search and, if the plan draws other ones, for the final fit."""
+        sampling = plan.sampling
+        if sampling is None:
+            return tensor_data, None
+        is_classification = self.params.task.task_type is TaskTypesEnum.classification
+        search_data = sample_rows(tensor_data, sampling, sampling.rows, is_classification, self._plan_seed)
+        if sampling.final_rows is None:
+            return search_data, None
+        return search_data, sample_rows(tensor_data, sampling, sampling.final_rows, is_classification,
+                                        self._plan_seed)
+
+    def _fit_with_plan(self, predefined_model: Union[str, Pipeline, None]) -> Pipeline:
+        fit_context = self._prepare_fit_context()
+        # TODO romankuklo: apply sampling stage and chunked ensemble
+        # fit_context, train_data = self._apply_sampling_stage(fit_context, train_data)
+        # self.train_data = train_data
+        self._obtain_pipeline(
+            fit_context=fit_context,
+            predefined_model=predefined_model,
+        )
+        self._finalize_fit_model_if_required(
+            fit_context=fit_context,
+            predefined_model=predefined_model,
+        )
+
+        if isinstance(self.current_pipeline, Pipeline):
+            self.log.message(f'Final pipeline: {graph_structure(self.current_pipeline)}')
+        elif isinstance(self.current_pipeline, PipelineEnsemble):
+            self.log.message(f'Final pipeline ensemble: {len(self.current_pipeline.pipelines)} pipelines')
+
+        return self.current_pipeline
 
     def tune(self,
              tensor_data: Optional[TensorData] = None,

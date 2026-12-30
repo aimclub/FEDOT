@@ -16,6 +16,7 @@ from fedot.api.api_utils.assumptions.memory_safety import memory_safe_operations
 from fedot.api.api_utils.params import ApiParams
 from fedot.api.api_utils.predefined_model import PredefinedModel
 from fedot.api.api_utils.presets import OperationsPreset
+from fedot.api.automl_plan import current_plan
 from fedot.api.time import ApiTime
 from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
@@ -416,6 +417,8 @@ class ApiComposer:
         return True
 
     def _apply_composition_budget(self, memory_limited: bool = False):
+        if current_plan().search.fixed_budget:
+            return
         cv_folds, pop_size = self.params.get('cv_folds'), self.params.get('pop_size')
         estimated_cv_seconds = self.timer.assumption_fit_spend_time.total_seconds()
         plan = plan_composition_budget(

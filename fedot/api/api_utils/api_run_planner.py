@@ -94,10 +94,17 @@ def plan_chunked_ensemble(should_run_sampling_stage: bool,
 def plan_final_fit(history: Optional[Any],
                    pipeline_is_fitted: bool,
                    is_pipeline_ensemble: bool = False,
-                   was_tuned: bool = True) -> FinalFitPlan:
-    """Decide the final fit; an untuned pipeline may still be the initial assumption fitted on a split."""
+                   was_tuned: bool = True,
+                   final_rows_differ: bool = False) -> FinalFitPlan:
+    """Decide the final fit; an untuned pipeline may still be the initial assumption fitted on a split.
+
+    ``final_rows_differ``: the run plan fits the final pipeline on other rows than the search used.
+    """
     if is_pipeline_ensemble:
         return FinalFitPlan(action=FinalFitAction.finalize_ensemble)
+
+    if final_rows_differ:
+        return FinalFitPlan(action=FinalFitAction.fit_pipeline_on_full_data, discard_fitted_state=pipeline_is_fitted)
 
     if history_has_records(history) or not pipeline_is_fitted or not was_tuned:
         return FinalFitPlan(action=FinalFitAction.fit_pipeline_on_full_data,
