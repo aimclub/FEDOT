@@ -392,6 +392,9 @@ class DaskPCAImplementation(ComponentAnalysisImplementation):
     """
 
     def __init__(self, params: Optional[OperationParameters] = None):
+        from fedot.core.repository.optional_operations import require_dask_pca
+
+        require_dask_pca()
         from dask_ml.decomposition import PCA as DaskPCA
 
         super().__init__(params)

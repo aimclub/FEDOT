@@ -8,6 +8,7 @@ from typing import Dict, List, Optional, Tuple, TYPE_CHECKING, Type, Union
 
 from golem.core.log import default_log
 
+from fedot.core.repository.optional_operations import dask_pca_available
 from fedot.core.operations.implementations.data_operations.topological.topological_backend import (
     TOPOLOGICAL_BACKEND_AVAILABLE,
 )
@@ -209,6 +210,8 @@ class OperationTypesRepository:
 
         operations_list = []
         for current_operation_key in operations_json:
+            if current_operation_key == 'dask_pca' and not dask_pca_available():
+                continue
             # Get information about operation
             # properties - information about operation by key, for example tags
             # metadata - information about meta of the operation

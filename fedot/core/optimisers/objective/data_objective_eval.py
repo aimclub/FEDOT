@@ -100,8 +100,9 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         A CUDA-resident dataset already determines placement for the entire graph.
         """
         source = self._data_producer
+        strategy_type = type(self._evaluation_strategy)
         if (isinstance(source, TensorDataFoldSource) and source.data.device.type == 'cpu'
-                and type(self._evaluation_strategy) is FoldEvaluationStrategy and self._do_unfit
+                and strategy_type is FoldEvaluationStrategy and self._do_unfit
                 and self._evaluation_time_constraint is None and self._eval_n_jobs == 1
                 and self.expected_folds in (None, len(source.indices))):
             return source

@@ -1,4 +1,4 @@
-﻿import pandas as pd
+import pandas as pd
 import pytest
 
 import fedot.core.data.multimodal.multi_modal as multi_modal

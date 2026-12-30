@@ -5,6 +5,7 @@ from fedot.core.operations.extension_transform import ExtensionTransform
 from fedot.core.operations.model import Model
 from fedot.core.operations.operation import Operation
 from fedot.core.repository.operation_types_repository import OperationTypesRepository, get_operation_type_from_id
+from fedot.core.repository.optional_operations import require_dask_pca
 from fedot.extensions.runtime_rules import get_extension_transform_spec, is_extension_operation_name
 
 
@@ -54,6 +55,10 @@ class OperationFactory:
         :return : operations type 'model', 'automl' or 'data_operation'
         """
 
+        operation_name = get_operation_type_from_id(self.operation_name)
+        if operation_name == 'dask_pca':
+            require_dask_pca()
+
         operations_repo = OperationTypesRepository('data_operation')
         operations = operations_repo.operations
         if 'automl' in OperationTypesRepository.get_available_repositories():
@@ -61,8 +66,6 @@ class OperationFactory:
             models_automl = automl_repo.operations
         else:
             models_automl = []
-
-        operation_name = get_operation_type_from_id(self.operation_name)
 
         if any(operation_name == model.id for model in operations):
             operation_type = 'data_operation'
