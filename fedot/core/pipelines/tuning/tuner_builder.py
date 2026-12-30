@@ -7,6 +7,7 @@ try:
     from golem.core.tuning.iopt_tuner import IOptTuner
 except ModuleNotFoundError:
     print('IOpt tuner not installed')
+from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 from golem.core.tuning.optuna_tuner import OptunaTuner
 from golem.core.tuning.simultaneous import SimultaneousTuner
 from golem.core.tuning.tuner_interface import BaseTuner
@@ -44,8 +45,10 @@ class TunerBuilder:
         self.timeout = timedelta(minutes=5)
         self.search_space = PipelineSearchSpace()
         self.eval_time_constraint = None
+        self.evaluation_time_constraint = None
         self.additional_params = {}
         self.adapter = PipelineAdapter()
+        self.history = None
 
     def with_tuner(self, tuner: Type[BaseTuner]):
         self.tuner_class = tuner
@@ -106,6 +109,11 @@ class TunerBuilder:
         self.eval_time_constraint = eval_time_constraint
         return self
 
+    def with_evaluation_time_constraint(self, evaluation_time_constraint: timedelta):
+        """Limit the duration of an entire tuning CV trial, not each fold."""
+        self.evaluation_time_constraint = evaluation_time_constraint
+        return self
+
     def with_search_space(self, search_space: PipelineSearchSpace):
         self.search_space = search_space
         return self
@@ -116,6 +124,10 @@ class TunerBuilder:
 
     def with_additional_params(self, **parameters):
         self.additional_params.update(parameters)
+        return self
+
+    def with_history(self, history: OptHistory):
+        self.history = history
         return self
 
     def _build_tuner(self, data_producer, validation_blocks: int, tensor_data: TensorData) -> BaseTuner:
@@ -145,6 +157,7 @@ class TunerBuilder:
                                  timeout=self.timeout,
                                  search_space=self.search_space,
                                  n_jobs=self.n_jobs,
+                                 history=self.history,
                                  **self.additional_params)
         return tuner
 
