@@ -203,6 +203,9 @@ class Operation:
                  predictions_cache: Optional[PredictionsCache] = None,
                  fold_id: Optional[int] = None,
                  descriptive_id: Optional[str] = None) -> TensorData:
+        # Execution and device qualify an existing node ID; they cannot identify a node.
+        if not descriptive_id:
+            predictions_cache = None
         state = getattr(fitted_operation, '_fedot_execution', None)
         if state is not None:
             if self._eval_strategy is None or self._fitted_execution is not state:
@@ -210,7 +213,8 @@ class Operation:
                 self._eval_strategy.configure_execution(state.resolution)
                 self._fitted_execution = state
             self._eval_strategy.output_mode = output_mode
-            descriptive_id = f'{descriptive_id}|execution={state.resolution.cache_key}|output_device={data.device}'
+            if predictions_cache is not None:
+                descriptive_id = f'{descriptive_id}|execution={state.resolution.cache_key}|output_device={data.device}'
         elif self.metadata.implementations:
             raise ValueError(f'Fitted operation {self.operation_type!r} has no execution metadata; refit it.')
         else:
