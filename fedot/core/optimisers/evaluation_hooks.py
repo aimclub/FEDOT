@@ -154,10 +154,12 @@ def configure_golem_evaluation(optimizer, hooks: EvolutionHooks):
 @contextmanager
 def evaluation_session(optimizer, evaluator, requirements):
     """Own fold workers only for local, independent CV evaluations."""
+    # Subclasses may override evaluation and must keep their own dispatch path.
+    evaluator_type = type(evaluator)
     dispatcher = getattr(optimizer, 'eval_dispatcher', None)
     if (not isinstance(dispatcher, UniqueEvaluationDispatcher)
             or not isinstance(dispatcher.delegate, ContractEvaluationDispatcher)
-            or type(evaluator) is not PipelineObjectiveEvaluateWithTensorData
+            or evaluator_type is not PipelineObjectiveEvaluateWithTensorData
             or requirements.collect_intermediate_metric or evaluator.parallel_folds is None):
         yield
         return
