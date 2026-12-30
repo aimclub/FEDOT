@@ -37,6 +37,7 @@ class PipelineComposerRequirements(GraphRequirements):
     def __post_init__(self):
         super().__post_init__()
         validate_cv_folds(self.cv_folds)
-        if type(self.gpu_jobs) is not int or self.gpu_jobs < 0:
+        jobs_type = type(self.gpu_jobs)  # bool and integer subclasses are not explicit worker counts.
+        if jobs_type is not int or self.gpu_jobs < 0:
             raise ValueError('gpu_jobs must be a non-negative integer')
         self.evaluation_mode = resolve_pipeline_evaluation_mode(self.evaluation_mode)
