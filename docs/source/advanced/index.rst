@@ -9,6 +9,7 @@ Advanced usage
    hyperparameters_tuning
    data_preprocessing
    sampling_stage
+   automl_plan
    project_import_export
    pipeline_import_export
    cli_call
