@@ -69,10 +69,11 @@ class DataSourceSplitter:
         if not 0 < self.split_ratio < 1:
             raise ValueError(
                 f'split_ratio is {self.split_ratio} but should be between 0 and 1')
-        if self.cv_folds is not None:
-            self.log.info('TensorData time-series CV is not implemented; keeping hold-out validation.')
+        if self.cv_folds is not None and tensor_data.task.task_type == TaskTypesEnum.ts_forecasting:
+            raise ValueError('Time-series cross-validation requires a rolling forecast evaluator')
         train_data, test_data = train_test_tensor_data_setup(
             tensor_data, split_ratio=self.split_ratio, stratify=self.stratify, random_seed=self.random_seed,
+            validation_blocks=self.validation_blocks,
             shuffle=self.shuffle and tensor_data.task.task_type is not TaskTypesEnum.ts_forecasting)
         producer = partial(DataSourceSplitter._data_producer, train_data, test_data)
         producer.evaluation_data_version = stable_hash(

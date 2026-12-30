@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split
 
 from fedot.core.data.input_data.data import InputData
 from fedot.core.data.multimodal.multi_modal import MultiModalData
+from fedot.core.data.split.temporal import is_forecast_series, temporal_tensor_holdout
 from fedot.core.data.split.tensor_split import stratified_split_indices
 from fedot.core.data.tensor_data import TensorData
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -72,13 +73,17 @@ def _split_tensor_data_by_indexes(origin_tensor_data: TensorData, index: torch.T
 
 def train_test_tensor_data_setup(tensor_data: TensorData,
                                  split_ratio: float = 0.8, *, stratify: bool = False, shuffle: bool = False,
-                                 random_seed: int = 42) -> Tuple[TensorData, TensorData]:
+                                 random_seed: int = 42,
+                                 validation_blocks: Optional[int] = None) -> Tuple[TensorData, TensorData]:
     """Device-local hold-out; the default is sequential.
 
     Stratification applies to classification when every class fits both parts
     and is always random. Otherwise ``shuffle`` permutes the rows with a local
     seeded generator; time-series callers must keep it disabled.
     """
+    if is_forecast_series(tensor_data):
+        return temporal_tensor_holdout(tensor_data, validation_blocks)
+
     samples_count = len(tensor_data.features)
     train_size = int(samples_count * split_ratio)
     if not 0 < train_size < samples_count:

@@ -103,14 +103,11 @@ def test_invalid_cv_does_not_silently_run_holdout(folds):
         DataSourceSplitter(cv_folds=folds).build(data())
 
 
-def test_time_series_keeps_existing_holdout_until_temporal_cv_is_migrated():
+def test_time_series_does_not_silently_substitute_holdout_for_cv():
     source = data()
     source.task = Task(TaskTypesEnum.ts_forecasting, TsForecastingParams(forecast_length=2))
-    producer = DataSourceSplitter(cv_folds=3).build(source)
-
-    splits = tuple(producer())
-    assert len(splits) == 1
-    assert len(splits[0][0].features) + len(splits[0][1].features) == len(source.features)
+    with pytest.raises(ValueError, match='rolling forecast'):
+        DataSourceSplitter(cv_folds=3).build(source)
 
 
 @pytest.mark.parametrize('idx', [torch.arange(60), torch.randperm(60, generator=torch.Generator().manual_seed(3))],
