@@ -204,7 +204,10 @@ def test_optional_imputation_owns_its_output_and_hashes_an_uncached_tensor(use_c
 ])
 def test_external_projection_uses_a_tensor_boundary_and_resets_feature_metadata(operation, params):
     if operation == 'dask_pca':
-        pytest.importorskip('dask_ml')
+        from fedot.core.repository.optional_operations import dask_pca_available
+
+        if not dask_pca_available():
+            pytest.skip('Requires the fedot[dask] extra')
     source = data()
     source.predict = torch.zeros(4, dtype=source.features.dtype)
     strategy = PreprocessingDataOperationStrategy(operation, OperationParameters(**params))

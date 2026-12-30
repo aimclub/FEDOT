@@ -71,6 +71,11 @@ The simplest way to install FEDOT is using ``pip``:
 
   $ pip install fedot
 
+For Dask PCA and the Dask-based modules under ``fedot.industrial``, install
+``pip install "fedot[dask]"``. The base installation does not advertise
+``dask_pca`` if Dask or Dask-ML is missing or outside the supported range.
+The separate ``fedot_ind`` distribution manages its own Dask dependencies.
+
 Installation with optional dependencies for image and text processing, and for DNNs:
 
 .. code-block::
