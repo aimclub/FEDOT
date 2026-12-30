@@ -3,6 +3,7 @@ import sys
 from collections import OrderedDict
 from dataclasses import replace
 from datetime import timedelta
+from functools import partial
 from math import isfinite
 from typing import Callable, Iterable, Optional, Tuple
 
@@ -24,6 +25,8 @@ from fedot.core.optimisers.objective.evaluation_contracts import (
     PipelineValidator, RetryPolicy, failure_from_exception, should_retry, validate_pipeline,
 )
 from fedot.core.pipelines.pipeline import Pipeline
+from fedot.core.optimisers.objective.evaluation_strategies import EvaluationStrategy, FoldEvaluationStrategy
+from fedot.core.optimisers.objective.metrics_objective import MetricsObjective
 
 TensorDataSource = Callable[[], Iterable[Tuple[TensorData, TensorData]]]
 DataSource = TensorDataSource
@@ -31,15 +34,16 @@ EXPECTED_ERRORS = (TimeoutError, DataMergeError, ValueError, TypeError, RuntimeE
 
 
 class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
-    """Evaluate every fold or return invalid fitness, never a partial average.
+    """Evaluate every case or return invalid fitness, never a partial average.
 
     ``evaluate`` keeps the GOLEM Fitness API. ``evaluate_result`` exposes the
-    immutable diagnostic outcome. Retries are opt-in and scoped to one fold.
+    immutable diagnostic outcome. A case is one holdout/CV fold or a complete
+    OOF execution. Retries, metrics and cleanup share the same owner.
     ``do_unfit=False`` retains only the final successful model for legacy callers;
     intermediate and failed attempts always release their fitted state.
     """
 
-    def __init__(self, objective: Objective, data_producer: TensorDataSource,
+    def __init__(self, objective: Objective, data_producer: Optional[TensorDataSource],
                  time_constraint: Optional[timedelta] = None,
                  validation_blocks: Optional[int] = None,
                  operations_cache: Optional[OperationsCache] = None,
@@ -49,7 +53,8 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                  validator: PipelineValidator = validate_pipeline,
                  expected_folds: Optional[int] = None,
                  cache_namespace: str = 'fedot-evaluation-v1',
-                 result_cache_size: int = 256):
+                 result_cache_size: int = 256,
+                 evaluation_strategy: Optional[EvaluationStrategy] = None):
         super().__init__(objective, eval_n_jobs=eval_n_jobs)
         if expected_folds is not None and (
                 isinstance(expected_folds, bool) or not isinstance(expected_folds, int) or expected_folds < 1):
@@ -61,6 +66,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         if not isinstance(cache_namespace, str) or not cache_namespace.strip():
             raise ValueError('cache_namespace must be a nonempty string')
         self._data_producer = data_producer
+        self._evaluation_strategy = evaluation_strategy or FoldEvaluationStrategy()
         self._time_constraint = time_constraint
         self._validation_blocks = validation_blocks
         self._operations_cache = operations_cache
@@ -93,16 +99,15 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
             validation = self.validator(graph)
             if not validation.valid:
                 return self._reject(graph, FailureKind.VALIDATION, '; '.join(validation.violations))
-            folds = tuple(self._data_producer())
-            count = self.expected_folds if self.expected_folds is not None else len(folds)
-            if not folds or len(folds) != count:
+            cases = self._evaluation_strategy.cases(self, candidate_id)
+            count = self.expected_folds if self.expected_folds is not None else len(cases)
+            if not cases or len(cases) != count:
                 return self._reject(graph, FailureKind.DATA,
-                                    f'expected {count} folds, received {len(folds)}', count)
-            contexts = self._build_fold_contexts(folds, candidate_id)
+                                    f'expected {count} folds, received {len(cases)}', count)
         except EXPECTED_ERRORS as error:
             return self._reject(graph, FailureKind.DATA, str(error))
 
-        evaluation_key = stable_hash((tuple(c.key for c in contexts), self._validation_blocks,
+        evaluation_key = stable_hash((tuple(case.cache_key for case in cases), self._validation_blocks,
                                       tuple(self._objective.metric_names), self._eval_n_jobs,
                                       str(self._time_constraint), self._objective.is_multi_objective))
         if self._do_unfit and evaluation_key in self._completed:
@@ -114,21 +119,21 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                     return self.last_outcome
             self.last_outcome = EvaluationReused(self._completed[evaluation_key])
             return self.last_outcome
-        if graph.is_fitted and len(folds) > 1:
+        if graph.is_fitted and len(cases) > 1:
             return self._reject(graph, FailureKind.VALIDATION,
                                 'a prefitted pipeline cannot be reused across multiple folds', count)
 
         records, attempts = [], []
-        for fold_id, ((train, test), context) in enumerate(zip(folds, contexts)):
+        for fold_id, case in enumerate(cases):
             for attempt in range(1, self.retry_policy.max_attempts + 1):
                 metrics, failure, cleanup_failure = self._attempt(
-                    graph, train, test, context.key, fold_id == count - 1,
+                    graph, case, fold_id == count - 1,
                     len(records[0].metrics) if records else None)
                 attempts.append(AttemptRecord(fold_id, attempt, failure, cleanup_failure))
                 if cleanup_failure is not None:
                     failure = cleanup_failure
                 if failure is None:
-                    records.append(FoldRecord(fold_id, metrics, attempt, context.key))
+                    records.append(FoldRecord(fold_id, metrics, attempt, case.cache_key))
                     break
                 if not should_retry(self.retry_policy, failure, attempt):
                     self.last_outcome = EvaluationIncomplete(
@@ -143,19 +148,19 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
         self.last_outcome = outcome
         return outcome
 
-    def _attempt(self, graph, train, test, cache_key, final_fold, expected_metrics):
+    def _attempt(self, graph, case, final_fold, expected_metrics):
         metrics, failure, cleanup_failure = (), None, None
         phase = FailureKind.FIT
         session = PredictionCacheSession(self._predictions_cache) if self._predictions_cache is not None else None
         operations = []
-        try:
-            prepared = self.prepare_graph(graph, train, cache_key, self._eval_n_jobs, prediction_cache=session)
+
+        def score(prepared, reference, prediction_source):
+            nonlocal phase
             phase = FailureKind.METRIC
-            objective = getattr(self._objective, 'evaluate_strict', self._objective)
-            fitness = objective(prepared, reference_data=test,
-                                validation_blocks=self._validation_blocks,
-                                predictions_cache=session, fold_id=cache_key)
-            metrics = tuple(float(x) for x in fitness.values) if fitness.valid else ()
+            return self._score(prepared, reference, prediction_source, session, case.cache_key)
+
+        try:
+            metrics = self._evaluation_strategy.execute(self, graph, case, score, session)
             if not metrics or not all(map(isfinite, metrics)):
                 failure = EvaluationFailure(FailureKind.METRIC, 'objective returned invalid or nonfinite fitness')
             elif expected_metrics is not None and len(metrics) != expected_metrics:
@@ -173,7 +178,7 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
             try:
                 if failure is None and cleanup_failure is None and sys.exc_info()[0] is None:
                     if self._operations_cache is not None:
-                        self._operations_cache.save_nodes(operations, cache_key)
+                        self._operations_cache.save_nodes(operations, case.cache_key)
                     if session is not None:
                         session.commit()
             except (OSError, ValueError, RuntimeError) as error:
@@ -185,6 +190,19 @@ class PipelineObjectiveEvaluateWithTensorData(ObjectiveEvaluate[Pipeline]):
                 if session is not None:
                     session.close()
         return metrics, failure, cleanup_failure
+
+    def _score(self, graph, reference, prediction_source, prediction_cache, cache_key):
+        kwargs = dict(reference_data=reference, validation_blocks=self._validation_blocks,
+                      predictions_cache=prediction_cache, fold_id=cache_key)
+        objective = getattr(self._objective, 'evaluate_strict', None)
+        if objective is None and isinstance(self._objective, Objective):
+            objective = partial(MetricsObjective.evaluate_strict, self._objective)
+        if objective is not None:
+            fitness = objective(graph, prediction_source=prediction_source, **kwargs)
+        else:
+            # Preserve callable objectives that own their result rather than a metric collection.
+            fitness = self._objective(graph, **kwargs)
+        return tuple(float(x) for x in fitness.values) if fitness.valid else ()
 
     @staticmethod
     def _release(graph):

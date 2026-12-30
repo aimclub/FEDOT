@@ -3,7 +3,7 @@ from __future__ import annotations
 import sys
 from abc import abstractmethod
 from functools import wraps
-from typing import Optional, Tuple
+from typing import Optional, Tuple, TYPE_CHECKING
 
 import torch
 
@@ -14,6 +14,9 @@ from fedot.core.pipelines.ts_wrappers import in_sample_ts_forecast
 from fedot.core.utils import default_fedot_data_dir
 from fedot.utilities.custom_errors import AbstractMethodNotImplementError
 from fedot.utilities.debug import is_analytic_mode
+
+if TYPE_CHECKING:
+    from fedot.core.optimisers.objective.evaluation_strategies import PredictionSource
 
 
 def from_maximised_metric(metric_func):
@@ -60,58 +63,40 @@ class QualityMetric(Metric):
                   reference_data: TensorData,
                   validation_blocks: Optional[int] = None,
                   predictions_cache: Optional[PredictionsCache] = None,
-                  fold_id: Optional[int] = None) -> float:
-        """ Get metric value based on pipeline, reference data, and number of validation blocks.
-        Args:
-            pipeline: a :class:`Pipeline` instance for evaluation.
-            reference_data: :class:`TensorData` for evaluation.
-            validation_blocks: number of validation blocks. Used only for time series forecasting.
-                If ``None``, data separation is not performed.
+                  fold_id: Optional[int] = None,
+                  *, prediction_source: Optional[PredictionSource] = None) -> float:
+        """Score predictions; evaluator-owned sources propagate failures to their owner.
+
+        Direct public calls keep the historical default-value behavior on errors.
+        Both paths use the same prediction and metric implementation.
         """
-        metric = cls.default_value
+        args = (pipeline, reference_data, validation_blocks, predictions_cache, fold_id, prediction_source)
+        if prediction_source is not None:
+            return cls._get_value(*args)
         try:
-            if validation_blocks is not None:
-                # TODO @artemlunev: add after validation_blocks implementation
-                # reference_data, results = cls._in_sample_prediction(
-                #     pipeline,
-                #     reference_data,
-                #     validation_blocks,
-                #     predictions_cache=predictions_cache,
-                #     fold_id=fold_id
-                # )
-                raise NotImplementedError('TensorData in-sample metric evaluation is not supported yet')
-            reference_data, results = cls._simple_prediction(
-                pipeline, reference_data, predictions_cache, fold_id)
-            metric = cls.metric(reference_data, results)
-
-            # TODO @romankuklo: add analytic mode
-            # if is_analytic_mode():
-            #     from fedot.core.data.visualisation import plot_forecast
-
-            #     pipeline_id = str(uuid4())
-            #     save_path = Path(default_fedot_data_dir(),
-            #                      'ts_forecasting_debug', pipeline_id)
-            #     if not os.path.exists(save_path):
-            #         os.makedirs(save_path)
-            #     pipeline.show(save_path=Path(save_path, 'pipeline.png'))
-            #     plot_forecast(reference_data, results, in_sample=True,
-            #                   title=f'Forecast with metric {round(metric, 4)}',
-            #                   save_path=Path(save_path, 'forecast.png'))
-
+            return cls._get_value(*args)
         except Exception:
-            pipeline.log.log_or_raise(
-                'info', ValueError('Metric can not be evaluated'))
+            pipeline.log.log_or_raise('info', ValueError('Metric can not be evaluated'))
+            return cls.default_value
 
-        return metric
+    @classmethod
+    def _get_value(cls, pipeline, reference_data, validation_blocks, predictions_cache, fold_id, prediction_source):
+        if validation_blocks is not None:
+            raise NotImplementedError('TensorData in-sample metric evaluation is not supported yet')
+        reference, predicted = cls._simple_prediction(
+            pipeline, reference_data, predictions_cache, fold_id, prediction_source=prediction_source)
+        return cls.metric(reference, predicted)
 
     @classmethod
     def _simple_prediction(cls,
                            pipeline: Pipeline,
                            reference_data: TensorData,
                            predictions_cache: Optional[PredictionsCache] = None,
-                           fold_id: Optional[int] = None) -> Tuple[TensorData, TensorData]:
-        """Method calls pipeline.predict() and returns the result."""
-        return reference_data, pipeline.predict(
+                           fold_id: Optional[int] = None,
+                           *, prediction_source: Optional[PredictionSource] = None) -> Tuple[TensorData, TensorData]:
+        """Read ordinary or prepared OOF predictions through the same contract."""
+        source = pipeline if prediction_source is None else prediction_source
+        return reference_data, source.predict(
             reference_data, output_mode=cls.output_mode, predictions_cache=predictions_cache, fold_id=fold_id)
 
     @classmethod
@@ -120,12 +105,14 @@ class QualityMetric(Metric):
                                reference_data: TensorData,
                                validation_blocks: Optional[int] = None,
                                predictions_cache: Optional[PredictionsCache] = None,
-                               fold_id: Optional[int] = None) -> float:
+                               fold_id: Optional[int] = None,
+                               *, prediction_source: Optional[PredictionSource] = None) -> float:
         quality_metric = cls.get_value(pipeline=pipeline,
                                        reference_data=reference_data,
                                        validation_blocks=validation_blocks,
                                        predictions_cache=predictions_cache,
-                                       fold_id=fold_id)
+                                       fold_id=fold_id,
+                                       prediction_source=prediction_source)
         structural_metric = StructuralComplexity.get_value(pipeline)
 
         penalty = abs(structural_metric *

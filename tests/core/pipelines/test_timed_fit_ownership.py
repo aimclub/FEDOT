@@ -6,7 +6,7 @@ import pytest
 import torch
 
 from fedot.core.data.tensor_data import TensorData
-from fedot.core.pipelines.node import PrimaryNode
+from fedot.core.pipelines.node import PipelineNode, PrimaryNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.repository.dataset_types import DataTypesEnum
 from fedot.core.repository.tasks import Task, TaskTypesEnum
@@ -19,11 +19,9 @@ def test_timed_worker_cannot_publish_late_state_after_timeout(monkeypatch):
     cleaned = []
     original_unfit = Pipeline.unfit
 
-    def late_fit(self, tensor_data, state, fitted, *args):
-        self.nodes[0].fitted_operation = object()
-        state['train_predicted'] = tensor_data
-        state['computation_time_in_seconds'] = 1
-        fitted.append(self.nodes[0].fitted_operation)
+    def late_fit(self, tensor_data, **kwargs):
+        self.fitted_operation = object()
+        return tensor_data
 
     def timeout(seconds, function, args):
         pending.append(lambda: function(*args))
@@ -33,7 +31,7 @@ def test_timed_worker_cannot_publish_late_state_after_timeout(monkeypatch):
         cleaned.append(self)
         original_unfit(self, *args, **kwargs)
 
-    monkeypatch.setattr(Pipeline, '_fit', late_fit)
+    monkeypatch.setattr(PipelineNode, 'fit', late_fit)
     monkeypatch.setattr(Pipeline, 'unfit', unfit)
     monkeypatch.setattr(func_timeout, 'func_timeout', timeout)
     with pytest.raises(TimeoutError):
@@ -50,15 +48,14 @@ def test_timed_worker_releases_owned_state_on_success(monkeypatch):
     data = TensorData(Task(TaskTypesEnum.regression), DataTypesEnum.table, torch.ones((2, 2)))
     worker = []
 
-    def fit(self, tensor_data, state, fitted, *args):
+    def fit(self, tensor_data, **kwargs):
         worker.append(self)
-        self.nodes[0].fitted_operation = 'fitted-model'
-        state.update(train_predicted=tensor_data, computation_time_in_seconds=1)
-        fitted.append(self.nodes[0].fitted_operation)
+        self.fitted_operation = 'fitted-model'
+        return tensor_data
 
-    monkeypatch.setattr(Pipeline, '_fit', fit)
+    monkeypatch.setattr(PipelineNode, 'fit', fit)
     assert graph.fit(data, time_constraint=timedelta(seconds=1)) == data
-    assert graph.is_fitted and not worker[0].is_fitted
+    assert graph.is_fitted and worker[0].fitted_operation is None
     graph.unfit()
 
 
@@ -68,13 +65,12 @@ def test_timed_worker_does_not_publish_state_when_cache_commit_fails(monkeypatch
     backend = Mock()
     backend.save_node_prediction.side_effect = RuntimeError('cache commit failed')
 
-    def fit(self, tensor_data, state, fitted, predictions_cache, fold_id):
-        self.nodes[0].fitted_operation = 'fitted-model'
+    def fit(self, tensor_data, predictions_cache, fold_id):
+        self.fitted_operation = 'fitted-model'
         predictions_cache.save_node_prediction('node', 'raw', fold_id, tensor_data)
-        state.update(train_predicted=tensor_data, computation_time_in_seconds=1)
-        fitted.append(self.nodes[0].fitted_operation)
+        return tensor_data
 
-    monkeypatch.setattr(Pipeline, '_fit', fit)
+    monkeypatch.setattr(PipelineNode, 'fit', fit)
 
     with pytest.raises(RuntimeError, match='cache commit failed'):
         graph.fit(
@@ -95,16 +91,15 @@ def test_timed_worker_cannot_publish_late_prediction_after_timeout(monkeypatch):
     backend = Mock()
     pending = []
 
-    def late_fit(self, tensor_data, state, fitted, predictions_cache, fold_id):
+    def late_fit(self, tensor_data, predictions_cache, fold_id):
         predictions_cache.save_node_prediction('node', 'raw', fold_id, tensor_data)
-        state.update(train_predicted=tensor_data, computation_time_in_seconds=1)
-        fitted.append(object())
+        return tensor_data
 
     def timeout(seconds, function, args):
         pending.append(lambda: function(*args))
         raise func_timeout.FunctionTimedOut()
 
-    monkeypatch.setattr(Pipeline, '_fit', late_fit)
+    monkeypatch.setattr(PipelineNode, 'fit', late_fit)
     monkeypatch.setattr(func_timeout, 'func_timeout', timeout)
 
     with pytest.raises(TimeoutError):

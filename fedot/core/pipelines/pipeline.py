@@ -1,10 +1,13 @@
-from copy import deepcopy
 from contextvars import copy_context
+from copy import deepcopy
+from dataclasses import dataclass
 from datetime import timedelta
 from os import PathLike
-from typing import Dict, List, Optional, Sequence, Tuple, Union
+from time import monotonic
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 import func_timeout
+
 from golem.core.dag.graph import Graph
 from golem.core.dag.graph_delegate import GraphDelegate
 from golem.core.dag.graph_node import GraphNode
@@ -16,15 +19,17 @@ from golem.core.paths import copy_doc
 from golem.utilities.serializable import Serializable
 from golem.visualisation.graph_viz import NodeColorType
 
-from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.evaluation_session import PredictionCacheSession
+from fedot.core.caching.operations_cache import OperationsCache
 from fedot.core.caching.predictions_cache import PredictionsCache
+from fedot.core.data.bridges import tensordata_to_input_data
 from fedot.core.data.input_data.data import InputData
 from fedot.core.data.multimodal.multi_modal import MultiModalData
 from fedot.core.data.tensor_data.tensor_data import TensorData
 from fedot.core.operations.data_operation import DataOperation
 from fedot.core.operations.model import Model
 from fedot.core.pipelines.node import PipelineNode
+from fedot.core.pipelines.oof.execution import CrossFitResult, PipelineOOFExecutor
 from fedot.core.pipelines.pipeline_rules import (
     build_pipeline_postprocess_plan,
     resolve_pipeline_predict_modes,
@@ -41,6 +46,14 @@ from fedot.preprocessing.service.obligatory_service import ObligatoryService
 from fedot.utilities.composer_timer import fedot_composer_timer
 
 ERROR_PREFIX = 'Invalid pipeline configuration:'
+
+
+@dataclass(frozen=True)
+class _PipelineExecutionResult:
+    output: Any
+    computation_time: float
+    fitted_operations: tuple
+    parameters: tuple
 
 
 class Pipeline(GraphDelegate, Serializable):
@@ -66,78 +79,6 @@ class Pipeline(GraphDelegate, Serializable):
         # Clean all saved states and fit all operations
         self.unfit()
         self.fit(tensor_data)
-
-    def _fit_with_time_limit(self,
-                             tensor_data: Optional[TensorData],
-                             time: timedelta,
-                             predictions_cache: Optional[PredictionsCache] = None,
-                             fold_id: Optional[int] = None) -> TensorData:
-        """Runs TensorData training process in all pipeline nodes with time limit."""
-        time = time.total_seconds()
-        if time <= 0:
-            raise ValueError('pipeline time limit must be positive')
-        process_state_dict = {}
-        fitted_operations = []
-        cache_session = PredictionCacheSession(predictions_cache) if predictions_cache is not None else None
-        # func_timeout cannot synchronously stop a native call. A timed worker
-        # must never publish late fitted state into the caller-owned graph.
-        worker_graph = deepcopy(self)
-
-        def fit_owned_graph():
-            try:
-                worker_graph._fit(tensor_data, process_state_dict,
-                                  fitted_operations, cache_session, fold_id)
-            finally:
-                worker_graph.unfit()
-
-        try:
-            func_timeout.func_timeout(
-                time, copy_context().run,
-                args=(fit_owned_graph,)
-            )
-        except func_timeout.FunctionTimedOut:
-            raise TimeoutError(
-                f'Pipeline fitness evaluation time limit is expired (more than {time} seconds)') from None
-        else:
-            if cache_session is not None:
-                cache_session.commit()
-            self.computation_time = process_state_dict['computation_time_in_seconds']
-            for node_num, _ in enumerate(self.nodes):
-                self.nodes[node_num].fitted_operation = fitted_operations[node_num]
-                self.nodes[node_num].parameters = deepcopy(worker_graph.nodes[node_num].parameters)
-            return process_state_dict['train_predicted']
-        finally:
-            process_state_dict.clear()
-            fitted_operations.clear()
-            if cache_session is not None:
-                cache_session.close()
-
-    # TODO romankuklo: add preprocessing after new features creating
-
-    def _fit(self,
-             tensor_data: Optional[TensorData] = None,
-             process_state_dict: dict = None,
-             fitted_operations: list = None,
-             predictions_cache: Optional[PredictionsCache] = None,
-             fold_id: Optional[int] = None) -> Optional[TensorData]:
-        """Runs training process in all the pipeline nodes starting with root on TensorData."""
-        with Timer() as t:
-            computation_time_update = not self.root_node.fitted_operation or self.computation_time is None
-            train_predicted = self.root_node.fit(
-                tensor_data=tensor_data,
-                predictions_cache=predictions_cache,
-                fold_id=fold_id,
-            )
-            if computation_time_update:
-                self.computation_time = round(t.minutes_from_start, 3)
-
-        if process_state_dict is None:
-            return train_predicted
-        else:
-            process_state_dict['train_predicted'] = train_predicted
-            process_state_dict['computation_time_in_seconds'] = self.computation_time
-            for node in self.nodes:
-                fitted_operations.append(node.fitted_operation)
 
     def _postprocess(
         self,
@@ -174,18 +115,104 @@ class Pipeline(GraphDelegate, Serializable):
         copied_tensor_data = deepcopy(tensor_data)
         copied_tensor_data = self._assign_data_to_nodes(copied_tensor_data)
 
-        if time_constraint is None:
-            return self._fit(
-                tensor_data=copied_tensor_data,
-                predictions_cache=predictions_cache,
-                fold_id=fold_id,
-            )
-        return self._fit_with_time_limit(
-            tensor_data=copied_tensor_data,
-            time=time_constraint,
+        update_computation_time = not self.root_node.fitted_operation or self.computation_time is None
+        result = self._run_execution(
+            lambda graph, cache: graph.root_node.fit(
+                copied_tensor_data, predictions_cache=cache, fold_id=fold_id),
+            time_constraint=time_constraint,
             predictions_cache=predictions_cache,
-            fold_id=fold_id,
         )
+        if time_constraint is not None:
+            for node, fitted, params in zip(self.nodes, result.fitted_operations, result.parameters):
+                node.fitted_operation = fitted
+                node.parameters = params
+        if update_computation_time:
+            self.computation_time = result.computation_time
+        return result.output
+
+    def cross_fit(self,
+                  tensor_data: TensorData,
+                  cv_folds: int,
+                  output_modes: Sequence[str] = ('default',),
+                  time_constraint: Optional[timedelta] = None,
+                  n_jobs: int = 1,
+                  random_seed: int = 42,
+                  *, on_result: Optional[Callable[['Pipeline', CrossFitResult], Any]] = None) -> Any:
+        """Build OOF predictions for evaluation without fitting this pipeline for inference.
+
+        Return CrossFitResult, or the value returned by ``on_result(pipeline, result)``.
+        The optional result consumer runs inside the same time limit, so an evaluator
+        can include scoring in its total budget. No fitted fold models are published.
+        Final training still uses ``fit``. The executor remains InputData-based until
+        the later TensorData migration.
+        """
+        input_data = tensordata_to_input_data(tensor_data)
+        input_data.supplementary_data.is_auto_preprocessed = True
+
+        def cross_fit_owned_graph(graph, _cache):
+            with Timer() as timer:
+                executor = PipelineOOFExecutor(graph, input_data, cv_folds, n_jobs=n_jobs, random_seed=random_seed)
+                outputs = executor.predict_oof_modes(output_modes) if output_modes else {}
+                result = CrossFitResult.from_legacy(input_data, outputs)
+            # Like ordinary fit, expose training time before consumers calculate metrics.
+            graph.computation_time = round(timer.minutes_from_start, 3)
+            return result if on_result is None else on_result(graph, result)
+
+        executed = self._run_execution(cross_fit_owned_graph, time_constraint=time_constraint)
+        self.computation_time = executed.computation_time
+        return executed.output
+
+    def _run_execution(self, execute: Callable, time_constraint: Optional[timedelta] = None,
+                       predictions_cache: Optional[PredictionsCache] = None) -> _PipelineExecutionResult:
+        """Run one algorithm with the same timing and timeout ownership contract.
+
+        Timed work owns a graph copy and pending cache writes. A native call can
+        finish after timeout, but its fitted state cannot reach the caller's graph.
+        Untimed work preserves the existing in-place pipeline fit behavior.
+        """
+        seconds = None if time_constraint is None else time_constraint.total_seconds()
+        if seconds is not None and seconds <= 0:
+            raise ValueError('pipeline time limit must be positive')
+        deadline = None if seconds is None else monotonic() + seconds
+        worker = self if deadline is None else deepcopy(self)
+        session = (PredictionCacheSession(predictions_cache)
+                   if deadline is not None and predictions_cache is not None else None)
+
+        def run():
+            try:
+                with Timer() as timer:
+                    output = execute(worker, session if session is not None else predictions_cache)
+                return _PipelineExecutionResult(
+                    output, round(timer.minutes_from_start, 3),
+                    tuple(node.fitted_operation for node in worker.nodes),
+                    tuple(deepcopy(node.parameters) for node in worker.nodes),
+                )
+            finally:
+                if deadline is not None:
+                    worker.unfit()
+
+        message = f'Pipeline execution exceeded its time constraint ({seconds} seconds)'
+        try:
+            if deadline is None:
+                result = run()
+            else:
+                remaining = deadline - monotonic()
+                if remaining <= 0:
+                    raise TimeoutError(message)
+                try:
+                    result = func_timeout.func_timeout(remaining, copy_context().run, args=(run,))
+                except func_timeout.FunctionTimedOut:
+                    raise TimeoutError(message) from None
+                # Also reject a native call that returned late before the timeout
+                # wrapper could interrupt it. Never publish its state or cache.
+                if monotonic() >= deadline:
+                    raise TimeoutError(message)
+            if session is not None:
+                session.commit()
+            return result
+        finally:
+            if session is not None:
+                session.close()
 
     @property
     def is_fitted(self) -> bool:

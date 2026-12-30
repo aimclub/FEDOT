@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import torch
 
 from fedot.core.data.tensor_data.tensor_data import TensorData
+from fedot.core.pipelines.node import PipelineNode
 from fedot.core.pipelines.pipeline import Pipeline
 from fedot.core.pipelines.pipeline_rules import OutputModeEnum
 from fedot.core.repository.dataset_types import DataTypesEnum
@@ -25,7 +26,7 @@ def test_pipeline_postprocess_uses_typed_postprocess_plan():
 
 
 def test_pipeline_fit_assigns_data_and_delegates_to_internal_fit():
-    pipeline = Pipeline()
+    pipeline = Pipeline(PipelineNode('logit'))
     assigned = []
     pipeline._assign_data_to_nodes = lambda data: assigned.append(data) or data
     pipeline._fit = lambda tensor_data=None, **kwargs: ('fitted', tensor_data)

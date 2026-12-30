@@ -7,6 +7,7 @@ from golem.core.optimisers.optimizer import GraphOptimizer
 from fedot.api.builder_rules import build_fedot_kwargs, merge_builder_params
 from fedot.api.main import Fedot
 from fedot.core.pipelines.pipeline import Pipeline
+from fedot.core.pipelines.pipeline_composer_requirements_rules import PipelineEvaluationMode
 from fedot.core.repository.metrics_repository import MetricIDType
 from fedot.core.repository.tasks import TaskParams
 
@@ -383,6 +384,7 @@ class FedotBuilder:
             cv_folds: int = DEFAULT_VALUE,
             max_pipeline_fit_time: Optional[int] = DEFAULT_VALUE,
             collect_intermediate_metric: bool = DEFAULT_VALUE,
+            *, evaluation_mode: Union[PipelineEvaluationMode, str] = DEFAULT_VALUE,
     ) -> FedotBuilder:
         """ Sets parameters of ML pipelines quality evaluation.
 
@@ -406,7 +408,10 @@ class FedotBuilder:
                     - pipeline complexity (task-independent) -> \
                         :class:`~fedot.core.repository.metrics_repository.ComplexityMetricsEnum`
 
-            cv_folds: number of folds for cross-validation.
+            evaluation_mode: pipeline evaluation mode: ``'default'`` for the standard data-split evaluation
+                or ``'oof'`` for layer-wise out-of-fold evaluation. Defaults to ``'default'``.
+
+            cv_folds: number of folds for cross-validation, or the number of folds per model in OOF mode.
 
                 .. details:: Default value depends on a given ``problem``:
 
@@ -424,6 +429,7 @@ class FedotBuilder:
         """
         self.__update_params(
             metric=metric,
+            evaluation_mode=evaluation_mode,
             cv_folds=cv_folds,
             max_pipeline_fit_time=max_pipeline_fit_time,
             collect_intermediate_metric=collect_intermediate_metric,

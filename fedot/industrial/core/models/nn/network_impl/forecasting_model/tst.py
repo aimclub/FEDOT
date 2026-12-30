@@ -165,7 +165,8 @@ class TST(Module):
                     padding=0,
                     stride=tr_factor))
             print(
-                f'temporal resolution modified: {seq_len} --> {q_len} time steps: kernel_size={tr_factor}, stride={tr_factor}, padding={padding}.\n',
+                f'temporal resolution modified: {seq_len} --> {q_len} time steps: '
+                f'kernel_size={tr_factor}, stride={tr_factor}, padding={padding}.\n',
                 verbose)
         elif kwargs:
             self.new_q_len = True

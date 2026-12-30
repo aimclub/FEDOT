@@ -198,15 +198,20 @@ class PipelineNode(LinkedGraphNode):
     def fit(self,
             tensor_data: TensorData,
             predictions_cache: Optional[PredictionsCache] = None,
-            fold_id: Optional[int] = None) -> TensorData:
-        """Runs training process in the node on TensorData.
+            fold_id: Optional[int] = None,
+            *,
+            input_is_prepared: bool = False) -> TensorData:
+        """Fit the node, resolving its parents unless input is already prepared.
 
-        Slice 1 supports only primary nodes without parents (e.g. single predefined model).
+        With ``input_is_prepared=True``, the caller supplies this node's feature
+        representation directly. Parent traversal and directly assigned node data
+        are bypassed; fitted state, timing and parameter updates work as usual.
         """
         self.log.debug(
             f'Trying to fit pipeline node with operation: {self.operation} on TensorData')
-        tensor_data = self._get_tensor_data(
-            tensor_data=tensor_data, parent_operation='fit')
+        if not input_is_prepared:
+            tensor_data = self._get_tensor_data(
+                tensor_data=tensor_data, parent_operation='fit')
 
         if self.fitted_operation is None:
             with Timer() as t:
@@ -236,15 +241,22 @@ class PipelineNode(LinkedGraphNode):
                 tensor_data: TensorData,
                 output_mode: str = 'default',
                 predictions_cache: Optional[PredictionsCache] = None,
-                fold_id: Optional[int] = None) -> TensorData:
-        """Runs prediction process in the node on TensorData."""
+                fold_id: Optional[int] = None,
+                *,
+                input_is_prepared: bool = False) -> TensorData:
+        """Predict with this node, optionally using an already prepared input.
+
+        Prepared input must use the feature representation used to fit this node.
+        Parent traversal and directly assigned node data are bypassed in this mode.
+        """
         self.log.debug(
             f'Trying to predict pipeline node with operation: {self.operation} on TensorData')
 
         output_mode = output_mode if output_mode is not None else 'default'
         # TODO romankuklo: check these predictions_cache=predictions_cache, fold_id=fold_id
-        tensor_data = self._get_tensor_data(
-            tensor_data=tensor_data, parent_operation='predict',)
+        if not input_is_prepared:
+            tensor_data = self._get_tensor_data(
+                tensor_data=tensor_data, parent_operation='predict',)
         with Timer() as t:
             operation_predict = self.operation.predict(
                 fitted_operation=self.fitted_operation,
